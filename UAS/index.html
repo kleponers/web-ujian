@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UAS Hub — Portal Belajar & Simulasi UAS Ilmu Komputer IPB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <button class="brand" id="btn-go-dashboard" type="button" title="Kembali ke Dashboard UAS">
+        <span class="brand-badge">UAS</span>
+        <span>UAS Hub &middot; IPB</span>
+      </button>
+
+      <nav class="nav-pills" id="top-course-nav" role="tablist" aria-label="Navigasi Mata Kuliah"></nav>
+
+      <button class="icon-btn" id="btn-theme-toggle" type="button" aria-label="Ganti Tema Terang/Gelap" title="Ganti Tema (T)"></button>
+    </div>
+  </header>
+
+  <main class="container" id="app-root" role="main"></main>
+
+  <!-- DATA MODULES (100% OFFLINE / FILE:// COMPATIBLE) -->
+  <script src="data/courses.js?v=5"></script>
+  <script src="data/so-uasp.js?v=4"></script>
+  <script src="data/si-uas.js?v=4"></script>
+  <!-- Tambah matkul baru cukup tambahkan script data/<matkul>-uas.js di bawah sini -->
+
+  <script src="app.js"></script>
+</body>
+</html>
