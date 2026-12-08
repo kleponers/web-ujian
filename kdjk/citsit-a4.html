@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheat Sheet 2 Halaman A4 Super Padat - UTS KDJK KOM1314 / KOM312</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="triggerKaTeX()"></script>
+  <script>
+    function triggerKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '\\[', right: '\\]', display: true}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    document.addEventListener("DOMContentLoaded", triggerKaTeX);
+    window.addEventListener('load', triggerKaTeX);
+    let checkKaTeX = setInterval(() => {
+      if (typeof renderMathInElement === 'function') {
+        triggerKaTeX();
+        clearInterval(checkKaTeX);
+      }
+    }, 200);
+    setTimeout(() => clearInterval(checkKaTeX), 5000);
+  </script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 3mm 4mm;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 6.9px;
+      line-height: 1.15;
+      color: #0f172a;
+      background: #94a3b8;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .no-print-bar {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      font-size: 13px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .no-print-bar button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background 0.2s;
+    }
+    .no-print-bar button:hover {
+      background: #1d4ed8;
+    }
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      max-height: 297mm;
+      margin: 6px auto;
+      background: #fff;
+      padding: 3mm 4mm;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.22);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    @media print {
+      body {
+        background: #fff;
+      }
+      .no-print-bar {
+        display: none !important;
+      }
+      .a4-page {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .a4-page:last-child {
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+    }
+    
+    /* Header Bar */
+    .page-header {
+      background: #0f172a;
+      color: #fff;
+      padding: 2px 5px;
+      border-radius: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+      flex-shrink: 0;
+    }
+    .page-title {
+      font-size: 8.4px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+    .page-badge {
+      background: #dc2626;
+      color: #fff;
+      font-size: 6.8px;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    /* 3-Column Layout */
+    .columns-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.8px;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .col {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 2px;
+      min-height: 0;
+    }
+
+    /* Dense Cards */
+    .card {
+      border: 0.8px solid #cbd5e1;
+      border-radius: 2.5px;
+      padding: 2px 3px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1px;
+    }
+    .card-title {
+      font-size: 7.4px;
+      font-weight: 800;
+      color: #0f172a;
+      padding-bottom: 1px;
+      border-bottom: 1.1px solid #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-transform: uppercase;
+      letter-spacing: 0.1px;
+    }
+    .card-title.accent-amber { border-bottom-color: #d97706; }
+    .card-title.accent-emerald { border-bottom-color: #059669; }
+    .card-title.accent-purple { border-bottom-color: #7c3aed; }
+    .card-title.accent-rose { border-bottom-color: #e11d48; }
+
+    /* Tables */
+    table.dense-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 6.6px;
+      margin: 0.8px 0;
+    }
+    table.dense-table th, table.dense-table td {
+      border: 0.6px solid #cbd5e1;
+      padding: 0.8px 1.6px;
+      text-align: left;
+    }
+    table.dense-table th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    table.dense-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .text-center { text-align: center !important; }
+    .text-bold { font-weight: 800; }
+    .text-danger { color: #dc2626; font-weight: 700; }
+    .text-success { color: #16a34a; font-weight: 700; }
+    .text-amber { color: #d97706; font-weight: 700; }
+
+    /* Lists & Items */
+    ul.dense-ul, ol.dense-ol {
+      padding-left: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    li {
+      line-height: 1.14;
+    }
+    .formula-box {
+      background: #f8fafc;
+      border: 0.8px solid #cbd5e1;
+      border-left: 2px solid #2563eb;
+      padding: 1.2px 2.5px;
+      border-radius: 2px;
+      margin: 0.8px 0;
+      font-size: 6.7px;
+    }
+    .formula-box.amber { border-left-color: #d97706; background: #fffbeb; }
+    .formula-box.emerald { border-left-color: #059669; background: #ecfdf5; }
+    .formula-box.rose { border-left-color: #e11d48; background: #fff1f2; }
+    .formula-math {
+      text-align: center;
+      font-weight: 700;
+      margin: 0.3px 0;
+      font-size: 7.2px;
+    }
+    .callout-jebakan {
+      background: #fef2f2;
+      border: 0.8px solid #fecaca;
+      border-left: 2px solid #dc2626;
+      padding: 1px 2.5px;
+      border-radius: 2px;
+      font-size: 6.6px;
+      color: #991b1b;
+      margin-top: 0.8px;
+      line-height: 1.13;
+    }
+    .callout-info {
+      background: #eff6ff;
+      border: 0.8px solid #bfdbfe;
+      border-left: 2px solid #2563eb;
+      padding: 1px 2.5px;
+      border-radius: 2px;
+      font-size: 6.6px;
+      color: #1e40af;
+      margin-top: 0.8px;
+      line-height: 1.13;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 6.2px;
+      color: #64748b;
+      margin-top: 1.5px;
+      border-top: 0.8px dashed #cbd5e1;
+      padding-top: 0.8px;
+      flex-shrink: 0;
+    }
+    .katex {
+      font-size: 0.88em !important;
+    }
+    .katex-display {
+      margin: 1px 0 !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print-bar">
+    <div>
+      <strong>Cheat Sheet KDJK 2 Halaman A4 Super Padat</strong> &bull; Terisi Penuh 100% Bebas Ruang Kosong (Materi Kuliah 1–7 Lengkap)
+    </div>
+    <div>
+      <button onclick="window.print()">🖨️ Cetak / Simpan PDF (Ctrl + P)</button>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- HALAMAN 1 (SISI DEPAN KERTAS A4)           -->
+  <!-- ========================================== -->
+  <div class="a4-page" id="page-1">
+    <div class="page-header">
+      <div class="page-title">📄 HALAMAN 1 (DEPAN) &bull; CHEAT SHEET UTS KDJK (KOM1314 / KOM312)</div>
+      <div class="page-badge">Wajib Tulis Tangan &bull; No Kalkulator &bull; Full Padat</div>
+    </div>
+
+    <div class="columns-3">
+      <!-- ==================== KOLOM 1 ==================== -->
+      <div class="col">
+        <!-- 1. TABEL PANGKAT 2 & LOG2 -->
+        <div class="card">
+          <div class="card-title accent-amber">📐 1. TABEL SAKTI HITUNG CEPAT (NO KALKULATOR)</div>
+          <table class="dense-table text-center">
+            <tr>
+              <th>$n = \log_2 X$</th>
+              <td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>16</td>
+            </tr>
+            <tr class="text-bold">
+              <th>$X = 2^n$</th>
+              <td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td><td>256</td><td>512</td><td>1024</td><td>2048</td><td>4096</td><td>65k</td>
+            </tr>
+          </table>
+
+          <div style="font-size: 6.7px;">
+            <strong>Konversi Cepat SNR dB &rarr; Linier & Kapasitas Shannon:</strong>
+            $$\text{SNR}_{\text{linier}} = 10^{(\text{dB}/10)}, \quad C = W \log_2(1 + \text{SNR})$$
+          </div>
+          <table class="dense-table text-center">
+            <tr><th>SNR (dB)</th><th>Linier</th><th>$1+\text{SNR}$</th><th>$\log_2(1+\text{SNR})$</th></tr>
+            <tr><td><strong>0 dB</strong></td><td>$10^0 = 1$</td><td>2</td><td><strong>1 bit/Hz</strong></td></tr>
+            <tr><td><strong>3 dB</strong></td><td>$\approx 2$</td><td>3</td><td><strong>&approx; 1,58 bit/Hz</strong></td></tr>
+            <tr><td><strong>4,77 dB</strong></td><td>3</td><td>$4 = 2^2$</td><td><strong>2 bit/Hz</strong></td></tr>
+            <tr><td><strong>8,45 dB</strong></td><td>7</td><td>$8 = 2^3$</td><td><strong>3 bit/Hz</strong></td></tr>
+            <tr><td><strong>10 dB</strong></td><td>$10^1 = 10$</td><td>11</td><td><strong>&approx; 3,46 bit/Hz</strong></td></tr>
+            <tr><td><strong>11,76 dB</strong></td><td>15</td><td>$16 = 2^4$</td><td><strong>4 bit/Hz</strong></td></tr>
+            <tr><td><strong>14,91 dB</strong></td><td>31</td><td>$32 = 2^5$</td><td><strong>5 bit/Hz</strong></td></tr>
+            <tr><td><strong>18 dB</strong></td><td>63</td><td>$64 = 2^6$</td><td><strong>6 bit/Hz</strong></td></tr>
+            <tr><td><strong>20 dB</strong></td><td>$10^2 = 100$</td><td>101</td><td><strong>&approx; 6,66 bit/Hz</strong></td></tr>
+            <tr><td><strong>24 dB</strong></td><td>255</td><td>$256 = 2^8$</td><td><strong>8 bit/Hz</strong></td></tr>
+            <tr><td><strong>30 dB</strong></td><td>$10^3 = 1000$</td><td>$1001 \approx 2^{10}$</td><td><strong class="text-danger">&approx; 10 bit/Hz</strong> *(Kunci UTS)*</td></tr>
+          </table>
+
+          <div style="font-size: 6.6px;">
+            <strong>Trik ASCII 8-Bit:</strong> Bobot biner: `128 64 32 16 8 4 2 1`<br>
+            &bull; Huruf Kapital <strong>'A'..'Z'</strong> (65..90): `010` + no urut 5-bit (`'A'`=65=`01000001`, `'Y'`=89=`01011001`)<br>
+            &bull; Huruf Kecil <strong>'a'..'z'</strong> (97..122): `011` + no urut 5-bit (`'a'`=97=`01100001`)<br>
+            &bull; Angka <strong>'0'..'9'</strong> (48..57): `0011` + biner 4-bit (`'0'`=`00110000`, `'9'`=`00111001`)
+          </div>
+        </div>
+
+        <!-- 2. MATERI 1: ARSITEKTUR & EVOLUSI JARINGAN -->
+        <div class="card">
+          <div class="card-title">🌐 2. MATERI 1: ARSITEKTUR & EVOLUSI JARINGAN</div>
+          <ul class="dense-ul">
+            <li><strong>Layanan (Service):</strong> Transfer info dasar (<em>byte-stream</em>, <em>real-time voice</em>). <strong>Aplikasi:</strong> Program di atas layanan (Web/HTTP, Email/SMTP, DNS).</li>
+            <li><strong>Masalah $N^2$ (Mesh Penuh):</strong> $\text{Kabel} = \frac{N(N-1)}{2}$. Untuk $N=1000 \rightarrow 499.500$ kabel! <strong>Circuit Switching (Central Office):</strong> Cukup $N$ kabel. Penghematan: $\frac{N(N-1)}{2} - N$.</li>
+            <li><strong>Strowger Switch (1888):</strong> Sakelar elektromekanis pulsa dial pertama. <strong>ARPANET (1969):</strong> Packet switching pertama, IMP (Interface Message Processor) & RFC.</li>
+            <li><strong>PCM Telepon (DS0):</strong> $8\text{ bit/sampel} \times 8000\text{ Hz} = \mathbf{64\text{ kbps}}$. T-1 $= 24 \times 64\text{k} + 8\text{k} = \mathbf{1,544\text{ Mbps}}$.</li>
+            <li><strong>Synchronous TDM vs Statistical MUX:</strong> Sync TDM slot tetap round-robin (boros data bursty). Stat MUX dinamis <em>on-demand</em> + header alamat + buffer.</li>
+            <li><strong>3 Batas Kontrol ARPANET:</strong>
+              <br>&bull; <em>Error Control:</em> <strong>Link-by-link</strong> (adjacent packet switches).
+              <br>&bull; <em>Congestion Control:</em> <strong>Source to Destination packet switches</strong>.
+              <br>&bull; <em>Flow Control:</em> <strong>Host-to-Host (End-to-End)</strong>.</li>
+          </ul>
+          <div class="callout-jebakan">
+            <strong>Jebakan UTS:</strong> Email adalah <em>aplikasi</em>, bukan layanan! Router pilih port = <em>Routing</em>, pindah paket = <em>Forwarding</em>.
+          </div>
+        </div>
+
+        <!-- 3. KOMPONEN DELAY & THROUGHPUT KANAL -->
+        <div class="card">
+          <div class="card-title accent-purple">⏱️ 3. 4 KOMPONEN DELAY & THROUGHPUT KANAL</div>
+          <div style="font-size: 6.6px;">
+            $$T_{\text{total}} = t_{\text{proc}} + t_{\text{queue}} + t_{\text{trans}} + t_{\text{prop}}$$
+            &bull; <strong>$t_{\text{proc}}$ (Processing):</strong> Periksa header bit & bit error di router ($\mu\text{s}$).<br>
+            &bull; <strong>$t_{\text{queue}}$ (Queuing):</strong> Antre di buffer port output router (jika buffer penuh $\to$ <em>packet drop</em>).<br>
+            &bull; <strong>$t_{\text{trans}} = L/R$:</strong> Waktu dorong seluruh bit paket ke media kabel ($L$ bit, $R$ bps).<br>
+            &bull; <strong>$t_{\text{prop}} = d/v$:</strong> Waktu sinyal merambat fisik di media ($d$ meter, $v$ m/s).<br>
+            &bull; <strong>Throughput vs Bandwidth:</strong> Throughput = laju aktual terkirim. <em>Bottleneck Link</em> = segmen jalur dengan kapasitas transmisi terendah $\min(R_1, R_2, \dots, R_k)$.
+          </div>
+        </div>
+
+        <!-- 4. SUBNETTING CEPAT KELAS C -->
+        <div class="card">
+          <div class="card-title accent-purple">🏷️ 4. TRIK SUBNETTING KELAS C (/24 - /30)</div>
+          <table class="dense-table text-center">
+            <tr><th>CIDR</th><th>Mask Akhir</th><th>Host ($h$)</th><th>Total IP</th><th>Usable ($2^h-2$)</th><th>Wildcard</th></tr>
+            <tr><td>/24</td><td>.0</td><td>8</td><td>256</td><td><strong>254</strong></td><td>0.0.0.255</td></tr>
+            <tr><td>/25</td><td>.128</td><td>7</td><td>128</td><td><strong>126</strong></td><td>0.0.0.127</td></tr>
+            <tr><td>/26</td><td>.192</td><td>6</td><td>64</td><td><strong>62</strong></td><td>0.0.0.63</td></tr>
+            <tr><td>/27</td><td>.224</td><td>5</td><td>32</td><td><strong>30</strong></td><td>0.0.0.31</td></tr>
+            <tr><td>/28</td><td>.240</td><td>4</td><td>16</td><td><strong>14</strong></td><td>0.0.0.15</td></tr>
+            <tr><td>/29</td><td>.248</td><td>3</td><td>8</td><td><strong>6</strong></td><td>0.0.0.7</td></tr>
+            <tr><td>/30</td><td>.252</td><td>2</td><td>4</td><td><strong>2</strong> *(PtP)*</td><td>0.0.0.3</td></tr>
+          </table>
+          <div style="font-size: 6.6px; color: #475569;">
+            IP Pertama = NetID (semua bit host 0), Terakhir = Broadcast (semua bit host 1).<br>
+            <em>Contoh:</em> Butuh 25 host $\to$ pilih $/27$ (30 host). Link router PtP $\to$ $/30$ (2 host).
+          </div>
+        </div>
+
+        <!-- 5. PETA 10 SUB-POKOK MERAH KONTRAK KULIAH -->
+        <div class="card">
+          <div class="card-title accent-amber">📋 5. PETA 10 SUB-POKOK MERAH KONTRAK KULIAH</div>
+          <table class="dense-table">
+            <tr><th>Pert.</th><th>Sub-Pokok Merah Wajib</th><th>Fokus Utama Konsep & Hitungan</th></tr>
+            <tr><td><strong>1</strong></td><td>Layanan, Switching & Evolusi</td><td>Masalah $N(N-1)/2$, Circuit vs Packet, ARPANET</td></tr>
+            <tr><td><strong>2</strong></td><td><strong>1. Model Referensi OSI</strong></td><td>7 Lapis, PDU, SDU vs PDU, Hop MAC vs IP</td></tr>
+            <tr><td><strong>3</strong></td><td><strong>2. Sinyal Analog & Digital<br>3. Informasi Digital</strong></td><td>Nyquist ($2W\log_2 M$), Shannon ($W\log_2(1+\text{SNR})$), $t_{\text{prop}}+t_{\text{trans}}$, Sampling PCM</td></tr>
+            <tr><td><strong>4</strong></td><td><strong>4. Line Coding<br>5. Deteksi/Koreksi Galat</strong></td><td>NRZ, AMI, Manchester; Hamming $d_{\min}$, Checksum wrap carry, CRC XOR</td></tr>
+            <tr><td><strong>5</strong></td><td><strong>6. Multiplexing<br>7. Circuit Switches</strong></td><td>FDM Guard band, T-1/E-1/SONET, Clos $m \ge 2n-1$, TSI Memory swap</td></tr>
+            <tr><td><strong>6</strong></td><td><strong>8. Protokol Peer-to-Peer<br>9. Protokol ARQ</strong></td><td>Stop-Wait, GBN ($2^m-1$), SR ($2^{m-1}$); XON/XOFF buffer threshold</td></tr>
+            <tr><td><strong>7</strong></td><td><strong>10a. LAN Standards/Bridge<br>10b. Protokol Data Link</strong></td><td>ALOHA, CSMA/CD ($L_{\min} \ge 2t_{\text{prop}}R$), Bridge Learning/STP; HDLC & PPP</td></tr>
+          </table>
+        </div>
+
+        <!-- 6. STANDAR KABEL UTP & PINOUT RJ-45 -->
+        <div class="card">
+          <div class="card-title accent-emerald">🔌 6. STANDAR KABEL UTP, PINOUT & MEDIA TEMBAGA</div>
+          <div style="font-size: 6.6px;">
+            &bull; <strong>Straight-Through (T568B &harr; T568B):</strong> Perangkat beda lapis (PC &harr; Switch/Hub). Pin 1-1, 2-2, 3-3, 6-6.<br>
+            &bull; <strong>Cross-Over (T568A &harr; T568B):</strong> Perangkat sejenis (PC &harr; PC, Switch &harr; Switch, Router &harr; PC). Pin TX & RX ditukar silang: <strong>1&harr;3, 2&harr;6, 3&harr;1, 6&harr;2</strong>.<br>
+            &bull; <strong>Urutan Warna T568B:</strong> 1. Putih-Oranye, 2. Oranye, 3. Putih-Hijau, 4. Biru, 5. Putih-Biru, 6. Hijau, 7. Putih-Cokelat, 8. Cokelat.<br>
+            &bull; <strong>Kategori Kabel:</strong> Cat5e (100 MHz, 1 Gbps maks 100m) &bull; Cat6 (250 MHz, 10 Gbps maks 55m).<br>
+            &bull; <strong>Kabel Coaxial:</strong> 10Base5 (Thicknet, 500m, vampire tap) & 10Base2 (Thinnet, 185m, BNC-T). Terminator $50\ \Omega$ di ujung wajib cegah pemantulan gelombang sinyal!
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== KOLOM 2 ==================== -->
+      <div class="col">
+        <!-- 7. MATERI 2: OSI 7 LAYER & TCP/IP -->
+        <div class="card">
+          <div class="card-title">🥞 7. MATERI 2: MODEL OSI 7 LAYER & TCP/IP</div>
+          <div style="font-size: 6.7px; margin-bottom: 0.5px;">
+            Mnemonik: <em>"Please Do Not Throw Sausage Pizza Away"</em> (Lapis 1 &rarr; 7)
+          </div>
+          <table class="dense-table">
+            <tr><th>Lapis OSI</th><th>PDU</th><th>Fungsi Kunci & Protokol</th></tr>
+            <tr><td><strong>7. App</strong></td><td>Data</td><td>Antarmuka aplikasi: HTTP(80), HTTPS(443), DNS(53), SMTP(25)</td></tr>
+            <tr><td><strong>6. Pres</strong></td><td>Data</td><td>Translasi format, enkripsi, kompresi: TLS/SSL, ASCII</td></tr>
+            <tr><td><strong>5. Sess</strong></td><td>Data</td><td>Manajemen dialog (half/full duplex), checkpoint: RPC, NetBIOS</td></tr>
+            <tr><td><strong>4. Trans</strong></td><td><strong>Segment</strong> / Datagram</td><td>End-to-end process-to-process, port addressing: <strong>TCP, UDP</strong></td></tr>
+            <tr><td><strong>3. Net</strong></td><td><strong>Packet</strong></td><td>Logical address (IP), <strong>Routing</strong> antar-jaringan: <strong>Router</strong></td></tr>
+            <tr><td><strong>2. DataLink</strong></td><td><strong>Frame</strong></td><td>Hop-by-hop link langsung, MAC, CRC, trailer: <strong>Switch</strong></td></tr>
+            <tr><td><strong>1. Phys</strong></td><td><strong>Bit</strong></td><td>Transmisi bit mentah, tegangan, media kabel: <strong>Hub/Repeater</strong></td></tr>
+          </table>
+
+          <ul class="dense-ul" style="margin-top: 1px;">
+            <li><strong>Well-Known Ports:</strong> HTTP (80), HTTPS (443), DNS (53), SSH (22), Telnet (23), FTP (20/21), SMTP (25), POP3 (110), IMAP (143), DHCP (67/68).</li>
+            <li><strong>Enkapsulasi:</strong> $\text{PDU}_n = \text{Header}_n + \text{SDU}_n (+ \text{Trailer}_n)$. Satu-satunya lapis dengan trailer adalah <strong>Data Link Layer</strong> (FCS/CRC).</li>
+          </ul>
+        </div>
+
+        <!-- 8. TRANSPORT LAYER: TCP VS UDP & SOCKETS API -->
+        <div class="card">
+          <div class="card-title accent-rose">🔄 8. TRANSPORT LAYER: TCP VS UDP & SOCKETS API</div>
+          <ul class="dense-ul">
+            <li><strong>TCP (Transmission Control Protocol):</strong> Connection-oriented (3-way handshake: `SYN` $\to$ `SYN-ACK` $\to$ `ACK`), Reliable (ACK kumulatif, retransmisi timeout), Flow control (sliding window), Congestion control, byte-stream, Header 20 Byte (maks 60 Byte dg options). 4-tuple: `(SrcIP, SrcPort, DstIP, DstPort)`. Penutupan koneksi: 4-way `FIN`-`ACK`.</li>
+            <li><strong>UDP (User Datagram Protocol):</strong> Connectionless, unreliable/best-effort, stateless, header ringan 8 Byte (Src Port, Dst Port, Length, Checksum), no handshake, cepat (DNS, VoIP, DHCP, Video streaming).</li>
+            <li><strong>Sockets API BSD (POSIX):</strong>
+              <br>&bull; <em>Server:</em> `socket()` $\to$ `bind()` (ikat port) $\to$ `listen()` $\to$ `accept()` (blocking tunggu klien).
+              <br>&bull; <em>Client:</em> `socket()` $\to$ `connect()` (inisiasi 3-way handshake) $\to$ `send()` / `recv()`.</li>
+          </ul>
+        </div>
+
+        <!-- 9. ATURAN ROUTER FORWARDING -->
+        <div class="card">
+          <div class="card-title accent-amber">🧭 9. ATURAN EMAS ROUTER FORWARDING & ALAMAT</div>
+          <div style="font-size: 6.6px;">
+            &bull; <strong>IP Address (Sumber & Tujuan):</strong> <span class="text-danger">TETAP SAMA</span> sepanjang perjalanan <em>end-to-end</em> dari host asal sampai host tujuan (kecuali translasi NAT).<br>
+            &bull; <strong>MAC Address (Sumber & Tujuan):</strong> <span class="text-danger">SELALU BERUBAH</span> di setiap hop router gateway! MAC Asal = MAC interface router keluar, MAC Tujuan = MAC interface router/host hop berikutnya.<br>
+            &bull; <strong>Protokol ARP (Address Resolution):</strong> Memetakan IP (L3) $\to$ MAC fisik (L2) menggunakan ARP Request (Broadcast `FF:FF:..`) & ARP Reply (Unicast).
+          </div>
+        </div>
+
+        <!-- 10. MATERI 3: SINYAL & BATASAN SALURAN -->
+        <div class="card">
+          <div class="card-title accent-emerald">⚡ 10. MATERI 3: SINYAL & BATASAN KANAL FISIK</div>
+          <ul class="dense-ul">
+            <li><strong>Gelombang Sinus:</strong> $s(t) = A \sin(2\pi f t + \phi)$. Frekuensi $f = 1/T\text{ (Hz)}$, Panjang gelombang $\lambda = v/f$. Bandwidth Fourier $B = f_{\max} - f_{\min}\text{ (Hz)}$.</li>
+            <li><strong>Kecepatan Rambat ($v$):</strong> Tembaga/Optik $v \approx 2 \times 10^8\text{ m/s} = 200.000\text{ km/s}$; Udara/Vakum $v \approx 3 \times 10^8\text{ m/s} = 300.000\text{ km/s}$.</li>
+            <li><strong>Atenuasi:</strong> Pelemahan daya $\text{dB} = 10 \log_{10}(P_{\text{out}}/P_{\text{in}})$. Distorsi: Beda delay komponen frekuensi harmonik.</li>
+            <li><strong>Jenis Noise:</strong> Thermal (Johnson-Nyquist $N=kTB$), Crosstalk (induksi kabel tetangga), Derau Impuls (lonjakan kilat/listrik, penyebab utama burst error).</li>
+            <li><strong>Analog Repeater vs Digital Regenerator:</strong> Repeater kuatkan sinyal + noise (noise terakumulasi). Regenerator bersihkan noise, deteksi bit, pancarkan ulang pulsa bersih baru.</li>
+          </ul>
+        </div>
+
+        <!-- 11. FORMULA NYQUIST & SHANNON -->
+        <div class="card">
+          <div class="card-title accent-emerald">📐 11. FORMULA NYQUIST & SHANNON-HARTLEY</div>
+          <div class="formula-box emerald">
+            <div class="formula-math">Nyquist (Noiseless): $C = 2 \cdot W \cdot \log_2(M) = 2 \cdot W \cdot m\text{ (bps)}$</div>
+            <div class="formula-math">Shannon (Noisy): $C = W \cdot \log_2(1 + \text{SNR}_{\text{linier}})\text{ (bps)}$</div>
+            <div style="font-size: 6.6px; text-align: center;">Jika ada level $M$ dan SNR bersamaan: $C = \min(C_{\text{Nyquist}}, C_{\text{Shannon}})$. Baud rate $R_s = 2W$.</div>
+          </div>
+          <div style="font-size: 6.6px;">
+            &bull; <strong>SQNR Kuantisasi:</strong> $\text{SNR}_q \approx 6,02 n + 1,76\text{ dB}$ (Aturan 6 dB: setiap penambahan 1 bit/sampel menaikkan SNR sebesar $\approx 6\text{ dB}$).
+          </div>
+        </div>
+
+        <!-- 12. CONTOH SOAL HITUNGAN SALURAN (UTS IPB) -->
+        <div class="card">
+          <div class="card-title accent-amber">💡 12. CONTOH SOAL HITUNGAN SALURAN & LATENSI</div>
+          <div style="font-size: 6.6px;">
+            <strong>Soal 1 (Nyquist):</strong> Kanal suara $W = 3100\text{ Hz}$, $M = 16\text{ level}$ ($m = \log_2 16 = 4\text{ bit}$).<br>
+            $\implies C = 2 \times 3100 \times 4 = \mathbf{24.800\text{ bps}} = \mathbf{24,8\text{ kbps}}$.<br>
+            <strong>Soal 2 (Shannon):</strong> Saluran bandwidth $W = 3000\text{ Hz}$, $\text{SNR} = 30\text{ dB}$.<br>
+            $\implies \text{SNR}_{\text{linier}} = 10^{30/10} = 1000$. Nilai $1+\text{SNR} = 1001 \approx 2^{10}$.<br>
+            $\implies C = 3000 \times \log_2(1001) \approx 3000 \times 10 = \mathbf{30.000\text{ bps}} = \mathbf{30\text{ kbps}}$.<br>
+            <strong>Soal 3 (Latensi Satelit GEO vs Fiber):</strong> Satelit GEO $d = 36.000\text{ km}$, $v = 300.000\text{ km/s} \implies t_{\text{prop}} = \frac{36.000}{300.000} = \mathbf{120\text{ ms}}$ (RTT $\approx 240\text{ ms}$).<br>
+            Fiber optik benua $d = 6000\text{ km}, v = 200.000\text{ km/s} \implies t_{\text{prop}} = \mathbf{30\text{ ms}}$ (RTT $60\text{ ms}$).<br>
+            <strong>Bandwidth-Delay Product (BDP):</strong> $\text{BDP} = R \times \text{RTT}$ (volume bit in-flight pipa transmisi).
+          </div>
+        </div>
+
+        <!-- 13. TABEL SATUAN & NOTASI EKSPONEN CEPAT -->
+        <div class="card">
+          <div class="card-title accent-purple">⚡ 13. TRIK KONVERSI SATUAN FISIKA & WAKTU</div>
+          <table class="dense-table text-center">
+            <tr><th>Satuan Waktu</th><th>Detik</th><th>Satuan Laju</th><th>Bit per Detik</th></tr>
+            <tr><td>1 ms (mili)</td><td>$10^{-3}\text{ s}$</td><td>1 kbps</td><td>$10^3\text{ bps}$</td></tr>
+            <tr><td>1 &mu;s (mikro)</td><td>$10^{-6}\text{ s}$</td><td>1 Mbps</td><td>$10^6\text{ bps}$</td></tr>
+            <tr><td>1 ns (nano)</td><td>$10^{-9}\text{ s}$</td><td>1 Gbps</td><td>$10^9\text{ bps}$</td></tr>
+            <tr><td>1 km (kilo)</td><td>$10^3\text{ m}$</td><td>1 Byte</td><td>8 bit</td></tr>
+          </table>
+          <div style="font-size: 6.6px; color: #475569;">*Trik bagi: $2000\text{ m} / (2 \cdot 10^8\text{ m/s}) = 2 \cdot 10^3 / 2 \cdot 10^8 = 10^{-5}\text{ s} = 10\ \mu\text{s}$.</div>
+        </div>
+      </div>
+
+      <!-- ==================== KOLOM 3 ==================== -->
+      <div class="col">
+        <!-- 14. MATERI 4A: PCM & LINE CODING -->
+        <div class="card">
+          <div class="card-title accent-rose">📊 14. MATERI 4A: DIGITALISASI PCM & DELTA MOD</div>
+          <ul class="dense-ul">
+            <li><strong>Digitalisasi PCM:</strong> <em>Sample</em> &rarr; <em>Quantize</em> &rarr; <em>Encode</em>.
+              <br>&bull; <strong>Sampling Nyquist:</strong> $f_s \ge 2 \cdot f_{\max}$ (cegah aliasing). Interval $T_s = 1/f_s$. Filter anti-aliasing low-pass sebelum sampler.
+              <br>&bull; <strong>Kuantisasi:</strong> $L = 2^n$ level $\iff n = \log_2(L)$ bit/sampel. Non-uniform companding: $\mu$-law (AS/Jepang, $\mu=255$) & $A$-law (Eropa/Indonesia, $A=87,6$).
+              <br>&bull; <strong>Bit Rate PCM:</strong> $R = f_s \times n = 2 \cdot f_{\max} \cdot \log_2(L)\text{ (bps)}$.</li>
+            <li><strong>Delta Modulation (DM):</strong> Kuantisasi 1-bit per sampel ($\pm \delta$).
+              <br>&bull; <em>Slope Overload:</em> Sinyal analog naik terlalu curam melebihi tangga $\delta$.
+              <br>&bull; <em>Granular Noise:</em> Sinyal analog datar/stabil tapi DM terus berosilasi $\pm \delta$.</li>
+          </ul>
+        </div>
+
+        <!-- 15. TABEL LENGKAP LINE CODING -->
+        <div class="card">
+          <div class="card-title accent-rose">📉 15. TABEL LENGKAP LINE CODING & SINKRONISASI</div>
+          <table class="dense-table">
+            <tr><th>Line Coding</th><th>Aturan Tegangan</th><th>DC</th><th>Clock Recovery</th></tr>
+            <tr><td><strong>NRZ-L</strong></td><td>'0' = $+V$, '1' = $-V$ (tulis asumsi)</td><td>Ada</td><td>Buruk</td></tr>
+            <tr><td><strong>NRZ-I</strong></td><td>'1' = Transisi, '0' = Tetap</td><td>Ada</td><td>Baik untuk rentetan '1'</td></tr>
+            <tr><td><strong>Bipolar AMI</strong></td><td>'0' = 0V, '1' = bergantian $\pm V$</td><td><strong>Nol</strong></td><td>Hilang sinkron saat '0' panjang</td></tr>
+            <tr><td><strong>Pseudoternary</strong></td><td>'1' = 0V, '0' = bergantian $\pm V$</td><td><strong>Nol</strong></td><td>Hilang saat '1' panjang</td></tr>
+            <tr><td><strong>Manchester</strong></td><td>Tengah: '0' = $\uparrow$, '1' = $\downarrow$</td><td><strong>Nol</strong></td><td><strong>Self-clocking sempurna</strong></td></tr>
+            <tr><td><strong>Diff. Manch.</strong></td><td>Tengah selalu transisi. '0'=ada transisi di awal, '1'=tidak ada</td><td><strong>Nol</strong></td><td><strong>Self-clocking (Token Ring)</strong></td></tr>
+          </table>
+          <div style="font-size: 6.6px; color: #475569;">
+            *Manchester butuh 2x bandwidth ($R_{\text{baud}} = 2 R_{\text{bit}}$). Standar Ethernet 10Base-T.
+          </div>
+        </div>
+
+        <!-- 16. MATERI 4B: DETEKSI & KOREKSI GALAT -->
+        <div class="card">
+          <div class="card-title">🛡️ 16. MATERI 4B: DETEKSI & KOREKSI GALAT</div>
+          <ul class="dense-ul">
+            <li><strong>Hamming Distance $d(v_1, v_2)$ =</strong> jumlah bit '1' dari $v_1 \oplus v_2$.
+              <br>&bull; Deteksi $s$ bit galat: $\mathbf{d_{\min} \ge s + 1} \iff s_{\max} = d_{\min} - 1$
+              <br>&bull; Koreksi $t$ bit galat: $\mathbf{d_{\min} \ge 2t + 1} \iff t_{\max} = \lfloor(d_{\min}-1)/2\rfloor$
+              <br><em>Contoh:</em> $d_{\min}=5 \implies$ deteksi 4 bit error, koreksi 2 bit error.</li>
+            <li><strong>Kode Hamming $(7,4)$:</strong> 4 bit data + 3 bit paritas di posisi pangkat 2 ($1, 2, 4$). Rumus jumlah paritas: $\mathbf{2^p \ge m + p + 1}$.</li>
+            <li><strong>Paritas 1D vs 2D:</strong> Paritas 1D ($d_{\min}=2$) hanya deteksi jumlah error ganjil. Paritas 2D (LRC + VRC) dapat mengoreksi 1 bit error pada titik perpotongan baris & kolom!</li>
+          </ul>
+        </div>
+
+        <!-- 17. INTERNET CHECKSUM -->
+        <div class="card">
+          <div class="card-title accent-emerald">🔢 17. INTERNET CHECKSUM (ONE'S COMPLEMENT)</div>
+          <div style="font-size: 6.6px;">
+            1. Jumlahkan seluruh blok $k$-bit biner biasa.<br>
+            2. <strong>Wrap-Around Carry:</strong> Bit carry-out kiri dicopot & <strong>ditambahkan ke LSB paling kanan</strong>!<br>
+            3. Lakukan inversi <strong>NOT (`0` &harr; `1`)</strong> = Nilai Checksum.<br>
+            4. Di penerima: Data + Checksum harus menghasilkan semua `1` (`11111111`).
+          </div>
+        </div>
+
+        <!-- 18. CYCLIC REDUNDANCY CHECK (CRC) -->
+        <div class="card">
+          <div class="card-title accent-purple">⚙️ 18. CYCLIC REDUNDANCY CHECK (CRC) MODULO-2</div>
+          <div style="font-size: 6.6px;">
+            &bull; Polinomial $G(x)$ derajat $r \implies (r+1)$ bit pembagi (misal $x^3+x+1 = \texttt{1011}$, $r=3$).<br>
+            &bull; <strong>Pengirim:</strong> Tambah $r$ buah bit '0' di kanan data ($D \cdot 2^r$), bagi XOR modulo-2 dengan $G(x)$. Sisa $r$-bit jadi <strong>FCS/CRC</strong>.<br>
+            &bull; <strong>Penerima:</strong> Bagi frame diterima dengan $G(x)$. Jika <strong>Sisa = 0</strong> &rarr; Valid! Jika $\ne 0$ &rarr; Rusak!<br>
+            &bull; <strong>Daya Deteksi CRC:</strong> Deteksi semua single bit error, double error, error berjumlah ganjil jika $(x+1)$ membagi $G(x)$, serta burst error panjang $\le r$.
+          </div>
+        </div>
+
+        <!-- 19. MEDIA TRANSMISI FISIK -->
+        <div class="card">
+          <div class="card-title accent-amber">🔌 19. MEDIA TRANSMISI FISIK & SERAT OPTIK</div>
+          <table class="dense-table">
+            <tr><th>Media</th><th>Karakteristik Fisik</th><th>Penggunaan</th></tr>
+            <tr><td><strong>UTP (RJ-45)</strong></td><td>Kawat pilin (cegah crosstalk). Pin 1,2 TX & 3,6 RX aktif</td><td>LAN $\le 100\text{ m}$</td></tr>
+            <tr><td><strong>MMF (Optik)</strong></td><td>Core besar $50/62,5\ \mu\text{m}$, LED, ada <em>modal dispersion</em></td><td>Gedung $\le 2\text{ km}$</td></tr>
+            <tr><td><strong>SMF (Optik)</strong></td><td>Core sempit $8-10\ \mu\text{m}$, Laser, <strong>bebas modal dispersion</strong></td><td>Backbone $>10\text{ km}$</td></tr>
+          </table>
+        </div>
+
+        <!-- 20. MODULASI DIGITAL PASSBAND -->
+        <div class="card">
+          <div class="card-title accent-purple">📡 20. MODULASI DIGITAL PASSBAND & KONSTELASI</div>
+          <table class="dense-table text-center">
+            <tr><th>Modulasi</th><th>Parameter</th><th>Bit / Simbol ($m$)</th><th>Ketahanan Derau</th></tr>
+            <tr><td><strong>ASK</strong></td><td>Amplitudo</td><td>1 bit</td><td>Rentan derau</td></tr>
+            <tr><td><strong>FSK</strong></td><td>Frekuensi ($f_1, f_2$)</td><td>1 bit</td><td>Lebih tahan derau</td></tr>
+            <tr><td><strong>BPSK</strong></td><td>Fasa ($0^\circ, 180^\circ$)</td><td>1 bit</td><td>Tinggi</td></tr>
+            <tr><td><strong>QPSK</strong></td><td>4 Fasa ($45^\circ, 135^\circ..$)</td><td><strong>2 bit</strong></td><td>Tinggi (efisien)</td></tr>
+            <tr><td><strong>16-QAM</strong></td><td>Amplitudo + Fasa</td><td><strong>4 bit</strong></td><td>Kompromi optimal</td></tr>
+          </table>
+          <div style="font-size: 6.6px; text-align: center;">$R_{\text{bit}} = R_{\text{baud}} \times \log_2(M)$. Baud rate = laju simbol sinyal per detik.</div>
+        </div>
+
+        <!-- 21. LANGKAH DETIL CONTOH SOAL CRC & CHECKSUM -->
+        <div class="card">
+          <div class="card-title accent-rose">🛡️ 21. LANGKAH CONTOH SOAL CRC & CHECKSUM</div>
+          <div style="font-size: 6.6px;">
+            <strong>Contoh CRC Modulo-2:</strong> Data $D = \texttt{1010001101}$, $G(x) = x^5+x^4+x^2+1 = \texttt{110101}$ ($r=5$).<br>
+            1. Tambah 5 bit '0': $D' = \texttt{101000110100000}$.<br>
+            2. Bagi XOR bertahap dengan $\texttt{110101}$ sampai sisa 5-bit: didapat $\text{FCS} = \texttt{01110}$.<br>
+            3. Frame kirim: $T = \texttt{101000110101110}$. Penerima bagi $T$ dg $G(x)$, sisa $0 \implies$ valid!<br>
+            <strong>Contoh Checksum 8-Bit:</strong> Blok 1 = `10101010`, Blok 2 = `11001100`.<br>
+            Jumlah = `101110110` (9 bit, ada carry!). Carry `1` dicopot & ditambah ke LSB: `01110110 + 1 = 01110111`. Invert (NOT) $\implies$ Checksum = `10001000`.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      KDJK UTS Cheat Sheet &bull; Halaman 1 dari 2 &bull; Rumus, Konsep, & Tabel Sakti Resmi Pertemuan 1 s.d. 4
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- HALAMAN 2 (SISI BELAKANG KERTAS A4)        -->
+  <!-- ========================================== -->
+  <div class="a4-page" id="page-2">
+    <div class="page-header">
+      <div class="page-title">📄 HALAMAN 2 (BELAKANG) &bull; CHEAT SHEET UTS KDJK (KOM1314 / KOM312)</div>
+      <div class="page-badge">Protokol ARQ &bull; Flow Control &bull; LAN & Kisi-Kisi Bu Shelvie</div>
+    </div>
+
+    <div class="columns-3">
+      <!-- ==================== KOLOM 1 ==================== -->
+      <div class="col">
+        <!-- 22. MATERI 5: MULTIPLEXING FDM, WDM & TDM -->
+        <div class="card">
+          <div class="card-title accent-purple">🔀 22. MATERI 5: MULTIPLEXING FDM, WDM & TDM</div>
+          <ul class="dense-ul">
+            <li><strong>FDM:</strong> Pembagian pita frekuensi (Hz), butuh <strong>Guard Band</strong> pemisah antar-kanal untuk cegah crosstalk.
+              $$\text{Jumlah Guard Band} = N - 1, \quad B_{\text{total}} = N \cdot B_{\text{kanal}} + (N - 1) B_{\text{guard}}$$</li>
+            <li><strong>WDM:</strong> Versi optik dari FDM di serat optik (panjang gelombang $\lambda$). DWDM ($0,8\text{ nm}$ sempit, kapasitas pita ultra besar) vs CWDM.</li>
+            <li><strong>TDM:</strong> Synchronous (slot tetap round-robin, boros data bursty) vs Statistical TDM (slot dinamis <em>on-demand</em>, wajib ada header alamat + buffer antrean).</li>
+          </ul>
+        </div>
+
+        <!-- 23. HIERARKI DIGITAL LENGKAP -->
+        <div class="card">
+          <div class="card-title accent-purple">🌐 23. HIERARKI DIGITAL LENGKAP (PDH & SONET)</div>
+          <ul class="dense-ul">
+            <li><strong>DS-0:</strong> $1$ kanal PCM suara $= \mathbf{64\text{ kbps}}$ ($8000\text{ sampel/s} \times 8\text{ bit}$).</li>
+            <li><strong>T-1 (DS-1 AS):</strong> $24 \times 64\text{k} + 8\text{k framing} = \mathbf{1,544\text{ Mbps}}$ (193 bit/frame, laju 8000 frame/s).</li>
+            <li><strong>E-1 (Eropa/Indonesia):</strong> $32 \times 64\text{k} = \mathbf{2,048\text{ Mbps}}$ (TS0 framing, TS16 signaling, 30 kanal suara).</li>
+            <li><strong>SONET (Optik):</strong> STS-1 (OC-1) $= \mathbf{51,84\text{ Mbps}}$, STS-3 (OC-3) $= \mathbf{155,52\text{ Mbps}}$, STS-12 $= \mathbf{622,08\text{ Mbps}}$, STS-48 $= \mathbf{2,488\text{ Gbps}}$. Frame 125 $\mu$s.</li>
+          </ul>
+        </div>
+
+        <!-- 24. CIRCUIT SWITCHES & SS7 -->
+        <div class="card">
+          <div class="card-title accent-emerald">🔲 24. CIRCUIT SWITCHING FABRICS & SIGNALISASI SS7</div>
+          <ul class="dense-ul">
+            <li><strong>Crossbar Switch:</strong> Matriks $N \times N$, non-blocking, butuh $\mathbf{N^2\text{ crosspoints}}$.</li>
+            <li><strong>Clos 3-Stage:</strong> Mengurangi crosspoint. Syarat bebas blocking (Strictly Non-Blocking): $\mathbf{m \ge 2n - 1}$ ($m$ = switch tengah, $n$ = input switch pertama). Total crosspoint: $C = 2Nm + m(N/n)^2$.</li>
+            <li><strong>TSI (Time-Slot Interchange):</strong> Menukar time slot TDM via RAM. Tulis sekuensial, baca acak via control store. Delay introduksi 1 frame time ($125\ \mu\text{s}$).</li>
+            <li><strong>SS7 (Signaling System 7):</strong> Out-of-band signaling untuk sentral telepon. MTP 1-3 (OSI 1-3), SCCP (Transport), ISUP (setup panggilan), TCAP (roaming GSM).</li>
+          </ul>
+        </div>
+
+        <!-- 25. CONTOH HITUNGAN FDM & CLOS SWITCH -->
+        <div class="card">
+          <div class="card-title accent-amber">💡 25. CONTOH SOAL FDM & CLOS SWITCH</div>
+          <div style="font-size: 6.6px;">
+            <strong>Hitungan FDM:</strong> 10 kanal suara ($4\text{ kHz}$) + guard band $500\text{ Hz}$ ($0,5\text{ kHz}$).<br>
+            $\text{Guard band} = 10 - 1 = 9$. Total $B = (10 \times 4) + (9 \times 0,5) = 40 + 4,5 = \mathbf{44,5\text{ kHz}}$.<br>
+            <strong>Clos Network Crosspoint:</strong> Untuk $N = 1000$ saluran, blok $n = 20$.<br>
+            Switch tengah $m \ge 2(20) - 1 = 39$. Total titik silang Clos $= 2 N m + m(N/n)^2 = 2(1000)(39) + 39(50)^2 = 78.000 + 97.500 = \mathbf{175.500}$.<br>
+            Hemat drastis dibanding Crossbar tunggal ($N^2 = 1.000.000$ crosspoints)!
+          </div>
+        </div>
+
+        <!-- 26. FRAMING DATA LINK -->
+        <div class="card">
+          <div class="card-title">🎯 26. FRAMING DATA LINK (BIT/BYTE STUFFING)</div>
+          <ul class="dense-ul">
+            <li><strong>Character Count:</strong> Awalan jumlah byte (rentan jika count rusak).</li>
+            <li><strong>Bit Stuffing (HDLC):</strong> Flag pembatas `01111110` (`0x7E`).
+              <br>&bull; <em>Pengirim:</em> Sisipkan bit `'0'` otomatis setiap muncul <strong>5 bit '1' berturut-turut</strong> di payload (`11111` &rarr; `111110`).
+              <br>&bull; <em>Penerima:</em> Hapus bit `'0'` setelah lima bit `'1'`. Jika muncul `1111110` &rarr; batas akhir frame!</li>
+            <li><strong>Byte Stuffing (PPP):</strong> Flag `0x7E`, escape `0x7D`.
+              <br>&bull; Byte `0x7E` di payload &rarr; dikirim `0x7D 0x5E` (`0x7E ^ 0x20 = 0x5E`).
+              <br>&bull; Byte `0x7D` di payload &rarr; dikirim `0x7D 0x5D` (`0x7D ^ 0x20 = 0x5D`).</li>
+          </ul>
+        </div>
+
+        <!-- 27. HDLC & PPP PROTOKOL -->
+        <div class="card">
+          <div class="card-title accent-rose">📜 27. DETAIL HDLC FRAME & SIKLUS HIDUP PPP</div>
+          <div style="font-size: 6.6px;">
+            &bull; <strong>3 Tipe Frame HDLC (Cek Bit Control Field):</strong><br>
+            1. <strong>I-Frame (awal bit `0`):</strong> Bawa data user + sequence $N(S) + N(R)$ piggybacked ACK.<br>
+            2. <strong>S-Frame (awal bit `10`):</strong> Kontrol ARQ: `RR` (ACK siap), `RNR` (rem flow control), `REJ` (NAK GBN), `SREJ` (NAK SR).<br>
+            3. <strong>U-Frame (awal bit `11`):</strong> Manajemen: `SABM` (buka koneksi ABM), `DISC` (tutup), `UA` (konfirmasi), `FRMR` (error frame).<br>
+            &bull; <strong>Siklus Hidup PPP:</strong> `Dead` &rarr; `Establish (LCP)` &rarr; `Authenticate (PAP/CHAP)` &rarr; `Network (NCP/IPCP)` &rarr; `Open` &rarr; `Terminate`. PAP = 2-way plain text. CHAP = 3-way challenge MD5 (aman).
+          </div>
+        </div>
+
+        <!-- 28. CONNECTION-ORIENTED VS LESS -->
+        <div class="card">
+          <div class="card-title accent-emerald">🔗 28. CONNECTION-ORIENTED VS CONNECTIONLESS</div>
+          <table class="dense-table">
+            <tr><th>Parameter</th><th>Connection-Oriented</th><th>Connectionless</th></tr>
+            <tr><td><strong>Fase</strong></td><td><strong>3 Fase:</strong> Setup &rarr; Data &rarr; Release</td><td><strong>1 Fase:</strong> Langsung kirim</td></tr>
+            <tr><td><strong>Alamat Header</strong></td><td>Alamat penuh saat setup; lalu Connection ID</td><td><strong>Alamat lengkap sumber & tujuan di tiap frame</strong></td></tr>
+            <tr><td><strong>Urutan & Status</strong></td><td>In-order, ada status sesi, ARQ & Flow Control</td><td>Best-effort, stateless, urutan bisa acak</td></tr>
+            <tr><td><strong>Contoh Protokol</strong></td><td>TCP (L4), HDLC ABM (L2), PPP (L2), X.25</td><td>UDP (L4), IP (L3), Ethernet 802.3 (L2)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ==================== KOLOM 2 ==================== -->
+      <div class="col">
+        <!-- 29. MATERI 6: PROTOKOL ARQ & FLOW CONTROL -->
+        <div class="card">
+          <div class="card-title accent-rose">🔁 29. MATERI 6: PROTOKOL ARQ & FLOW CONTROL</div>
+          <table class="dense-table">
+            <tr><th>Parameter</th><th>Stop-and-Wait</th><th>Go-Back-N (GBN)</th><th>Selective Repeat (SR)</th></tr>
+            <tr><td><strong>Jendela $W_s$</strong></td><td>$W_s = 1$</td><td>$1 < W_s \le \mathbf{2^m - 1}$</td><td>$1 < W_s \le \mathbf{2^{m-1}}$</td></tr>
+            <tr><td><strong>Jendela $W_r$</strong></td><td>$W_r = 1$</td><td>$W_r = 1$</td><td>$W_r = W_s \le \mathbf{2^{m-1}}$</td></tr>
+            <tr><td><strong>Retransmisi</strong></td><td>1 frame timeout</td><td>Frame rusak <strong>+ semua setelahnya</strong></td><td><strong>Hanya frame rusak</strong></td></tr>
+            <tr><td><strong>Out-of-Order</strong></td><td>-</td><td><strong>Dibuang (discard)</strong></td><td><strong>Disimpan di buffer</strong></td></tr>
+            <tr><td><strong>Buffer Rx</strong></td><td>1 frame</td><td>1 frame</td><td>Besar ($W_r = 2^{m-1}$)</td></tr>
+          </table>
+
+          <div style="font-size: 6.6px; margin-top: 1px;">
+            <strong>Mengapa GBN $W_s \le 2^m-1$?</strong> Jika $W_s=2^m$, saat semua ACK hilang, pengirim retransmisi frame 0 lama. Penerima mengira itu frame 0 baru siklus berikutnya &rarr; <span class="text-danger">duplikasi fatal!</span><br>
+            <strong>Mengapa SR $W_s = W_r \le 2^{m-1}$?</strong> $W_s + W_r \le 2^m$. Ruang nomor urut dibagi dua agar jendela Rx tidak overlap dengan Tx!
+          </div>
+        </div>
+
+        <!-- 30. EFISIENSI ARQ & AMBANG BUFFER FLOW CONTROL -->
+        <div class="card">
+          <div class="card-title accent-rose">📐 30. EFISIENSI ARQ & BUFFER FLOW CONTROL</div>
+          <div class="formula-box rose">
+            <div style="font-size: 6.6px;">Parameter Normalisasi: $a = \frac{t_{\text{prop}}}{t_{\text{frame}}} = \frac{t_{\text{prop}} \cdot R}{n_f}$</div>
+            <div class="formula-math">$\eta_{\text{SW}} = \frac{1}{1 + 2a}, \quad \eta_{\text{Sliding}} = \min\left(1, \frac{W_s}{1 + 2a}\right)$</div>
+            <div style="font-size: 6.6px;">GBN dg Error: $\eta_{\text{GBN}} = \frac{1 - P_f}{1 + (W_s - 1)P_f}$; SR: $\eta_{\text{SR}} = 1 - P_f$.</div>
+          </div>
+
+          <ul class="dense-ul" style="margin-top: 1px;">
+            <li><strong>Flow Control XON/XOFF:</strong> In-band (DC1 `0x11` / DC3 `0x13`). Ambang sisa buffer saat XOFF dikirim:
+              $$\text{Ambang Batas Minimum Buffer} = 2 \cdot t_{\text{prop}} \cdot R\text{ (bit)}$$
+              *(Wajib menampung frame in-flight bolak-balik kabel selama sinyal XOFF merambat).*</li>
+            <li><strong>TCP Window Advertising:</strong> $W_A = W_R - (R_{\text{new}} - R_{\text{last}})$.</li>
+          </ul>
+        </div>
+
+        <!-- 31. CONTOH SOAL HITUNGAN ARQ WINDOW SIZE -->
+        <div class="card">
+          <div class="card-title accent-amber">💡 31. CONTOH SOAL ARQ & WINDOW SIZE (UTS)</div>
+          <div style="font-size: 6.6px;">
+            <strong>Soal:</strong> Link $R = 1\text{ Mbps}$, $d = 1000\text{ km}$, $L = 1000\text{ bit}$, $v = 200.000\text{ km/s}$.<br>
+            $t_{\text{trans}} = \frac{1000}{10^6} = 1\text{ ms}$; $t_{\text{prop}} = \frac{1000}{200.000} = 5\text{ ms}$. Rasio $a = \frac{5}{1} = 5$.<br>
+            &bull; Efisiensi Stop-and-Wait: $\eta = \frac{1}{1 + 2(5)} = \frac{1}{11} \approx \mathbf{9,1\%}$.<br>
+            &bull; Jendela agar efisiensi 100%: $W_s \ge 1 + 2a = 1 + 10 = \mathbf{11\text{ frame}}$.<br>
+            &bull; Bit nomor urut GBN: $2^m - 1 \ge 11 \implies 2^m \ge 12 \implies \mathbf{m = 4\text{ bit}}$ ($2^4=16$).<br>
+            &bull; Bit nomor urut SR: $2^{m-1} \ge 11 \implies 2^{m-1} \ge 16 \implies \mathbf{m = 5\text{ bit}}$ ($2^5=32$).
+          </div>
+        </div>
+
+        <!-- 32. MATERI 7A: RANDOM ACCESS & MAC PROTOCOLS -->
+        <div class="card">
+          <div class="card-title accent-emerald">💻 32. MATERI 7A: RANDOM ACCESS & MAC PROTOCOLS</div>
+          <table class="dense-table">
+            <tr><th>Protokol</th><th>Periode Rawan</th><th>Efisiensi Maks ($S_{\max}$)</th><th>Perilaku</th></tr>
+            <tr><td><strong>Pure ALOHA</strong></td><td>$2 \cdot t_{\text{frame}}$</td><td>$\frac{1}{2e} \approx \mathbf{18,4\%}$ ($G=0,5$)</td><td>Kirim instan tanpa sensing</td></tr>
+            <tr><td><strong>Slotted ALOHA</strong></td><td>$1 \cdot t_{\text{frame}}$</td><td>$\frac{1}{e} \approx \mathbf{36,8\%}$ ($G=1,0$)</td><td>Kirim di awal slot diskrit (2x lipat)</td></tr>
+            <tr><td><strong>1-Persist CSMA</strong></td><td>$t_{\text{prop}}$</td><td>Bervariasi thdp $a$</td><td>Tunggu idle, langsung kirim ($p=1$)</td></tr>
+            <tr><td><strong>Non-Persistent</strong></td><td>$t_{\text{prop}}$</td><td>Tinggi beban berat</td><td>Sibuk &rarr; tunda waktu acak</td></tr>
+            <tr><td><strong>CSMA/CD</strong></td><td>$2 \cdot t_{\text{prop}}$</td><td>$\eta = \frac{1}{1 + 6,44a}$</td><td>Deteksi tabrakan &rarr; Jam &rarr; Backoff</td></tr>
+          </table>
+          <div style="font-size: 6.6px;">Controlled Access: Polling (master-slave) & Token Passing (Token Ring 802.5, bebas collision).</div>
+        </div>
+
+        <!-- 33. CSMA/CD ETHERNET & FRAME MINIMUM -->
+        <div class="card">
+          <div class="card-title accent-emerald">⚡ 33. CSMA/CD ETHERNET & SYARAT FRAME MINIMUM</div>
+          <div class="formula-box emerald">
+            <div class="formula-math">Ukuran Frame Minimum CSMA/CD: $\frac{L_{\min}}{R} \ge 2 \cdot t_{\text{prop}} \iff L_{\min} \ge 2 \cdot t_{\text{prop}} \cdot R = \frac{2 \cdot d \cdot R}{v}$</div>
+            <div style="font-size: 6.6px;">Ethernet 10 Mbps: $2 t_{\text{prop}} = 51,2\ \mu\text{s} \implies L_{\min} = 10\text{M} \times 51,2\mu = \mathbf{512\text{ bit} = 64\text{ Byte}}$.</div>
+            <div style="font-size: 6.6px; color: #dc2626;">*Jika rate $R$ naik 10x (100 Mbps Fast Ethernet) & $L_{\min}$ tetap 64 Byte, maka panjang kabel $d$ harus dipotong 1/10x (dari 2500m jadi 250m)! Jika payload $<46$ Byte, wajib PAD bytes!</div>
+          </div>
+        </div>
+
+        <!-- 34. DETAIL BACKOFF & CSMA/CA -->
+        <div class="card">
+          <div class="card-title accent-purple">⚙️ 34. ALGORITMA BACKOFF & PERBANDINGAN CSMA/CA</div>
+          <div style="font-size: 6.6px;">
+            &bull; <strong>Binary Exponential Backoff:</strong> Tabrakan ke-$k$ ($k \le 10$): pilih acak $r \in \{0, 1, \dots, 2^k - 1\}$, tunda $r \times 51,2\ \mu\text{s}$. Tabrakan ke-11 s.d. 15 dibekukan di 1023. Tabrakan ke-16: batalkan (*Excessive Collision*).<br>
+            &bull; <strong>Mengapa Wi-Fi butuh CSMA/CA (802.11)?</strong> Sinyal kirim menenggelamkan sinyal terima (near-far) & antena half-duplex (tak bisa CD).<br>
+            &bull; <strong>Solusi CSMA/CA:</strong> IFS (DIFS, SIFS), RTS/CTS & NAV (Network Allocation Vector) memecahkan <em>Hidden & Exposed Terminal Problem</em>.
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== KOLOM 3 ==================== -->
+      <div class="col">
+        <!-- 35. MATERI 7B: LAN, BRIDGES & STP -->
+        <div class="card">
+          <div class="card-title">🌉 35. MATERI 7B: LAN STANDARDS, BRIDGES & STP</div>
+          <ul class="dense-ul">
+            <li><strong>Sublayer LAN (IEEE 802):</strong>
+              <br>&bull; <strong>LLC (802.2):</strong> Sublapisan atas seragam ke Network Layer (SAP, flow/error).
+              <br>&bull; <strong>MAC (802.3):</strong> Sublapisan bawah media fisik, MAC 48-bit, CRC-32.</li>
+            <li><strong>FDDI (100 Mbps optik):</strong> Dual Counter-Rotating Ring (Primary & Secondary). Kabel putus &rarr; <em>wrap-around self-healing</em> ring tunggal otomatis!</li>
+            <li><strong>Domain Jaringan:</strong>
+              <br>&bull; Hub = 1 Collision, 1 Broadcast Domain.
+              <br>&bull; Switch = Tiap port 1 Collision terpisah, 1 Broadcast gabungan.
+              <br>&bull; Router = Tiap port beda Collision & beda Broadcast Domain.</li>
+          </ul>
+        </div>
+
+        <!-- 36. TRANSPARENT BRIDGE: 4 ATURAN EMAS & SIMULASI -->
+        <div class="card">
+          <div class="card-title accent-rose">🔍 36. TRANSPARENT BRIDGE: 4 ATURAN EMAS & SIMULASI</div>
+          <div style="font-size: 6.6px;">
+            <strong>4 Aturan Self-Learning Bridge:</strong><br>
+            1. <strong>Learning:</strong> Catat `(Source MAC, Port Masuk)` ke filtering database.<br>
+            2. <strong>Flooding:</strong> Jika Dest MAC belum ada atau Broadcast (`FF:FF:..`), kirim ke <em>semua port KECUALI port asal masuk</em>.<br>
+            3. <strong>Forwarding:</strong> Jika Dest MAC ada & beda port, kirim <em>hanya ke port tujuan</em>.<br>
+            4. <strong>Filtering:</strong> Jika Dest MAC ada di segmen port yang sama, <em>buang frame</em>!<br>
+            <strong>Simulasi:</strong> Port 1: A, B | Port 2: C, D.<br>
+            &bull; A kirim ke B &rarr; Bridge pelajari A(P1), <strong>Flooding</strong> ke P2 (B terima di P1).<br>
+            &bull; C kirim ke A &rarr; Bridge pelajari C(P2), Dest A ada di P1 &rarr; <strong>Forwarding</strong> ke P1.<br>
+            &bull; B kirim ke A &rarr; Dest A ada di P1 (port sama) &rarr; <strong>Filtering (Discard)</strong>!
+          </div>
+        </div>
+
+        <!-- 37. SPANNING TREE PROTOCOL (STP) -->
+        <div class="card">
+          <div class="card-title accent-emerald">🌳 37. SPANNING TREE PROTOCOL (STP 802.1D)</div>
+          <ul class="dense-ul">
+            <li><strong>Masalah Loop Fisik:</strong> Broadcast storm, duplikasi frame, MAC table thrashing (looping tak berujung karena Ethernet tak punya TTL!).</li>
+            <li><strong>3 Langkah Algoritma STP:</strong>
+              <br>1. <strong>Root Bridge:</strong> Switch dg Bridge ID (BID = Priority + MAC) terendah (default 32768).
+              <br>2. <strong>Root Port (RP):</strong> Port di non-root dg cost terendah ke Root Bridge.
+              <br>3. <strong>Designated Port (DP):</strong> 1 port per segmen dg cost terendah ke root (semua port Root Bridge otomatis DP). Port sisa &rarr; <strong>Blocking</strong>.</li>
+            <li><strong>BPDU:</strong> Ditukar tiap 2 detik. Status port: Blocking $\to$ Listening (15s) $\to$ Learning (15s) $\to$ Forwarding (konvergensi total 30-50s).</li>
+          </ul>
+        </div>
+
+        <!-- 38. VIRTUAL LAN (VLAN 802.1Q) -->
+        <div class="card">
+          <div class="card-title accent-purple">🏷️ 38. VIRTUAL LAN (VLAN IEEE 802.1Q) & TRUNKING</div>
+          <div style="font-size: 6.6px;">
+            &bull; <strong>VLAN:</strong> Memecah 1 switch fisik jadi banyak broadcast domain logis.<br>
+            &bull; <strong>Tag 802.1Q (4 Byte disisip setelah Src MAC):</strong> TPID `0x8100` (16-bit), Priority PCP (3-bit), DEI (1-bit), VID VLAN ID (12-bit, max 4094 VLAN).<br>
+            &bull; <strong>Port Access</strong> (untagged ke PC) vs <strong>Port Trunk</strong> (tagged bawa multi-VLAN).<br>
+            &bull; <strong>Inter-VLAN:</strong> Router-on-a-stick (sub-interface dot1q) atau Switch Layer 3 (SVI).
+          </div>
+        </div>
+
+        <!-- 39. 7 KISI-KISI UTAMA BU SHELVIE -->
+        <div class="card">
+          <div class="card-title accent-amber">⭐ 39. 7 KISI-KISI UTAMA BU SHELVIE & HITUNG CEPAT</div>
+          <table class="dense-table">
+            <tr><th>No</th><th>Topik Kisi-Kisi</th><th>Kunci Esai / Rumus Cepat</th></tr>
+            <tr><td><strong>1</strong></td><td>ARQ Window Size</td><td>GBN: $W_s \le 2^m-1$; SR: $W_s \le 2^{m-1}$. Buktikan risiko duplikasi frame saat ACK hilang!</td></tr>
+            <tr><td><strong>2</strong></td><td>Efisiensi Kanal $\eta$</td><td>$a = \frac{t_{\text{prop}} \cdot R}{L}$. SW: $\frac{1}{1+2a}$; Sliding: $\min(1, \frac{W_s}{1+2a})$; CSMA/CD: $\frac{1}{1+6,44a}$.</td></tr>
+            <tr><td><strong>3</strong></td><td>Bit vs Byte Stuffing</td><td>Bit: sisip '0' setelah lima '1' berturut-turut. Byte: flag `0x7E`, escape `0x7D` XOR `0x20` &rarr; `0x7D 0x5E`.</td></tr>
+            <tr><td><strong>4</strong></td><td>XON/XOFF Flow Control</td><td>Ambang buffer $= 2 \cdot t_{\text{prop}} \cdot R\text{ bit}$. Frame in-flight bolak-balik kabel sebelum transmisi rem.</td></tr>
+            <tr><td><strong>5</strong></td><td>Hop MAC vs IP Address</td><td>IP = logis end-to-end (TETAP). MAC = fisik hop-by-hop (BERUBAH di tiap router gateway).</td></tr>
+            <tr><td><strong>6</strong></td><td>Connection-Oriented vs Less</td><td>Oriented = 3 fase (setup-transfer-teardown), Connection ID, in-order. Less = 1 fase instan, alamat lengkap, best-effort.</td></tr>
+            <tr><td><strong>7</strong></td><td>Siklus PPP & Frame HDLC</td><td>PPP: Establish(LCP) &rarr; Auth(PAP/CHAP) &rarr; Net(IPCP) &rarr; Open. HDLC: I-frame (`0`), S-frame (`10` RR/RNR/REJ), U-frame (`11` SABM/DISC).</td></tr>
+          </table>
+
+          <div style="font-size: 6.6px; margin-top: 1px;">
+            <strong>Kunci Jawaban Cepat Benar/Salah UTS IPB:</strong><br>
+            &bull; XOFF dikirim saat buffer 100% penuh? &rarr; <span class="text-danger">SALAH</span> (wajib saat sisa $2 \cdot t_{\text{prop}} \cdot R$).<br>
+            &bull; TCP mengatur routing & IP hop-by-hop? &rarr; <span class="text-danger">SALAH</span> (Routing di Lapis 3 Network).<br>
+            &bull; Single-mode fiber mengalami modal dispersion? &rarr; <span class="text-danger">SALAH</span> (hanya multi-mode).<br>
+            &bull; Switch memecah broadcast domain? &rarr; <span class="text-danger">SALAH</span> (hanya router yang memecah broadcast).
+          </div>
+        </div>
+
+        <!-- 40. STRATEGI MENJAWAB SOAL ESAI (DJCK) -->
+        <div class="card">
+          <div class="card-title accent-purple">📝 40. STRATEGI JAWABAN ESAI SINGKAT (DJCK)</div>
+          <div style="font-size: 6.6px;">
+            Gunakan format 4 baris <strong>DJCK</strong> agar poin esai maksimal:<br>
+            &bull; <strong>D (Definisi):</strong> 1 kalimat batasan formal konsep secara presisi.<br>
+            &bull; <strong>J (Jelaskan):</strong> Poin-poin alur kerja / mekanisme protokol langkah-demi-langkah.<br>
+            &bull; <strong>C (Contoh):</strong> Sebutkan nama protokol nyata, perangkat, atau nomor port spesifik.<br>
+            &bull; <strong>K (Kesimpulan/Rumus):</strong> Tuliskan rumus matematis + satuan baku (bps, Hz, ms, Byte).
+              </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      KDJK UTS Cheat Sheet &bull; Halaman 2 dari 2 &bull; Selamat Menempuh Ujian UTS Komunikasi Data dan Jaringan Komputer!
+    </div>
+  </div>
+
+</body>
+</html>
