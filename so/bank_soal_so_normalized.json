@@ -1,0 +1,2881 @@
+{
+  "meta": {
+    "judul": "Bank Soal Komprehensif UTS Sistem Operasi (KOM 311 / KOM312 IPB)",
+    "total_soal": 148,
+    "jumlah_simulasi": 4,
+    "soal_per_simulasi": 40,
+    "durasi_menit": 100,
+    "komposisi_per_simulasi": {
+      "pilihan_ganda": 25,
+      "isian_singkat": 8,
+      "menjodohkan": 7
+    },
+    "catatan": [
+      "Mencakup soal asli UTS IPB 2018, 2019, 2021 dan prediksi komprehensif Materi 1-5.",
+      "Satu set menjodohkan dihitung sebagai 1 butir soal (3-6 sub-item).",
+      "Soal diacak otomatis dalam mode simulasi ujian resmi.",
+      "Isian singkat bersifat toleran terhadap huruf besar/kecil dan ejaan alternatif.",
+      "Setiap butir soal dilengkapi kunci jawaban dan pembahasan analitis."
+    ],
+    "materi_list": [
+      {
+        "id": "m1",
+        "nama": "Materi 1: Konsep Dasar & Arsitektur Sistem Komputer"
+      },
+      {
+        "id": "m2",
+        "nama": "Materi 2: Layanan, Struktur Kernel & Booting"
+      },
+      {
+        "id": "m3",
+        "nama": "Materi 3: Manajemen Proses, Layout RAM & IPC"
+      },
+      {
+        "id": "m4",
+        "nama": "Materi 4: Threading, Multicore & Hukum Amdahl"
+      },
+      {
+        "id": "m5",
+        "nama": "Materi 5: Algoritma Penjadwalan CPU & Real-Time"
+      },
+      {
+        "id": "m6",
+        "nama": "Materi 6: Sinkronisasi Proses & Deadlock"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "S1-01",
+      "simulasi": 1,
+      "nomor": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Konsep Dasar OS",
+      "pertanyaan": "Program yang berjalan terus-menerus sepanjang waktu selama komputer aktif (the one program running at all times on the computer) dan menjadi inti sistem operasi adalah...",
+      "opsi": {
+        "A": "System Program",
+        "B": "Kernel",
+        "C": "Application Program",
+        "D": "Middleware"
+      },
+      "jawaban": "B",
+      "pembahasan": "Secara teknis, kernel adalah satu-satunya program yang berjalan terus-menerus di komputer dan mengontrol akses langsung ke hardware."
+    },
+    {
+      "id": "S1-02",
+      "simulasi": 1,
+      "nomor": 2,
+      "tipe": "pilihan_ganda",
+      "topik": "Perspektif OS",
+      "pertanyaan": "Dari sudut pandang sistem (system view), peran utama sistem operasi adalah sebagai...",
+      "opsi": {
+        "A": "Penyedia kemudahan penggunaan (ease of use) dan kenyamanan tampilan",
+        "B": "Resource allocator dan control program",
+        "C": "Program penghemat konsumsi baterai pengguna",
+        "D": "Penerjemah bahasa pemrograman tingkat tinggi"
+      },
+      "jawaban": "B",
+      "pembahasan": "System view memandang OS sebagai pengalokasi sumber daya (resource allocator) dan program pengontrol (control program) untuk mencegah error dan penyalahgunaan."
+    },
+    {
+      "id": "S1-03",
+      "simulasi": 1,
+      "nomor": 3,
+      "tipe": "pilihan_ganda",
+      "topik": "Organisasi Komputer",
+      "pertanyaan": "Perbedaan mendasar antara interrupt perangkat keras (hardware interrupt) dan trap (software interrupt) adalah...",
+      "opsi": {
+        "A": "Interrupt dipicu oleh sinyal fisik device controller, sedangkan trap dipicu oleh software (error atau system call)",
+        "B": "Interrupt dibangkitkan oleh CPU, sedangkan trap dibangkitkan oleh memori",
+        "C": "Interrupt bersifat sinkron, sedangkan trap selalu bersifat asinkron",
+        "D": "Interrupt tidak memerlukan Interrupt Service Routine (ISR)"
+      },
+      "jawaban": "A",
+      "pembahasan": "Hardware interrupt dibangkitkan oleh sinyal fisik periferal/controller, sedangkan trap/exception dibangkitkan oleh software akibat error (cth: division by zero) atau request system call."
+    },
+    {
+      "id": "S1-04",
+      "simulasi": 1,
+      "nomor": 4,
+      "tipe": "pilihan_ganda",
+      "topik": "Struktur I/O",
+      "pertanyaan": "Karakteristik utama dari I/O sinkron (synchronous I/O) adalah...",
+      "opsi": {
+        "A": "Kontrol langsung kembali ke program pengguna tanpa menunggu I/O selesai",
+        "B": "Paling banyak hanya ada satu permintaan I/O yang berjalan dalam satu waktu (at most one I/O request outstanding)",
+        "C": "Mengizinkan overlapping antara eksekusi CPU dan I/O transfer",
+        "D": "Tidak memerlukan device-status table"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada I/O sinkron, CPU menunggu hingga proses I/O selesai sempurna sehingga paling banyak hanya ada 1 request I/O yang aktif."
+    },
+    {
+      "id": "S1-05",
+      "simulasi": 1,
+      "nomor": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "Hirarki Penyimpanan",
+      "pertanyaan": "Satu-satunya media penyimpanan berkapasitas besar yang dapat diakses dan dieksekusi instruksinya secara langsung oleh CPU adalah...",
+      "opsi": {
+        "A": "Hard Disk Drive (HDD)",
+        "B": "Solid State Drive (SSD)",
+        "C": "Memori Utama (RAM)",
+        "D": "Optical Drive"
+      },
+      "jawaban": "C",
+      "pembahasan": "CPU hanya dapat mengambil instruksi dan data langsung dari register dan memori utama (DRAM). Data di secondary storage harus dimuat ke RAM terlebih dahulu."
+    },
+    {
+      "id": "S1-06",
+      "simulasi": 1,
+      "nomor": 6,
+      "tipe": "pilihan_ganda",
+      "topik": "Satuan Data",
+      "pertanyaan": "Manakah pernyataan yang BENAR mengenai unit pengukuran kapasitas komputer dan jaringan?",
+      "opsi": {
+        "A": "1 Kilobyte tepat sama dengan 1.000 bytes",
+        "B": "Pengukuran throughput jaringan selalu menggunakan satuan byte per second",
+        "C": "Transmisi jaringan diukur dalam satuan bit per detik (bps) karena data ditransfer secara serial bit demi bit",
+        "D": "Word pada arsitektur 64-bit berukuran 64 byte"
+      },
+      "jawaban": "C",
+      "pembahasan": "Pengecualian ukuran pada jaringan: networking selalu menggunakan bits per second (bps) karena transmisi data berlangsung secara serial bit demi bit."
+    },
+    {
+      "id": "S1-07",
+      "simulasi": 1,
+      "nomor": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Layanan OS",
+      "pertanyaan": "Berikut ini merupakan layanan sistem operasi yang berorientasi pada efisiensi sistem (system-efficiency oriented), KECUALI...",
+      "opsi": {
+        "A": "Resource Allocation",
+        "B": "Accounting / Logging",
+        "C": "Protection and Security",
+        "D": "Manipulasi Sistem Berkas (File-system Manipulation)"
+      },
+      "jawaban": "D",
+      "pembahasan": "Manipulasi sistem berkas adalah layanan yang berorientasi langsung kepada pengguna (user-oriented service), sedangkan alokasi sumber daya, accounting, dan proteksi/keamanan berorientasi efisiensi sistem."
+    },
+    {
+      "id": "S1-08",
+      "simulasi": 1,
+      "nomor": 8,
+      "tipe": "pilihan_ganda",
+      "topik": "Antarmuka CLI",
+      "pertanyaan": "Mengapa pengimplementasian perintah CLI sebagai nama program eksekutabel mandiri di disk lebih menguntungkan dibanding pengkodean built-in di dalam shell?",
+      "opsi": {
+        "A": "Karena eksekusi program mandiri tidak membutuhkan alokasi memori RAM",
+        "B": "Penambahan perintah baru tidak memerlukan modifikasi atau kompilasi ulang pada kode shell itu sendiri",
+        "C": "Perintah biner mandiri tidak memerlukan hak akses kernel",
+        "D": "Meniadakan kebutuhan alihan konteks CPU"
+      },
+      "jawaban": "B",
+      "pembahasan": "Jika perintah berupa file eksekutabel terpisah, programmer dapat menambah perintah baru kapan saja tanpa perlu mengubah satu baris pun kode pada command interpreter/shell."
+    },
+    {
+      "id": "S1-09",
+      "simulasi": 1,
+      "nomor": 9,
+      "tipe": "pilihan_ganda",
+      "topik": "Panggilan Sistem",
+      "pertanyaan": "Pada sistem operasi Linux dan Solaris, metode yang paling umum digunakan untuk melewatkan parameter berukuran besar pada system call adalah...",
+      "opsi": {
+        "A": "Melewatkan seluruh data parameter langsung di dalam register CPU",
+        "B": "Menyimpan parameter di blok memori/tabel di RAM dan melewatkan pointer alamatnya di register",
+        "C": "Menulis parameter ke hard disk secara permanen",
+        "D": "Membuat kernel thread khusus untuk setiap parameter"
+      },
+      "jawaban": "B",
+      "pembahasan": "Linux dan Solaris menggunakan blok tabel di RAM untuk parameter berukuran fleksibel/besar, lalu alamat (pointer) dari blok tersebut dilewatkan melalui register CPU."
+    },
+    {
+      "id": "S1-10",
+      "simulasi": 1,
+      "nomor": 10,
+      "tipe": "pilihan_ganda",
+      "topik": "Linker & Loader",
+      "pertanyaan": "Keunggulan utama pemanfaatan Dynamically Linked Libraries (DLL / .so) dibanding Static Linking adalah...",
+      "opsi": {
+        "A": "Eksekutabel biner menjadi sepenuhnya independen tanpa butuh pustaka di OS",
+        "B": "Satu salinan pustaka di RAM dapat dipakai bersama oleh banyak proses sekaligus, sangat menghemat RAM dan disk",
+        "C": "Meniadakan proses relokasi alamat memori fisik oleh loader",
+        "D": "Menghilangkan fase kompilasi kode sumber"
+      },
+      "jawaban": "B",
+      "pembahasan": "DLL dimuat hanya saat dibutuhkan, dan satu salinan kode pustaka di RAM dapat di-share oleh banyak proses yang berjalan bersamaan."
+    },
+    {
+      "id": "S1-11",
+      "simulasi": 1,
+      "nomor": 11,
+      "tipe": "pilihan_ganda",
+      "topik": "Struktur Kernel",
+      "pertanyaan": "Arsitektur kernel yang memindahkan sebagian besar fungsi OS dari ruang kernel ke ruang pengguna (user space) sehingga kernel hanya menangani IPC, penjadwalan, dan memori dasar adalah...",
+      "opsi": {
+        "A": "Monolithic Kernel",
+        "B": "Layered Kernel",
+        "C": "Microkernel",
+        "D": "Modular LKM"
+      },
+      "jawaban": "C",
+      "pembahasan": "Microkernel meminimalisasi ukuran kernel inti demi keamanan dan modularitas (cth: Mach, QNX)."
+    },
+    {
+      "id": "S1-12",
+      "simulasi": 1,
+      "nomor": 12,
+      "tipe": "pilihan_ganda",
+      "topik": "Proses Booting",
+      "pertanyaan": "Keunggulan antarmuka firmware modern UEFI dibanding BIOS tradisional adalah...",
+      "opsi": {
+        "A": "UEFI tidak memerlukan proses Power-On Self-Test (POST)",
+        "B": "UEFI tersimpan di flash memory, mendukung disk kapasitas besar via GPT, dan menyediakan fitur Secure Boot",
+        "C": "UEFI menghilangkan kebutuhan akan bootstrap loader seperti GRUB",
+        "D": "UEFI mengeksekusi kernel langsung dari ROM tanpa menyalin ke RAM"
+      },
+      "jawaban": "B",
+      "pembahasan": "UEFI mengatasi batasan BIOS tradisional: mendukung partisi GPT (>2 TB), driver independen, dan Secure Boot untuk mencegah bootkit/malware."
+    },
+    {
+      "id": "S1-13",
+      "simulasi": 1,
+      "nomor": 13,
+      "tipe": "pilihan_ganda",
+      "topik": "Layout Memori Proses",
+      "pertanyaan": "Pada tata letak memori proses bahasa C, alokasi memori dinamis yang dihasilkan dari pemanggilan fungsi malloc() berada pada segmen...",
+      "opsi": {
+        "A": "Text Section",
+        "B": "Data Section",
+        "C": "Heap",
+        "D": "Stack"
+      },
+      "jawaban": "C",
+      "pembahasan": "Heap adalah area alokasi memori dinamis pada saat run-time (malloc, new) yang tumbuh ke atas menuju alamat memori tinggi."
+    },
+    {
+      "id": "S1-14",
+      "simulasi": 1,
+      "nomor": 14,
+      "tipe": "pilihan_ganda",
+      "topik": "State Proses",
+      "pertanyaan": "Sebuah proses yang sedang dieksekusi CPU beralih ke antrean Waiting (Blocked) ketika terjadi peristiwa...",
+      "opsi": {
+        "A": "Jatah waktu CPU (time quantum) habis",
+        "B": "Proses meminta permintaan operasi I/O atau menunggu suatu event",
+        "C": "Proses baru dengan prioritas lebih tinggi tiba di ready queue",
+        "D": "Proses menyelesaikan instruksi terakhirnya"
+      },
+      "jawaban": "B",
+      "pembahasan": "Transisi Running ke Waiting dipicu oleh permintaan operasi I/O atau penantian suatu sinyal/event."
+    },
+    {
+      "id": "S1-15",
+      "simulasi": 1,
+      "nomor": 15,
+      "tipe": "pilihan_ganda",
+      "topik": "Context Switch",
+      "pertanyaan": "Mengapa durasi alih konteks (context switch) dianggap sebagai murni overhead komputasi?",
+      "opsi": {
+        "A": "Karena alih konteks merusak integritas register CPU",
+        "B": "Karena selama alih konteks berlangsung, sistem operasi sama sekali tidak melakukan komputasi yang berguna bagi pengguna",
+        "C": "Karena alih konteks hanya terjadi pada sistem operasi nonpreemptive",
+        "D": "Karena PCB harus dihapus dari memori RAM setiap kali alih konteks terjadi"
+      },
+      "jawaban": "B",
+      "pembahasan": "Context switch adalah waktu yang dihabiskan CPU murni untuk urusan administratif kernel (simpan/muat PCB), bukan menjalankan instruksi aplikasi pengguna (no useful work)."
+    },
+    {
+      "id": "S1-16",
+      "simulasi": 1,
+      "nomor": 16,
+      "tipe": "pilihan_ganda",
+      "topik": "Operasi Proses Shell",
+      "pertanyaan": "Urutan pemanggilan system call yang tepat saat command shell mengeksekusi program baru di Linux adalah...",
+      "opsi": {
+        "A": "fork() -> exec() -> wait() -> exit()",
+        "B": "exec() -> fork() -> exit() -> wait()",
+        "C": "wait() -> fork() -> exec() -> exit()",
+        "D": "fork() -> wait() -> exit() -> exec()"
+      },
+      "jawaban": "A",
+      "pembahasan": "Shell memanggil fork() untuk membuat child, child memanggil exec() untuk memuat biner baru, parent memanggil wait() menunggu anak selesai, anak memanggil exit() saat tuntas."
+    },
+    {
+      "id": "S1-17",
+      "simulasi": 1,
+      "nomor": 17,
+      "tipe": "pilihan_ganda",
+      "topik": "Anatomi Thread",
+      "pertanyaan": "Manakah komponen di bawah ini yang dialokasikan secara independen (private) untuk setiap thread?",
+      "opsi": {
+        "A": "Variabel global dan memori heap",
+        "B": "Kode instruksi program (code) dan daftar file terbuka",
+        "C": "Registers, Program Counter (PC), dan Stack",
+        "D": "Page table dan tabel file descriptor"
+      },
+      "jawaban": "C",
+      "pembahasan": "Setiap thread memiliki Program Counter, Registers, dan Stack tersendiri. Sedangkan Code, Data, Heap, dan Files dipakai bersama (shared) di tingkat proses."
+    },
+    {
+      "id": "S1-18",
+      "simulasi": 1,
+      "nomor": 18,
+      "tipe": "pilihan_ganda",
+      "topik": "Multicore & Konkurensi",
+      "pertanyaan": "Perbedaan esensial antara Konkurensi dan Paralelisme adalah...",
+      "opsi": {
+        "A": "Konkurensi butuh hardware multi-core, paralelisme hanya butuh single-core",
+        "B": "Konkurensi berarti banyak tugas membuat kemajuan (making progress), sedangkan paralelisme berarti banyak tugas dieksekusi simultan di core fisik berbeda",
+        "C": "Konkurensi hanya terjadi pada sistem operasi real-time",
+        "D": "Paralelisme tidak memerlukan sinkronisasi data"
+      },
+      "jawaban": "B",
+      "pembahasan": "Konkurensi = interleaved progress (bisa di single-core). Paralelisme = simultaneous execution (wajib multi-core hardware)."
+    },
+    {
+      "id": "S1-19",
+      "simulasi": 1,
+      "nomor": 19,
+      "tipe": "pilihan_ganda",
+      "topik": "Hukum Amdahl",
+      "pertanyaan": "Berdasarkan Hukum Amdahl, jika sebuah aplikasi memiliki porsi serial sebesar 25% (S = 0,25) dan porsi paralel 75%, maka batas maksimum peningkatan kecepatan teoritis jika jumlah core CPU ditambah tak berhingga (N -> infinity) adalah...",
+      "opsi": {
+        "A": "1,6 kali lipat",
+        "B": "4 kali lipat",
+        "C": "8 kali lipat",
+        "D": "Tak terbatas"
+      },
+      "jawaban": "B",
+      "pembahasan": "Batas asimtotik Hukum Amdahl saat N -> tak hingga adalah 1/S. Untuk S = 0,25, batas speedup = 1 / 0,25 = 4x."
+    },
+    {
+      "id": "S1-20",
+      "simulasi": 1,
+      "nomor": 20,
+      "tipe": "pilihan_ganda",
+      "topik": "Apple GCD",
+      "pertanyaan": "Pada Apple Grand Central Dispatch (GCD), kelas Quality of Service (QoS) yang dialokasikan untuk tugas yang berinteraksi langsung dengan antarmuka visual (UI) dan animasi adalah...",
+      "opsi": {
+        "A": "Utility",
+        "B": "Background",
+        "C": "User-Initiated",
+        "D": "User-Interactive"
+      },
+      "jawaban": "D",
+      "pembahasan": "User-Interactive memiliki prioritas tertinggi di GCD untuk tugas penanganan event UI dan animasi instan."
+    },
+    {
+      "id": "S1-21",
+      "simulasi": 1,
+      "nomor": 21,
+      "tipe": "pilihan_ganda",
+      "topik": "Kriteria Penjadwalan",
+      "pertanyaan": "Metrik penjadwalan CPU yang didefinisikan sebagai total durasi waktu sejak proses diserahkan (submitted) hingga selesai dieksekusi secara sempurna adalah...",
+      "opsi": {
+        "A": "Waiting Time",
+        "B": "Turnaround Time",
+        "C": "Response Time",
+        "D": "Dispatch Latency"
+      },
+      "jawaban": "B",
+      "pembahasan": "Turnaround Time adalah selang waktu dari proses diserahkan hingga selesai (Completion Time - Arrival Time)."
+    },
+    {
+      "id": "S1-22",
+      "simulasi": 1,
+      "nomor": 22,
+      "tipe": "pilihan_ganda",
+      "topik": "Penjadwalan FCFS",
+      "pertanyaan": "Fenomena Convoy Effect pada algoritma FCFS terjadi ketika...",
+      "opsi": {
+        "A": "Banyak proses dengan burst CPU pendek tertahan di belakang satu proses dengan burst CPU panjang",
+        "B": "Sistem operasi kehabisan memori swap",
+        "C": "Kuantum waktu Round Robin disetel terlalu kecil",
+        "D": "Proses-proses prioritas rendah mengalami starvation permanen"
+      },
+      "jawaban": "A",
+      "pembahasan": "Convoy Effect terjadi saat satu proses CPU-bound panjang menahan antrean proses I/O-bound pendek di belakangnya, menurunkan utilisasi CPU dan I/O."
+    },
+    {
+      "id": "S1-23",
+      "simulasi": 1,
+      "nomor": 23,
+      "tipe": "pilihan_ganda",
+      "topik": "Penjadwalan SJF",
+      "pertanyaan": "Algoritma penjadwalan CPU yang terbukti secara matematis menghasilkan rata-rata waktu tunggu paling minimal (minimum average waiting time) adalah...",
+      "opsi": {
+        "A": "First-Come, First-Served",
+        "B": "Priority Scheduling",
+        "C": "Shortest-Job-First (SJF)",
+        "D": "Round Robin"
+      },
+      "jawaban": "C",
+      "pembahasan": "SJF terbukti optimal secara teoritis dalam meminimalkan Average Waiting Time (AWT)."
+    },
+    {
+      "id": "S1-24",
+      "simulasi": 1,
+      "nomor": 24,
+      "tipe": "pilihan_ganda",
+      "topik": "Processor Affinity",
+      "pertanyaan": "Dampak negatif di tingkat perangkat keras ketika sebuah thread dipindahkan dari satu core prosesor ke core lain akibat mekanisme load balancing adalah...",
+      "opsi": {
+        "A": "Terjadinya cold cache fetches yang meningkatkan lonjakan traffic bus memori",
+        "B": "Hilangnya nomor Process Identifier (PID) proses",
+        "C": "Terjadinya deadlock pada antrean ready",
+        "D": "Penghapusan berkas program di hard disk"
+      },
+      "jawaban": "A",
+      "pembahasan": "Pemindahan thread merusak cache affinity (cache invalidation), memaksa core baru mengambil ulang seluruh data dari RAM utama (cold cache fetches) yang membebani bus memori."
+    },
+    {
+      "id": "S1-25",
+      "simulasi": 1,
+      "nomor": 25,
+      "tipe": "pilihan_ganda",
+      "topik": "Real-Time Scheduling",
+      "pertanyaan": "Prinsip penentuan prioritas pada algoritma Rate-Monotonic Scheduling (RMS) adalah...",
+      "opsi": {
+        "A": "Proses dengan deadline absolut terdekat memperoleh prioritas tertinggi",
+        "B": "Proses dengan periode yang lebih pendek memiliki prioritas yang lebih tinggi",
+        "C": "Proses dengan burst time terpanjang memperoleh prioritas tertinggi",
+        "D": "Prioritas dialokasikan secara acak bergantian"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada Rate-Monotonic, prioritas bersifat statis dan berbanding terbalik dengan periode (periode makin pendek = prioritas makin tinggi)."
+    },
+    {
+      "id": "S1-26",
+      "simulasi": 1,
+      "nomor": 26,
+      "tipe": "isian_singkat",
+      "topik": "Organisasi Komputer",
+      "pertanyaan": "Tabel dalam memori yang menyimpan daftar alamat dari seluruh Interrupt Service Routine (ISR) disebut ...",
+      "jawaban": "Interrupt Vector",
+      "jawaban_alternatif": [
+        "Interrupt Vector Table",
+        "vektor interupsi"
+      ],
+      "pembahasan": "Interrupt vector adalah larik penunjuk alamat memori ke rutin penanganan interupsi spesifik."
+    },
+    {
+      "id": "S1-27",
+      "simulasi": 1,
+      "nomor": 27,
+      "tipe": "isian_singkat",
+      "topik": "Manajemen Proses",
+      "pertanyaan": "Jumlah proses yang berada di dalam memori utama (RAM) pada suatu waktu disebut ...",
+      "jawaban": "degree of multiprogramming",
+      "jawaban_alternatif": [
+        "degree of multi-programming",
+        "derajat multiprogramming"
+      ],
+      "pembahasan": "Degree of multiprogramming mengukur banyaknya proses aktif yang sedang dimuat di RAM."
+    },
+    {
+      "id": "S1-28",
+      "simulasi": 1,
+      "nomor": 28,
+      "tipe": "isian_singkat",
+      "topik": "Struktur Memori Proses",
+      "pertanyaan": "Segmen memori proses yang digunakan untuk menyimpan parameter fungsi, alamat kembalian (return address), dan variabel lokal adalah ...",
+      "jawaban": "stack",
+      "jawaban_alternatif": [
+        "stack section"
+      ],
+      "pembahasan": "Stack menyimpan variabel lokal dan activation record pemanggilan fungsi."
+    },
+    {
+      "id": "S1-29",
+      "simulasi": 1,
+      "nomor": 29,
+      "tipe": "isian_singkat",
+      "topik": "Struktur Kontrol Kernel",
+      "pertanyaan": "Struktur data kernel di sistem operasi Linux yang merepresentasikan Process Control Block (PCB) bernama struct ...",
+      "jawaban": "task_struct",
+      "jawaban_alternatif": [
+        "struct task_struct"
+      ],
+      "pembahasan": "Di Linux, PCB diimplementasikan melalui struct task_struct."
+    },
+    {
+      "id": "S1-30",
+      "simulasi": 1,
+      "nomor": 30,
+      "tipe": "isian_singkat",
+      "topik": "Operasi Proses",
+      "pertanyaan": "Panggilan sistem pada keluarga UNIX yang digunakan oleh proses induk untuk membuat duplikasi proses anak baru adalah ...",
+      "jawaban": "fork",
+      "jawaban_alternatif": [
+        "fork()"
+      ],
+      "pembahasan": "fork() menduplikasi proses pemanggil untuk membuat child process."
+    },
+    {
+      "id": "S1-31",
+      "simulasi": 1,
+      "nomor": 31,
+      "tipe": "isian_singkat",
+      "topik": "Sinkronisasi IPC",
+      "pertanyaan": "Kondisi khusus dalam komunikasi pesan sinkron di mana operasi pengiriman (blocking send) dan operasi penerimaan (blocking receive) terjadi secara serentak pada titik waktu yang sama disebut ...",
+      "jawaban": "rendezvous",
+      "jawaban_alternatif": [
+        "Rendezvous"
+      ],
+      "pembahasan": "Rendezvous terjadi saat blocking send dan blocking receive bertemu di titik waktu yang sama."
+    },
+    {
+      "id": "S1-32",
+      "simulasi": 1,
+      "nomor": 32,
+      "tipe": "isian_singkat",
+      "topik": "Implicit Threading",
+      "pertanyaan": "Teknologi implicit threading yang dikembangkan oleh Apple untuk macOS dan iOS yang menggunakan sintaksis block dan dispatch queue adalah ...",
+      "jawaban": "Grand Central Dispatch",
+      "jawaban_alternatif": [
+        "GCD",
+        "Grand Central Dispatch (GCD)"
+      ],
+      "pembahasan": "Apple Grand Central Dispatch (GCD) mengelola thread pool dan dispatch queue secara otomatis."
+    },
+    {
+      "id": "S1-33",
+      "simulasi": 1,
+      "nomor": 33,
+      "tipe": "isian_singkat",
+      "topik": "Penjadwalan CPU",
+      "pertanyaan": "Modul sistem operasi yang bertugas memberikan kontrol CPU secara fisik kepada proses terpilih melalui context switch dan beralih ke user mode adalah ...",
+      "jawaban": "dispatcher",
+      "jawaban_alternatif": [
+        "Dispatcher"
+      ],
+      "pembahasan": "Dispatcher adalah eksekutor teknis pengalihan konteks fisik CPU setelah scheduler memilih proses."
+    },
+    {
+      "id": "S1-34",
+      "simulasi": 1,
+      "nomor": 34,
+      "tipe": "isian_singkat",
+      "topik": "Penjadwalan Preemptive",
+      "pertanyaan": "Varian preemptive dari algoritma Shortest-Job-First (SJF) dikenal dengan nama ...",
+      "jawaban": "Shortest-Remaining-Time-First",
+      "jawaban_alternatif": [
+        "SRTF",
+        "Shortest Remaining Time First"
+      ],
+      "pembahasan": "SRTF mem-preempt proses aktif jika ada proses baru tiba dengan sisa burst lebih pendek."
+    },
+    {
+      "id": "S1-35",
+      "simulasi": 1,
+      "nomor": 35,
+      "tipe": "isian_singkat",
+      "topik": "Real-Time Scheduling",
+      "pertanyaan": "Algoritma penjadwalan real-time dinamis yang memberikan prioritas tertinggi pada proses dengan tenggat waktu (deadline) terdekat adalah ...",
+      "jawaban": "Earliest-Deadline-First",
+      "jawaban_alternatif": [
+        "EDF",
+        "Earliest Deadline First"
+      ],
+      "pembahasan": "EDF menetapkan prioritas dinamis berdasarkan kedekatan absolut deadline."
+    },
+    {
+      "id": "S1-36",
+      "simulasi": 1,
+      "nomor": 36,
+      "tipe": "menjodohkan",
+      "topik": "Komponen Sistem Komputer",
+      "pertanyaan": "Cocokkan komponen perangkat lunak sistem berikut dengan perannya:",
+      "pilihan": [
+        "Kernel",
+        "System Programs",
+        "Application Programs",
+        "Middleware"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Satu program yang berjalan terus-menerus di komputer sepanjang waktu",
+          "jawaban": "Kernel"
+        },
+        {
+          "no": 2,
+          "teks": "Utilitas pendukung yang disertakan bersama paket OS oleh vendor",
+          "jawaban": "System Programs"
+        },
+        {
+          "no": 3,
+          "teks": "Program pengolah kata, peramban web, dan permainan video",
+          "jawaban": "Application Programs"
+        },
+        {
+          "no": 4,
+          "teks": "Kerangka kerja penyedia layanan basis data dan multimedia bagi pengembang",
+          "jawaban": "Middleware"
+        }
+      ],
+      "pembahasan": "Klasifikasi perangkat lunak menurut Silberschatz Bab 1."
+    },
+    {
+      "id": "S1-37",
+      "simulasi": 1,
+      "nomor": 37,
+      "tipe": "menjodohkan",
+      "topik": "Antarmuka Pengguna",
+      "pertanyaan": "Cocokkan karakteristik berikut dengan jenis antarmuka pengguna yang sesuai:",
+      "pilihan": [
+        "Command Line Interface (CLI)",
+        "Graphical User Interface (GUI)",
+        "Touchscreen Interface"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Sangat hemat RAM dan ideal untuk automasi scripting",
+          "jawaban": "Command Line Interface (CLI)"
+        },
+        {
+          "no": 2,
+          "teks": "Mengadopsi metafora desktop visual yang dirintis Xerox PARC",
+          "jawaban": "Graphical User Interface (GUI)"
+        },
+        {
+          "no": 3,
+          "teks": "Mengandalkan gestur sentuhan dan papan ketik virtual untuk perangkat mobile",
+          "jawaban": "Touchscreen Interface"
+        }
+      ],
+      "pembahasan": "Karakteristik tiga tipe antarmuka sistem operasi."
+    },
+    {
+      "id": "S1-38",
+      "simulasi": 1,
+      "nomor": 38,
+      "tipe": "menjodohkan",
+      "topik": "Struktur Kernel OS",
+      "pertanyaan": "Cocokkan jenis struktur kernel berikut dengan karakteristik khasnya:",
+      "pilihan": [
+        "Monolithic",
+        "Layered",
+        "Microkernel",
+        "Modular (LKM)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Seluruh subsistem berjalan di satu ruang alamat memori kernel tunggal",
+          "jawaban": "Monolithic"
+        },
+        {
+          "no": 2,
+          "teks": "Membagi OS menjadi tingkatan dari Lapisan 0 (Hardware) hingga Lapisan N (UI)",
+          "jawaban": "Layered"
+        },
+        {
+          "no": 3,
+          "teks": "Hanya menyisakan fungsi minimal (IPC, memori, CPU) di ruang kernel",
+          "jawaban": "Microkernel"
+        },
+        {
+          "no": 4,
+          "teks": "Memuat modul fungsional tambahan secara dinamis saat runtime",
+          "jawaban": "Modular (LKM)"
+        }
+      ],
+      "pembahasan": "Empat strategi dasar perancangan kernel OS."
+    },
+    {
+      "id": "S1-39",
+      "simulasi": 1,
+      "nomor": 39,
+      "tipe": "menjodohkan",
+      "topik": "Segmen Memori C",
+      "pertanyaan": "Cocokkan bagian deklarasi program C berikut dengan segmen memori tempat penyimpanannya:",
+      "pilihan": [
+        "Text Section",
+        "Initialized Data",
+        "Uninitialized Data (BSS)",
+        "Heap",
+        "Stack"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "int x; (variabel global tanpa nilai awal)",
+          "jawaban": "Uninitialized Data (BSS)"
+        },
+        {
+          "no": 2,
+          "teks": "int y = 15; (variabel global dengan nilai awal)",
+          "jawaban": "Initialized Data"
+        },
+        {
+          "no": 3,
+          "teks": "int a; (variabel lokal di dalam fungsi)",
+          "jawaban": "Stack"
+        },
+        {
+          "no": 4,
+          "teks": "malloc(sizeof(int) * 10)",
+          "jawaban": "Heap"
+        },
+        {
+          "no": 5,
+          "teks": "Instruksi kode biner program yang dieksekusi",
+          "jawaban": "Text Section"
+        }
+      ],
+      "pembahasan": "Pemetaan variabel program C ke dalam layout memori proses."
+    },
+    {
+      "id": "S1-40",
+      "simulasi": 1,
+      "nomor": 40,
+      "tipe": "menjodohkan",
+      "topik": "Status Siklus Hidup Proses",
+      "pertanyaan": "Cocokkan nama transisi berikut dengan pemicunya pada diagram status proses:",
+      "pilihan": [
+        "New -> Ready",
+        "Ready -> Running",
+        "Running -> Waiting",
+        "Waiting -> Ready",
+        "Running -> Ready"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Proses selesai dibentuk dan diizinkan masuk antrean siap (admitted)",
+          "jawaban": "New -> Ready"
+        },
+        {
+          "no": 2,
+          "teks": "Penjadwal CPU memilih proses untuk dieksekusi (scheduler dispatch)",
+          "jawaban": "Ready -> Running"
+        },
+        {
+          "no": 3,
+          "teks": "Proses meminta transfer data ke perangkat I/O",
+          "jawaban": "Running -> Waiting"
+        },
+        {
+          "no": 4,
+          "teks": "Operasi I/O selesai atau sinyal diterima",
+          "jawaban": "Waiting -> Ready"
+        },
+        {
+          "no": 5,
+          "teks": "Terjadi interupsi batas waktu quantum habis",
+          "jawaban": "Running -> Ready"
+        }
+      ],
+      "pembahasan": "Transisi 5 status pada diagram state machine proses."
+    },
+    {
+      "id": "S1-41",
+      "simulasi": 1,
+      "nomor": 41,
+      "tipe": "menjodohkan",
+      "topik": "System Calls Pembuatan Proses",
+      "pertanyaan": "Cocokkan panggilan sistem UNIX berikut dengan fungsinya pada pembuatan proses oleh shell:",
+      "pilihan": [
+        "fork()",
+        "exec()",
+        "wait()",
+        "exit()"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Menduplikasi proses induk untuk menciptakan proses anak baru",
+          "jawaban": "fork()"
+        },
+        {
+          "no": 2,
+          "teks": "Menimpa ruang alamat proses dengan kode biner program baru",
+          "jawaban": "exec()"
+        },
+        {
+          "no": 3,
+          "teks": "Menunda eksekusi proses induk hingga proses anak selesai",
+          "jawaban": "wait()"
+        },
+        {
+          "no": 4,
+          "teks": "Menghentikan proses dan mengembalikan kode status ke induk",
+          "jawaban": "exit()"
+        }
+      ],
+      "pembahasan": "Empat system call fundamental pengelolaan proses pada POSIX/UNIX."
+    },
+    {
+      "id": "S1-42",
+      "simulasi": 1,
+      "nomor": 42,
+      "tipe": "menjodohkan",
+      "topik": "Sumber Daya Thread",
+      "pertanyaan": "Tentukan apakah komponen berikut bersifat Privat (Thread-specific) atau Dibagi (Shared antar-thread):",
+      "pilihan": [
+        "Privat (Thread-Specific)",
+        "Dibagi (Shared)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Program Counter (PC)",
+          "jawaban": "Privat (Thread-Specific)"
+        },
+        {
+          "no": 2,
+          "teks": "Registers CPU",
+          "jawaban": "Privat (Thread-Specific)"
+        },
+        {
+          "no": 3,
+          "teks": "Stack memori lokal",
+          "jawaban": "Privat (Thread-Specific)"
+        },
+        {
+          "no": 4,
+          "teks": "Kode instruksi program (Code)",
+          "jawaban": "Dibagi (Shared)"
+        },
+        {
+          "no": 5,
+          "teks": "Variabel global dan memori Heap",
+          "jawaban": "Dibagi (Shared)"
+        },
+        {
+          "no": 6,
+          "teks": "Daftar berkas terbuka (Open files)",
+          "jawaban": "Dibagi (Shared)"
+        }
+      ],
+      "pembahasan": "Komponen private vs shared pada arsitektur multithreaded."
+    },
+    {
+      "id": "S1-43",
+      "simulasi": 1,
+      "nomor": 43,
+      "tipe": "menjodohkan",
+      "topik": "Apple GCD Quality of Service",
+      "pertanyaan": "Cocokkan antrean konkuren GCD berikut dengan peruntukan tugasnya:",
+      "pilihan": [
+        "User-Interactive",
+        "User-Initiated",
+        "Utility",
+        "Background"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Prioritas tertinggi untuk penanganan event UI visual dan animasi",
+          "jawaban": "User-Interactive"
+        },
+        {
+          "no": 2,
+          "teks": "Membuka dokumen atau memuat data hasil klik pengguna secara cepat",
+          "jawaban": "User-Initiated"
+        },
+        {
+          "no": 3,
+          "teks": "Komputasi jangka panjang yang tidak menghalangi aksi pengguna",
+          "jawaban": "Utility"
+        },
+        {
+          "no": 4,
+          "teks": "Prioritas terendah untuk tugas indexing pencarian atau backup otomatis",
+          "jawaban": "Background"
+        }
+      ],
+      "pembahasan": "Empat kelas QoS pada antrean concurrent Grand Central Dispatch."
+    },
+    {
+      "id": "S1-44",
+      "simulasi": 1,
+      "nomor": 44,
+      "tipe": "menjodohkan",
+      "topik": "Algoritma Penjadwalan CPU",
+      "pertanyaan": "Cocokkan karakteristik algoritma penjadwalan berikut:",
+      "pilihan": [
+        "FCFS",
+        "SJF",
+        "Round Robin",
+        "Priority Scheduling"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Rentan mengalami Convoy Effect saat ada proses CPU-bound",
+          "jawaban": "FCFS"
+        },
+        {
+          "no": 2,
+          "teks": "Optimal dalam meminimalkan Average Waiting Time",
+          "jawaban": "SJF"
+        },
+        {
+          "no": 3,
+          "teks": "Menggunakan kuantum waktu (time slice) secara bergantian",
+          "jawaban": "Round Robin"
+        },
+        {
+          "no": 4,
+          "teks": "Rawan starvation untuk prioritas rendah (diatasi via aging)",
+          "jawaban": "Priority Scheduling"
+        }
+      ],
+      "pembahasan": "Karakteristik algoritma penjadwalan CPU klasik."
+    },
+    {
+      "id": "S1-45",
+      "simulasi": 1,
+      "nomor": 45,
+      "tipe": "menjodohkan",
+      "topik": "Konsep Real-Time & Affinity",
+      "pertanyaan": "Cocokkan istilah penjadwalan tingkat lanjut berikut dengan definisinya:",
+      "pilihan": [
+        "Soft Affinity",
+        "Hard Affinity",
+        "Rate-Monotonic (RMS)",
+        "Earliest-Deadline-First (EDF)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "OS berupaya menjaga thread pada core yang sama tanpa jaminan mutlak",
+          "jawaban": "Soft Affinity"
+        },
+        {
+          "no": 2,
+          "teks": "Proses secara tegas mengunci dirinya pada sekumpulan core prosesor tertentu",
+          "jawaban": "Hard Affinity"
+        },
+        {
+          "no": 3,
+          "teks": "Prioritas statis berbanding terbalik dengan periode",
+          "jawaban": "Rate-Monotonic (RMS)"
+        },
+        {
+          "no": 4,
+          "teks": "Prioritas dinamis berdasarkan tenggat waktu absolut terdekat",
+          "jawaban": "Earliest-Deadline-First (EDF)"
+        }
+      ],
+      "pembahasan": "Konsep processor affinity dan penjadwalan real-time."
+    },
+    {
+      "id": "UTS-01",
+      "simulasi": 2,
+      "nomor": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - File Management",
+      "pertanyaan": "(UTS 2018/2021) Manakah aktivitas di bawah ini yang TIDAK termasuk dalam kegiatan manajemen file (file management)?",
+      "opsi": {
+        "A": "Create dan delete file serta direktori",
+        "B": "Allocate dan free memori",
+        "C": "Mapping file ke secondary storage",
+        "D": "Backup file ke media penyimpanan stabil"
+      },
+      "jawaban": "B",
+      "pembahasan": "Allocate dan free memori adalah fungsi Memory Management, bukan File-System Management."
+    },
+    {
+      "id": "UTS-02",
+      "simulasi": 2,
+      "nomor": 2,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - Interrupt & Trap",
+      "pertanyaan": "(UTS 2021) Manakah pernyataan yang TIDAK BENAR di antara pernyataan di bawah ini?",
+      "opsi": {
+        "A": "Interrupt dibangkitkan oleh hardware, trap dibangkitkan oleh software",
+        "B": "Trap digunakan untuk menangkap kesalahan pada penghitungan aritmatika",
+        "C": "Interrupt dan trap keduanya dibangkitkan oleh hardware",
+        "D": "Interrupt dapat digunakan sebagai sinyal penyelesaian penugasan I/O"
+      },
+      "jawaban": "C",
+      "pembahasan": "Pernyataan C salah karena trap/exception dibangkitkan oleh software (kesalahan aritmatika atau system call), bukan oleh sinyal fisik hardware."
+    },
+    {
+      "id": "UTS-03",
+      "simulasi": 2,
+      "nomor": 3,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - Layanan OS",
+      "pertanyaan": "(UTS 2021) Untuk mengakses layanan inti sistem operasi, program aplikasi dapat melakukannya melalui...",
+      "opsi": {
+        "A": "Instruksi bahasa assembly mentah",
+        "B": "System calls",
+        "C": "Device driver langsung",
+        "D": "BIOS interrupt"
+      },
+      "jawaban": "B",
+      "pembahasan": "System calls merupakan antarmuka pemrograman resmi untuk meminta layanan kernel."
+    },
+    {
+      "id": "UTS-04",
+      "simulasi": 2,
+      "nomor": 4,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - Inisialisasi Boot",
+      "pertanyaan": "(UTS 2021) Program awal yang dijalankan ketika komputer pertama kali diaktifkan (power on) adalah...",
+      "opsi": {
+        "A": "Initial program",
+        "B": "Bootstrap program",
+        "C": "Boot program",
+        "D": "Initializer"
+      },
+      "jawaban": "B",
+      "pembahasan": "Bootstrap program (disimpan di ROM/firmware) adalah program awal yang menginisialisasi hardware dan memuat kernel OS."
+    },
+    {
+      "id": "UTS-05",
+      "simulasi": 2,
+      "nomor": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - Proteksi",
+      "pertanyaan": "(UTS 2021) Sistem operasi memastikan bahwa semua akses ke system resources terkontrol dengan baik. Ini adalah fungsi sistem operasi yang terkait dengan...",
+      "opsi": {
+        "A": "Resource Management",
+        "B": "Communication",
+        "C": "Error handling",
+        "D": "Protection"
+      },
+      "jawaban": "D",
+      "pembahasan": "Protection bertugas mengontrol akses proses atau pengguna ke sumber daya sistem."
+    },
+    {
+      "id": "UTS-06",
+      "simulasi": 2,
+      "nomor": 6,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - State Proses",
+      "pertanyaan": "(UTS 2021) Proses yang siap dijalankan dan menunggu giliran CPU berada di dalam antrean...",
+      "opsi": {
+        "A": "New queue",
+        "B": "Running state",
+        "C": "Ready queue",
+        "D": "Waiting queue"
+      },
+      "jawaban": "C",
+      "pembahasan": "Proses yang siap dieksekusi menunggu di Ready Queue."
+    },
+    {
+      "id": "UTS-07",
+      "simulasi": 2,
+      "nomor": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - Layout Memori",
+      "pertanyaan": "(UTS 2021) Instruksi kode biner program yang dieksekusi CPU berada pada segmen...",
+      "opsi": {
+        "A": "Heap",
+        "B": "Data section",
+        "C": "Stack",
+        "D": "Text section"
+      },
+      "jawaban": "D",
+      "pembahasan": "Kode instruksi program disimpan di Text Section."
+    },
+    {
+      "id": "UTS-08",
+      "simulasi": 2,
+      "nomor": 8,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - Stack",
+      "pertanyaan": "(UTS 2021) Berikut adalah bagian program yang disimpan di dalam Stack, KECUALI...",
+      "opsi": {
+        "A": "Parameter fungsi",
+        "B": "Return address",
+        "C": "Variabel lokal",
+        "D": "Variabel global"
+      },
+      "jawaban": "D",
+      "pembahasan": "Variabel global disimpan di Data Section (initialized) atau BSS (uninitialized), bukan di Stack."
+    },
+    {
+      "id": "UTS-09",
+      "simulasi": 2,
+      "nomor": 9,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - Multiprogramming",
+      "pertanyaan": "(UTS 2021) Yang dimaksud dengan degree of multi-programming adalah...",
+      "opsi": {
+        "A": "Jumlah proses yang berada di dalam memory (RAM)",
+        "B": "Jumlah proses yang dieksekusi per unit waktu",
+        "C": "Jumlah proses yang ada di dalam I/O queue",
+        "D": "Jumlah proses yang ada di dalam ready queue"
+      },
+      "jawaban": "A",
+      "pembahasan": "Degree of multiprogramming adalah jumlah proses yang sedang ditampung di memori utama (RAM)."
+    },
+    {
+      "id": "UTS-10",
+      "simulasi": 2,
+      "nomor": 10,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - IPC",
+      "pertanyaan": "(UTS 2021) Pada operasi non-blocking send...",
+      "opsi": {
+        "A": "Proses pengirim terus mengirimkan pesan sampai pesan diterima",
+        "B": "Proses pengirim mengirimkan pesan dan langsung melanjutkan eksekusinya tanpa diblokir",
+        "C": "Proses pengirim diblokir sampai penerima siap",
+        "D": "Pengirim membatalkan pengiriman jika buffer penuh"
+      },
+      "jawaban": "B",
+      "pembahasan": "Non-blocking send memungkinkan pengirim melepaskan pesan dan segera melanjutkan tugasnya tanpa menunggu konfirmasi penerimaan."
+    },
+    {
+      "id": "UTS-11",
+      "simulasi": 2,
+      "nomor": 11,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - Threading",
+      "pertanyaan": "(UTS 2021) Pernyataan yang BENAR mengenai user-level thread adalah...",
+      "opsi": {
+        "A": "User-level thread spesifik untuk setiap arsitektur kernel sistem operasi",
+        "B": "User-level thread lebih cepat dibuat dan lebih mudah dikelola dibandingkan kernel-level thread",
+        "C": "User-level thread dijadwalkan langsung oleh CPU scheduler kernel",
+        "D": "User-level thread tidak memerlukan stack tersendiri"
+      },
+      "jawaban": "B",
+      "pembahasan": "User-level thread dikelola di user space oleh thread library tanpa melibatkan kernel trapping, sehingga pembuatan dan alih konteksnya jauh lebih cepat."
+    },
+    {
+      "id": "UTS-12",
+      "simulasi": 2,
+      "nomor": 12,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - Starvation",
+      "pertanyaan": "(UTS 2018/2021) Algoritma penjadwalan di bawah ini yang dapat mengakibatkan starvation (kelaparan proses) adalah...",
+      "opsi": {
+        "A": "First-Come, First-Served (FCFS)",
+        "B": "Shortest Job First (SJF) dan Priority Scheduling",
+        "C": "Round Robin (RR)",
+        "D": "Semua algoritma dapat starvation"
+      },
+      "jawaban": "B",
+      "pembahasan": "SJF dan Priority dapat menyebabkan starvation jika proses pendek atau prioritas tinggi terus berdatangan menahan proses lain."
+    },
+    {
+      "id": "UTS-13",
+      "simulasi": 2,
+      "nomor": 13,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - Optimalitas",
+      "pertanyaan": "(UTS 2021) Algoritma penjadwalan CPU dengan rataan waktu tunggu (average waiting time) paling minimal adalah...",
+      "opsi": {
+        "A": "Priority",
+        "B": "Round Robin",
+        "C": "Shortest Job First",
+        "D": "First-Come, First-Served"
+      },
+      "jawaban": "C",
+      "pembahasan": "SJF terbukti secara teoritis memberikan minimum average waiting time."
+    },
+    {
+      "id": "UTS-14",
+      "simulasi": 2,
+      "nomor": 14,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - Preemptive",
+      "pertanyaan": "(UTS 2021) Di antara pilihan di bawah ini, manakah yang merupakan algoritma penjadwalan yang bersifat MURNI NONPREEMPTIVE?",
+      "opsi": {
+        "A": "Round Robin Scheduling",
+        "B": "Shortest Remaining Time First Scheduling",
+        "C": "First-Come, First-Served Scheduling",
+        "D": "Multilevel Queue Scheduling dengan Preemption"
+      },
+      "jawaban": "C",
+      "pembahasan": "FCFS bersifat nonpreemptive (proses memegang CPU hingga selesai atau meminta I/O)."
+    },
+    {
+      "id": "UTS-15",
+      "simulasi": 2,
+      "nomor": 15,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - Rate Monotonic",
+      "pertanyaan": "(UTS 2021) Pernyataan yang tepat mengenai algoritma penjadwalan real-time Rate-Monotonic adalah...",
+      "opsi": {
+        "A": "Proses dengan periode yang lebih pendek memiliki prioritas yang lebih tinggi",
+        "B": "Proses dengan periode yang lebih panjang memiliki prioritas yang lebih tinggi",
+        "C": "Periode tidak mempengaruhi penentuan prioritas proses",
+        "D": "Prioritas berubah secara dinamis setiap kali deadline mendekati waktu aktif"
+      },
+      "jawaban": "A",
+      "pembahasan": "Pada Rate Monotonic: periode makin kecil -> rate makin tinggi -> prioritas makin tinggi."
+    },
+    {
+      "id": "UTS-16",
+      "simulasi": 2,
+      "nomor": 16,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - Real-Time OS",
+      "pertanyaan": "(UTS 2021) Karakteristik mutlak yang membedakan sistem operasi Real-Time dari general purpose OS adalah...",
+      "opsi": {
+        "A": "Semua proses memiliki alokasi memori yang identik",
+        "B": "Sebuah task komputasi harus dilayani dan diselesaikan sesuai periode deadlinenya",
+        "C": "Tidak menggunakan memori cache prosesor",
+        "D": "Seluruh proses dieksekusi secara nonpreemptive"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada Real-Time OS, kebenaran komputasi bergantung pada ketepatan waktu penyelesaian sebelum deadline."
+    },
+    {
+      "id": "UTS-17",
+      "simulasi": 2,
+      "nomor": 17,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - Multi-threaded Sharing",
+      "pertanyaan": "(UTS 2019/2021) Pada proses multi-threaded, bagian program yang di-share (dibagi bersama) antar-thread adalah...",
+      "opsi": {
+        "A": "Stack dan register konteks CPU",
+        "B": "Code, Data (variabel global), dan File descriptor",
+        "C": "Program counter dan stack pointer",
+        "D": "Register akumulator dan stack frame"
+      },
+      "jawaban": "B",
+      "pembahasan": "Code, Data (global), dan Files adalah shared resources, sedangkan register, PC, dan stack bersifat private per thread."
+    },
+    {
+      "id": "UTS-18",
+      "simulasi": 2,
+      "nomor": 18,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - Nonpreemptive Triggers",
+      "pertanyaan": "(UTS 2021) Keputusan penjadwalan nonpreemptive HANYA terjadi pada kondisi ketika proses...",
+      "opsi": {
+        "A": "Beralih dari running ke ready",
+        "B": "Beralih dari waiting ke ready",
+        "C": "Beralih dari running ke waiting atau mengalami terminasi (exit)",
+        "D": "Menerima sinyal interupsi timer"
+      },
+      "jawaban": "C",
+      "pembahasan": "Penjadwalan nonpreemptive hanya terjadi saat proses melepaskan CPU secara sukarela: meminta I/O (running ke waiting) atau selesai (terminates)."
+    },
+    {
+      "id": "UTS-19",
+      "simulasi": 2,
+      "nomor": 19,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - Message Passing",
+      "pertanyaan": "(UTS 2021) Dua operasi paling mendasar pada model komunikasi pesan (message passing) adalah...",
+      "opsi": {
+        "A": "read() dan write()",
+        "B": "send() dan receive()",
+        "C": "push() dan pop()",
+        "D": "lock() dan unlock()"
+      },
+      "jawaban": "B",
+      "pembahasan": "Operasi primitif dasar pada message passing IPC adalah send(message) dan receive(message)."
+    },
+    {
+      "id": "UTS-20",
+      "simulasi": 2,
+      "nomor": 20,
+      "tipe": "pilihan_ganda",
+      "topik": "Arsip UTS - Peramban Web",
+      "pertanyaan": "(UTS 2018) Keuntungan utama arsitektur multiprocessing pada peramban web Google Chrome dibandingkan arsitektur multithreading adalah...",
+      "opsi": {
+        "A": "Menggunakan memori RAM yang jauh lebih kecil",
+        "B": "Isolasi kesalahan yang sangat baik sehingga crash pada satu tab tidak meruntuhkan browser",
+        "C": "Alih konteks antar tab menjadi lebih instan",
+        "D": "Tidak memerlukan scheduler sistem operasi"
+      },
+      "jawaban": "B",
+      "pembahasan": "Multiprocessing memberikan isolasi memori penuh per tab, sehingga crash atau script error di satu tab tidak membuat tab lain ikut tertutup."
+    },
+    {
+      "id": "UTS-21",
+      "simulasi": 2,
+      "nomor": 21,
+      "tipe": "isian_singkat",
+      "topik": "Arsip UTS 2019",
+      "pertanyaan": "(UTS 2019) Tiga sumber daya hardware komputer yang utama adalah CPU, Memori (RAM), dan ...",
+      "jawaban": "Perangkat I/O",
+      "jawaban_alternatif": [
+        "I/O",
+        "I/O devices",
+        "perangkat input/output"
+      ],
+      "pembahasan": "Tiga komponen hardware utama: CPU, Memori, dan Perangkat I/O."
+    },
+    {
+      "id": "UTS-22",
+      "simulasi": 2,
+      "nomor": 22,
+      "tipe": "isian_singkat",
+      "topik": "Arsip UTS 2019",
+      "pertanyaan": "(UTS 2019) Dua model utama mekanisme komunikasi antar-proses (IPC) adalah Shared Memory dan ...",
+      "jawaban": "Message Passing",
+      "jawaban_alternatif": [
+        "message passing",
+        "pengiriman pesan"
+      ],
+      "pembahasan": "Dua paradigma IPC: Shared Memory dan Message Passing."
+    },
+    {
+      "id": "UTS-23",
+      "simulasi": 2,
+      "nomor": 23,
+      "tipe": "isian_singkat",
+      "topik": "Arsip UTS 2021",
+      "pertanyaan": "(UTS 2021) Singkatan algoritma penjadwalan di mana proses yang melebihi jatah waktu yang diberikan akan kembali ke antrian ready adalah ...",
+      "jawaban": "RR",
+      "jawaban_alternatif": [
+        "Round Robin"
+      ],
+      "pembahasan": "RR (Round Robin) memotong proses saat jatah quantum habis dan memindahkannya ke belakang antrean ready."
+    },
+    {
+      "id": "UTS-24",
+      "simulasi": 2,
+      "nomor": 24,
+      "tipe": "isian_singkat",
+      "topik": "Arsip UTS 2021",
+      "pertanyaan": "(UTS 2021) Singkatan algoritma penjadwalan di mana proses dengan sisa CPU burst terkecil akan dilayani terlebih dahulu adalah ...",
+      "jawaban": "SRTF",
+      "jawaban_alternatif": [
+        "Shortest Remaining Time First"
+      ],
+      "pembahasan": "SRTF (Shortest Remaining Time First) adalah versi preemptive dari SJF."
+    },
+    {
+      "id": "UTS-25",
+      "simulasi": 2,
+      "nomor": 25,
+      "tipe": "isian_singkat",
+      "topik": "Arsip UTS 2021",
+      "pertanyaan": "(UTS 2021) Singkatan algoritma penjadwalan di mana proses dengan deadline terdekat diberikan prioritas tertinggi adalah ...",
+      "jawaban": "EDF",
+      "jawaban_alternatif": [
+        "Earliest Deadline First"
+      ],
+      "pembahasan": "EDF (Earliest Deadline First) memprioritaskan tugas dengan deadline absolut paling dekat."
+    },
+    {
+      "id": "UTS-26",
+      "simulasi": 2,
+      "nomor": 26,
+      "tipe": "isian_singkat",
+      "topik": "Arsip UTS 2021",
+      "pertanyaan": "(UTS 2021) Singkatan algoritma penjadwalan di mana proses yang pertama kali datang akan dilayani terlebih dahulu adalah ...",
+      "jawaban": "FCFS",
+      "jawaban_alternatif": [
+        "First Come First Served"
+      ],
+      "pembahasan": "FCFS (First-Come, First-Served) melayani proses sesuai urutan antrean kedatangan."
+    },
+    {
+      "id": "UTS-27",
+      "simulasi": 2,
+      "nomor": 27,
+      "tipe": "isian_singkat",
+      "topik": "Arsip UTS 2021",
+      "pertanyaan": "(UTS 2021) Singkatan algoritma penjadwalan nonpreemptive di mana proses dengan total durasi CPU burst terkecil akan dilayani terlebih dahulu adalah ...",
+      "jawaban": "SJF",
+      "jawaban_alternatif": [
+        "Shortest Job First"
+      ],
+      "pembahasan": "SJF (Shortest Job First) memilih proses dengan CPU burst terpendek."
+    },
+    {
+      "id": "UTS-28",
+      "simulasi": 2,
+      "nomor": 28,
+      "tipe": "isian_singkat",
+      "topik": "Hitungan UTS 2021",
+      "pertanyaan": "(UTS 2021) Terdapat 5 proses tiba pada t=0 dengan burst time P1=5, P2=11, P3=7, P4=4, P5=9. Rata-rata waktu tunggu (Average Waiting Time) untuk penjadwalan FCFS adalah ... ms",
+      "jawaban": "14.2",
+      "jawaban_alternatif": [
+        "14,2",
+        "14.2 ms",
+        "14,2 ms"
+      ],
+      "pembahasan": "WT: P1=0, P2=5, P3=16, P4=23, P5=27. AWT = (0+5+16+23+27)/5 = 71/5 = 14,2 ms."
+    },
+    {
+      "id": "UTS-29",
+      "simulasi": 2,
+      "nomor": 29,
+      "tipe": "isian_singkat",
+      "topik": "Hitungan UTS 2021",
+      "pertanyaan": "(UTS 2021) Terdapat 5 proses tiba pada t=0 dengan burst time P1=5, P2=11, P3=7, P4=4, P5=9. Rata-rata waktu tunggu (Average Waiting Time) untuk penjadwalan SJF adalah ... ms",
+      "jawaban": "10.8",
+      "jawaban_alternatif": [
+        "10,8",
+        "10.8 ms",
+        "10,8 ms"
+      ],
+      "pembahasan": "Urutan SJF: P4(4) -> P1(5) -> P3(7) -> P5(9) -> P2(11). WT: P4=0, P1=4, P3=9, P5=16, P2=25. AWT = 54/5 = 10,8 ms."
+    },
+    {
+      "id": "UTS-30",
+      "simulasi": 2,
+      "nomor": 30,
+      "tipe": "isian_singkat",
+      "topik": "Hitungan UTS 2021",
+      "pertanyaan": "(UTS 2021) Terdapat 5 proses tiba pada t=0 dengan burst time P1=5, P2=11, P3=7, P4=4, P5=9. Rata-rata waktu tunggu (Average Waiting Time) untuk penjadwalan Round Robin (q = 8) adalah ... ms",
+      "jawaban": "16.8",
+      "jawaban_alternatif": [
+        "16,8",
+        "16.8 ms",
+        "16,8 ms"
+      ],
+      "pembahasan": "Selesai: P1=5, P3=20, P4=24, P2=35, P5=36. WT: P1=0, P2=24, P3=13, P4=20, P5=27. AWT = 84/5 = 16,8 ms."
+    },
+    {
+      "id": "UTS-31",
+      "simulasi": 2,
+      "nomor": 31,
+      "tipe": "menjodohkan",
+      "topik": "Arsip UTS 2021 - Definisi Istilah",
+      "pertanyaan": "(UTS 2021 Soal B.2) Pasangkan istilah dalam sistem operasi berikut dengan definisi yang sesuai:",
+      "pilihan": [
+        "Multitasking",
+        "Context Switch",
+        "Proses",
+        "Multiprogramming",
+        "System Call"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "CPU berpindah antar-proses dengan cepat sehingga user dapat menjalankan semua proses secara interaktif",
+          "jawaban": "Multitasking"
+        },
+        {
+          "no": 2,
+          "teks": "Perpindahan pada CPU dari satu proses ke proses yang lain",
+          "jawaban": "Context Switch"
+        },
+        {
+          "no": 3,
+          "teks": "Program yang sedang berjalan di dalam memori utama",
+          "jawaban": "Proses"
+        },
+        {
+          "no": 4,
+          "teks": "Lebih dari satu proses dimuat ke RAM sehingga CPU selalu memiliki proses untuk dijalankan",
+          "jawaban": "Multiprogramming"
+        },
+        {
+          "no": 5,
+          "teks": "Antarmuka pemrograman ke layanan yang disediakan oleh sistem operasi",
+          "jawaban": "System Call"
+        }
+      ],
+      "pembahasan": "Soal resmi mencocokkan definisi dari UTS SO 2021 Bagian B Soal 2: (1) Multitasking (time-sharing interaktif), (2) Context Switch (pergantian CPU antar proses), (3) Proses (program aktif di memori), (4) Multiprogramming (banyak proses di RAM menjaga utilisasi CPU), (5) System Call / API (antarmuka pemrograman ke layanan kernel SO; bukan Shell karena Shell adalah antarmuka CLI pengguna)."
+    },
+    {
+      "id": "UTS-32",
+      "simulasi": 2,
+      "nomor": 32,
+      "tipe": "menjodohkan",
+      "topik": "Arsip UTS - Real-Time Scheduling",
+      "pertanyaan": "Cocokkan karakteristik algoritma penjadwalan real-time berikut:",
+      "pilihan": [
+        "Rate-Monotonic Scheduling (RMS)",
+        "Earliest-Deadline-First (EDF)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Penetapan prioritas bersifat statis sebelum proses dijalankan",
+          "jawaban": "Rate-Monotonic Scheduling (RMS)"
+        },
+        {
+          "no": 2,
+          "teks": "Penetapan prioritas bersifat dinamis mengikuti kedekatan deadline",
+          "jawaban": "Earliest-Deadline-First (EDF)"
+        },
+        {
+          "no": 3,
+          "teks": "Batas utilisasi aman teoritis untuk 2 proses adalah 82,8%",
+          "jawaban": "Rate-Monotonic Scheduling (RMS)"
+        },
+        {
+          "no": 4,
+          "teks": "Mampu mencapai batas utilisasi CPU teoritis hingga 100%",
+          "jawaban": "Earliest-Deadline-First (EDF)"
+        }
+      ],
+      "pembahasan": "Perbedaan fundamental Rate-Monotonic vs Earliest-Deadline-First."
+    },
+    {
+      "id": "UTS-33",
+      "simulasi": 2,
+      "nomor": 33,
+      "tipe": "menjodohkan",
+      "topik": "Arsip UTS - Komparasi Chrome vs Firefox",
+      "pertanyaan": "Cocokkan pendekatan arsitektur peramban web berikut dengan ciri khasnya:",
+      "pilihan": [
+        "Multiprocessing (Google Chrome)",
+        "Multithreading (Mozilla Firefox)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Setiap tab berjalan pada proses terpisah dengan memori mandiri",
+          "jawaban": "Multiprocessing (Google Chrome)"
+        },
+        {
+          "no": 2,
+          "teks": "Seluruh tab berjalan dalam satu ruang alamat memori bersama",
+          "jawaban": "Multithreading (Mozilla Firefox)"
+        },
+        {
+          "no": 3,
+          "teks": "Konsumsi memori RAM jauh lebih besar demi proteksi stabilitas",
+          "jawaban": "Multiprocessing (Google Chrome)"
+        },
+        {
+          "no": 4,
+          "teks": "Satu thread crash dapat meruntuhkan seluruh jendela peramban",
+          "jawaban": "Multithreading (Mozilla Firefox)"
+        }
+      ],
+      "pembahasan": "Komparasi soal esai UTS 2018 nomor B.4."
+    },
+    {
+      "id": "UTS-34",
+      "simulasi": 2,
+      "nomor": 34,
+      "tipe": "menjodohkan",
+      "topik": "Arsip UTS - Metrik Penjadwalan",
+      "pertanyaan": "Cocokkan metrik evaluasi penjadwalan CPU berikut dengan target optimasinya:",
+      "pilihan": [
+        "Maksimalkan (Maximized)",
+        "Minimalkan (Minimized)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "CPU Utilization",
+          "jawaban": "Maksimalkan (Maximized)"
+        },
+        {
+          "no": 2,
+          "teks": "Throughput proses per detik",
+          "jawaban": "Maksimalkan (Maximized)"
+        },
+        {
+          "no": 3,
+          "teks": "Turnaround Time",
+          "jawaban": "Minimalkan (Minimized)"
+        },
+        {
+          "no": 4,
+          "teks": "Waiting Time di ready queue",
+          "jawaban": "Minimalkan (Minimized)"
+        },
+        {
+          "no": 5,
+          "teks": "Response Time ke pengguna",
+          "jawaban": "Minimalkan (Minimized)"
+        }
+      ],
+      "pembahasan": "Sasaran optimasi 5 kriteria penjadwalan CPU."
+    },
+    {
+      "id": "UTS-35",
+      "simulasi": 2,
+      "nomor": 35,
+      "tipe": "menjodohkan",
+      "topik": "Arsip UTS - Pustaka Thread",
+      "pertanyaan": "Cocokkan pustaka thread berikut dengan lingkungan operasinya:",
+      "pilihan": [
+        "POSIX Pthreads",
+        "Windows Threads",
+        "Java Threads"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Standar API pustaka thread untuk UNIX, Linux, dan macOS",
+          "jawaban": "POSIX Pthreads"
+        },
+        {
+          "no": 2,
+          "teks": "Pustaka thread native pada sistem operasi Microsoft Windows",
+          "jawaban": "Windows Threads"
+        },
+        {
+          "no": 3,
+          "teks": "Dikelola langsung di atas Java Virtual Machine (JVM)",
+          "jawaban": "Java Threads"
+        }
+      ],
+      "pembahasan": "Tiga pustaka thread utama menurut Silberschatz Bab 4."
+    },
+    {
+      "id": "S3-01",
+      "simulasi": 3,
+      "nomor": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Mode Operasi CPU",
+      "pertanyaan": "Untuk menjamin sistem operasi terlindungi dari program pengguna yang merusak, perangkat keras CPU modern menyediakan dukungan operasi dual-mode berupa...",
+      "opsi": {
+        "A": "User mode dan Kernel mode (Supervisor/Privileged mode)",
+        "B": "Synchronous mode dan Asynchronous mode",
+        "C": "Foreground mode dan Background mode",
+        "D": "Single-thread mode dan Multi-thread mode"
+      },
+      "jawaban": "A",
+      "pembahasan": "Dual-mode operation memisahkan eksekusi antara User mode (mode bit = 1) dan Kernel/Privileged mode (mode bit = 0) untuk mencegah instruksi berbahaya langsung menyentuh hardware."
+    },
+    {
+      "id": "S3-02",
+      "simulasi": 3,
+      "nomor": 2,
+      "tipe": "pilihan_ganda",
+      "topik": "Instruksi Privileged",
+      "pertanyaan": "Instruksi yang hanya boleh dieksekusi ketika CPU berada di dalam Kernel Mode disebut Privileged Instruction. Contoh instruksi istimewa ini adalah...",
+      "opsi": {
+        "A": "Melakukan penjumlahan aritmatika pada register",
+        "B": "Menonaktifkan interupsi hardware (disable interrupts) dan mengubah base/limit register memori",
+        "C": "Membaca data dari variabel lokal di stack",
+        "D": "Memanggil fungsi pustaka printf()"
+      },
+      "jawaban": "B",
+      "pembahasan": "Instruksi mematikan interupsi, mengubah pemetaan tabel memori, dan mengelola I/O adalah instruksi istimewa (privileged instructions) yang terlarang di user mode."
+    },
+    {
+      "id": "S3-03",
+      "simulasi": 3,
+      "nomor": 3,
+      "tipe": "pilihan_ganda",
+      "topik": "Timer Hardware",
+      "pertanyaan": "Perangkat keras Timer disediakan oleh arsitektur komputer dengan tujuan utama untuk...",
+      "opsi": {
+        "A": "Menghitung kecepatan putaran kipas pendingin CPU",
+        "B": "Mencegah program pengguna terjebak dalam infinite loop dan memonopoli kontrol sistem secara sepihak",
+        "C": "Mengukur suhu fisik keping memori DRAM",
+        "D": "Mempercepat transfer data antar core prosesor"
+      },
+      "jawaban": "B",
+      "pembahasan": "Timer membangkitkan interupsi berkala (timer interrupt) untuk mengembalikan kendali CPU ke kernel OS jika suatu proses tidak melepas CPU."
+    },
+    {
+      "id": "S3-04",
+      "simulasi": 3,
+      "nomor": 4,
+      "tipe": "pilihan_ganda",
+      "topik": "Latensi Hirarki Memori",
+      "pertanyaan": "Berdasarkan hirarki penyimpanan, urutan media penyimpanan dari yang memiliki waktu akses PALING CEPAT hingga PALING LAMBAT adalah...",
+      "opsi": {
+        "A": "Registers -> Cache CPU -> Memori Utama (DRAM) -> NVM / Solid State Disk -> Hard Disk Drive (HDD)",
+        "B": "Cache CPU -> Registers -> DRAM -> HDD -> SSD",
+        "C": "DRAM -> Registers -> Cache -> SSD -> HDD",
+        "D": "Registers -> DRAM -> Cache -> HDD -> SSD"
+      },
+      "jawaban": "A",
+      "pembahasan": "Registers (~1 ns) < Cache L1/L2/L3 (~2-10 ns) < DRAM (~100 ns) < NVM/SSD (~10-100 us) < Hard Disk magnetik (~10 ms)."
+    },
+    {
+      "id": "S3-05",
+      "simulasi": 3,
+      "nomor": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "Proses Init",
+      "pertanyaan": "Pada sistem operasi Linux modern, proses pengguna pertama yang dibuat oleh kernel saat booting dan menjadi leluhur (root) dari seluruh pohon proses (process tree) memiliki PID bernilai...",
+      "opsi": {
+        "A": "PID 0",
+        "B": "PID 1",
+        "C": "PID 100",
+        "D": "PID 1024"
+      },
+      "jawaban": "B",
+      "pembahasan": "Proses pertama di user space (init atau systemd) memiliki Process Identifier (PID) = 1."
+    },
+    {
+      "id": "S3-06",
+      "simulasi": 3,
+      "nomor": 6,
+      "tipe": "pilihan_ganda",
+      "topik": "Proses Zombie & Orphan",
+      "pertanyaan": "Sebuah proses yang telah selesai mengeksekusi instruksi terakhirnya (terminasi) namun entri PCB-nya masih tersisa di tabel proses karena induknya belum memanggil wait() disebut proses...",
+      "opsi": {
+        "A": "Daemon",
+        "B": "Zombie",
+        "C": "Orphan",
+        "D": "Idle"
+      },
+      "jawaban": "B",
+      "pembahasan": "Zombie process adalah proses yang telah selesai tetapi induknya belum membaca exit status-nya lewat wait(). Jika induk mati sebelum memanggil wait(), anak menjadi Orphan (diadopsi oleh init)."
+    },
+    {
+      "id": "S3-07",
+      "simulasi": 3,
+      "nomor": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Komunikasi Pesan Langsung",
+      "pertanyaan": "Pada komunikasi antarproses pesan langsung (direct communication), sifat link komunikasi yang terbentuk adalah...",
+      "opsi": {
+        "A": "Pesan dikirim ke kotak surat (mailbox / port) bersama",
+        "B": "Pengirim dan penerima harus secara eksplisit menyebutkan nama/identitas proses pasangannya (misal: send(P, msg) dan receive(Q, msg))",
+        "C": "Satu link dapat menghubungkan lebih dari dua proses",
+        "D": "Pesan selalu dienkripsi oleh hardware"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada direct communication, identitas proses pengirim/penerima ditulis eksplisit (symmetric/asymmetric naming). Pada indirect, pesan dikirim via port/mailbox."
+    },
+    {
+      "id": "S3-08",
+      "simulasi": 3,
+      "nomor": 8,
+      "tipe": "pilihan_ganda",
+      "topik": "Model Thread Many-to-One",
+      "pertanyaan": "Kelemahan paling fatal dari model pemetaan thread Many-to-One (banyak user thread dipetakan ke 1 kernel thread) adalah...",
+      "opsi": {
+        "A": "Memerlukan memori RAM yang sangat besar",
+        "B": "Jika satu user thread melakukan blocking system call, maka seluruh proses akan terhenti (blocked) secara total",
+        "C": "Tidak dapat dijalankan pada sistem operasi UNIX",
+        "D": "Memerlukan hardware multicore khusus"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada model Many-to-One, karena hanya ada 1 kernel thread, jika 1 user thread meminta blocking I/O, seluruh thread lain dalam proses tersebut ikut terhenti."
+    },
+    {
+      "id": "S3-09",
+      "simulasi": 3,
+      "nomor": 9,
+      "tipe": "pilihan_ganda",
+      "topik": "Sinyal UNIX",
+      "pertanyaan": "Sinyal pada UNIX yang dikirimkan oleh sistem operasi ke proses induk ketika salah satu proses anaknya selesai dieksekusi (terminates) adalah...",
+      "opsi": {
+        "A": "SIGINT",
+        "B": "SIGKILL",
+        "C": "SIGCHLD",
+        "D": "SIGSEGV"
+      },
+      "jawaban": "C",
+      "pembahasan": "SIGCHLD dikirim ke parent saat status child berubah (berhenti atau terminasi)."
+    },
+    {
+      "id": "S3-10",
+      "simulasi": 3,
+      "nomor": 10,
+      "tipe": "pilihan_ganda",
+      "topik": "Hitungan Hukum Amdahl",
+      "pertanyaan": "Sebuah sistem dioptimasi sehingga proporsi bagian yang dapat diparalelkan mencapai 90% (1 - S = 0,90) dan bagian serial 10% (S = 0,10). Jika aplikasi dijalankan pada mesin 9 core (N = 9), speedup yang diperoleh adalah...",
+      "opsi": {
+        "A": "3 kali lipat",
+        "B": "5 kali lipat",
+        "C": "9 kali lipat",
+        "D": "10 kali lipat"
+      },
+      "jawaban": "B",
+      "pembahasan": "Speedup <= 1 / [0,10 + 0,90/9] = 1 / [0,10 + 0,10] = 1 / 0,20 = 5x lipat."
+    },
+    {
+      "id": "S3-11",
+      "simulasi": 3,
+      "nomor": 11,
+      "tipe": "pilihan_ganda",
+      "topik": "Prediksi CPU Burst",
+      "pertanyaan": "Pada teknik Exponential Averaging dengan nilai alpha = 0,5, jika nilai prediksi sebelumnya tau_n = 10 ms dan durasi CPU burst aktual t_n = 6 ms, maka estimasi burst berikutnya tau_(n+1) adalah...",
+      "opsi": {
+        "A": "6 ms",
+        "B": "8 ms",
+        "C": "10 ms",
+        "D": "16 ms"
+      },
+      "jawaban": "B",
+      "pembahasan": "tau_(n+1) = (0,5 * 6) + (0,5 * 10) = 3 + 5 = 8 ms."
+    },
+    {
+      "id": "S3-12",
+      "simulasi": 3,
+      "nomor": 12,
+      "tipe": "pilihan_ganda",
+      "topik": "Kuantum Waktu Round Robin",
+      "pertanyaan": "Apa akibat jika kuantum waktu (time quantum q) pada algoritma penjadwalan Round Robin disetel pada nilai yang SANGAT KECIL (misal: 1 mikrodetik)?",
+      "opsi": {
+        "A": "Algoritma akan berubah menjadi FCFS",
+        "B": "Overhead alihan konteks (context switch) akan mendominasi pemrosesan dan memperlambat throughput sistem secara drastis",
+        "C": "Terjadi starvation pada proses-proses interaktif",
+        "D": "Utilisasi CPU akan mencapai 100% tanpa waktu idle"
+      },
+      "jawaban": "B",
+      "pembahasan": "Jika quantum q terlalu kecil, frekuensi context switch membengkak, sehingga mayoritas waktu CPU habis untuk alih konteks ketimbang menjalankan aplikasi pengguna."
+    },
+    {
+      "id": "S3-13",
+      "simulasi": 3,
+      "nomor": 13,
+      "tipe": "pilihan_ganda",
+      "topik": "Kuantum Waktu Round Robin",
+      "pertanyaan": "Sebaliknya, jika kuantum waktu (q) pada Round Robin disetel pada nilai yang SANGAT BESAR (mendekati tak hingga), maka perilaku penjadwalan akan identik dengan...",
+      "opsi": {
+        "A": "Shortest Job First (SJF)",
+        "B": "First-Come, First-Served (FCFS)",
+        "C": "Rate-Monotonic Scheduling",
+        "D": "Earliest-Deadline-First"
+      },
+      "jawaban": "B",
+      "pembahasan": "Jika time quantum sangat besar (melebihi burst terpanjang), tiap proses akan dieksekusi sampai tuntas sesuai urutan kedatangan, persis seperti FCFS."
+    },
+    {
+      "id": "S3-14",
+      "simulasi": 3,
+      "nomor": 14,
+      "tipe": "pilihan_ganda",
+      "topik": "Multilevel Feedback Queue",
+      "pertanyaan": "Karakteristik kunci yang membedakan Multilevel Feedback Queue dari Multilevel Queue konvensional adalah...",
+      "opsi": {
+        "A": "Tidak mengizinkan adanya alihan konteks",
+        "B": "Proses diizinkan untuk berpindah antar antrean prioritas (misalnya diturunkan jika menggunakan CPU terlalu lama, atau dinaikkan melalui aging)",
+        "C": "Hanya berjalan pada arsitektur komputer mainframe",
+        "D": "Tidak memerlukan kriteria penjadwalan"
+      },
+      "jawaban": "B",
+      "pembahasan": "Multilevel Feedback Queue memungkinkan proses dinamis berpindah antrean (aging untuk mencegah starvation, demoting untuk proses CPU-bound)."
+    },
+    {
+      "id": "S3-15",
+      "simulasi": 3,
+      "nomor": 15,
+      "tipe": "pilihan_ganda",
+      "topik": "Real-Time EDF",
+      "pertanyaan": "Manakah pernyataan yang BENAR mengenai batas utilisasi maksimum pada algoritma penjadwalan Earliest-Deadline-First (EDF)?",
+      "opsi": {
+        "A": "Batas utilisasi maksimum terkunci pada 69,3%",
+        "B": "Batas utilisasi maksimum teoritis dapat mencapai hingga 100% (U <= 1,0) tanpa ada task yang melewatkan deadline",
+        "C": "Hanya dapat menjadwalkan 1 proses pada satu periode",
+        "D": "Memerlukan kuantum waktu berukuran tetap"
+      },
+      "jawaban": "B",
+      "pembahasan": "EDF optimal secara teoritis dan dapat menjadwalkan himpunan proses periodik selama total utilisasi U <= 100%."
+    },
+    {
+      "id": "S3-16",
+      "simulasi": 3,
+      "nomor": 16,
+      "tipe": "pilihan_ganda",
+      "topik": "Sinyal UNIX",
+      "pertanyaan": "Sinyal pada UNIX yang bersifat mutlak dan TIDAK DAPAT ditangkap (caught), diblokir, atau diabaikan oleh penangan sinyal buatan pengguna (user-defined handler) adalah...",
+      "opsi": {
+        "A": "SIGINT",
+        "B": "SIGTERM",
+        "C": "SIGKILL",
+        "D": "SIGUSR1"
+      },
+      "jawaban": "C",
+      "pembahasan": "SIGKILL (sinyal 9) dan SIGSTOP tidak dapat ditangkap, diblokir, atau dimodifikasi oleh handler pengguna; kernel langsung memaksa terminasi."
+    },
+    {
+      "id": "S3-17",
+      "simulasi": 3,
+      "nomor": 17,
+      "tipe": "pilihan_ganda",
+      "topik": "Cloud Computing",
+      "pertanyaan": "Model layanan komputasi awan yang menyediakan infrastruktur perangkat keras mentah berupa mesin virtual, CPU virtual, jaringan, dan kapasitas penyimpanan terdistribusi adalah...",
+      "opsi": {
+        "A": "SaaS",
+        "B": "PaaS",
+        "C": "IaaS",
+        "D": "BaaS"
+      },
+      "jawaban": "C",
+      "pembahasan": "IaaS (Infrastructure as a Service) menyewakan sumber daya komputasi mentah seperti virtual machines, storage, dan network (cth: AWS EC2, Azure VM)."
+    },
+    {
+      "id": "S3-18",
+      "simulasi": 3,
+      "nomor": 18,
+      "tipe": "pilihan_ganda",
+      "topik": "API System Call",
+      "pertanyaan": "Pada pemanggilan API standar C POSIX ssize_t read(int fd, void *buf, size_t count), nilai kembalian 0 menandakan kondisi...",
+      "opsi": {
+        "A": "Terjadi kesalahan sistem (error)",
+        "B": "Telah mencapai akhir berkas (End of File / EOF)",
+        "C": "Buffer memori telah penuh",
+        "D": "Operasi I/O sedang ditangguhkan"
+      },
+      "jawaban": "B",
+      "pembahasan": "Fungsi read() mengembalikan 0 saat mencapai EOF, >0 untuk jumlah byte terbaca, dan -1 saat error."
+    },
+    {
+      "id": "S3-19",
+      "simulasi": 3,
+      "nomor": 19,
+      "tipe": "pilihan_ganda",
+      "topik": "Komparasi Kernel",
+      "pertanyaan": "Sistem operasi komersial Apple macOS menggunakan arsitektur kernel hibrida XNU yang memadukan...",
+      "opsi": {
+        "A": "Mach microkernel dan komponen BSD UNIX",
+        "B": "Kernel Linux murni dan subsystem Windows Win32",
+        "C": "DOS monolithic dan Android HAL",
+        "D": "MS-DOS dan OS/2"
+      },
+      "jawaban": "A",
+      "pembahasan": "Kernel XNU pada Apple macOS mengintegrasikan Mach microkernel (manajemen thread & IPC) dengan BSD UNIX (POSIX, networking, VFS)."
+    },
+    {
+      "id": "S3-20",
+      "simulasi": 3,
+      "nomor": 20,
+      "tipe": "pilihan_ganda",
+      "topik": "Tantangan Multicore",
+      "pertanyaan": "Tantangan rekayasa pemrograman multicore di mana pengembang harus memastikan struktur data dibagi secara efisien agar dapat diakses oleh thread pada core terpisah tanpa konflik disebut...",
+      "opsi": {
+        "A": "Balance",
+        "B": "Dividing activities",
+        "C": "Data splitting",
+        "D": "Testing"
+      },
+      "jawaban": "C",
+      "pembahasan": "Data splitting berfokus pada pemecahan struktur data agar pas diproses paralel di core terpisah."
+    },
+    {
+      "id": "S3-21",
+      "simulasi": 3,
+      "nomor": 21,
+      "tipe": "isian_singkat",
+      "topik": "Dual Mode",
+      "pertanyaan": "Bit register perangkat keras pada CPU yang digunakan untuk membedakan antara User Mode dan Kernel Mode disebut ...",
+      "jawaban": "mode bit",
+      "jawaban_alternatif": [
+        "Mode bit",
+        "bit mode"
+      ],
+      "pembahasan": "Mode bit (0 untuk kernel mode, 1 untuk user mode) menentukan hak eksekusi instruksi CPU."
+    },
+    {
+      "id": "S3-22",
+      "simulasi": 3,
+      "nomor": 22,
+      "tipe": "isian_singkat",
+      "topik": "Struktur Memori C",
+      "pertanyaan": "Bagian dari data section pada tata letak memori proses yang digunakan untuk menampung variabel global yang belum diinisialisasi nilai awalnya disebut segmen ...",
+      "jawaban": "BSS",
+      "jawaban_alternatif": [
+        "bss",
+        "uninitialized data",
+        "uninitialized data section"
+      ],
+      "pembahasan": "BSS (Block Started by Symbol) menyimpan variabel global tak terinisialisasi dan diisi 0 saat runtime."
+    },
+    {
+      "id": "S3-23",
+      "simulasi": 3,
+      "nomor": 23,
+      "tipe": "isian_singkat",
+      "topik": "Proses Orphan",
+      "pertanyaan": "Ketika suatu proses induk (parent) berhenti atau mati sebelum memanggil wait(), maka proses-proses anak yang ditinggalkannya disebut proses ...",
+      "jawaban": "orphan",
+      "jawaban_alternatif": [
+        "orphan process",
+        "anak yatim"
+      ],
+      "pembahasan": "Orphan process adalah proses yang kehilangan induknya dan akan diadopsi oleh proses init (PID 1)."
+    },
+    {
+      "id": "S3-24",
+      "simulasi": 3,
+      "nomor": 24,
+      "tipe": "isian_singkat",
+      "topik": "Starvation Solution",
+      "pertanyaan": "Teknik yang digunakan untuk mencegah proses prioritas rendah mengalami starvation dengan cara meningkatkan prioritas proses secara bertahap seiring berjalannya waktu disebut ...",
+      "jawaban": "aging",
+      "jawaban_alternatif": [
+        "Aging",
+        "penuaan"
+      ],
+      "pembahasan": "Aging secara bertahap menaikkan prioritas proses yang lama mengantre di ready queue."
+    },
+    {
+      "id": "S3-25",
+      "simulasi": 3,
+      "nomor": 25,
+      "tipe": "isian_singkat",
+      "topik": "Siklus Dispatcher",
+      "pertanyaan": "Waktu total yang dibutuhkan oleh dispatcher untuk menghentikan satu proses dan memulai proses baru di CPU disebut dispatch ...",
+      "jawaban": "latency",
+      "jawaban_alternatif": [
+        "Dispatch latency",
+        "latensi"
+      ],
+      "pembahasan": "Dispatch latency adalah waktu simpan/muat konteks antar proses oleh modul dispatcher."
+    },
+    {
+      "id": "S3-26",
+      "simulasi": 3,
+      "nomor": 26,
+      "tipe": "isian_singkat",
+      "topik": "Grand Central Dispatch",
+      "pertanyaan": "Pada Apple GCD, sintaksis unit kerja mandiri ditandai dengan pasangan karakter topi dan kurung kurawal yaitu ...",
+      "jawaban": "^{ }",
+      "jawaban_alternatif": [
+        "^{}",
+        "^"
+      ],
+      "pembahasan": "Blok kode tugas pada Apple Grand Central Dispatch diawali dengan simbol ^{ }."
+    },
+    {
+      "id": "S3-27",
+      "simulasi": 3,
+      "nomor": 27,
+      "tipe": "isian_singkat",
+      "topik": "Panggilan Sistem Shell",
+      "pertanyaan": "Panggilan sistem pada UNIX yang digunakan oleh proses shell untuk mengganti ruang alamat proses anak dengan citra biner dari perintah baru yang diminta pengguna adalah ...",
+      "jawaban": "exec",
+      "jawaban_alternatif": [
+        "exec()",
+        "execvp",
+        "execve"
+      ],
+      "pembahasan": "exec() memuat kode program biner baru menimpa memori proses yang memanggilnya."
+    },
+    {
+      "id": "S3-28",
+      "simulasi": 3,
+      "nomor": 28,
+      "tipe": "isian_singkat",
+      "topik": "Real-Time Scheduling",
+      "pertanyaan": "Batas utilisasi aman teoritis pada algoritma penjadwalan Rate-Monotonic untuk 2 proses periodik adalah sebesar ... persen",
+      "jawaban": "82.8",
+      "jawaban_alternatif": [
+        "82,8",
+        "82.8%",
+        "82,8%"
+      ],
+      "pembahasan": "Batas RMS n=2 adalah 2(2^(1/2) - 1) = 2(1,414 - 1) = 0,828 atau 82,8%."
+    },
+    {
+      "id": "S3-29",
+      "simulasi": 3,
+      "nomor": 29,
+      "tipe": "isian_singkat",
+      "topik": "Format File Biner",
+      "pertanyaan": "Format standar berkas objek dan eksekutabel biner yang umum digunakan pada sistem operasi Linux adalah ...",
+      "jawaban": "ELF",
+      "jawaban_alternatif": [
+        "Executable and Linkable Format",
+        "elf"
+      ],
+      "pembahasan": "ELF (Executable and Linkable Format) adalah standar biner UNIX/Linux."
+    },
+    {
+      "id": "S3-30",
+      "simulasi": 3,
+      "nomor": 30,
+      "tipe": "isian_singkat",
+      "topik": "Sinyal UNIX",
+      "pertanyaan": "Sinyal pada UNIX yang dikirimkan ke proses ketika pengguna menekan kombinasi tombol Ctrl+C di terminal adalah ...",
+      "jawaban": "SIGINT",
+      "jawaban_alternatif": [
+        "sigint",
+        "Signal Interrupt"
+      ],
+      "pembahasan": "Kombinasi tombol Ctrl+C mengirim sinyal interupsi SIGINT (sinyal 2)."
+    },
+    {
+      "id": "S3-31",
+      "simulasi": 3,
+      "nomor": 31,
+      "tipe": "menjodohkan",
+      "topik": "Sinyal UNIX dan Maknanya",
+      "pertanyaan": "Cocokkan nama sinyal UNIX berikut dengan penyebab kemunculannya:",
+      "pilihan": [
+        "SIGSEGV",
+        "SIGFPE",
+        "SIGKILL",
+        "SIGTERM",
+        "SIGCHLD"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Pelanggaran pengalamatan memori ilegal (Segmentation Fault)",
+          "jawaban": "SIGSEGV"
+        },
+        {
+          "no": 2,
+          "teks": "Kesalahan aritmatika fatal seperti pembagian dengan nol (Divide by Zero)",
+          "jawaban": "SIGFPE"
+        },
+        {
+          "no": 3,
+          "teks": "Perintah paksa terminasi yang tidak dapat ditolak atau ditangkap",
+          "jawaban": "SIGKILL"
+        },
+        {
+          "no": 4,
+          "teks": "Permintaan terminasi normal yang dapat ditangkap oleh program",
+          "jawaban": "SIGTERM"
+        },
+        {
+          "no": 5,
+          "teks": "Pemberitahuan kepada proses induk bahwa proses anaknya telah selesai",
+          "jawaban": "SIGCHLD"
+        }
+      ],
+      "pembahasan": "Karakteristik sinyal standar dalam arsitektur sistem operasi UNIX."
+    },
+    {
+      "id": "S3-32",
+      "simulasi": 3,
+      "nomor": 32,
+      "tipe": "menjodohkan",
+      "topik": "Model Komputasi Awan",
+      "pertanyaan": "Cocokkan model layanan cloud computing berikut dengan contoh implementasinya:",
+      "pilihan": [
+        "Software as a Service (SaaS)",
+        "Platform as a Service (PaaS)",
+        "Infrastructure as a Service (IaaS)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Google Docs dan Microsoft Office 365 berbasis peramban",
+          "jawaban": "Software as a Service (SaaS)"
+        },
+        {
+          "no": 2,
+          "teks": "AWS Elastic Beanstalk dan database server cloud siap pakai untuk developer",
+          "jawaban": "Platform as a Service (PaaS)"
+        },
+        {
+          "no": 3,
+          "teks": "Amazon EC2, Google Compute Engine, dan virtual server storage mentah",
+          "jawaban": "Infrastructure as a Service (IaaS)"
+        }
+      ],
+      "pembahasan": "Tiga tingkatan layanan arsitektur cloud computing."
+    },
+    {
+      "id": "S3-33",
+      "simulasi": 3,
+      "nomor": 33,
+      "tipe": "menjodohkan",
+      "topik": "Tahapan Booting Sistem",
+      "pertanyaan": "Urutkan peran komponen berikut selama proses booting komputer:",
+      "pilihan": [
+        "Reset Vector di ROM",
+        "Firmware POST",
+        "Boot Block MBR/GPT",
+        "GRUB Bootloader",
+        "Kernel Init"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Instruksi awal yang pertama kali dieksekusi CPU saat daya aktif",
+          "jawaban": "Reset Vector di ROM"
+        },
+        {
+          "no": 2,
+          "teks": "Memeriksa kesiapan perangkat keras RAM dan periferal",
+          "jawaban": "Firmware POST"
+        },
+        {
+          "no": 3,
+          "teks": "Kode kecil di sektor pertama disk fisik yang memuat bootloader lanjutan",
+          "jawaban": "Boot Block MBR/GPT"
+        },
+        {
+          "no": 4,
+          "teks": "Menyajikan menu interaktif pemilihan OS dan memuat citra biner kernel",
+          "jawaban": "GRUB Bootloader"
+        },
+        {
+          "no": 5,
+          "teks": "Menginisialisasi driver sistem berkas dan membuat proses PID 1",
+          "jawaban": "Kernel Init"
+        }
+      ],
+      "pembahasan": "Alur sekuensial inisialisasi booting sistem komputer."
+    },
+    {
+      "id": "S3-34",
+      "simulasi": 3,
+      "nomor": 34,
+      "tipe": "menjodohkan",
+      "topik": "Metrik Hitungan Penjadwalan",
+      "pertanyaan": "Cocokkan rumus perhitungan penjadwalan CPU berikut:",
+      "pilihan": [
+        "Completion Time - Arrival Time",
+        "Turnaround Time - Burst Time",
+        "alpha * t_n + (1 - alpha) * tau_n",
+        "1 / (S + (1 - S) / N)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Rumus Turnaround Time (TAT)",
+          "jawaban": "Completion Time - Arrival Time"
+        },
+        {
+          "no": 2,
+          "teks": "Rumus Waiting Time (WT)",
+          "jawaban": "Turnaround Time - Burst Time"
+        },
+        {
+          "no": 3,
+          "teks": "Rumus Prediksi CPU Burst (Exponential Averaging)",
+          "jawaban": "alpha * t_n + (1 - alpha) * tau_n"
+        },
+        {
+          "no": 4,
+          "teks": "Rumus Batas Peningkatan Kecepatan (Hukum Amdahl)",
+          "jawaban": "1 / (S + (1 - S) / N)"
+        }
+      ],
+      "pembahasan": "Rumus matematis fundamental analisis penjadwalan dan multicore."
+    },
+    {
+      "id": "S3-35",
+      "simulasi": 3,
+      "nomor": 35,
+      "tipe": "menjodohkan",
+      "topik": "Model IPC dan Karakteristiknya",
+      "pertanyaan": "Cocokkan model komunikasi berikut dengan sifat teknisnya:",
+      "pilihan": [
+        "Shared Memory",
+        "Message Passing",
+        "Blocking Send",
+        "Non-blocking Receive"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Pertukaran data berkecepatan tinggi tanpa campur tangan kernel setelah setup",
+          "jawaban": "Shared Memory"
+        },
+        {
+          "no": 2,
+          "teks": "Dikelola dan dipindahkan langsung oleh kernel via paket data",
+          "jawaban": "Message Passing"
+        },
+        {
+          "no": 3,
+          "teks": "Pengirim tertahan (halted) hingga pesan diterima",
+          "jawaban": "Blocking Send"
+        },
+        {
+          "no": 4,
+          "teks": "Penerima mengambil pesan yang ada atau pesan kosong tanpa tertahan",
+          "jawaban": "Non-blocking Receive"
+        }
+      ],
+      "pembahasan": "Karakteristik mekanisme IPC sistem operasi."
+    },
+    {
+      "id": "KISI-01",
+      "simulasi": 4,
+      "nomor": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Dual Mode & Privileged Instruction",
+      "pertanyaan": "Manakah di antara instruksi berikut yang tergolong sebagai privileged instruction dan HANYA diizinkan untuk dieksekusi saat prosesor berada dalam Kernel Mode (mode bit = 0)?",
+      "pilihan": [
+        "Membaca nilai register Program Counter (PC)",
+        "Mematikan interupsi perangkat keras (disabling interrupts)",
+        "Membaca jam sistem (read timer)",
+        "Melakukan operasi pembagian aritmatika bilangan bulat"
+      ],
+      "jawaban": "B",
+      "pembahasan": "Privileged instruction adalah instruksi berhak istimewa yang berpotensi merusak integritas sistem jika dijalankan sembarangan oleh user mode. Contohnya: mematikan interupsi, mengubah mode bit, konfigurasi timer, manajemen tabel halaman memori, dan instruksi I/O langsung.",
+      "opsi": {
+        "A": "Membaca nilai register Program Counter (PC)",
+        "B": "Mematikan interupsi perangkat keras (disabling interrupts)",
+        "C": "Membaca jam sistem (read timer)",
+        "D": "Melakukan operasi pembagian aritmatika bilangan bulat"
+      }
+    },
+    {
+      "id": "KISI-02",
+      "simulasi": 4,
+      "nomor": 2,
+      "tipe": "isian_singkat",
+      "topik": "Proteksi CPU & Timer",
+      "pertanyaan": "Komponen perangkat keras yang digunakan sistem operasi untuk mencegah program pengguna memonopoli CPU dalam loop tak berhingga dengan cara memicu interupsi berkala disebut ...",
+      "jawaban": "timer",
+      "pembahasan": "Hardware timer dikonfigurasi oleh sistem operasi untuk berdetak dan memicu timer interrupt secara periodik, sehingga kendali CPU selalu dapat direbut kembali oleh kernel sistem operasi.",
+      "jawaban_alternatif": [
+        "timer"
+      ]
+    },
+    {
+      "id": "KISI-03",
+      "simulasi": 4,
+      "nomor": 3,
+      "tipe": "pilihan_ganda",
+      "topik": "Virtualisasi & Hypervisor",
+      "pertanyaan": "Hypervisor yang berjalan langsung di atas perangkat keras fisik komputer tanpa memerlukan sistem operasi perantara (seperti VMware ESXi, Xen, atau KVM) dikategorikan sebagai Hypervisor tipe ...",
+      "pilihan": [
+        "Type 1 (Bare-metal)",
+        "Type 2 (Hosted)",
+        "Type 3 (Container)",
+        "Paravirtualization Hosted"
+      ],
+      "jawaban": "A",
+      "pembahasan": "Hypervisor Type 1 (Bare-metal) berjalan langsung pada hardware fisik tanpa OS host, menawarkan latensi terendah dan performa tertinggi. Type 2 (Hosted) berjalan sebagai aplikasi di atas OS host (misal VirtualBox).",
+      "opsi": {
+        "A": "Type 1 (Bare-metal)",
+        "B": "Type 2 (Hosted)",
+        "C": "Type 3 (Container)",
+        "D": "Paravirtualization Hosted"
+      }
+    },
+    {
+      "id": "KISI-04",
+      "simulasi": 4,
+      "nomor": 4,
+      "tipe": "pilihan_ganda",
+      "topik": "System Call & Transisi Mode",
+      "pertanyaan": "Ketika program pengguna memanggil system call, bagaimana urutan transisi perangkat keras yang benar?",
+      "pilihan": [
+        "Mode bit berubah dari 0 ke 1, interrupt handler dieksekusi, lalu kembali ke mode 0",
+        "Mode bit berubah dari 1 ke 0 melalui trap/software interrupt, kernel mengeksekusi layanan, lalu mode bit kembali ke 1",
+        "Aplikasi mengeksekusi instruksi kernel langsung di user space tanpa mengubah mode bit",
+        "Sistem operasi mematikan seluruh interupsi hingga aplikasi ditutup"
+      ],
+      "jawaban": "B",
+      "pembahasan": "Aplikasi pengguna berjalan pada user mode (mode bit = 1). Ketika memanggil system call, trap dibangkitkan dan hardware mengubah mode bit menjadi kernel mode (0). Kernel memproses rutin layanan di system call table, kemudian mengembalikan mode bit ke 1 saat kembali ke program pengguna.",
+      "opsi": {
+        "A": "Mode bit berubah dari 0 ke 1, interrupt handler dieksekusi, lalu kembali ke mode 0",
+        "B": "Mode bit berubah dari 1 ke 0 melalui trap/software interrupt, kernel mengeksekusi layanan, lalu mode bit kembali ke 1",
+        "C": "Aplikasi mengeksekusi instruksi kernel langsung di user space tanpa mengubah mode bit",
+        "D": "Sistem operasi mematikan seluruh interupsi hingga aplikasi ditutup"
+      }
+    },
+    {
+      "id": "KISI-05",
+      "simulasi": 4,
+      "nomor": 5,
+      "tipe": "menjodohkan",
+      "topik": "Parameter Passing System Call",
+      "pertanyaan": "Pasangkan metode pengiriman parameter system call dengan karakteristik utamanya:",
+      "pilihan": [
+        "Register CPU",
+        "Block / Table di Memori",
+        "System Stack"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Parameter dimuat langsung ke register prosesor (paling cepat namun kapasitas terbatas)",
+          "jawaban": "Register CPU"
+        },
+        {
+          "no": 2,
+          "teks": "Parameter disimpan dalam blok memori RAM dan alamat blok diteruskan lewat satu register",
+          "jawaban": "Block / Table di Memori"
+        },
+        {
+          "no": 3,
+          "teks": "Parameter di-push ke dalam stack oleh program dan di-pop oleh sistem operasi",
+          "jawaban": "System Stack"
+        }
+      ],
+      "pembahasan": "Tiga metode standar pengiriman parameter menurut buku Silberschatz: Register (sangat cepat, jumlah terbatas), Block/Table (paling umum dan fleksibel untuk parameter berjumlah banyak), dan System Stack."
+    },
+    {
+      "id": "KISI-06",
+      "simulasi": 4,
+      "nomor": 6,
+      "tipe": "isian_singkat",
+      "topik": "Prinsip Desain SO: Policy vs Mechanism",
+      "pertanyaan": "Dalam prinsip perancangan sistem operasi, penentuan BAGAIMANA suatu tugas dilakukan disebut Mechanism, sedangkan penentuan APA yang harus diputuskan untuk dilakukan disebut ...",
+      "jawaban": "policy",
+      "pembahasan": "Pemisahan Policy (kebijakan/apa yang diputuskan) dan Mechanism (sarana/bagaimana melakukan) sangat fundamental dalam perancangan SO agar fleksibilitas terjaga dan kebijakan dapat diubah tanpa merombak mekanisme dasar.",
+      "jawaban_alternatif": [
+        "policy"
+      ]
+    },
+    {
+      "id": "KISI-07",
+      "simulasi": 4,
+      "nomor": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Evaluasi Struktur Kernel",
+      "pertanyaan": "Manakah pernyataan yang paling tepat mengenai kelebihan arsitektur Microkernel dibandingkan Monolithic Kernel?",
+      "pilihan": [
+        "Microkernel mengeksekusi panggilan fungsi antar modul jauh lebih cepat tanpa overhead IPC",
+        "Microkernel lebih andal dan aman karena jika suatu layanan modul user crash, kernel inti tetap berjalan stabil",
+        "Microkernel mengintegrasikan seluruh driver perangkat keras ke dalam satu ruang alamat kernel",
+        "Microkernel sama sekali tidak membutuhkan context switch"
+      ],
+      "jawaban": "B",
+      "pembahasan": "Pada microkernel, layanan seperti driver dan filesystem berjalan di user space sebagai server/daemon independen. Jika salah satu crash, kernel inti tidak ikut mati. Kelemahannya adalah penurunan kinerja akibat overhead IPC.",
+      "opsi": {
+        "A": "Microkernel mengeksekusi panggilan fungsi antar modul jauh lebih cepat tanpa overhead IPC",
+        "B": "Microkernel lebih andal dan aman karena jika suatu layanan modul user crash, kernel inti tetap berjalan stabil",
+        "C": "Microkernel mengintegrasikan seluruh driver perangkat keras ke dalam satu ruang alamat kernel",
+        "D": "Microkernel sama sekali tidak membutuhkan context switch"
+      }
+    },
+    {
+      "id": "KISI-08",
+      "simulasi": 4,
+      "nomor": 8,
+      "tipe": "pilihan_ganda",
+      "topik": "Struktur Layout Memori Proses",
+      "pertanyaan": "Variabel lokal yang dideklarasikan di dalam suatu fungsi C serta alamat kembalian fungsi (return address) dialokasikan pada segmen memori ...",
+      "pilihan": [
+        "Text section",
+        "Data section",
+        "Heap",
+        "Stack"
+      ],
+      "jawaban": "D",
+      "pembahasan": "Segmen Stack menyimpan data aktivasi fungsi: parameter, variabel lokal, dan return address (tumbuh ke bawah). Heap untuk alokasi memori dinamis (malloc/new), Data untuk variabel global berinisialisasi, dan Text untuk instruksi biner program.",
+      "opsi": {
+        "A": "Text section",
+        "B": "Data section",
+        "C": "Heap",
+        "D": "Stack"
+      }
+    },
+    {
+      "id": "KISI-09",
+      "simulasi": 4,
+      "nomor": 9,
+      "tipe": "pilihan_ganda",
+      "topik": "Transisi State Proses",
+      "pertanyaan": "Sebuah proses yang sedang berada pada status Running mengalami kehabisan jatah waktu (time quantum expired). Proses tersebut akan berpindah ke status ...",
+      "pilihan": [
+        "Ready",
+        "Waiting",
+        "Terminated",
+        "New"
+      ],
+      "jawaban": "A",
+      "pembahasan": "Saat quantum habis atau terjadi interupsi preemptive dari timer, proses dipindahkan kembali ke Ready queue untuk menunggu giliran CPU berikutnya. Proses hanya pindah ke Waiting jika meminta I/O atau menunggu event tertentu.",
+      "opsi": {
+        "A": "Ready",
+        "B": "Waiting",
+        "C": "Terminated",
+        "D": "New"
+      }
+    },
+    {
+      "id": "KISI-10",
+      "simulasi": 4,
+      "nomor": 10,
+      "tipe": "isian_singkat",
+      "topik": "Tracing Pemanggilan fork()",
+      "pertanyaan": "Perhatikan potongan kode C berikut: int main() { fork(); fork(); fork(); printf(\"IPB\\n\"); return 0; } Berapa total baris teks \"IPB\" yang akan tercetak ke layar?",
+      "jawaban": "8",
+      "pembahasan": "Pemanggilan fork() sebanyak n kali berturut-turut tanpa percabangan menghasilkan total 2^n proses. Untuk n=3: 2^3 = 8 proses (1 induk awal + 7 anak), sehingga baris printf dieksekusi sebanyak 8 kali.",
+      "jawaban_alternatif": [
+        "8"
+      ]
+    },
+    {
+      "id": "KISI-11",
+      "simulasi": 4,
+      "nomor": 11,
+      "tipe": "isian_singkat",
+      "topik": "Isolasi Variabel fork()",
+      "pertanyaan": "Sebuah variabel global diinisialisasi int x = 10. Induk memanggil fork(). Pada proses anak (pid==0), variabel diubah dengan x += 15, lalu anak exit. Induk memanggil wait(NULL) lalu mencetak printf(\"%d\", x). Berapakah nilai x yang dicetak oleh proses induk?",
+      "jawaban": "10",
+      "pembahasan": "Proses anak memiliki ruang alamat memori sendiri yang terisolasi dari proses induk (Copy-on-Write). Modifikasi nilai variabel di dalam proses anak sama sekali TIDAK mengubah nilai variabel x pada proses induk, sehingga nilai yang dicetak induk tetap 10.",
+      "jawaban_alternatif": [
+        "10"
+      ]
+    },
+    {
+      "id": "KISI-12",
+      "simulasi": 4,
+      "nomor": 12,
+      "tipe": "menjodohkan",
+      "topik": "Status Proses Zombie dan Orphan",
+      "pertanyaan": "Pasangkan kondisi proses khusus berikut dengan istilah yang tepat:",
+      "pilihan": [
+        "Zombie Process",
+        "Orphan Process",
+        "Init / systemd",
+        "Daemon Process"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Proses anak telah selesai (exit), namun proses induk belum memanggil wait()",
+          "jawaban": "Zombie Process"
+        },
+        {
+          "no": 2,
+          "teks": "Proses anak yang proses induknya telah selesai/berhenti lebih dahulu sebelum anak selesai",
+          "jawaban": "Orphan Process"
+        },
+        {
+          "no": 3,
+          "teks": "Proses sistem dengan PID = 1 yang bertindak mengadopsi proses yatim piatu di Linux",
+          "jawaban": "Init / systemd"
+        }
+      ],
+      "pembahasan": "Zombie: anak exit tapi induk belum memanggil wait() sehingga PCB anak tetap tertahan di process table. Orphan: induk mati lebih dulu; proses init/systemd (PID 1) mengadopsinya dan memanggil wait() saat anak selesai."
+    },
+    {
+      "id": "KISI-13",
+      "simulasi": 4,
+      "nomor": 13,
+      "tipe": "pilihan_ganda",
+      "topik": "IPC: Ordinary Pipe",
+      "pertanyaan": "Pada sistem UNIX, pembuatan saluran pipa biasa dengan pipe(int fd[2]) mengembalikan dua file descriptor. Manakah yang berfungsi khusus sebagai ujung baca (read end)?",
+      "pilihan": [
+        "fd[0]",
+        "fd[1]",
+        "fd[2]",
+        "fd[-1]"
+      ],
+      "jawaban": "A",
+      "pembahasan": "Sesuai konvensi standar sistem operasi UNIX: fd[0] adalah read end (untuk membaca data dari pipe), sedangkan fd[1] adalah write end (untuk menulis data ke pipe).",
+      "opsi": {
+        "A": "fd[0]",
+        "B": "fd[1]",
+        "C": "fd[2]",
+        "D": "fd[-1]"
+      }
+    },
+    {
+      "id": "KISI-14",
+      "simulasi": 4,
+      "nomor": 14,
+      "tipe": "pilihan_ganda",
+      "topik": "Anatomi Thread vs Proses",
+      "pertanyaan": "Manakah komponen berikut yang bersifat PRIVAT (tidak dibagikan ke thread lain) pada sebuah proses multithread?",
+      "pilihan": [
+        "Segmen Data (variabel global)",
+        "Segmen Heap",
+        "Program Counter (PC) dan Stack",
+        "Berkas yang sedang dibuka oleh proses"
+      ],
+      "jawaban": "C",
+      "pembahasan": "Setiap thread memiliki alur eksekusinya sendiri sehingga wajib memiliki identitas privat berupa: Thread ID, Program Counter (PC), Register CPU, dan Stack (variabel lokal). Komponen bersama meliputi Code, Data, Heap, dan file I/O terbuka.",
+      "opsi": {
+        "A": "Segmen Data (variabel global)",
+        "B": "Segmen Heap",
+        "C": "Program Counter (PC) dan Stack",
+        "D": "Berkas yang sedang dibuka oleh proses"
+      }
+    },
+    {
+      "id": "KISI-15",
+      "simulasi": 4,
+      "nomor": 15,
+      "tipe": "isian_singkat",
+      "topik": "Sintaksis Pthreads",
+      "pertanyaan": "Fungsi Pthreads yang digunakan oleh proses induk untuk menunggu hingga sebuah thread tertentu selesai mengeksekusi tugasnya adalah ...",
+      "jawaban": "pthread_join",
+      "pembahasan": "pthread_join(tid, NULL) memblokir thread pemanggil sampai thread target dengan ID tid berhenti, setara dengan peran wait() pada proses.",
+      "jawaban_alternatif": [
+        "pthread_join"
+      ]
+    },
+    {
+      "id": "KISI-16",
+      "simulasi": 4,
+      "nomor": 16,
+      "tipe": "isian_singkat",
+      "topik": "Hitungan Hukum Amdahl",
+      "pertanyaan": "Sebuah aplikasi memiliki porsi serial sebesar 20% (S = 0.20). Berdasarkan Hukum Amdahl, berapakah speedup yang diperoleh jika aplikasi dijalankan pada sistem dengan 4 core CPU? (Tulis dalam desimal dengan tanda titik, contoh: 2.5)",
+      "jawaban": "2.5",
+      "pembahasan": "Speedup <= 1 / (S + (1 - S)/N) = 1 / (0.20 + 0.80/4) = 1 / (0.20 + 0.20) = 1 / 0.40 = 2.5.",
+      "jawaban_alternatif": [
+        "2.5"
+      ]
+    },
+    {
+      "id": "KISI-17",
+      "simulasi": 4,
+      "nomor": 17,
+      "tipe": "isian_singkat",
+      "topik": "Hitungan Overhead Thread Paralel",
+      "pertanyaan": "Sebuah pekerjaan membutuhkan waktu serial T = 180 ms. Pekerjaan dibagi rata ke n = 3 thread yang dibuat secara PARALEL (bersamaan) dengan overhead pembuatan o = 6 ms per thread. Berapakah waktu total penyelesaian dalam ms?",
+      "jawaban": "66",
+      "pembahasan": "Sesuai konvensi resmi kisi-kisi ujian KOM1313: pembuatan paralel membuat overhead hanya dihitung satu kali. Waktu Total = (T / n) + o = (180 / 3) + 6 = 60 + 6 = 66 ms.",
+      "jawaban_alternatif": [
+        "66"
+      ]
+    },
+    {
+      "id": "KISI-18",
+      "simulasi": 4,
+      "nomor": 18,
+      "tipe": "isian_singkat",
+      "topik": "Hitungan Overhead Thread Serial",
+      "pertanyaan": "Jika pekerjaan yang sama (T = 180 ms, n = 3 thread, overhead o = 6 ms per thread) dibuat secara SERIAL (satu per satu), berapakah waktu total penyelesaian dalam ms?",
+      "jawaban": "78",
+      "pembahasan": "Sesuai konvensi resmi kisi-kisi ujian KOM1313: pembuatan serial mengakumulasi overhead sebanyak n kali. Waktu Total = (T / n) + (n * o) = (180 / 3) + (3 * 6) = 60 + 18 = 78 ms.",
+      "jawaban_alternatif": [
+        "78"
+      ]
+    },
+    {
+      "id": "KISI-19",
+      "simulasi": 4,
+      "nomor": 19,
+      "tipe": "isian_singkat",
+      "topik": "Hitungan Penjadwalan FCFS",
+      "pertanyaan": "Tiga proses tiba di waktu 0 dengan burst time P1 = 24, P2 = 3, P3 = 3. Dengan algoritma FCFS urutan P1, P2, P3, berapakah rata-rata waktu tunggu (average waiting time) dalam milidetik? (Format angka bulat atau desimal titik)",
+      "jawaban": "17",
+      "pembahasan": "Waktu tunggu: P1 = 0, P2 = 24, P3 = 27. Rata-rata = (0 + 24 + 27) / 3 = 51 / 3 = 17 ms. (Menggambarkan fenomena Convoy Effect di mana proses burst pendek terhalang proses raksasa).",
+      "jawaban_alternatif": [
+        "17"
+      ]
+    },
+    {
+      "id": "KISI-20",
+      "simulasi": 4,
+      "nomor": 20,
+      "tipe": "isian_singkat",
+      "topik": "Hitungan Penjadwalan SJF",
+      "pertanyaan": "Menggunakan data proses yang sama (P1 = 24, P2 = 3, P3 = 3 tiba di t=0), jika dijadwalkan dengan SJF Non-preemptive (eksekusi P2 -> P3 -> P1), berapakah rata-rata waktu tunggu dalam milidetik?",
+      "jawaban": "3",
+      "pembahasan": "Urutan eksekusi SJF: P2 (0..3), P3 (3..6), P1 (6..30). Waktu tunggu: P2 = 0, P3 = 3, P1 = 6. Rata-rata waktu tunggu = (0 + 3 + 6) / 3 = 9 / 3 = 3 ms. Jauh lebih optimal dibandingkan FCFS (17 ms).",
+      "jawaban_alternatif": [
+        "3"
+      ]
+    },
+    {
+      "id": "KISI-21",
+      "simulasi": 4,
+      "nomor": 21,
+      "tipe": "pilihan_ganda",
+      "topik": "Evaluasi Kuantum Waktu Round Robin",
+      "pertanyaan": "Jika nilai time quantum (q) pada penjadwalan Round Robin diatur sangat besar melebihi durasi burst proses terpanjang, perilakunya akan setara dengan algoritma:",
+      "pilihan": [
+        "Shortest Job First (SJF)",
+        "First-Come, First-Served (FCFS)",
+        "Priority Scheduling Preemptive",
+        "Earliest Deadline First (EDF)"
+      ],
+      "jawaban": "B",
+      "pembahasan": "Jika quantum q sangat besar, setiap proses dapat menyelesaikan seluruh CPU burst-nya tanpa pernah dipreempt oleh timer, sehingga urutan eksekusi murni berdasarkan antrean kedatangan awal (FCFS).",
+      "opsi": {
+        "A": "Shortest Job First (SJF)",
+        "B": "First-Come, First-Served (FCFS)",
+        "C": "Priority Scheduling Preemptive",
+        "D": "Earliest Deadline First (EDF)"
+      }
+    },
+    {
+      "id": "KISI-22",
+      "simulasi": 4,
+      "nomor": 22,
+      "tipe": "isian_singkat",
+      "topik": "Hitungan Utilisasi Real-Time",
+      "pertanyaan": "Dua proses periodik memiliki p1 = 50, t1 = 25 dan p2 = 75, t2 = 30. Berapakah total utilisasi CPU (U) dalam bentuk desimal? (Tulis menggunakan titik desimal, misal 0.9)",
+      "jawaban": "0.9",
+      "pembahasan": "U = (t1 / p1) + (t2 / p2) = (25 / 50) + (30 / 75) = 0.5 + 0.4 = 0.9 (atau 90%).",
+      "jawaban_alternatif": [
+        "0.9"
+      ]
+    },
+    {
+      "id": "KISI-23",
+      "simulasi": 4,
+      "nomor": 23,
+      "tipe": "pilihan_ganda",
+      "topik": "Prinsip Prioritas Rate-Monotonic",
+      "pertanyaan": "Pada penjadwalan Rate-Monotonic (RM), dasar penetapan prioritas proses adalah:",
+      "pilihan": [
+        "Proses dengan waktu eksekusi (t) paling kecil mendapat prioritas tertinggi",
+        "Proses dengan periode (p) paling pendek mendapat prioritas tertinggi",
+        "Proses dengan deadline absolut terdekat mendapat prioritas tertinggi",
+        "Proses yang sedang berada di CPU tidak boleh dipotong"
+      ],
+      "jawaban": "B",
+      "pembahasan": "Rate-Monotonic menetapkan prioritas statis berbanding terbalik dengan panjang periode: periode p lebih pendek = laju frekuensi lebih tinggi = prioritas CPU lebih tinggi.",
+      "opsi": {
+        "A": "Proses dengan waktu eksekusi (t) paling kecil mendapat prioritas tertinggi",
+        "B": "Proses dengan periode (p) paling pendek mendapat prioritas tertinggi",
+        "C": "Proses dengan deadline absolut terdekat mendapat prioritas tertinggi",
+        "D": "Proses yang sedang berada di CPU tidak boleh dipotong"
+      }
+    },
+    {
+      "id": "KISI-24",
+      "simulasi": 4,
+      "nomor": 24,
+      "tipe": "isian_singkat",
+      "topik": "Timeline Penjadwalan RM",
+      "pertanyaan": "Pada penjadwalan RM dengan p1 = 50, t1 = 25 (prioritas tinggi) dan p2 = 75, t2 = 30 (prioritas rendah), kedua proses tiba di t=0. P1 berjalan di [0, 25], P2 berjalan di [25, 50] lalu dipotong oleh P1 di t=50. P1 berjalan di [50, 75]. Pada waktu t berapakah instansi pertama P2 akhirnya selesai dieksekusi?",
+      "jawaban": "80",
+      "pembahasan": "P2 membutuhkan waktu total 30 ms. Di interval [25, 50], P2 baru berjalan 25 ms (sisa 5 ms). Pada t=50 dipotong oleh P1. P1 selesai di t=75. P2 melanjutkan sisa 5 ms di interval [75, 80], selesai di t=80 (melewati deadline t=75).",
+      "jawaban_alternatif": [
+        "80"
+      ]
+    },
+    {
+      "id": "KISI-25",
+      "simulasi": 4,
+      "nomor": 25,
+      "tipe": "isian_singkat",
+      "topik": "Hyperperiod Penjadwalan EDF",
+      "pertanyaan": "Dua proses memiliki periode p1 = 40 dan p2 = 60. Sesuai konvensi ujian, tabel penjadwalan EDF diisi sampai pola berulang pada KPK kedua periode sebesar ...",
+      "jawaban": "120",
+      "pembahasan": "KPK(40, 60) = 120. Pola kedatangan dan deadline berulang persis setiap 120 satuan waktu (hyperperiod).",
+      "jawaban_alternatif": [
+        "120"
+      ]
+    },
+    {
+      "id": "KISI-26",
+      "simulasi": 4,
+      "nomor": 26,
+      "tipe": "pilihan_ganda",
+      "topik": "Syarat Solusi Critical Section",
+      "pertanyaan": "Syarat solusi critical section yang menjamin bahwa permintaan suatu proses untuk masuk ke critical section tidak boleh ditunda tanpa batas (mencegah terjadinya starvation) adalah:",
+      "pilihan": [
+        "Mutual Exclusion",
+        "Progress",
+        "Bounded Waiting",
+        "Atomic Execution"
+      ],
+      "jawaban": "C",
+      "pembahasan": "Bounded Waiting menetapkan batas berapa kali proses lain boleh masuk CS setelah suatu proses meminta izin masuk, guna mencegah kelaparan eksekusi (starvation).",
+      "opsi": {
+        "A": "Mutual Exclusion",
+        "B": "Progress",
+        "C": "Bounded Waiting",
+        "D": "Atomic Execution"
+      }
+    },
+    {
+      "id": "KISI-27",
+      "simulasi": 4,
+      "nomor": 27,
+      "tipe": "isian_singkat",
+      "topik": "Tracing Nilai Semaphore",
+      "pertanyaan": "Sebuah counting semaphore diinisialisasi dengan nilai S = 3. Terdapat 5 proses yang berturut-turut memanggil operasi wait(S). Berapakah nilai akhir integer variabel semaphore S tersebut?",
+      "jawaban": "-2",
+      "pembahasan": "Operasi wait(S) mengurangi nilai integer semaphore sebesar 1. Nilai akhir = 3 - 5 = -2. (Tiga proses pertama berhasil masuk, sedangkan 2 proses sisanya terblokir).",
+      "jawaban_alternatif": [
+        "-2"
+      ]
+    },
+    {
+      "id": "KISI-28",
+      "simulasi": 4,
+      "nomor": 28,
+      "tipe": "isian_singkat",
+      "topik": "Interpretasi Nilai Semaphore Negatif",
+      "pertanyaan": "Jika suatu semaphore non-busy waiting memiliki nilai integer saat ini sebesar -3, berapakah jumlah proses yang saat itu sedang mengantre terblokir (waiting list)?",
+      "jawaban": "3",
+      "pembahasan": "Pada implementasi non-busy waiting dengan antrean, nilai negatif |S| merepresentasikan secara eksak jumlah proses yang saat itu sedang terblokir di dalam antrean semaphore.",
+      "jawaban_alternatif": [
+        "3"
+      ]
+    },
+    {
+      "id": "KISI-29",
+      "simulasi": 4,
+      "nomor": 29,
+      "tipe": "menjodohkan",
+      "topik": "Pencegahan Kondisi Deadlock",
+      "pertanyaan": "Pasangkan kondisi Coffman dengan strategi pencegahan (prevention) yang sesuai:",
+      "pilihan": [
+        "Mewajibkan proses meminta seluruh sumber daya sekaligus di awal eksekusi",
+        "Menerapkan penomoran linear menaik F(R) pada seluruh tipe sumber daya",
+        "Melepas paksa seluruh sumber daya yang dipegang jika permintaan baru tertunda",
+        "Menyediakan sumber daya yang bersifat shareable (misal read-only)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Pencegahan kondisi Hold and Wait",
+          "jawaban": "Mewajibkan proses meminta seluruh sumber daya sekaligus di awal eksekusi"
+        },
+        {
+          "no": 2,
+          "teks": "Pencegahan kondisi Circular Wait",
+          "jawaban": "Menerapkan penomoran linear menaik F(R) pada seluruh tipe sumber daya"
+        },
+        {
+          "no": 3,
+          "teks": "Pencegahan kondisi No Preemption",
+          "jawaban": "Melepas paksa seluruh sumber daya yang dipegang jika permintaan baru tertunda"
+        },
+        {
+          "no": 4,
+          "teks": "Pencegahan kondisi Mutual Exclusion",
+          "jawaban": "Menyediakan sumber daya yang bersifat shareable (misal read-only)"
+        }
+      ],
+      "pembahasan": "Empat strategi pencegahan Coffman: Hold and Wait dicegah dengan alokasi di awal; Circular Wait dicegah dengan urutan nomor menaik; No Preemption dicegah dengan pelepasan paksa; Mutual Exclusion dicegah dengan berbagi berkas read-only."
+    },
+    {
+      "id": "KISI-30",
+      "simulasi": 4,
+      "nomor": 30,
+      "tipe": "pilihan_ganda",
+      "topik": "Analisis Siklus Graf RAG",
+      "pertanyaan": "Sebuah Resource Allocation Graph (RAG) memiliki satu siklus (cycle). Jika setiap tipe sumber daya dalam graf tersebut HANYA memiliki 1 instansi (single-instance), maka kesimpulan kondisi sistem adalah:",
+      "pilihan": [
+        "Sistem dipastikan aman dan tidak mengalami deadlock",
+        "Sistem PASTI berada dalam kondisi deadlock",
+        "Sistem mungkin deadlock, bergantung pada waktu eksekusi",
+        "Sistem dapat pulih otomatis tanpa intervensi OS"
+      ],
+      "jawaban": "B",
+      "pembahasan": "Pada sistem dengan single-instance per tipe sumber daya, keberadaan siklus pada Resource Allocation Graph merupakan syarat perlu dan cukup (necessary and sufficient) terjadinya deadlock.",
+      "opsi": {
+        "A": "Sistem dipastikan aman dan tidak mengalami deadlock",
+        "B": "Sistem PASTI berada dalam kondisi deadlock",
+        "C": "Sistem mungkin deadlock, bergantung pada waktu eksekusi",
+        "D": "Sistem dapat pulih otomatis tanpa intervensi OS"
+      }
+    },
+    {
+      "id": "KISI-31",
+      "simulasi": 4,
+      "nomor": 31,
+      "tipe": "isian_singkat",
+      "topik": "Algoritma Banker: Matriks Need",
+      "pertanyaan": "Pada algoritma Banker, proses P2 memiliki Max = (7, 5, 3) dan saat ini dialokasikan Allocation = (3, 2, 1). Berapakah nilai sisa kebutuhan sumber daya kedua (B) pada Need(P2)?",
+      "jawaban": "3",
+      "pembahasan": "Need = Max - Allocation. Untuk sumber daya B: Need_B = Max_B - Allocation_B = 5 - 2 = 3.",
+      "jawaban_alternatif": [
+        "3"
+      ]
+    },
+    {
+      "id": "KISI-32",
+      "simulasi": 4,
+      "nomor": 32,
+      "tipe": "pilihan_ganda",
+      "topik": "Algoritma Banker: Safe Sequence",
+      "pertanyaan": "Dalam algoritma Banker, urutan proses <P1, P2, ..., Pn> sedemikian rupa sehingga setiap proses dapat memenuhi kebutuhan maksimumnya dengan sumber daya tersedia saat ini plus sumber daya yang dipegang proses sebelumnya disebut:",
+      "pilihan": [
+        "Deadlock Sequence",
+        "Safe Sequence",
+        "Atomic Sequence",
+        "Mutual Sequence"
+      ],
+      "jawaban": "B",
+      "pembahasan": "Jika sistem berhasil menemukan minimal satu Safe Sequence, sistem dijamin berada dalam Safe State dan kebal dari potensi deadlock.",
+      "opsi": {
+        "A": "Deadlock Sequence",
+        "B": "Safe Sequence",
+        "C": "Atomic Sequence",
+        "D": "Mutual Sequence"
+      }
+    },
+    {
+      "id": "KISI-33",
+      "simulasi": 4,
+      "nomor": 33,
+      "tipe": "pilihan_ganda",
+      "topik": "Jebakan Bounded-Buffer & Deadlock",
+      "pertanyaan": "Pada masalah Bounded-Buffer (Producer-Consumer), jika pemrogram menukar urutan kode produsen menjadi wait(mutex) terlebih dahulu sebelum wait(empty), bahaya yang akan terjadi saat buffer dalam keadaan penuh adalah:",
+      "pilihan": [
+        "Data pada buffer akan tertimpa dan korup (race condition)",
+        "Produsen memegang kunci mutex sambil terblokir menunggu slot kosong, sehingga konsumen terhalang masuk dan terjadi Deadlock",
+        "Proses konsumen akan otomatis mematikan proses produsen",
+        "Tidak ada dampak buruk karena urutan semaphore boleh ditukar"
+      ],
+      "jawaban": "B",
+      "pembahasan": "Jika wait(mutex) dipanggil saat buffer penuh, produsen memegang kunci buffer lalu tertidur di wait(empty). Konsumen yang berniat mengosongkan item terblokir di wait(mutex) karena kunci masih dipegang produsen. Kedua proses saling menunggu selamanya (Deadlock).",
+      "opsi": {
+        "A": "Data pada buffer akan tertimpa dan korup (race condition)",
+        "B": "Produsen memegang kunci mutex sambil terblokir menunggu slot kosong, sehingga konsumen terhalang masuk dan terjadi Deadlock",
+        "C": "Proses konsumen akan otomatis mematikan proses produsen",
+        "D": "Tidak ada dampak buruk karena urutan semaphore boleh ditukar"
+      }
+    }
+  ]
+}

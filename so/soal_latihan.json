@@ -1,0 +1,485 @@
+{
+  "meta": {
+    "judul": "Paket Latihan Resmi UTS KOM1313 Sistem Operasi (Sesuai Kisi-Kisi)",
+    "semester": "Ganjil 2026/2027",
+    "tanggal_rilis": "11 Oktober 2026",
+    "total_soal": 33,
+    "durasi_menit": 100,
+    "ketentuan": [
+      "Waktu pengerjaan 100 menit.",
+      "Ujian bersifat open cheatsheet berukuran Letter, A4, atau F4 yang ditulis tangan dengan tinta basah.",
+      "Boleh menggunakan kalkulator konvensional.",
+      "Format jawaban angka desimal WAJIB menggunakan tanda titik (.), misal: 2.29 atau 0.94.",
+      "Penulisan nama fungsi pada isian kode harus tepat dan case-sensitive (misal: pthread_create, fork, wait).",
+      "Komposisi soal: Pilihan Ganda, Drag-and-Drop / Menjodohkan, dan Isian Singkat / Hitungan Cloze."
+    ]
+  },
+  "questions": [
+    {
+      "id": "SOAL-01",
+      "nomor": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Pertemuan 1 - Proteksi & Dual Mode",
+      "pertanyaan": "Manakah di antara instruksi-instruksi berikut yang tergolong sebagai privileged instruction dan HANYA diizinkan untuk dieksekusi saat CPU berada dalam Kernel Mode (mode bit = 0)?",
+      "pilihan": [
+        "Membaca isi register Program Counter (PC)",
+        "Mematikan interupsi perangkat keras (disabling interrupts)",
+        "Membaca waktu pada jam sistem (read timer)",
+        "Melakukan operasi penambahan aritmatika pada register"
+      ],
+      "jawaban": "Mematikan interupsi perangkat keras (disabling interrupts)",
+      "pembahasan": "Privileged instruction adalah instruksi khusus yang dapat membahayakan keamanan dan integritas sistem jika dijalankan sembarangan oleh proses pengguna. Contoh: mematikan interupsi, mengubah mode bit, instruksi I/O langsung, dan memodifikasi tabel halaman memori. Operasi aritmatika dan membaca PC diizinkan di user mode."
+    },
+    {
+      "id": "SOAL-02",
+      "nomor": 2,
+      "tipe": "isian_singkat",
+      "topik": "Pertemuan 1 - Proteksi CPU & Timer",
+      "pertanyaan": "Komponen perangkat keras yang digunakan sistem operasi untuk mencegah program pengguna memonopoli CPU dalam loop tak berhingga dengan cara memicu interupsi berkala disebut ...",
+      "jawaban": "timer",
+      "pembahasan": "Hardware timer disetel oleh sistem operasi (via privileged instruction) sebelum CPU diserahkan ke program pengguna. Timer menghitung mundur dan membangkitkan interupsi berkala saat mencapai nol agar kendali CPU dapat direbut kembali oleh kernel."
+    },
+    {
+      "id": "SOAL-03",
+      "nomor": 3,
+      "tipe": "menjodohkan",
+      "topik": "Pertemuan 1 - Multiprogramming vs Multitasking",
+      "pertanyaan": "Pasangkan paradigma eksekusi sistem operasi berikut dengan karakteristik dan tujuan utamanya:",
+      "pilihan": [
+        "Multiprogramming (Batch)",
+        "Multitasking (Time-Sharing)",
+        "Single-Tasking"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Fokus pada efisiensi pemanfaatan CPU agar tidak menganggur saat proses menunggu I/O",
+          "jawaban": "Multiprogramming (Batch)"
+        },
+        {
+          "no": 2,
+          "teks": "Fokus pada interaktivitas pengguna dengan responsivitas cepat (< 1 detik) melalui pergantian kuantum waktu",
+          "jawaban": "Multitasking (Time-Sharing)"
+        },
+        {
+          "no": 3,
+          "teks": "Hanya satu proses yang dimuat dan dieksekusi pada satu waktu (misal MS-DOS awal atau sketch Arduino)",
+          "jawaban": "Single-Tasking"
+        }
+      ],
+      "pembahasan": "Multiprogramming berorientasi efisiensi utilisasi CPU (pindah job saat job menunggu I/O). Multitasking berorientasi interaktivitas pengguna (CPU beralih frekuensi tinggi berbasis time-slice)."
+    },
+    {
+      "id": "SOAL-04",
+      "nomor": 4,
+      "tipe": "pilihan_ganda",
+      "topik": "Pertemuan 1 - Direct Memory Access (DMA)",
+      "pertanyaan": "Pada arsitektur sistem operasi modern, keuntungan utama dari penggunaan mekanisme Direct Memory Access (DMA) untuk perangkat I/O kecepatan tinggi adalah:",
+      "pilihan": [
+        "Menghilangkan kebutuhan memori utama (RAM) dalam sistem",
+        "Controller memindahkan data langsung ke RAM tanpa campur tangan CPU dan hanya menghasilkan satu interupsi per blok data",
+        "Menghasilkan satu interupsi perangkat keras untuk setiap byte data yang ditransfer",
+        "Memungkinkan aplikasi user mode mengeksekusi instruksi kernel langsung"
+      ],
+      "jawaban": "Controller memindahkan data langsung ke RAM tanpa campur tangan CPU dan hanya menghasilkan satu interupsi per blok data",
+      "pembahasan": "Dengan DMA, device controller mentransfer seluruh blok buffer data secara independen langsung ke/dari memori utama. CPU hanya diinterupsi satu kali per blok selesai, bukan per byte, sehingga menghemat jutaan siklus instruksi CPU."
+    },
+    {
+      "id": "SOAL-05",
+      "nomor": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "Pertemuan 1 - Virtualisasi & Hypervisor",
+      "pertanyaan": "Hypervisor yang berjalan langsung di atas perangkat keras fisik komputer tanpa melalui sistem operasi perantara (seperti VMware ESXi, Citrix XenServer, atau KVM) dikategorikan sebagai:",
+      "pilihan": [
+        "Hypervisor Type 1 (Bare-metal)",
+        "Hypervisor Type 2 (Hosted)",
+        "Paravirtualization Hosted",
+        "Emulation Layer"
+      ],
+      "jawaban": "Hypervisor Type 1 (Bare-metal)",
+      "pembahasan": "Type 1 (Bare-metal) berjalan langsung pada hardware fisik komputer tanpa ada OS host serbaguna, menawarkan efisiensi dan performa tertinggi. Type 2 (Hosted) berjalan sebagai aplikasi di atas OS host (misal VirtualBox, VMware Player)."
+    },
+    {
+      "id": "SOAL-06",
+      "nomor": 6,
+      "tipe": "pilihan_ganda",
+      "topik": "Pertemuan 2 - System Call & Transisi Mode",
+      "pertanyaan": "Ketika program pengguna memanggil system call melalui pustaka API, bagaimana urutan transisi perangkat keras yang benar?",
+      "pilihan": [
+        "Mode bit berubah dari 0 ke 1, memicu interrupt handler, lalu kembali ke mode 0",
+        "Mode bit berubah dari 1 ke 0 melalui trap/software interrupt, kernel mengeksekusi layanan, lalu mode bit kembali ke 1",
+        "Program pengguna mengeksekusi rutin kernel langsung di user space tanpa perubahan mode bit",
+        "Sistem operasi mematikan seluruh interupsi perangkat keras secara permanen"
+      ],
+      "jawaban": "Mode bit berubah dari 1 ke 0 melalui trap/software interrupt, kernel mengeksekusi layanan, lalu mode bit kembali ke 1",
+      "pembahasan": "Program pengguna berjalan di User Mode (mode bit = 1). Ketika system call dipanggil, instruksi trap (software interrupt) dibangkitkan, hardware mengubah mode bit menjadi 0 (Kernel Mode). Kernel mengeksekusi rutin layanan pada System Call Table, lalu mengembalikan mode bit ke 1 saat kembali ke program pengguna."
+    },
+    {
+      "id": "SOAL-07",
+      "nomor": 7,
+      "tipe": "menjodohkan",
+      "topik": "Pertemuan 2 - Parameter Passing System Call",
+      "pertanyaan": "Pasangkan metode pengiriman parameter system call dengan karakteristik utamanya menurut buku Silberschatz:",
+      "pilihan": [
+        "Register CPU",
+        "Block / Table di Memori RAM",
+        "System Stack"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Parameter dikirim langsung ke register; paling cepat namun terbatas oleh jumlah register prosesor",
+          "jawaban": "Register CPU"
+        },
+        {
+          "no": 2,
+          "teks": "Parameter disimpan dalam satu blok memori dan alamat blok dikirim via register; metode standar Linux dan Solaris",
+          "jawaban": "Block / Table di Memori RAM"
+        },
+        {
+          "no": 3,
+          "teks": "Parameter di-push ke stack memori oleh program pengguna dan di-pop oleh kernel sistem operasi",
+          "jawaban": "System Stack"
+        }
+      ],
+      "pembahasan": "Tiga metode pengiriman parameter: Register (cepat tapi terbatas), Block/Table (paling umum untuk parameter berjumlah banyak/panjang), dan Stack."
+    },
+    {
+      "id": "SOAL-08",
+      "nomor": 8,
+      "tipe": "isian_singkat",
+      "topik": "Pertemuan 2 - Prinsip Desain SO",
+      "pertanyaan": "Dalam prinsip perancangan sistem operasi, penentuan BAGAIMANA suatu tugas dilakukan disebut Mechanism, sedangkan penentuan APA yang harus diputuskan untuk dilakukan disebut ...",
+      "jawaban": "policy",
+      "pembahasan": "Pemisahan Policy (kebijakan/apa yang diputuskan) dan Mechanism (alat/bagaimana melakukan) sangat fundamental agar kebijakan dapat diubah sewaktu-waktu tanpa harus mendesain ulang perangkat keras atau mekanisme dasar kernel."
+    },
+    {
+      "id": "SOAL-09",
+      "nomor": 9,
+      "tipe": "pilihan_ganda",
+      "topik": "Pertemuan 2 - Evaluasi Struktur Kernel",
+      "pertanyaan": "Manakah pernyataan yang paling tepat mengenai kelebihan utama arsitektur Microkernel dibandingkan Monolithic Kernel?",
+      "pilihan": [
+        "Panggilan fungsi antar modul berjalan lebih cepat tanpa overhead IPC",
+        "Lebih aman dan andal karena jika suatu modul layanan (misal driver perangkat) mengalami crash, kernel inti tetap berjalan stabil",
+        "Seluruh kode driver dan sistem berkas disatukan ke dalam satu ruang alamat memori kernel",
+        "Sama sekali tidak memerlukan operasi context switch"
+      ],
+      "jawaban": "Lebih aman dan andal karena jika suatu modul layanan (misal driver perangkat) mengalami crash, kernel inti tetap berjalan stabil",
+      "pembahasan": "Pada microkernel (seperti Mach atau QNX), layanan non-esensial dipindahkan ke user space sebagai daemon mandiri. Jika satu daemon crash, kernel inti tidak ikut mati. Kelemahannya adalah penurunan kinerja akibat overhead message passing IPC."
+    },
+    {
+      "id": "SOAL-10",
+      "nomor": 10,
+      "tipe": "pilihan_ganda",
+      "topik": "Pertemuan 3 - Layout Memori Proses",
+      "pertanyaan": "Dalam tata letak memori proses (process memory layout), variabel lokal fungsi dan alamat kembali (return address) dialokasikan pada segmen:",
+      "pilihan": [
+        "Text section",
+        "Data section",
+        "Heap",
+        "Stack"
+      ],
+      "jawaban": "Stack",
+      "pembahasan": "Stack menyimpan data temporer aktivasi fungsi: parameter, variabel lokal, dan return address (tumbuh ke bawah). Heap untuk memori dinamis (malloc), Data untuk variabel global/statis berinisialisasi, dan Text untuk kode biner program."
+    },
+    {
+      "id": "SOAL-11",
+      "nomor": 11,
+      "tipe": "pilihan_ganda",
+      "topik": "Pertemuan 3 - State Proses",
+      "pertanyaan": "Sebuah proses yang sedang berada dalam status Running mengalami peristiwa kehabisan kuantum waktu (time slice expired). Proses tersebut akan bertransisi ke status:",
+      "pilihan": [
+        "Ready",
+        "Waiting",
+        "Terminated",
+        "New"
+      ],
+      "jawaban": "Ready",
+      "pembahasan": "Ketika quantum waktu habis (dipicu oleh timer interrupt), proses dipindahkan kembali ke Ready queue untuk menunggu giliran penjadwalan CPU berikutnya. Proses hanya berpindah ke Waiting jika meminta I/O atau menunggu suatu event."
+    },
+    {
+      "id": "SOAL-12",
+      "nomor": 12,
+      "tipe": "isian_singkat",
+      "topik": "Pertemuan 3 - Tracing Pemanggilan fork()",
+      "pertanyaan": "Perhatikan baris kode C berikut: int main() { fork(); fork(); fork(); printf(\"KOM1313\\n\"); return 0; } Berapa total baris teks \"KOM1313\" yang akan dicetak ke layar?",
+      "jawaban": "8",
+      "pembahasan": "Pemanggilan fork() sebanyak n kali berturut-turut tanpa percabangan menghasilkan 2^n proses total. Untuk n=3: 2^3 = 8 proses (1 induk awal + 7 anak), sehingga printf dieksekusi sebanyak 8 kali."
+    },
+    {
+      "id": "SOAL-13",
+      "nomor": 13,
+      "tipe": "isian_singkat",
+      "topik": "Pertemuan 3 - Logika Boolean fork()",
+      "pertanyaan": "Berapa jumlah total proses (termasuk proses awal) yang tercipta dari pengeksekusian instruksi: fork() && fork(); ?",
+      "jawaban": "3",
+      "pembahasan": "Pada operasi logika '&&' (short-circuit evaluation): fork() pertama dijalankan dan menghasilkan 2 proses. Di proses anak, return value fork() pertama adalah 0 (false), sehingga sisi kanan '&&' tidak dieksekusi. Di proses induk, return value fork() pertama adalah PID anak (>0 / true), sehingga induk mengeksekusi fork() kedua. Total proses = 1 induk awal + 1 anak pertama + 1 anak dari fork kedua = 3 proses."
+    },
+    {
+      "id": "SOAL-14",
+      "nomor": 14,
+      "tipe": "isian_singkat",
+      "topik": "Pertemuan 3 - Isolasi Memori fork()",
+      "pertanyaan": "Diberikan variabel global int val = 10. Induk memanggil fork(). Pada proses anak (pid == 0), variabel dimodifikasi menjadi val += 15, lalu anak keluar (exit). Induk memanggil wait(NULL) lalu mencetak printf(\"%d\", val). Berapakah nilai val yang dicetak oleh induk?",
+      "jawaban": "10",
+      "pembahasan": "Sistem operasi menerapkan isolasi ruang alamat memori (Copy-on-Write). Modifikasi nilai variabel di proses anak hanya mengubah halaman memori privat anak dan sama sekali TIDAK memengaruhi nilai variabel val milik proses induk, sehingga induk tetap mencetak nilai 10."
+    },
+    {
+      "id": "SOAL-15",
+      "nomor": 15,
+      "tipe": "menjodohkan",
+      "topik": "Pertemuan 3 - Zombie vs Orphan Process",
+      "pertanyaan": "Pasangkan kondisi siklus hidup proses berikut dengan istilah teknis yang sesuai:",
+      "pilihan": [
+        "Zombie Process",
+        "Orphan Process",
+        "Init / systemd (PID 1)",
+        "Daemon Process"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Proses anak telah selesai (exit), namun proses induk belum memanggil wait()",
+          "jawaban": "Zombie Process"
+        },
+        {
+          "no": 2,
+          "teks": "Proses anak yang proses induknya telah selesai/berhenti lebih dahulu sebelum anak selesai",
+          "jawaban": "Orphan Process"
+        },
+        {
+          "no": 3,
+          "teks": "Proses sistem root di Linux yang mengadopsi proses yatim piatu dan memanggil wait() untuknya",
+          "jawaban": "Init / systemd (PID 1)"
+        }
+      ],
+      "pembahasan": "Zombie: anak exit tapi induk belum memanggil wait(). Orphan: induk berhenti duluan sebelum anak selesai. Init/systemd (PID 1) mengadopsi anak yatim piatu dan membersihkan statusnya."
+    },
+    {
+      "id": "SOAL-16",
+      "nomor": 16,
+      "tipe": "pilihan_ganda",
+      "topik": "Pertemuan 3 - IPC Saluran Pipa (Pipes)",
+      "pertanyaan": "Pernyataan yang TIDAK BENAR mengenai Ordinary Pipes (pipa anonim) pada sistem UNIX adalah:",
+      "pilihan": [
+        "Bersifat searah (unidirectional) dari write-end ke read-end",
+        "Hanya dapat digunakan oleh proses yang memiliki hubungan keluarga (parent-child)",
+        "Menggunakan fd[0] untuk membaca dan fd[1] untuk menulis data",
+        "Dapat diakses secara bersamaan oleh proses independen di dua komputer berbeda lewat jaringan"
+      ],
+      "jawaban": "Dapat diakses secara bersamaan oleh proses independen di dua komputer berbeda lewat jaringan",
+      "pembahasan": "Ordinary pipes bersifat searah, membutuhkan relasi parent-child, dan langsung musnah setelah proses selesai. Pipa yang dapat digunakan oleh proses independen adalah Named Pipe (FIFO), dan pipa yang dapat melintasi jaringan adalah Windows Named Pipe."
+    },
+    {
+      "id": "SOAL-17",
+      "nomor": 17,
+      "tipe": "pilihan_ganda",
+      "topik": "Pertemuan 4 - Sumber Daya Thread",
+      "pertanyaan": "Dalam proses multithreaded, manakah komponen berikut yang bersifat PRIVAT untuk setiap thread (tidak dibagikan ke thread lain)?",
+      "pilihan": [
+        "Segmen Data (variabel global)",
+        "Segmen Heap",
+        "Program Counter (PC) dan Register CPU",
+        "Berkas-berkas yang sedang dibuka oleh proses"
+      ],
+      "jawaban": "Program Counter (PC) dan Register CPU",
+      "pembahasan": "Setiap thread memiliki alur eksekusi independen sehingga wajib memiliki Program Counter (PC), Register CPU, dan Stack (variabel lokal) privat. Komponen bersama mencakup Code section, Data section, Heap, dan file I/O terbuka."
+    },
+    {
+      "id": "SOAL-18",
+      "nomor": 18,
+      "tipe": "isian_singkat",
+      "topik": "Pertemuan 4 - Pustaka Pthreads",
+      "pertanyaan": "Fungsi pustaka Pthreads yang digunakan oleh proses induk untuk menunggu hingga sebuah thread tertentu selesai mengeksekusi tugasnya adalah ...",
+      "jawaban": "pthread_join",
+      "pembahasan": "pthread_join(tid, NULL) memblokir thread pemanggil sampai thread target dengan ID tid berhenti, mirip seperti wait() pada proses."
+    },
+    {
+      "id": "SOAL-19",
+      "nomor": 19,
+      "tipe": "isian_singkat",
+      "topik": "Pertemuan 4 - Hitungan Hukum Amdahl",
+      "pertanyaan": "Sebuah aplikasi memiliki porsi serial sebesar 25% (S = 0.25). Berdasarkan Hukum Amdahl, berapakah speedup yang diperoleh jika aplikasi dijalankan pada sistem dengan 4 core CPU? (Gunakan tanda titik untuk desimal, bulatkan 2 angka di belakang titik, misal: 2.29)",
+      "jawaban": "2.29",
+      "pembahasan": "Speedup <= 1 / (S + (1 - S)/N) = 1 / (0.25 + 0.75/4) = 1 / (0.25 + 0.1875) = 1 / 0.4375 ≈ 2.2857 ≈ 2.29."
+    },
+    {
+      "id": "SOAL-20",
+      "nomor": 20,
+      "tipe": "isian_singkat",
+      "topik": "Pertemuan 4 - Hitungan Overhead Thread Paralel",
+      "pertanyaan": "Sebuah pekerjaan membutuhkan waktu serial W = 120 ms. Pekerjaan dibagi rata ke n = 4 thread yang dibuat secara PARALEL (bersamaan) dengan overhead pembuatan o = 5 ms per thread. Berapakah waktu total penyelesaian dalam milidetik?",
+      "jawaban": "35",
+      "pembahasan": "Sesuai konvensi resmi kisi-kisi: pembuatan paralel membuat overhead hanya dihitung satu kali. Waktu Total = (W / n) + o = (120 / 4) + 5 = 30 + 5 = 35 ms."
+    },
+    {
+      "id": "SOAL-21",
+      "nomor": 21,
+      "tipe": "isian_singkat",
+      "topik": "Pertemuan 4 - Hitungan Overhead Thread Serial",
+      "pertanyaan": "Jika pekerjaan yang sama (W = 120 ms, n = 4 thread, overhead o = 5 ms per thread) dibuat secara SERIAL (satu per satu), berapakah waktu total penyelesaian dalam milidetik?",
+      "jawaban": "50",
+      "pembahasan": "Sesuai konvensi resmi kisi-kisi: pembuatan serial mengakumulasi overhead sebanyak n kali. Waktu Total = (W / n) + (n * o) = (120 / 4) + (4 * 5) = 30 + 20 = 50 ms."
+    },
+    {
+      "id": "SOAL-22",
+      "nomor": 22,
+      "tipe": "isian_singkat",
+      "topik": "Pertemuan 5 - Hitungan Penjadwalan FCFS",
+      "pertanyaan": "Tiga proses tiba di waktu 0 dengan burst time P1 = 24, P2 = 3, P3 = 3. Dengan algoritma FCFS urutan P1, P2, P3, berapakah rata-rata waktu tunggu (average waiting time) dalam milidetik? (Format angka bulat atau desimal titik)",
+      "jawaban": "17",
+      "pembahasan": "Gantt Chart: P1 (0..24), P2 (24..27), P3 (27..30). Waktu tunggu: P1 = 0, P2 = 24, P3 = 27. Rata-rata = (0 + 24 + 27) / 3 = 51 / 3 = 17 ms. (Mengilustrasikan Convoy Effect)."
+    },
+    {
+      "id": "SOAL-23",
+      "nomor": 23,
+      "tipe": "isian_singkat",
+      "topik": "Pertemuan 5 - Hitungan Penjadwalan SJF",
+      "pertanyaan": "Menggunakan data proses yang sama (P1 = 24, P2 = 3, P3 = 3 tiba di t=0), jika dijadwalkan dengan SJF Non-preemptive (eksekusi P2 -> P3 -> P1), berapakah rata-rata waktu tunggu dalam milidetik?",
+      "jawaban": "3",
+      "pembahasan": "Urutan eksekusi SJF: P2 (0..3), P3 (3..6), P1 (6..30). Waktu tunggu: P2 = 0, P3 = 3, P1 = 6. Rata-rata waktu tunggu = (0 + 3 + 6) / 3 = 9 / 3 = 3 ms. (Optimal dibandingkan FCFS)."
+    },
+    {
+      "id": "SOAL-24",
+      "nomor": 24,
+      "tipe": "isian_singkat",
+      "topik": "Pertemuan 5 - Little's Formula",
+      "pertanyaan": "Permintaan transaksi web tiba dengan laju rata-rata lambda = 7 permintaan per detik. Rata-rata jumlah permintaan yang sedang mengantre di sistem adalah n = 14 permintaan. Berdasarkan Little's Formula (n = lambda * W), berapakah rata-rata waktu tunggu W dalam detik?",
+      "jawaban": "2",
+      "pembahasan": "Berdasarkan rumus Little: n = lambda * W => W = n / lambda = 14 / 7 = 2 detik."
+    },
+    {
+      "id": "SOAL-25",
+      "nomor": 25,
+      "tipe": "pilihan_ganda",
+      "topik": "Pertemuan 5 - Kuantum Waktu Round Robin",
+      "pertanyaan": "Jika nilai time quantum (q) pada penjadwalan Round Robin disetel sangat besar melampaui burst time terpanjang dari seluruh proses yang ada di sistem, maka perilakunya akan setara dengan algoritma:",
+      "pilihan": [
+        "Shortest Job First (SJF)",
+        "First-Come, First-Served (FCFS)",
+        "Earliest Deadline First (EDF)",
+        "Rate-Monotonic Scheduling (RMS)"
+      ],
+      "jawaban": "First-Come, First-Served (FCFS)",
+      "pembahasan": "Jika quantum q sangat besar, proses tidak pernah mengalami preemption oleh timer dan akan mengeksekusi seluruh burst-nya sampai selesai, sehingga eksekusi murni mengikuti urutan kedatangan FIFO (FCFS)."
+    },
+    {
+      "id": "SOAL-26",
+      "nomor": 26,
+      "tipe": "isian_singkat",
+      "topik": "Pertemuan 6 - Hitungan Utilisasi Real-Time",
+      "pertanyaan": "Dua proses periodik memiliki p1 = 50, t1 = 25 dan p2 = 80, t2 = 35. Berapakah total utilisasi CPU (U) dari kedua proses tersebut dalam bentuk desimal? (Tulis menggunakan titik desimal, bulatkan 2 angka di belakang titik, misal: 0.94)",
+      "jawaban": "0.94",
+      "pembahasan": "U = (t1 / p1) + (t2 / p2) = (25 / 50) + (35 / 80) = 0.5 + 0.4375 = 0.9375 ≈ 0.94."
+    },
+    {
+      "id": "SOAL-27",
+      "nomor": 27,
+      "tipe": "isian_singkat",
+      "topik": "Pertemuan 6 - Timeline Penjadwalan RM",
+      "pertanyaan": "Pada penjadwalan Rate-Monotonic (RM) dengan p1 = 50, t1 = 25 (prioritas tinggi) dan p2 = 80, t2 = 35 (prioritas rendah), kedua proses tiba di t=0. P1 berjalan di [0, 25], P2 berjalan di [25, 50] lalu dipotong oleh P1 di t=50. P1 berjalan di [50, 75]. Pada waktu t berapakah instansi pertama P2 akhirnya selesai dieksekusi?",
+      "jawaban": "85",
+      "pembahasan": "P2 membutuhkan waktu total 35 ms. Di interval [25, 50], P2 baru berjalan 25 ms (sisa 10 ms). Pada t=50 dipotong oleh P1. P1 selesai di t=75. P2 melanjutkan sisa 10 ms di interval [75, 85], selesai di t=85 (melewati deadline t=80)."
+    },
+    {
+      "id": "SOAL-28",
+      "nomor": 28,
+      "tipe": "isian_singkat",
+      "topik": "Pertemuan 6 - Hyperperiod Penjadwalan EDF",
+      "pertanyaan": "Dua proses memiliki periode p1 = 50 dan p2 = 80. Sesuai konvensi ujian, tabel penjadwalan Earliest-Deadline-First (EDF) diisi sampai pola berulang pada KPK kedua periode sebesar ...",
+      "jawaban": "400",
+      "pembahasan": "KPK(50, 80) = 400. Seluruh pola kedatangan dan deadline berulang tepat setiap 400 satuan waktu (hyperperiod)."
+    },
+    {
+      "id": "SOAL-29",
+      "nomor": 29,
+      "tipe": "pilihan_ganda",
+      "topik": "Pertemuan 7 - Syarat Solusi Critical Section",
+      "pertanyaan": "Syarat solusi critical section yang menjamin bahwa permintaan suatu proses untuk masuk ke critical section tidak boleh ditunda tanpa batas waktu (mencegah terjadinya starvation) adalah:",
+      "pilihan": [
+        "Mutual Exclusion",
+        "Progress",
+        "Bounded Waiting",
+        "Atomic Execution"
+      ],
+      "jawaban": "Bounded Waiting",
+      "pembahasan": "Bounded Waiting membatasi berapa kali proses lain boleh masuk CS setelah suatu proses meminta izin masuk, guna mencegah kelaparan eksekusi (starvation)."
+    },
+    {
+      "id": "SOAL-30",
+      "nomor": 30,
+      "tipe": "isian_singkat",
+      "topik": "Pertemuan 7 - Tracing Nilai Semaphore",
+      "pertanyaan": "Sebuah counting semaphore diinisialisasi dengan nilai S = 2. Empat proses memanggil wait(S) berturut-turut, lalu satu proses memanggil signal(S). Berapakah nilai akhir integer variabel semaphore S tersebut?",
+      "jawaban": "-1",
+      "pembahasan": "Nilai awal S = 2. Dipanggil 4 kali wait(S): 2 - 4 = -2. Dipanggil 1 kali signal(S): -2 + 1 = -1. Nilai akhir = -1. (Artinya masih ada 1 proses yang tertahan di waiting queue)."
+    },
+    {
+      "id": "SOAL-31",
+      "nomor": 31,
+      "tipe": "menjodohkan",
+      "topik": "Pertemuan 7 - Kondisi Deadlock & Pencegahannya",
+      "pertanyaan": "Pasangkan 4 kondisi Coffman penyebab deadlock dengan strategi pencegahannya (deadlock prevention):",
+      "pilihan": [
+        "Mewajibkan proses meminta seluruh sumber daya sekaligus sebelum mulai eksekusi",
+        "Menerapkan penomoran linear menaik F(R) pada seluruh tipe sumber daya",
+        "Melepaskan secara paksa seluruh sumber daya yang dipegang jika permintaan baru tertunda",
+        "Menyediakan sumber daya yang bersifat shareable (misal berkas read-only)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Pencegahan kondisi Hold and Wait",
+          "jawaban": "Mewajibkan proses meminta seluruh sumber daya sekaligus sebelum mulai eksekusi"
+        },
+        {
+          "no": 2,
+          "teks": "Pencegahan kondisi Circular Wait (paling umum dipakai)",
+          "jawaban": "Menerapkan penomoran linear menaik F(R) pada seluruh tipe sumber daya"
+        },
+        {
+          "no": 3,
+          "teks": "Pencegahan kondisi No Preemption",
+          "jawaban": "Melepaskan secara paksa seluruh sumber daya yang dipegang jika permintaan baru tertunda"
+        },
+        {
+          "no": 4,
+          "teks": "Pencegahan kondisi Mutual Exclusion",
+          "jawaban": "Menyediakan sumber daya yang bersifat shareable (misal berkas read-only)"
+        }
+      ],
+      "pembahasan": "Pencegahan Coffman: Hold and Wait dicegah dengan minta di awal; Circular Wait dicegah dengan urutan nomor menaik; No Preemption dicegah dengan preemptive resource release; Mutual Exclusion dicegah dengan sharing."
+    },
+    {
+      "id": "SOAL-32",
+      "nomor": 32,
+      "tipe": "pilihan_ganda",
+      "topik": "Pertemuan 7 - Resource-Allocation Graph (RAG)",
+      "pertanyaan": "Sebuah Resource Allocation Graph (RAG) memiliki satu siklus (cycle). Jika setiap kotak tipe sumber daya di dalam graf tersebut HANYA memiliki 1 instansi (single-instance resource), maka kesimpulan kondisi sistem adalah:",
+      "pilihan": [
+        "Sistem dipastikan aman dan tidak mengalami deadlock",
+        "Sistem PASTI berada dalam kondisi deadlock",
+        "Sistem mungkin deadlock, bergantung pada waktu eksekusi",
+        "Sistem dapat pulih otomatis tanpa intervensi kernel"
+      ],
+      "jawaban": "Sistem PASTI berada dalam kondisi deadlock",
+      "pembahasan": "Pada sistem dengan single-instance resource, adanya siklus pada graf merupakan syarat perlu dan cukup (necessary and sufficient) terjadinya deadlock. Jika multi-instance, siklus belum tentu menimbulkan deadlock."
+    },
+    {
+      "id": "SOAL-33",
+      "nomor": 33,
+      "tipe": "pilihan_ganda",
+      "topik": "Pertemuan 7 - Bounded-Buffer Deadlock Trap",
+      "pertanyaan": "Pada penyelesaian masalah Bounded-Buffer (Producer-Consumer), jika pemrogram menukar urutan kode produsen menjadi wait(mutex) terlebih dahulu baru kemudian wait(empty), bahaya yang akan terjadi saat buffer dalam keadaan penuh adalah:",
+      "pilihan": [
+        "Terjadi race condition yang merusak struktur data buffer",
+        "Produsen memegang kunci mutex sambil tertidur menunggu slot kosong, sehingga konsumen terhalang masuk dan terjadi Deadlock",
+        "Konsumen akan langsung mematikan proses produsen secara paksa",
+        "Kinerja sistem meningkat karena kunci mutex diperoleh lebih awal"
+      ],
+      "jawaban": "Produsen memegang kunci mutex sambil tertidur menunggu slot kosong, sehingga konsumen terhalang masuk dan terjadi Deadlock",
+      "pembahasan": "Jika wait(mutex) dipanggil saat buffer penuh, produsen memegang kunci buffer lalu terblokir di wait(empty). Konsumen yang ingin mengambil data terblokir di wait(mutex) karena kunci masih dipegang produsen. Kedua proses saling menunggu selamanya (Deadlock)."
+    }
+  ]
+}
