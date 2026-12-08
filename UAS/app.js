@@ -1,0 +1,829 @@
+(function () {
+  const THEME_KEY = 'uas_hub_theme_v1';
+  const STATS_KEY = 'uas_hub_stats_v1';
+  const CHECKLIST_KEY = 'uas_hub_checklist_v1';
+
+  const state = {
+    view: 'dashboard', // 'dashboard' | 'course'
+    courseId: null,
+    subtab: 'sim',     // 'sim' | 'cs' | 'drill'
+    csBabFilter: 'all',
+    csSearch: '',
+    exam: null,        // { courseId, pkg, mode, idx, answers, flagged, checked, timeLeft, timerId, startedAt }
+    lastReview: null   // { courseId, pkg, score, correct, total, elapsedSec, autoTimeout, details, best }
+  };
+
+  // --- UTILS ---
+  function esc(s) {
+    return String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+  function fmtCode(str) {
+    return esc(str).replace(/`([^`]+)`/g, '<code>$1</code>');
+  }
+  function fmtTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+  function loadJSON(key) {
+    try { return JSON.parse(localStorage.getItem(key) || '{}'); }
+    catch { return {}; }
+  }
+  function saveJSON(key, obj) {
+    try { localStorage.setItem(key, JSON.stringify(obj)); } catch {}
+  }
+  function normalizeAns(s) {
+    return String(s || '')
+      .trim()
+      .replace(/\r\n/g, '\n')
+      .replace(/[ \t]+/g, ' ')
+      .replace(/ *\n */g, '\n');
+  }
+  function typeLabel(t) {
+    if (t === 'pg') return 'Pilihan Ganda';
+    if (t === 'bs') return 'Benar / Salah';
+    if (t === 'isian') return 'Isian Command';
+    return 'Tebak Output';
+  }
+  function gradeQuestion(q, userAns) {
+    if (userAns === undefined || userAns === null || String(userAns).trim() === '') {
+      return { isCorrect: false, earned: 0, empty: true };
+    }
+    if (q.type === 'pg') {
+      const ok = Number(userAns) === Number(q.answer);
+      return { isCorrect: ok, earned: ok ? q.points : 0 };
+    }
+    if (q.type === 'bs') {
+      const ok = Boolean(userAns) === Boolean(q.answer);
+      return { isCorrect: ok, earned: ok ? q.points : 0 };
+    }
+    const normUser = normalizeAns(userAns);
+    if (q.accepted && q.accepted.length > 0) {
+      const ok = q.accepted.some(acc => normalizeAns(acc).toLowerCase() === normUser.toLowerCase());
+      return { isCorrect: ok, earned: ok ? q.points : 0 };
+    }
+    if (q.keywords && q.keywords.length > 0) {
+      const lower = normUser.toLowerCase();
+      let hits = 0;
+      q.keywords.forEach(kw => { if (lower.includes(kw.toLowerCase())) hits++; });
+      const ratio = hits / q.keywords.length;
+      const ok = ratio >= 0.5;
+      const earned = ratio >= 0.75 ? q.points : (ratio >= 0.5 ? Math.round(q.points * 0.6) : 0);
+      return { isCorrect: ok, earned };
+    }
+    return { isCorrect: false, earned: 0 };
+  }
+
+  // --- THEME ---
+  const MOON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const SUN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+
+  function applyTheme(dark) {
+    document.documentElement.classList.toggle('dark', dark);
+    const btn = document.getElementById('btn-theme-toggle');
+    if (btn) btn.innerHTML = dark ? SUN_SVG : MOON_SVG;
+    try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch {}
+  }
+  function initTheme() {
+    const saved = localStorage.getItem(THEME_KEY);
+    applyTheme(saved === 'dark');
+  }
+
+  // --- TOP NAV ---
+  function renderTopNav() {
+    const nav = document.getElementById('top-course-nav');
+    if (!nav) return;
+    const courses = window.UAS_COURSES || [];
+    const items = [
+      `<button type="button" class="nav-pill ${state.view === 'dashboard' ? 'active' : ''}" onclick="uasGoDashboard()">Dashboard</button>`
+    ];
+    courses.forEach(c => {
+      const isAct = state.view === 'course' && state.courseId === c.id;
+      const dotCls = c.status === 'ready' ? 'nav-dot ready' : 'nav-dot';
+      items.push(
+        `<button type="button" class="nav-pill ${isAct ? 'active' : ''}" onclick="uasOpenCourse('${c.id}')">
+          <span class="${dotCls}"></span><span>${esc(c.shortName)}</span>
+        </button>`
+      );
+    });
+    nav.innerHTML = items.join('');
+  }
+
+  // --- NAVIGATION ---
+  function clearExamTimer() {
+    if (state.exam && state.exam.timerId) {
+      clearInterval(state.exam.timerId);
+      state.exam.timerId = null;
+    }
+  }
+
+  window.uasGoDashboard = function () {
+    clearExamTimer();
+    state.exam = null;
+    state.lastReview = null;
+    state.view = 'dashboard';
+    state.courseId = null;
+    render();
+  };
+
+  window.uasOpenCourse = function (courseId, subtab) {
+    clearExamTimer();
+    state.exam = null;
+    state.lastReview = null;
+    state.view = 'course';
+    state.courseId = courseId;
+    const course = (window.UAS_COURSES || []).find(c => c.id === courseId);
+    const data = course && window.UAS_DATA_STORE[course.dataKey];
+    const defaultTab = (data && (!data.packages || data.packages.length === 0) && data.cheatsheet && data.cheatsheet.length > 0) ? 'cs' : 'sim';
+    state.subtab = subtab || defaultTab;
+    state.csBabFilter = 'all';
+    state.csSearch = '';
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.uasSwitchSubtab = function (subtab) {
+    clearExamTimer();
+    state.exam = null;
+    state.lastReview = null;
+    state.subtab = subtab;
+    render();
+  };
+
+  // --- DASHBOARD RENDER ---
+  function renderDashboard() {
+    const courses = window.UAS_COURSES || [];
+    const stats = loadJSON(STATS_KEY);
+    const readyCourses = courses.filter(c => c.status === 'ready');
+
+    let totalQuestions = 0;
+    let totalAttempts = 0;
+    let bestOverall = null;
+
+    readyCourses.forEach(c => {
+      const data = window.UAS_DATA_STORE[c.dataKey];
+      if (data && data.packages) {
+        data.packages.forEach(pkg => {
+          totalQuestions += pkg.questions.length;
+          const st = stats[pkg.id];
+          if (st) {
+            totalAttempts += st.attempts.length;
+            if (st.best !== null && (bestOverall === null || st.best > bestOverall)) {
+              bestOverall = st.best;
+            }
+          }
+        });
+      }
+    });
+
+    const cardsHtml = courses.map(c => {
+      const data = window.UAS_DATA_STORE[c.dataKey];
+      const isReady = c.status === 'ready' && Boolean(data);
+      let pkgSummary = c.examInfo;
+      let bestCourse = null;
+      if (isReady && data) {
+        const qCount = (data.packages || []).reduce((acc, p) => acc + p.questions.length, 0);
+        const csCount = (data.cheatsheet || []).length;
+        pkgSummary = qCount > 0
+          ? `${data.packages.length} Paket · ${qCount} Soal · ${csCount} Bagian Materi`
+          : `Materi Siap (${csCount} Bagian) · Soal menyusul`;
+        (data.packages || []).forEach(p => {
+          const st = stats[p.id];
+          if (st && st.best !== null && (bestCourse === null || st.best > bestCourse)) bestCourse = st.best;
+        });
+      }
+      return `
+        <div class="course-card ${isReady ? 'ready' : 'upcoming'}">
+          <div>
+            <div class="course-top">
+              <div class="course-ico" style="background:${c.accentSoft}; color:${c.accent};">${esc(c.shortName)}</div>
+              <span class="chip ${isReady ? 'ready' : ''}">${isReady ? 'Siap Dipakai' : 'Belum Diisi'}</span>
+            </div>
+            <div class="course-title">${esc(c.name)} <span style="font-size:0.8rem; color:var(--muted); font-weight:600;">(${esc(c.code)})</span></div>
+            <div class="course-sub">${esc(c.subtitle)}</div>
+          </div>
+          <div class="course-foot">
+            <span style="font-size:0.8rem; color:var(--text-2); font-weight:600;">${esc(pkgSummary)}${bestCourse !== null ? ` · Best ${bestCourse}/100` : ''}</span>
+            <button type="button" class="btn btn-sm ${isReady ? 'btn-primary' : 'btn-ghost'}" onclick="uasOpenCourse('${c.id}')">
+              ${isReady ? 'Buka' : 'Detail'}
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="dash-head">
+        <div>
+          <span class="kicker">Portal Persiapan UAS · Ilmu Komputer IPB</span>
+          <h1>Super Web UAS</h1>
+          <p>Satu tempat terpusat untuk simulasi ujian, cheat sheet open-book, dan drill seluruh mata kuliah UAS.</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="uasOpenCourse('so-praktikum')">Mulai Belajar SO Praktikum &rarr;</button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-label">Matkul Siap</div>
+          <div class="stat-val">${readyCourses.length} / ${courses.length}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Bank Soal UAS</div>
+          <div class="stat-val">${totalQuestions}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Total Attempt</div>
+          <div class="stat-val">${totalAttempts}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Nilai Tertinggi</div>
+          <div class="stat-val">${bestOverall !== null ? bestOverall + '/100' : '-'}</div>
+        </div>
+      </div>
+
+      <h2 style="font-size:1.05rem; margin-bottom:14px; color:var(--text-2);">Daftar Mata Kuliah UAS</h2>
+      <div class="course-grid">${cardsHtml}</div>
+    `;
+  }
+
+  // --- COURSE VIEW ---
+  function renderCourse() {
+    const course = (window.UAS_COURSES || []).find(c => c.id === state.courseId);
+    if (!course) return renderDashboard();
+    const data = window.UAS_DATA_STORE[course.dataKey];
+
+    if (!data || course.status !== 'ready') {
+      return `
+        <div class="card empty-state">
+          <span class="kicker">${esc(course.code)} &middot; ${esc(course.name)}</span>
+          <h2>Materi UAS Belum Ditambahkan</h2>
+          <p>Slot untuk mata kuliah <strong>${esc(course.name)}</strong> sudah siap di Super Web ini. Kirimkan materi, kisi-kisi, atau latihan UAS-nya nanti agar langsung terintegrasi di sini.</p>
+          <button type="button" class="btn btn-primary" onclick="uasGoDashboard()">&larr; Kembali ke Dashboard</button>
+        </div>
+      `;
+    }
+
+    const repoLink = course.repoUrl
+      ? ` &middot; <a href="${esc(course.repoUrl)}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:700; text-decoration:none;">${esc(course.repoLabel || 'Referensi')} &nearr;</a>`
+      : '';
+
+    let bodyHtml = '';
+    if (state.subtab === 'sim') {
+      if (state.exam) bodyHtml = renderExamRunner();
+      else if (state.lastReview) bodyHtml = renderExamResults();
+      else bodyHtml = renderCourseLobby(course, data);
+    } else if (state.subtab === 'cs') {
+      bodyHtml = renderCheatSheet(course, data);
+    } else {
+      bodyHtml = renderDrills(course, data);
+    }
+
+    return `
+      <div class="page-head">
+        <div>
+          <span class="kicker">${esc(course.code)} &middot; ${esc(course.name)}</span>
+          <h1>${esc(course.name)} — UAS</h1>
+          <p>${esc(course.examInfo)}${repoLink}</p>
+        </div>
+        <div class="seg-tabs" role="tablist">
+          <button type="button" class="seg-tab ${state.subtab === 'sim' ? 'active' : ''}" onclick="uasSwitchSubtab('sim')">Simulasi Soal</button>
+          <button type="button" class="seg-tab ${state.subtab === 'cs' ? 'active' : ''}" onclick="uasSwitchSubtab('cs')">Cheat Sheet</button>
+          <button type="button" class="seg-tab ${state.subtab === 'drill' ? 'active' : ''}" onclick="uasSwitchSubtab('drill')">Drill &amp; Latihan</button>
+        </div>
+      </div>
+      ${bodyHtml}
+    `;
+  }
+
+  function renderCourseLobby(course, data) {
+    if (!data.packages || data.packages.length === 0) {
+      return `
+        <div class="card empty-state">
+          <span class="kicker">${esc(course.code)} &middot; ${esc(course.name)}</span>
+          <h2>Paket Soal Belum Dibuat</h2>
+          <p>Materi <strong>${esc(course.name)}</strong> sudah tersedia di tab <strong>Cheat Sheet</strong>. Paket soal simulasi bisa ditambahkan kapan saja saat kamu siap latihan.</p>
+          <button type="button" class="btn btn-primary" onclick="uasSwitchSubtab('cs')">Buka Materi &amp; Cheat Sheet</button>
+        </div>
+      `;
+    }
+    const stats = loadJSON(STATS_KEY);
+    const pkgsHtml = (data.packages || []).map((pkg, i) => {
+      const st = stats[pkg.id] || { attempts: [], best: null };
+      const bestText = st.best !== null ? `${st.best}/100` : 'Belum dicoba';
+      const icoCls = i % 2 === 0 ? 'p1' : 'p2';
+      return `
+        <div class="pkg-card">
+          <div class="pkg-top">
+            <div class="pkg-ico ${icoCls}">P${i + 1}</div>
+            <div>
+              <div class="pkg-title">${esc(pkg.title)}</div>
+              <div class="pkg-sub">${esc(pkg.subtitle)}</div>
+            </div>
+          </div>
+          <div class="pkg-bottom">
+            <div class="stat-inline">
+              <span>Tertinggi: <strong>${bestText}</strong></span>
+              <span>Attempt: <strong>${st.attempts.length}</strong></span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" onclick="uasStartExam('${pkg.id}', 'exam')">Mulai ${Math.round(pkg.durationSec / 60)}:00</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="uasStartExam('${pkg.id}', 'practice')">Latihan</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="pkg-grid">${pkgsHtml}</div>
+      <div class="card">
+        <h3 style="font-size:1rem; margin-bottom:8px;">Strategi Pengerjaan Cepat</h3>
+        <ul style="padding-left:18px; color:var(--text-2); line-height:1.7; font-size:0.9rem;">
+          <li><strong>Kecepatan target:</strong> rata-rata 40 detik per soal. Selesaikan PG &amp; Benar/Salah cepat (&lt;20 detik/soal) agar sisa waktu cukup untuk Isian Command &amp; Tebak Output.</li>
+          <li><strong>Tandai Ragu:</strong> jika ragu dengan opsi flag, tandai dulu lalu lanjut, atau gunakan sub-tab <strong>Cheat Sheet</strong> untuk pencarian cepat.</li>
+          <li><strong>Simulasi 2&times; Attempt:</strong> gunakan Paket 1 untuk pemanasan dan Paket 2 untuk simulasi ujian penuh 30 menit.</li>
+        </ul>
+      </div>
+    `;
+  }
+
+  // --- EXAM ACTIONS ---
+  window.uasStartExam = function (pkgId, mode) {
+    const course = (window.UAS_COURSES || []).find(c => c.id === state.courseId);
+    if (!course) return;
+    const data = window.UAS_DATA_STORE[course.dataKey];
+    const pkg = (data.packages || []).find(p => p.id === pkgId);
+    if (!pkg) return;
+
+    clearExamTimer();
+    state.lastReview = null;
+    state.exam = {
+      courseId: course.id,
+      pkg,
+      mode,
+      idx: 0,
+      answers: {},
+      flagged: {},
+      checked: {},
+      timeLeft: pkg.durationSec,
+      timerId: null,
+      startedAt: Date.now()
+    };
+
+    if (mode === 'exam') {
+      state.exam.timerId = setInterval(() => {
+        if (!state.exam) return;
+        state.exam.timeLeft--;
+        const valEl = document.getElementById('uas-timer-val');
+        const boxEl = document.getElementById('uas-timer-box');
+        if (valEl) valEl.textContent = fmtTime(Math.max(0, state.exam.timeLeft));
+        if (boxEl) boxEl.classList.toggle('warn', state.exam.timeLeft <= 300);
+        if (state.exam.timeLeft <= 0) {
+          clearExamTimer();
+          window.uasFinishExam(true);
+        }
+      }, 1000);
+    }
+
+    render();
+  };
+
+  function renderExamRunner() {
+    const { pkg, mode, idx, answers, flagged, checked, timeLeft } = state.exam;
+    const q = pkg.questions[idx];
+    const total = pkg.questions.length;
+    const answeredCount = Object.keys(answers).filter(k => answers[k] !== '' && answers[k] !== undefined).length;
+    const pct = Math.round(((idx + 1) / total) * 100);
+    const isChecked = mode === 'practice' && Boolean(checked[q.id]);
+    const curAns = answers[q.id];
+    const grade = isChecked ? gradeQuestion(q, curAns) : null;
+
+    let inputHtml = '';
+    if (q.type === 'pg') {
+      const letters = ['A', 'B', 'C', 'D'];
+      inputHtml = '<div class="opt-list">' + q.options.map((opt, i) => {
+        let cls = 'opt-btn';
+        if (isChecked) {
+          if (i === q.answer) cls += ' correct';
+          else if (Number(curAns) === i) cls += ' wrong';
+        } else if (curAns !== undefined && Number(curAns) === i) {
+          cls += ' selected';
+        }
+        return `<button type="button" class="${cls}" onclick="uasSelectOption(${q.id}, ${i})">
+          <span class="opt-letter">${letters[i]}</span>
+          <span>${fmtCode(opt)}</span>
+        </button>`;
+      }).join('') + '</div>';
+    } else if (q.type === 'bs') {
+      const opts = [{ val: true, lbl: 'Benar' }, { val: false, lbl: 'Salah' }];
+      inputHtml = '<div class="opt-list">' + opts.map((o, i) => {
+        let cls = 'opt-btn';
+        if (isChecked) {
+          if (o.val === q.answer) cls += ' correct';
+          else if (curAns === o.val) cls += ' wrong';
+        } else if (curAns === o.val) {
+          cls += ' selected';
+        }
+        return `<button type="button" class="${cls}" onclick="uasSelectBS(${q.id}, ${o.val})">
+          <span class="opt-letter">${i === 0 ? 'B' : 'S'}</span>
+          <span>${o.lbl}</span>
+        </button>`;
+      }).join('') + '</div>';
+    } else if (q.type === 'isian') {
+      inputHtml = `<input type="text" class="text-input" value="${esc(curAns || '')}"
+        placeholder="Ketik perintah Linux di sini..."
+        oninput="uasInputText(${q.id}, this.value)"
+        onkeydown="if(event.key==='Enter' && '${mode}'==='practice') uasCheckCurrent()" />`;
+    } else {
+      inputHtml = `<textarea rows="3" class="text-area"
+        placeholder="Ketik keluaran / jawaban singkat di sini..."
+        oninput="uasInputText(${q.id}, this.value)">${esc(curAns || '')}</textarea>`;
+    }
+
+    let explainHtml = '';
+    if (isChecked) {
+      const keyDisplay = q.type === 'pg' ? ['A', 'B', 'C', 'D'][q.answer] + '. ' + q.options[q.answer]
+        : q.type === 'bs' ? (q.answer ? 'Benar' : 'Salah')
+        : q.displayAnswer;
+      explainHtml = `
+        <div class="explain-box ${grade.isCorrect ? 'ok' : 'bad'}">
+          <div><strong>${grade.isCorrect ? 'Benar' : 'Kurang Tepat'}</strong> &middot; Poin ${grade.earned}/${q.points}</div>
+          <div style="margin-top:4px;"><strong>Kunci:</strong> <code>${esc(keyDisplay).replace(/\n/g, ' / ')}</code></div>
+          <div style="margin-top:4px;">${fmtCode(q.explain)}</div>
+        </div>
+      `;
+    }
+
+    const navBtns = pkg.questions.map((item, i) => {
+      let cls = 'nav-num';
+      if (i === idx) cls += ' current';
+      else if (flagged[item.id]) cls += ' flagged';
+      else if (mode === 'practice' && checked[item.id]) {
+        const g = gradeQuestion(item, answers[item.id]);
+        cls += g.isCorrect ? ' rev-ok' : ' rev-bad';
+      } else if (answers[item.id] !== undefined && String(answers[item.id]).trim() !== '') {
+        cls += ' answered';
+      }
+      return `<button type="button" class="${cls}" onclick="uasJumpTo(${i})">${i + 1}</button>`;
+    }).join('');
+
+    return `
+      <div class="exam-layout">
+        <div class="q-card">
+          <div class="q-top">
+            <div class="q-meta">
+              <span class="chip accent">Soal ${idx + 1} / ${total}</span>
+              <span class="chip">${typeLabel(q.type)}</span>
+              <span class="chip">Bab ${esc(q.bab)}</span>
+              <span class="chip">${q.points} Poin</span>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="uasToggleFlag(${q.id})">
+              ${flagged[q.id] ? 'Hapus Ragu' : 'Tandai Ragu'}
+            </button>
+          </div>
+          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+          <div class="q-text">${fmtCode(q.q)}</div>
+          ${q.code ? `<pre class="code-block">${esc(q.code)}</pre>` : ''}
+          ${inputHtml}
+          ${explainHtml}
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:22px; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="btn btn-ghost btn-sm" ${idx === 0 ? 'disabled' : ''} onclick="uasJumpTo(${idx - 1})">&larr; Sebelumnya</button>
+            <div class="btn-row">
+              ${mode === 'practice' ? `<button type="button" class="btn btn-ghost btn-sm" onclick="uasCheckCurrent()">Cek Jawaban</button>` : ''}
+              ${idx < total - 1
+                ? `<button type="button" class="btn btn-primary btn-sm" onclick="uasJumpTo(${idx + 1})">Berikutnya &rarr;</button>`
+                : `<button type="button" class="btn btn-primary btn-sm" onclick="uasFinishExam(false)">Kumpulkan</button>`
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="side-card">
+          ${mode === 'exam' ? `
+            <div id="uas-timer-box" class="timer-box ${timeLeft <= 300 ? 'warn' : ''}">
+              <span class="timer-label">SISA WAKTU</span>
+              <span id="uas-timer-val" class="timer-val">${fmtTime(timeLeft)}</span>
+            </div>
+          ` : `
+            <div class="timer-box">
+              <span class="timer-label">MODE LATIHAN</span>
+              <span class="timer-val" style="font-size:0.9rem;">Cek Instan</span>
+            </div>
+          `}
+          <div style="font-size:0.82rem; font-weight:700; color:var(--text-2);">Navigasi Soal (${answeredCount}/${total} Terjawab)</div>
+          <div class="nav-grid">${navBtns}</div>
+          <div style="display:grid; gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="uasFinishExam(false)">Selesai &amp; Nilai</button>
+            <button type="button" class="btn btn-ghost btn-sm" style="width:100%;" onclick="uasExitExam()">Keluar ke Daftar Paket</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  window.uasSelectOption = function (qId, optIdx) {
+    if (!state.exam) return;
+    state.exam.answers[qId] = optIdx;
+    if (state.exam.mode === 'practice') state.exam.checked[qId] = true;
+    render();
+  };
+  window.uasSelectBS = function (qId, val) {
+    if (!state.exam) return;
+    state.exam.answers[qId] = val;
+    if (state.exam.mode === 'practice') state.exam.checked[qId] = true;
+    render();
+  };
+  window.uasInputText = function (qId, val) {
+    if (!state.exam) return;
+    state.exam.answers[qId] = val;
+  };
+  window.uasCheckCurrent = function () {
+    if (!state.exam) return;
+    const q = state.exam.pkg.questions[state.exam.idx];
+    state.exam.checked[q.id] = true;
+    render();
+  };
+  window.uasToggleFlag = function (qId) {
+    if (!state.exam) return;
+    state.exam.flagged[qId] = !state.exam.flagged[qId];
+    render();
+  };
+  window.uasJumpTo = function (newIdx) {
+    if (!state.exam) return;
+    if (newIdx >= 0 && newIdx < state.exam.pkg.questions.length) {
+      state.exam.idx = newIdx;
+      render();
+    }
+  };
+  window.uasExitExam = function () {
+    clearExamTimer();
+    state.exam = null;
+    state.lastReview = null;
+    render();
+  };
+
+  window.uasFinishExam = function (autoTimeout) {
+    if (!state.exam) return;
+    clearExamTimer();
+    const { pkg, answers, startedAt, mode, courseId } = state.exam;
+    let totalScore = 0;
+    let correctCount = 0;
+    const details = pkg.questions.map(q => {
+      const g = gradeQuestion(q, answers[q.id]);
+      totalScore += g.earned;
+      if (g.isCorrect) correctCount++;
+      return { q, userAns: answers[q.id], ...g };
+    });
+
+    const elapsedSec = Math.round((Date.now() - startedAt) / 1000);
+    const stats = loadJSON(STATS_KEY);
+    if (!stats[pkg.id]) stats[pkg.id] = { attempts: [], best: null };
+    stats[pkg.id].attempts.push({ score: totalScore, correct: correctCount, mode, elapsedSec, date: new Date().toLocaleString('id-ID') });
+    if (stats[pkg.id].best === null || totalScore > stats[pkg.id].best) stats[pkg.id].best = totalScore;
+    saveJSON(STATS_KEY, stats);
+
+    state.lastReview = {
+      courseId,
+      pkg,
+      score: totalScore,
+      correct: correctCount,
+      total: pkg.questions.length,
+      elapsedSec,
+      autoTimeout,
+      details,
+      best: stats[pkg.id].best,
+      filter: 'all'
+    };
+    state.exam = null;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.uasSetReviewFilter = function (f) {
+    if (!state.lastReview) return;
+    state.lastReview.filter = f;
+    render();
+  };
+
+  function renderExamResults() {
+    const r = state.lastReview;
+    const filtered = r.details.filter(d => r.filter === 'all' ? true : (r.filter === 'ok' ? d.isCorrect : !d.isCorrect));
+    const itemsHtml = filtered.map(d => {
+      const q = d.q;
+      const userStr = d.empty ? '(Tidak dijawab)'
+        : q.type === 'pg' ? ['A', 'B', 'C', 'D'][d.userAns] + '. ' + q.options[d.userAns]
+        : q.type === 'bs' ? (d.userAns ? 'Benar' : 'Salah')
+        : String(d.userAns);
+      const keyStr = q.type === 'pg' ? ['A', 'B', 'C', 'D'][q.answer] + '. ' + q.options[q.answer]
+        : q.type === 'bs' ? (q.answer ? 'Benar' : 'Salah')
+        : q.displayAnswer;
+      return `
+        <div class="review-item ${d.isCorrect ? 'ok' : 'bad'}">
+          <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; font-size:0.86rem;">
+            <strong>Soal #${q.id} &middot; Bab ${esc(q.bab)}</strong>
+            <span style="font-weight:700; color:${d.isCorrect ? 'var(--success-text)' : 'var(--danger-text)'};">${d.isCorrect ? 'Benar' : 'Salah'} (${d.earned}/${q.points})</span>
+          </div>
+          <div class="q-text" style="font-size:0.96rem; margin-bottom:8px;">${fmtCode(q.q)}</div>
+          ${q.code ? `<pre class="code-block" style="margin-bottom:8px;">${esc(q.code)}</pre>` : ''}
+          <div style="font-size:0.86rem; margin-bottom:4px;"><strong>Jawabanmu:</strong> <code>${esc(userStr).replace(/\n/g, ' / ')}</code></div>
+          <div style="font-size:0.86rem; margin-bottom:6px;"><strong>Kunci:</strong> <code>${esc(keyStr).replace(/\n/g, ' / ')}</code></div>
+          <div style="font-size:0.86rem; color:var(--text-2);">${fmtCode(q.explain)}</div>
+        </div>
+      `;
+    }).join('') || '<div class="card">Tidak ada soal pada filter ini.</div>';
+
+    return `
+      <div class="card" style="margin-bottom:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+          <div>
+            <h2 style="font-size:1.3rem;">${r.autoTimeout ? 'Waktu Habis — ' : ''}Hasil ${esc(r.pkg.title)}</h2>
+            <div style="font-size:0.86rem; color:var(--muted); margin-top:4px;">Benar ${r.correct}/${r.total} &middot; Durasi ${fmtTime(r.elapsedSec)} &middot; Nilai Tertinggi: <strong>${r.best}/100</strong></div>
+          </div>
+          <div style="font-size:2.2rem; font-weight:800; color:var(--primary); font-family:var(--font-mono);">${r.score}<span style="font-size:1rem; color:var(--muted);">/100</span></div>
+        </div>
+        <div class="btn-row" style="margin-top:16px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="uasStartExam('${r.pkg.id}', 'exam')">Attempt Ulang</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="uasExitExam()">Kembali ke Daftar Paket</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="uasSetReviewFilter('all')">Semua (${r.total})</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="uasSetReviewFilter('wrong')">Salah Saja (${r.total - r.correct})</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="uasSetReviewFilter('ok')">Benar Saja (${r.correct})</button>
+        </div>
+      </div>
+      ${itemsHtml}
+    `;
+  }
+
+  // --- CHEAT SHEET ---
+  window.uasSetCsFilter = function (bab) {
+    state.csBabFilter = bab;
+    render();
+  };
+  window.uasOnCsSearch = function (val) {
+    state.csSearch = val;
+    const grid = document.getElementById('uas-cs-grid');
+    if (grid) {
+      const course = (window.UAS_COURSES || []).find(c => c.id === state.courseId);
+      const data = course && window.UAS_DATA_STORE[course.dataKey];
+      if (data) grid.innerHTML = buildCheatSheetCards(data);
+    }
+  };
+  window.uasToggleChecklist = function (courseId, idx, checked) {
+    const saved = loadJSON(CHECKLIST_KEY);
+    if (!saved[courseId]) saved[courseId] = {};
+    saved[courseId][idx] = checked;
+    saveJSON(CHECKLIST_KEY, saved);
+    render();
+  };
+
+  function buildCheatSheetCards(data) {
+    const kw = (state.csSearch || '').trim().toLowerCase();
+    const cards = (data.cheatsheet || []).filter(sec => {
+      if (state.csBabFilter !== 'all' && sec.bab !== state.csBabFilter) return false;
+      if (!kw) return true;
+      const blob = (sec.title + ' ' + sec.file + ' ' + sec.trap + ' ' + sec.items.map(i => i.cmd + ' ' + i.desc).join(' ')).toLowerCase();
+      return blob.includes(kw);
+    });
+
+    return cards.map(sec => {
+      const rows = sec.items.filter(item => {
+        if (!kw) return true;
+        return (item.cmd + ' ' + item.desc).toLowerCase().includes(kw) || sec.title.toLowerCase().includes(kw) || sec.file.toLowerCase().includes(kw);
+      }).map(item => `
+        <tr>
+          <td><span class="cs-cmd">${esc(item.cmd)}</span></td>
+          <td>${esc(item.desc)}</td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <h3 style="font-size:1rem;">${esc(sec.title)}</h3>
+            <span class="chip">${esc(sec.file)}</span>
+          </div>
+          <table class="cs-table"><tbody>${rows}</tbody></table>
+          ${sec.trap ? `<div class="trap-box">${esc(sec.trap)}</div>` : ''}
+        </div>
+      `;
+    }).join('') || '<div class="card">Tidak ditemukan perintah yang cocok.</div>';
+  }
+
+  function renderCheatSheet(course, data) {
+    const babs = ['all', ...(data.cheatsheet || []).map(s => s.bab)];
+    const filterHtml = babs.map(b => `
+      <button type="button" class="filter-pill ${state.csBabFilter === b ? 'active' : ''}" onclick="uasSetCsFilter('${b}')">${b === 'all' ? 'Semua' : 'Bab ' + b}</button>
+    `).join('');
+
+    const saved = loadJSON(CHECKLIST_KEY)[course.id] || {};
+    const checklistHtml = (data.checklist || []).map((txt, idx) => `
+      <label class="checklist-item">
+        <input type="checkbox" ${saved[idx] ? 'checked' : ''} onchange="uasToggleChecklist('${course.id}', ${idx}, this.checked)" style="margin-top:3px;">
+        <span style="${saved[idx] ? 'text-decoration:line-through; opacity:0.6;' : ''}">${esc(txt)}</span>
+      </label>
+    `).join('');
+
+    return `
+      <div class="search-bar">
+        <input type="text" class="search-input" value="${esc(state.csSearch)}"
+          placeholder="Cari command, opsi, atau topik (chmod, find, sed, nice, $?, tar, regex)..."
+          oninput="uasOnCsSearch(this.value)">
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">${filterHtml}</div>
+      </div>
+      <div id="uas-cs-grid" class="cs-grid">${buildCheatSheetCards(data)}</div>
+      ${checklistHtml ? `
+        <div class="card" style="margin-top:20px;">
+          <h3 style="font-size:1rem; margin-bottom:4px;">Checklist Skill Kisi-Kisi</h3>
+          <p style="font-size:0.85rem; color:var(--muted); margin-bottom:10px;">Centang topik yang sudah dikuasai tanpa perlu membuka referensi:</p>
+          ${checklistHtml}
+        </div>
+      ` : ''}
+    `;
+  }
+
+  // --- DRILLS ---
+  function renderDrills(course, data) {
+    if ((!data.drills || data.drills.length === 0) && (!data.simulations || data.simulations.length === 0)) {
+      return `
+        <div class="card empty-state">
+          <span class="kicker">${esc(course.code)} &middot; ${esc(course.name)}</span>
+          <h2>Drill Belum Ditambahkan</h2>
+          <p>Untuk saat ini, materi ringkas <strong>${esc(course.name)}</strong> sudah siap dipelajari di tab <strong>Cheat Sheet</strong>.</p>
+          <button type="button" class="btn btn-primary" onclick="uasSwitchSubtab('cs')">Buka Materi &amp; Cheat Sheet</button>
+        </div>
+      `;
+    }
+    const drillsHtml = (data.drills || []).map((d, i) => `
+      <div class="drill-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <strong>${esc(d.id)}</strong>
+          <span class="chip">${esc(d.level)}</span>
+        </div>
+        <div style="margin-bottom:10px; font-size:0.93rem;">${esc(d.prompt)}</div>
+        <textarea class="text-area" rows="2" placeholder="Ketik latihan command di sini..."></textarea>
+        <div style="margin-top:10px;">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="const el=document.getElementById('uas-drill-ans-${i}'); el.style.display=el.style.display==='none'?'block':'none';">Lihat Kunci &amp; Rubrik</button>
+        </div>
+        <div id="uas-drill-ans-${i}" style="display:none; margin-top:10px;">
+          <pre class="code-block" style="margin-bottom:6px;">${esc(d.answer)}</pre>
+          <div style="font-size:0.84rem; color:var(--muted);"><strong>Rubrik:</strong> ${esc(d.rubric)}</div>
+        </div>
+      </div>
+    `).join('');
+
+    const simsHtml = (data.simulations || []).map((sim, si) => `
+      <div class="card" style="margin-bottom:16px;">
+        <h3 style="font-size:1rem; margin-bottom:12px;">${esc(sim.title)}</h3>
+        ${sim.tasks.map((t, ti) => `
+          <div style="padding:12px 0; border-top:1px solid var(--border);">
+            <div style="font-size:0.93rem; margin-bottom:8px;"><strong>Soal ${t.no}:</strong> ${fmtCode(t.prompt)}</div>
+            <textarea class="text-area" rows="2" placeholder="Tulis rangkaian command untuk Soal ${t.no}..."></textarea>
+            <div style="margin-top:8px;">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="const el=document.getElementById('uas-sim-ans-${si}-${ti}'); el.style.display=el.style.display==='none'?'block':'none';">Lihat Kunci</button>
+            </div>
+            <div id="uas-sim-ans-${si}-${ti}" style="display:none; margin-top:8px;">
+              <pre class="code-block" style="margin:0;">${esc(t.answer)}</pre>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+
+    return `
+      <div class="card" style="margin-bottom:18px;">
+        <h3 style="font-size:1rem; margin-bottom:4px;">Latihan Tulis Command Tanpa Terminal</h3>
+        <p style="font-size:0.86rem; color:var(--muted);">Ketik rangkaian command di kotak latihan, lalu klik <strong>Lihat Kunci</strong> untuk mencocokkan sintaks dan rubrik penilaian.</p>
+      </div>
+      <h3 style="font-size:1rem; color:var(--text-2); margin-bottom:12px;">10 Soal Drill Bertingkat</h3>
+      ${drillsHtml}
+      <h3 style="font-size:1rem; color:var(--text-2); margin:24px 0 12px;">3 Paket Simulasi Terminal (20 poin/soal)</h3>
+      ${simsHtml}
+    `;
+  }
+
+  // --- MAIN RENDER ---
+  function render() {
+    renderTopNav();
+    const root = document.getElementById('app-root');
+    if (!root) return;
+    root.innerHTML = state.view === 'dashboard' ? renderDashboard() : renderCourse();
+  }
+
+  // --- INIT ---
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    document.getElementById('btn-go-dashboard')?.addEventListener('click', window.uasGoDashboard);
+    document.getElementById('btn-theme-toggle')?.addEventListener('click', () => {
+      applyTheme(!document.documentElement.classList.contains('dark'));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 't' && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+        applyTheme(!document.documentElement.classList.contains('dark'));
+      }
+    });
+    render();
+  });
+})();
