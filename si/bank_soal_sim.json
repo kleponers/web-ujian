@@ -1,0 +1,1935 @@
+{
+  "meta": {
+    "judul": "Bank Soal Latihan Prediksi UTS Sistem Informasi Manajemen",
+    "total_soal": 90,
+    "jumlah_simulasi": 2,
+    "soal_per_simulasi": 45,
+    "durasi_menit": 30,
+    "komposisi_per_simulasi": {
+      "pilihan_ganda": 25,
+      "isian_singkat": 10,
+      "menjodohkan": 10
+    },
+    "catatan": [
+      "Satu set menjodohkan dihitung sebagai 1 soal (4-6 butir).",
+      "Soal boleh diacak urutannya dalam satu simulasi.",
+      "Isian singkat: cocokkan 'jawaban' atau salah satu item di 'jawaban_alternatif' (abaikan huruf besar/kecil).",
+      "Pembahasan ditampilkan langsung setelah tiap soal dijawab."
+    ]
+  },
+  "questions": [
+    {
+      "id": "S1-01",
+      "simulasi": 1,
+      "nomor": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Digital firm",
+      "pertanyaan": "Sebuah perusahaan asuransi berinteraksi dengan nasabah, agen, dan karyawan sepenuhnya lewat saluran digital, menjalankan proses bisnis inti melalui jaringan terintegrasi, serta mengelola aset intelektual dan keuangannya melalui sistem informasi. Organisasi seperti ini paling tepat disebut...",
+      "opsi": {
+        "A": "Perusahaan konvensional",
+        "B": "Digital firm",
+        "C": "Organisasi berbasis mainframe",
+        "D": "Organisasi hierarkis tradisional"
+      },
+      "jawaban": "B",
+      "pembahasan": "Tiga ciri digital firm: hubungan bisnis terdigitalkan, proses inti berbasis jaringan, dan aset korporat dikelola secara digital."
+    },
+    {
+      "id": "S1-02",
+      "simulasi": 1,
+      "nomor": 2,
+      "tipe": "pilihan_ganda",
+      "topik": "Time/space shifting",
+      "pertanyaan": "Sebuah pusat layanan pelanggan daring melayani pesanan 24 jam sehari, 7 hari seminggu, tanpa terikat jam kerja konvensional. Kemampuan operasional ini disebut...",
+      "opsi": {
+        "A": "Time shifting",
+        "B": "Space shifting",
+        "C": "Outsourcing",
+        "D": "Flattening"
+      },
+      "jawaban": "A",
+      "pembahasan": "Time shifting = bisnis berjalan 24/7. Space shifting = kerja melampaui batas lokasi."
+    },
+    {
+      "id": "S1-03",
+      "simulasi": 1,
+      "nomor": 3,
+      "tipe": "pilihan_ganda",
+      "topik": "Tujuan strategis bisnis",
+      "pertanyaan": "Perusahaan telekomunikasi memasang dashboard berbasis web yang menampilkan keluhan pelanggan dan gangguan jaringan secara real time sehingga manajer dapat langsung memutuskan perbaikan. Tujuan strategis yang PALING tepat adalah...",
+      "opsi": {
+        "A": "Survival",
+        "B": "Customer and supplier intimacy",
+        "C": "Improved decision making",
+        "D": "New products, services, and business models"
+      },
+      "jawaban": "C",
+      "pembahasan": "Data real time menggantikan tebakan dalam pengambilan keputusan (kasus Verizon)."
+    },
+    {
+      "id": "S1-04",
+      "simulasi": 1,
+      "nomor": 4,
+      "tipe": "pilihan_ganda",
+      "topik": "Proses bisnis & TI",
+      "pertanyaan": "Setelah kredit pelanggan disetujui, sistem baru menjalankan perakitan produk dan pembuatan faktur secara bersamaan, bukan bergantian. TI mengubah proses bisnis dengan cara...",
+      "opsi": {
+        "A": "Mengotomatisasi tugas manual saja",
+        "B": "Eksekusi paralel (parallel execution)",
+        "C": "Menghapus peran pelanggan",
+        "D": "Menambah tahap sekuensial"
+      },
+      "jawaban": "B",
+      "pembahasan": "TI memungkinkan proses baru, salah satunya eksekusi paralel menggantikan alur sekuensial."
+    },
+    {
+      "id": "S1-05",
+      "simulasi": 1,
+      "nomor": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "DSS",
+      "pertanyaan": "Manajer menengah perusahaan pelayaran ingin mensimulasikan skenario what-if biaya perjalanan kapal dengan mengubah kecepatan, harga BBM, dan biaya pelabuhan. Sistem yang PALING sesuai adalah...",
+      "opsi": {
+        "A": "TPS",
+        "B": "Model-driven DSS",
+        "C": "Data-driven DSS",
+        "D": "ESS"
+      },
+      "jawaban": "B",
+      "pembahasan": "Model-driven DSS berfokus pada model matematis dan simulasi what-if (contoh: Voyage-Estimating System)."
+    },
+    {
+      "id": "S1-06",
+      "simulasi": 1,
+      "nomor": 6,
+      "tipe": "pilihan_ganda",
+      "topik": "Intranet vs Extranet",
+      "pertanyaan": "Pemasok dan mitra bisnis yang telah diotorisasi dapat mengakses sebagian situs perusahaan untuk memantau status pesanan, sedangkan jaringan privat karyawan terpisah. Jaringan untuk pemasok tersebut disebut...",
+      "opsi": {
+        "A": "Intranet",
+        "B": "Internet publik",
+        "C": "LAN rumah",
+        "D": "Extranet"
+      },
+      "jawaban": "D",
+      "pembahasan": "Extranet hanya dapat diakses pihak eksternal yang terotorisasi; intranet khusus karyawan internal."
+    },
+    {
+      "id": "S1-07",
+      "simulasi": 1,
+      "nomor": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Prinsip etika",
+      "pertanyaan": "Seorang manajer memilih kebijakan yang menurut perhitungannya memberi manfaat terbesar bagi sebagian besar karyawan, meski segelintir pihak dirugikan. Prinsip etika yang mendasarinya adalah...",
+      "opsi": {
+        "A": "Golden Rule",
+        "B": "Risk Aversion Principle",
+        "C": "Utilitarian Principle",
+        "D": "Slippery Slope Rule"
+      },
+      "jawaban": "C",
+      "pembahasan": "Utilitarian = ambil tindakan dengan nilai atau manfaat terbesar."
+    },
+    {
+      "id": "S1-08",
+      "simulasi": 1,
+      "nomor": 8,
+      "tipe": "pilihan_ganda",
+      "topik": "FIP",
+      "pertanyaan": "Situs e-commerce memberi pelanggan opsi untuk menolak penggunaan datanya oleh pengiklan di luar transaksi awal. Prinsip Fair Information Practice yang diterapkan adalah...",
+      "opsi": {
+        "A": "Notice/Awareness",
+        "B": "Choice/Consent",
+        "C": "Security",
+        "D": "Enforcement"
+      },
+      "jawaban": "B",
+      "pembahasan": "Choice/Consent = konsumen mengontrol bagaimana datanya digunakan di luar transaksi awal."
+    },
+    {
+      "id": "S1-09",
+      "simulasi": 1,
+      "nomor": 9,
+      "tipe": "pilihan_ganda",
+      "topik": "Pelacak web",
+      "pertanyaan": "Email pemasaran berisi gambar transparan sangat kecil yang memberi tahu pengirim kapan email dibuka. Alat pelacak ini disebut...",
+      "opsi": {
+        "A": "Web beacon",
+        "B": "Spyware",
+        "C": "Super cookie",
+        "D": "Cookie standar"
+      },
+      "jawaban": "A",
+      "pembahasan": "Web beacon (web bug) adalah grafik transparan kecil yang ditanam di email atau halaman web."
+    },
+    {
+      "id": "S1-10",
+      "simulasi": 1,
+      "nomor": 10,
+      "tipe": "pilihan_ganda",
+      "topik": "Dimensi moral",
+      "pertanyaan": "Chatbot sebuah bank memberi saran investasi yang keliru sehingga nasabah rugi, namun tidak jelas pihak mana yang harus bertanggung jawab. Dimensi moral yang paling relevan adalah...",
+      "opsi": {
+        "A": "Property rights and obligations",
+        "B": "Accountability and control",
+        "C": "Quality of life",
+        "D": "Information rights and obligations"
+      },
+      "jawaban": "B",
+      "pembahasan": "Accountability and control menentukan siapa yang bertanggung jawab dan dapat dikenai liabilitas atas kerugian akibat sistem."
+    },
+    {
+      "id": "S1-11",
+      "simulasi": 1,
+      "nomor": 11,
+      "tipe": "pilihan_ganda",
+      "topik": "Infrastruktur TI",
+      "pertanyaan": "Agar eksekutif menilai nilai investasi TI secara lebih akurat, infrastruktur TI sebaiknya dipandang sebagai...",
+      "opsi": {
+        "A": "Kumpulan perangkat keras saja",
+        "B": "Cost center terisolasi",
+        "C": "Daftar lisensi software",
+        "D": "Service platform (kumpulan layanan di seluruh perusahaan)"
+      },
+      "jawaban": "D",
+      "pembahasan": "Perspektif service platform menghubungkan pengeluaran TI dengan hasil dan kapabilitas bisnis."
+    },
+    {
+      "id": "S1-12",
+      "simulasi": 1,
+      "nomor": 12,
+      "tipe": "pilihan_ganda",
+      "topik": "Hukum teknologi",
+      "pertanyaan": "Sebuah jejaring sosial menjadi makin bernilai karena jumlah anggotanya bertambah, dengan nilai jaringan tumbuh secara eksponensial. Prinsip ini dikenal sebagai...",
+      "opsi": {
+        "A": "Hukum Moore",
+        "B": "Law of Mass Digital Storage",
+        "C": "Hukum Metcalfe",
+        "D": "Hukum Pareto"
+      },
+      "jawaban": "C",
+      "pembahasan": "Metcalfe: nilai jaringan tumbuh eksponensial seiring jumlah anggota/node."
+    },
+    {
+      "id": "S1-13",
+      "simulasi": 1,
+      "nomor": 13,
+      "tipe": "pilihan_ganda",
+      "topik": "Normalisasi",
+      "pertanyaan": "Pada tabel pesanan yang belum dinormalisasi, data pemasok baru tidak dapat dimasukkan sebelum pemasok itu menerima pesanan. Masalah ini disebut...",
+      "opsi": {
+        "A": "Update anomaly",
+        "B": "Deletion anomaly",
+        "C": "Insertion anomaly",
+        "D": "Referential integrity"
+      },
+      "jawaban": "C",
+      "pembahasan": "Insertion anomaly: data tidak bisa dimasukkan sebelum ada transaksi terkait."
+    },
+    {
+      "id": "S1-14",
+      "simulasi": 1,
+      "nomor": 14,
+      "tipe": "pilihan_ganda",
+      "topik": "Operasi relasional",
+      "pertanyaan": "Seorang analis hanya ingin menampilkan kolom Part_Name dan Unit_Price dari tabel PART. Operasi relasional yang digunakan adalah...",
+      "opsi": {
+        "A": "PROJECT",
+        "B": "SELECT",
+        "C": "JOIN",
+        "D": "NORMALIZE"
+      },
+      "jawaban": "A",
+      "pembahasan": "PROJECT membuat subset kolom; SELECT membuat subset baris; JOIN menggabungkan tabel."
+    },
+    {
+      "id": "S1-15",
+      "simulasi": 1,
+      "nomor": 15,
+      "tipe": "pilihan_ganda",
+      "topik": "Data warehouse",
+      "pertanyaan": "Karakteristik yang BENAR tentang data warehouse adalah...",
+      "opsi": {
+        "A": "Dioptimalkan untuk menulis transaksi harian secara real time",
+        "B": "Data bersifat non-alterable dan dikonsolidasikan dari berbagai sistem OLTP",
+        "C": "Hanya melayani satu departemen",
+        "D": "Tidak menyimpan data historis"
+      },
+      "jawaban": "B",
+      "pembahasan": "Data warehouse menyimpan data terkini dan historis yang dibersihkan, distandardisasi, dan tidak dapat diubah pengguna."
+    },
+    {
+      "id": "S1-16",
+      "simulasi": 1,
+      "nomor": 16,
+      "tipe": "pilihan_ganda",
+      "topik": "Strategi generik",
+      "pertanyaan": "Sebuah toko daring memakai otomasi gudang dan rantai pasok terintegrasi agar dapat menjual dengan harga lebih murah dari semua pesaing. Strategi kompetitif generik yang dipakai adalah...",
+      "opsi": {
+        "A": "Low-cost leadership",
+        "B": "Product differentiation",
+        "C": "Focus on market niche",
+        "D": "Customer and supplier intimacy"
+      },
+      "jawaban": "A",
+      "pembahasan": "Menekan biaya operasional untuk menawarkan harga terendah adalah low-cost leadership."
+    },
+    {
+      "id": "S1-17",
+      "simulasi": 1,
+      "nomor": 17,
+      "tipe": "pilihan_ganda",
+      "topik": "Lima kekuatan Porter",
+      "pertanyaan": "Layanan ojek daring menarik penumpang dari perusahaan taksi konvensional. Kekuatan kompetitif Porter yang paling tepat adalah...",
+      "opsi": {
+        "A": "Bargaining power of suppliers",
+        "B": "Threat of substitute products and services",
+        "C": "Threat of new entrants",
+        "D": "Traditional competitors"
+      },
+      "jawaban": "B",
+      "pembahasan": "Produk atau layanan berbeda yang memenuhi kebutuhan sama dan menggantikan yang lama = substitute."
+    },
+    {
+      "id": "S1-18",
+      "simulasi": 1,
+      "nomor": 18,
+      "tipe": "pilihan_ganda",
+      "topik": "Cloud",
+      "pertanyaan": "Sebuah startup menyewa server virtual dan penyimpanan mentah dari penyedia cloud, lalu memasang sistem operasi dan aplikasinya sendiri. Model layanan ini adalah...",
+      "opsi": {
+        "A": "SaaS",
+        "B": "PaaS",
+        "C": "IaaS",
+        "D": "Private cloud"
+      },
+      "jawaban": "C",
+      "pembahasan": "IaaS menyediakan komputasi dan penyimpanan mentah (contoh: Amazon EC2/S3)."
+    },
+    {
+      "id": "S1-19",
+      "simulasi": 1,
+      "nomor": 19,
+      "tipe": "pilihan_ganda",
+      "topik": "Karakteristik cloud (NIST)",
+      "pertanyaan": "Tagihan layanan cloud dihitung berdasarkan jumlah penyimpanan dan bandwidth yang benar-benar dipakai. Karakteristik NIST yang sesuai adalah...",
+      "opsi": {
+        "A": "Measured service",
+        "B": "Rapid elasticity",
+        "C": "Broad network access",
+        "D": "Resource pooling"
+      },
+      "jawaban": "A",
+      "pembahasan": "Measured service = pemakaian diukur dan ditagih sesuai penggunaan."
+    },
+    {
+      "id": "S1-20",
+      "simulasi": 1,
+      "nomor": 20,
+      "tipe": "pilihan_ganda",
+      "topik": "Data mining",
+      "pertanyaan": "Sebuah bank memprediksi nasabah berisiko gagal bayar dengan mempelajari ciri-ciri nasabah lama yang statusnya sudah diketahui. Teknik data mining yang dipakai adalah...",
+      "opsi": {
+        "A": "Clustering",
+        "B": "Associations",
+        "C": "Sequences",
+        "D": "Classification"
+      },
+      "jawaban": "D",
+      "pembahasan": "Classification mengenali karakteristik kelompok dari data yang sudah berlabel untuk memprediksi data baru."
+    },
+    {
+      "id": "S1-21",
+      "simulasi": 1,
+      "nomor": 21,
+      "tipe": "pilihan_ganda",
+      "topik": "Kekayaan intelektual",
+      "pertanyaan": "Seorang penulis ingin melindungi ekspresi novelnya, bukan ide di baliknya. Perlindungan yang paling sesuai adalah...",
+      "opsi": {
+        "A": "Patent",
+        "B": "Trademark",
+        "C": "Copyright",
+        "D": "Trade secret"
+      },
+      "jawaban": "C",
+      "pembahasan": "Copyright melindungi ekspresi karya, bukan ide; berlaku seumur hidup pencipta + 70 tahun."
+    },
+    {
+      "id": "S1-22",
+      "simulasi": 1,
+      "nomor": 22,
+      "tipe": "pilihan_ganda",
+      "topik": "Aset komplementer",
+      "pertanyaan": "Pelatihan staf, insentif manajerial, dan standar industri yang diterima luas termasuk dalam kategori faktor pendukung non-teknis yang menentukan nilai investasi TI. Faktor ini disebut...",
+      "opsi": {
+        "A": "Aset komplementer",
+        "B": "Biaya akuisisi",
+        "C": "Switching costs",
+        "D": "Kompetensi inti"
+      },
+      "jawaban": "A",
+      "pembahasan": "Aset komplementer terdiri atas aset organisasional, manajerial, dan sosial."
+    },
+    {
+      "id": "S1-23",
+      "simulasi": 1,
+      "nomor": 23,
+      "tipe": "pilihan_ganda",
+      "topik": "Quantum computing",
+      "pertanyaan": "Manakah yang merupakan KETERBATASAN quantum computing?",
+      "opsi": {
+        "A": "Mempercepat simulasi kompleks",
+        "B": "Memperkuat kemampuan AI/machine learning",
+        "C": "Menjalankan banyak kalkulasi secara simultan",
+        "D": "Qubit rentan error dan butuh pendinginan ekstrem"
+      },
+      "jawaban": "D",
+      "pembahasan": "Qubit mudah error dan perangkat harus didinginkan hingga suhu sangat rendah."
+    },
+    {
+      "id": "S1-24",
+      "simulasi": 1,
+      "nomor": 24,
+      "tipe": "pilihan_ganda",
+      "topik": "Struktur Mintzberg",
+      "pertanyaan": "Sebuah rumah sakit universitas mengandalkan keahlian para dokter dengan otoritas yang terdesentralisasi. Struktur organisasi menurut Mintzberg adalah...",
+      "opsi": {
+        "A": "Machine bureaucracy",
+        "B": "Adhocracy",
+        "C": "Professional bureaucracy",
+        "D": "Entrepreneurial structure"
+      },
+      "jawaban": "C",
+      "pembahasan": "Professional bureaucracy mengandalkan keahlian profesional dengan otoritas terdesentralisasi."
+    },
+    {
+      "id": "S1-25",
+      "simulasi": 1,
+      "nomor": 25,
+      "tipe": "pilihan_ganda",
+      "topik": "Hadoop",
+      "pertanyaan": "Framework open-source yang memproses big data berskala petabyte secara paralel di kluster komputer murah adalah...",
+      "opsi": {
+        "A": "Hadoop",
+        "B": "Data mart",
+        "C": "Data dictionary",
+        "D": "Intranet"
+      },
+      "jawaban": "A",
+      "pembahasan": "Hadoop (dengan HDFS) memproses big data terdistribusi pada commodity hardware."
+    },
+    {
+      "id": "S1-26",
+      "simulasi": 1,
+      "nomor": 26,
+      "tipe": "isian_singkat",
+      "topik": "Digital firm",
+      "pertanyaan": "Organisasi yang hubungan bisnis, proses inti, dan pengelolaan asetnya sebagian besar dimediasi secara digital disebut ...",
+      "jawaban": "Digital firm",
+      "jawaban_alternatif": [
+        "Perusahaan digital",
+        "Fully digital firm"
+      ],
+      "pembahasan": "Ciri utama: hubungan, proses inti, dan aset dikelola secara digital."
+    },
+    {
+      "id": "S1-27",
+      "simulasi": 1,
+      "nomor": 27,
+      "tipe": "isian_singkat",
+      "topik": "Hukum Moore",
+      "pertanyaan": "Hukum yang menyatakan daya komputasi mikroprosesor meningkat dua kali lipat secara berkala (sekitar tiap 2 tahun) disebut hukum ...",
+      "jawaban": "Moore",
+      "jawaban_alternatif": [
+        "Hukum Moore",
+        "Moore's Law"
+      ],
+      "pembahasan": "Moore: daya mikroprosesor dan jumlah transistor naik eksponensial."
+    },
+    {
+      "id": "S1-28",
+      "simulasi": 1,
+      "nomor": 28,
+      "tipe": "isian_singkat",
+      "topik": "Database relasional",
+      "pertanyaan": "Field pada suatu tabel yang merujuk ke primary key tabel lain, sehingga tabel-tabel dapat dihubungkan, disebut ...",
+      "jawaban": "Foreign key",
+      "jawaban_alternatif": [
+        "Foreign Key",
+        "Kunci asing"
+      ],
+      "pembahasan": "Contoh: Supplier_Number pada tabel PART merujuk ke tabel SUPPLIER."
+    },
+    {
+      "id": "S1-29",
+      "simulasi": 1,
+      "nomor": 29,
+      "tipe": "isian_singkat",
+      "topik": "Jenis SI",
+      "pertanyaan": "Singkatan (Bahasa Inggris) sistem yang membantu manajer menengah mengambil keputusan non-rutin dengan analisis fleksibel adalah ...",
+      "jawaban": "DSS",
+      "jawaban_alternatif": [
+        "Decision Support System",
+        "Decision Support Systems"
+      ],
+      "pembahasan": "DSS melayani keputusan semi-terstruktur/non-rutin."
+    },
+    {
+      "id": "S1-30",
+      "simulasi": 1,
+      "nomor": 30,
+      "tipe": "isian_singkat",
+      "topik": "NORA",
+      "pertanyaan": "Kepanjangan dari NORA, teknik yang menemukan hubungan tersembunyi antar-data dari banyak sumber, adalah ...",
+      "jawaban": "Nonobvious Relationship Awareness",
+      "jawaban_alternatif": [
+        "Non-obvious Relationship Awareness"
+      ],
+      "pembahasan": "NORA menggabungkan data dari watch lists, telepon, HR, dan lainnya."
+    },
+    {
+      "id": "S1-31",
+      "simulasi": 1,
+      "nomor": 31,
+      "tipe": "isian_singkat",
+      "topik": "Opt-in vs opt-out",
+      "pertanyaan": "Model yang mengizinkan pengumpulan data pribadi secara otomatis sampai konsumen secara aktif menolaknya disebut ...",
+      "jawaban": "Opt-out",
+      "jawaban_alternatif": [
+        "Model opt-out"
+      ],
+      "pembahasan": "Opt-out: data diambil otomatis; opt-in: perlu izin aktif lebih dulu."
+    },
+    {
+      "id": "S1-32",
+      "simulasi": 1,
+      "nomor": 32,
+      "tipe": "isian_singkat",
+      "topik": "Aplikasi enterprise",
+      "pertanyaan": "Singkatan sistem yang menghubungkan perusahaan dengan pemasok dan distributor untuk mengoordinasikan aliran pasokan adalah ...",
+      "jawaban": "SCM",
+      "jawaban_alternatif": [
+        "Supply Chain Management",
+        "Supply Chain Management System"
+      ],
+      "pembahasan": "SCM mengintegrasikan aliran informasi dengan pemasok, distributor, dan mitra logistik."
+    },
+    {
+      "id": "S1-33",
+      "simulasi": 1,
+      "nomor": 33,
+      "tipe": "isian_singkat",
+      "topik": "Cloud",
+      "pertanyaan": "Model layanan cloud berupa aplikasi jadi yang diakses lewat browser tanpa instalasi disebut ...",
+      "jawaban": "SaaS",
+      "jawaban_alternatif": [
+        "Software as a Service"
+      ],
+      "pembahasan": "Contoh: Google Workspace, Salesforce."
+    },
+    {
+      "id": "S1-34",
+      "simulasi": 1,
+      "nomor": 34,
+      "tipe": "isian_singkat",
+      "topik": "Jenis pengetahuan",
+      "pertanyaan": "Pengetahuan yang sudah terdokumentasi dan dapat dibagikan secara formal disebut pengetahuan ...",
+      "jawaban": "Explicit",
+      "jawaban_alternatif": [
+        "Eksplisit",
+        "Explicit knowledge",
+        "Tersurat"
+      ],
+      "pembahasan": "Lawannya: tacit knowledge yang tersimpan di kepala karyawan."
+    },
+    {
+      "id": "S1-35",
+      "simulasi": 1,
+      "nomor": 35,
+      "tipe": "isian_singkat",
+      "topik": "Kekayaan intelektual",
+      "pertanyaan": "Perlindungan hukum yang memberi monopoli atas invensi selama sekitar 20 tahun disebut ...",
+      "jawaban": "Patent",
+      "jawaban_alternatif": [
+        "Paten"
+      ],
+      "pembahasan": "Syarat paten: orisinalitas dan kebaruan."
+    },
+    {
+      "id": "S1-36",
+      "simulasi": 1,
+      "nomor": 36,
+      "tipe": "menjodohkan",
+      "topik": "Jenis SI",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "TPS",
+        "MIS",
+        "DSS",
+        "ESS"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Kasir mencatat setiap penjualan harian ke dalam sistem",
+          "jawaban": "TPS"
+        },
+        {
+          "no": 2,
+          "teks": "Direktur memantau dashboard real time dengan data eksternal untuk keputusan strategis jangka panjang",
+          "jawaban": "ESS"
+        },
+        {
+          "no": 3,
+          "teks": "Manajer menengah menerima ringkasan laporan bulanan dari data transaksi tanpa model analitis",
+          "jawaban": "MIS"
+        },
+        {
+          "no": 4,
+          "teks": "Manajer menjalankan simulasi what-if harga bahan baku memakai data internal dan eksternal",
+          "jawaban": "DSS"
+        }
+      ],
+      "pembahasan": "TPS = transaksi harian; MIS = laporan ringkasan; DSS = analisis non-rutin; ESS = keputusan strategis eksekutif."
+    },
+    {
+      "id": "S1-37",
+      "simulasi": 1,
+      "nomor": 37,
+      "tipe": "menjodohkan",
+      "topik": "Enam tujuan strategis",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "Operational excellence",
+        "New products, services, and business models",
+        "Customer and supplier intimacy",
+        "Improved decision making",
+        "Competitive advantage",
+        "Survival"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Perusahaan mengotomatisasi gudang sehingga produktivitas naik dan biaya turun",
+          "jawaban": "Operational excellence"
+        },
+        {
+          "no": 2,
+          "teks": "Perusahaan taksi meluncurkan aplikasi pemesanan yang mengubah cara layanan dijual",
+          "jawaban": "New products, services, and business models"
+        },
+        {
+          "no": 3,
+          "teks": "Maskapai menyimpan preferensi kursi dan makanan setiap penumpang",
+          "jawaban": "Customer and supplier intimacy"
+        },
+        {
+          "no": 4,
+          "teks": "Manajer memakai analitik real time sebagai pengganti tebakan dalam mengalokasikan stok",
+          "jawaban": "Improved decision making"
+        },
+        {
+          "no": 5,
+          "teks": "Peritel menggabungkan harga rendah dan layanan unggul sehingga sulit ditiru pesaing",
+          "jawaban": "Competitive advantage"
+        },
+        {
+          "no": 6,
+          "teks": "Rumah sakit membangun sistem arsip rekam medis agar patuh undang-undang retensi data",
+          "jawaban": "Survival"
+        }
+      ],
+      "pembahasan": "Cocokkan inti manfaat setiap skenario dengan satu dari enam tujuan strategis."
+    },
+    {
+      "id": "S1-38",
+      "simulasi": 1,
+      "nomor": 38,
+      "tipe": "menjodohkan",
+      "topik": "Prinsip etika",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "Golden Rule",
+        "Kant's Categorical Imperative",
+        "Slippery Slope Rule",
+        "Utilitarian Principle",
+        "Risk Aversion Principle",
+        "No Free Lunch Rule"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Sebelum memeriksa email karyawan, manajer bertanya apakah ia sendiri mau diperlakukan demikian",
+          "jawaban": "Golden Rule"
+        },
+        {
+          "no": 2,
+          "teks": "Perusahaan memilih opsi dengan potensi kerugian terkecil walau manfaatnya bukan yang terbesar",
+          "jawaban": "Risk Aversion Principle"
+        },
+        {
+          "no": 3,
+          "teks": "Mahasiswa tidak memakai foto tanpa izin karena menganggap foto itu milik fotografernya kecuali dinyatakan bebas",
+          "jawaban": "No Free Lunch Rule"
+        },
+        {
+          "no": 4,
+          "teks": "Jika semua perusahaan menjual data pelanggan tanpa izin, kepercayaan akan hancur, maka tidak boleh dilakukan siapa pun",
+          "jawaban": "Kant's Categorical Imperative"
+        },
+        {
+          "no": 5,
+          "teks": "Mengurangi sedikit privasi sekali tampak sepele, tetapi bila diulang terus menjadi pengawasan total",
+          "jawaban": "Slippery Slope Rule"
+        },
+        {
+          "no": 6,
+          "teks": "Memilih kebijakan yang memberi manfaat terbesar bagi sebagian besar pihak",
+          "jawaban": "Utilitarian Principle"
+        }
+      ],
+      "pembahasan": "Kant = berlaku universal; Slippery Slope = diulang terus berakibat buruk; Utilitarian = manfaat terbesar; Risk Aversion = kerugian terkecil."
+    },
+    {
+      "id": "S1-39",
+      "simulasi": 1,
+      "nomor": 39,
+      "tipe": "menjodohkan",
+      "topik": "FIP",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "Notice/Awareness",
+        "Choice/Consent",
+        "Access/Participation",
+        "Security",
+        "Enforcement"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Aplikasi menjelaskan data apa yang dikumpulkan sebelum pengguna mendaftar",
+          "jawaban": "Notice/Awareness"
+        },
+        {
+          "no": 2,
+          "teks": "Pengguna dapat membuka profilnya dan memperbaiki alamat yang salah",
+          "jawaban": "Access/Participation"
+        },
+        {
+          "no": 3,
+          "teks": "Perusahaan mengenkripsi basis data pelanggan agar tidak bocor",
+          "jawaban": "Security"
+        },
+        {
+          "no": 4,
+          "teks": "Pengguna dapat menolak datanya diteruskan ke pihak ketiga untuk iklan",
+          "jawaban": "Choice/Consent"
+        },
+        {
+          "no": 5,
+          "teks": "Ada otoritas yang dapat menjatuhkan sanksi bila perusahaan melanggar prinsip privasi",
+          "jawaban": "Enforcement"
+        }
+      ],
+      "pembahasan": "Notice dan Choice adalah prinsip inti FIP."
+    },
+    {
+      "id": "S1-40",
+      "simulasi": 1,
+      "nomor": 40,
+      "tipe": "menjodohkan",
+      "topik": "Aplikasi enterprise",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "ERP",
+        "SCM",
+        "CRM",
+        "KMS"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Distributor dan produsen berbagi prakiraan permintaan serta jadwal pengiriman",
+          "jawaban": "SCM"
+        },
+        {
+          "no": 2,
+          "teks": "Pabrik menghubungkan data keuangan, produksi, dan SDM dalam satu basis data",
+          "jawaban": "ERP"
+        },
+        {
+          "no": 3,
+          "teks": "Repositori internal menyimpan lesson learned proyek agar bisa dicari seluruh karyawan",
+          "jawaban": "KMS"
+        },
+        {
+          "no": 4,
+          "teks": "Call center melihat riwayat pembelian dan keluhan pelanggan pada satu layar",
+          "jawaban": "CRM"
+        }
+      ],
+      "pembahasan": "ERP = integrasi proses internal; SCM = mitra pasokan; CRM = pelanggan; KMS = pengetahuan."
+    },
+    {
+      "id": "S1-41",
+      "simulasi": 1,
+      "nomor": 41,
+      "tipe": "menjodohkan",
+      "topik": "Value chain Porter",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "Inbound Logistics",
+        "Operations",
+        "Outbound Logistics",
+        "Sales and Marketing",
+        "Service",
+        "Procurement (support)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Menerima biji kopi dari petani dan menyimpannya di gudang",
+          "jawaban": "Inbound Logistics"
+        },
+        {
+          "no": 2,
+          "teks": "Menyangrai dan mengemas kopi di pabrik",
+          "jawaban": "Operations"
+        },
+        {
+          "no": 3,
+          "teks": "Mengirim kopi kemasan ke distributor dan toko",
+          "jawaban": "Outbound Logistics"
+        },
+        {
+          "no": 4,
+          "teks": "Menjalankan promosi di media sosial",
+          "jawaban": "Sales and Marketing"
+        },
+        {
+          "no": 5,
+          "teks": "Menangani retur dan pertanyaan pelanggan setelah pembelian",
+          "jawaban": "Service"
+        },
+        {
+          "no": 6,
+          "teks": "Menegosiasikan kontrak pembelian kemasan dengan harga dan kualitas terbaik",
+          "jawaban": "Procurement (support)"
+        }
+      ],
+      "pembahasan": "Lima aktivitas utama: inbound, operations, outbound, sales and marketing, service. Procurement dan HR termasuk aktivitas pendukung."
+    },
+    {
+      "id": "S1-42",
+      "simulasi": 1,
+      "nomor": 42,
+      "tipe": "menjodohkan",
+      "topik": "Lima kekuatan Porter",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "Traditional competitors",
+        "Threat of new entrants",
+        "Threat of substitute products and services",
+        "Bargaining power of customers",
+        "Bargaining power of suppliers"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Banyak toko daring menjual produk serupa dan saling perang diskon",
+          "jawaban": "Traditional competitors"
+        },
+        {
+          "no": 2,
+          "teks": "Perusahaan rintisan mudah masuk pasar karena modal awal rendah",
+          "jawaban": "Threat of new entrants"
+        },
+        {
+          "no": 3,
+          "teks": "E-book mulai menggantikan buku cetak",
+          "jawaban": "Threat of substitute products and services"
+        },
+        {
+          "no": 4,
+          "teks": "Pembeli memakai aplikasi pembanding harga lalu pindah ke toko termurah",
+          "jawaban": "Bargaining power of customers"
+        },
+        {
+          "no": 5,
+          "teks": "Hanya ada satu pemasok bahan khusus sehingga ia dapat menaikkan harga",
+          "jawaban": "Bargaining power of suppliers"
+        }
+      ],
+      "pembahasan": "Identifikasi siapa yang menekan perusahaan: pesaing, pendatang baru, pengganti, pembeli, atau pemasok."
+    },
+    {
+      "id": "S1-43",
+      "simulasi": 1,
+      "nomor": 43,
+      "tipe": "menjodohkan",
+      "topik": "Model layanan cloud",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "IaaS",
+        "PaaS",
+        "SaaS"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Perusahaan memakai aplikasi email dan kalender yang sepenuhnya dikelola vendor lewat browser",
+          "jawaban": "SaaS"
+        },
+        {
+          "no": 2,
+          "teks": "Developer men-deploy kode di platform dengan runtime dan tools siap pakai tanpa mengelola server",
+          "jawaban": "PaaS"
+        },
+        {
+          "no": 3,
+          "teks": "Perusahaan menyewa mesin virtual kosong lalu memasang sistem operasinya sendiri",
+          "jawaban": "IaaS"
+        },
+        {
+          "no": 4,
+          "teks": "Tim HR memakai aplikasi payroll berlangganan tanpa menginstal apa pun",
+          "jawaban": "SaaS"
+        }
+      ],
+      "pembahasan": "IaaS = infrastruktur mentah; PaaS = platform pengembangan; SaaS = aplikasi jadi."
+    },
+    {
+      "id": "S1-44",
+      "simulasi": 1,
+      "nomor": 44,
+      "tipe": "menjodohkan",
+      "topik": "Hirarki data",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "Bit",
+        "Byte",
+        "Field",
+        "Record",
+        "File",
+        "Database"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Huruf A disimpan sebagai 01000001",
+          "jawaban": "Byte"
+        },
+        {
+          "no": 2,
+          "teks": "Nilai biner tunggal 1",
+          "jawaban": "Bit"
+        },
+        {
+          "no": 3,
+          "teks": "Nama belakang Santoso",
+          "jawaban": "Field"
+        },
+        {
+          "no": 4,
+          "teks": "Data lengkap satu pegawai (ID, nama, jabatan, gaji)",
+          "jawaban": "Record"
+        },
+        {
+          "no": 5,
+          "teks": "Seluruh record pegawai disimpan dalam satu kelompok bernama EMPLOYEE",
+          "jawaban": "File"
+        },
+        {
+          "no": 6,
+          "teks": "Gabungan file EMPLOYEE, PAYROLL, dan DEPARTMENT yang saling terkait",
+          "jawaban": "Database"
+        }
+      ],
+      "pembahasan": "Urutan: bit, byte, field, record, file, database."
+    },
+    {
+      "id": "S1-45",
+      "simulasi": 1,
+      "nomor": 45,
+      "tipe": "menjodohkan",
+      "topik": "Lima dimensi moral",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "Information rights and obligations",
+        "Property rights and obligations",
+        "Accountability and control",
+        "System quality",
+        "Quality of life"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Pengguna tidak mengetahui data lokasinya terus dikumpulkan",
+          "jawaban": "Information rights and obligations"
+        },
+        {
+          "no": 2,
+          "teks": "Pengembang menyalin kode program milik kompetitor",
+          "jawaban": "Property rights and obligations"
+        },
+        {
+          "no": 3,
+          "teks": "Tidak jelas pihak mana yang bertanggung jawab ketika sistem gagal",
+          "jawaban": "Accountability and control"
+        },
+        {
+          "no": 4,
+          "teks": "Perangkat lunak medis memiliki bug yang membahayakan pasien",
+          "jawaban": "System quality"
+        },
+        {
+          "no": 5,
+          "teks": "Karyawan dituntut selalu daring lewat ponsel hingga mengganggu waktu keluarga",
+          "jawaban": "Quality of life"
+        }
+      ],
+      "pembahasan": "Lima dimensi moral era informasi."
+    },
+    {
+      "id": "S2-01",
+      "simulasi": 2,
+      "nomor": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Studi kasus Sanofi Pasteur",
+      "pertanyaan": "Platform jejaring sosial korporat yang diadopsi Sanofi Pasteur untuk mengubah pengetahuan tersirat karyawan menjadi aset pengetahuan tersurat adalah...",
+      "opsi": {
+        "A": "Slack",
+        "B": "Microsoft Yammer",
+        "C": "Zoom",
+        "D": "Google Drive"
+      },
+      "jawaban": "B",
+      "pembahasan": "Sanofi memakai Microsoft Yammer bersama redesain proses dan perubahan budaya."
+    },
+    {
+      "id": "S2-02",
+      "simulasi": 2,
+      "nomor": 2,
+      "tipe": "pilihan_ganda",
+      "topik": "Tujuan strategis bisnis",
+      "pertanyaan": "Undang-undang baru mewajibkan perusahaan menyimpan data transaksi lebih banyak dan lebih lama, sehingga perusahaan berinvestasi pada sistem arsip. Tujuan strategis yang tepat adalah...",
+      "opsi": {
+        "A": "Survival",
+        "B": "Operational excellence",
+        "C": "Improved decision making",
+        "D": "New products, services, and business models"
+      },
+      "jawaban": "A",
+      "pembahasan": "Investasi SI karena tuntutan regulasi atau industri = survival."
+    },
+    {
+      "id": "S2-03",
+      "simulasi": 2,
+      "nomor": 3,
+      "tipe": "pilihan_ganda",
+      "topik": "Proses bisnis",
+      "pertanyaan": "Alur kerja usang yang penuh tahapan kaku, menimbulkan latensi, dan menaikkan biaya transaksi internal menjadikan proses bisnis tersebut sebagai...",
+      "opsi": {
+        "A": "Aset strategis",
+        "B": "Keunggulan unik",
+        "C": "Liabilitas",
+        "D": "Enabler inovasi"
+      },
+      "jawaban": "C",
+      "pembahasan": "Proses bisnis menjadi liability bila usang dan menghambat inovasi."
+    },
+    {
+      "id": "S2-04",
+      "simulasi": 2,
+      "nomor": 4,
+      "tipe": "pilihan_ganda",
+      "topik": "Proses lintas fungsi",
+      "pertanyaan": "Pemenuhan pesanan (order fulfillment) yang melibatkan Sales, Accounting, dan Manufacturing adalah contoh proses bisnis...",
+      "opsi": {
+        "A": "Fungsional",
+        "B": "Lintas fungsi (cross-functional)",
+        "C": "Manual semata",
+        "D": "Eksternal"
+      },
+      "jawaban": "B",
+      "pembahasan": "Proses lintas fungsi mengoordinasikan beberapa departemen."
+    },
+    {
+      "id": "S2-05",
+      "simulasi": 2,
+      "nomor": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "MIS",
+      "pertanyaan": "Laporan MIS menunjukkan rasio penjualan aktual terhadap rencana per wilayah, sehingga manajer fokus pada wilayah yang menyimpang jauh. Konsep dan sistem yang tepat adalah...",
+      "opsi": {
+        "A": "TPS dengan analisis what-if",
+        "B": "MIS dengan management by exception",
+        "C": "ESS dengan data eksternal real time",
+        "D": "DSS dengan simulasi"
+      },
+      "jawaban": "B",
+      "pembahasan": "MIS menyajikan laporan ringkasan kinerja dari data TPS; penyimpangan ditangani dengan management by exception."
+    },
+    {
+      "id": "S2-06",
+      "simulasi": 2,
+      "nomor": 6,
+      "tipe": "pilihan_ganda",
+      "topik": "TPS",
+      "pertanyaan": "Sistem yang mencatat transaksi rutin harian dan melayani keputusan sangat terstruktur bagi manajer operasional adalah...",
+      "opsi": {
+        "A": "ESS",
+        "B": "DSS",
+        "C": "TPS",
+        "D": "MIS"
+      },
+      "jawaban": "C",
+      "pembahasan": "TPS adalah fondasi pemrosesan data harian (misalnya payroll dan entri pesanan)."
+    },
+    {
+      "id": "S2-07",
+      "simulasi": 2,
+      "nomor": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "CRM",
+      "pertanyaan": "Aplikasi enterprise yang mengonsolidasikan interaksi pelanggan lintas penjualan, pemasaran, dan layanan untuk meningkatkan retensi adalah...",
+      "opsi": {
+        "A": "CRM",
+        "B": "SCM",
+        "C": "KMS",
+        "D": "ERP"
+      },
+      "jawaban": "A",
+      "pembahasan": "CRM berfokus pada pelanggan."
+    },
+    {
+      "id": "S2-08",
+      "simulasi": 2,
+      "nomor": 8,
+      "tipe": "pilihan_ganda",
+      "topik": "Prinsip etika",
+      "pertanyaan": "Manajer berhenti memantau seluruh pesan pribadi karyawan setelah bertanya, 'Apakah saya mau diperlakukan seperti itu?' Prinsip yang dipakai adalah...",
+      "opsi": {
+        "A": "No Free Lunch Rule",
+        "B": "Risk Aversion Principle",
+        "C": "Kant's Categorical Imperative",
+        "D": "Golden Rule"
+      },
+      "jawaban": "D",
+      "pembahasan": "Golden Rule: perlakukan orang lain sebagaimana kamu ingin diperlakukan."
+    },
+    {
+      "id": "S2-09",
+      "simulasi": 2,
+      "nomor": 9,
+      "tipe": "pilihan_ganda",
+      "topik": "Konsep etika",
+      "pertanyaan": "Struktur dan kriteria organisasi untuk menentukan siapa yang bertanggung jawab atas keputusan algoritma disebut...",
+      "opsi": {
+        "A": "Liability",
+        "B": "Accountability",
+        "C": "Due process",
+        "D": "Responsibility"
+      },
+      "jawaban": "B",
+      "pembahasan": "Accountability = mekanisme penentu pihak yang bertanggung jawab."
+    },
+    {
+      "id": "S2-10",
+      "simulasi": 2,
+      "nomor": 10,
+      "tipe": "pilihan_ganda",
+      "topik": "GDPR",
+      "pertanyaan": "Ketentuan yang BENAR mengenai GDPR adalah...",
+      "opsi": {
+        "A": "Hanya berlaku bagi perusahaan yang berkantor di Eropa",
+        "B": "Mewajibkan persetujuan eksplisit dan membatasi transfer data ke negara tanpa standar perlindungan setara",
+        "C": "Menggunakan model opt-out sebagai standar",
+        "D": "Tidak mengatur hak penghapusan data"
+      },
+      "jawaban": "B",
+      "pembahasan": "GDPR mensyaratkan persetujuan eksplisit, bersifat ekstrateritorial, dan memuat right to be forgotten."
+    },
+    {
+      "id": "S2-11",
+      "simulasi": 2,
+      "nomor": 11,
+      "tipe": "pilihan_ganda",
+      "topik": "Pelacak web",
+      "pertanyaan": "File pelacak yang lebih sulit dideteksi dan dihapus pengguna dibanding cookie standar disebut...",
+      "opsi": {
+        "A": "Web beacon",
+        "B": "Spyware",
+        "C": "Super cookie (flash cookie)",
+        "D": "Cookie standar"
+      },
+      "jawaban": "C",
+      "pembahasan": "Super cookie atau flash cookie sulit dihapus."
+    },
+    {
+      "id": "S2-12",
+      "simulasi": 2,
+      "nomor": 12,
+      "tipe": "pilihan_ganda",
+      "topik": "Analisis etika",
+      "pertanyaan": "Langkah PERTAMA dalam lima langkah analisis etika adalah...",
+      "opsi": {
+        "A": "Mengidentifikasi stakeholder",
+        "B": "Mengidentifikasi opsi yang masuk akal",
+        "C": "Mengidentifikasi dan mendeskripsikan fakta dengan jelas",
+        "D": "Memprediksi konsekuensi"
+      },
+      "jawaban": "C",
+      "pembahasan": "Urutan: fakta, konflik dan nilai, stakeholder, opsi, konsekuensi."
+    },
+    {
+      "id": "S2-13",
+      "simulasi": 2,
+      "nomor": 13,
+      "tipe": "pilihan_ganda",
+      "topik": "Prinsip etika",
+      "pertanyaan": "Sebuah tindakan tampak kecil, tetapi bila diulang terus-menerus akan berakibat buruk, sehingga sebaiknya tidak dilakukan sejak awal. Prinsip yang mendasarinya adalah...",
+      "opsi": {
+        "A": "Slippery Slope Rule",
+        "B": "Utilitarian Principle",
+        "C": "Golden Rule",
+        "D": "No Free Lunch Rule"
+      },
+      "jawaban": "A",
+      "pembahasan": "Slippery Slope: bila tidak bisa dilakukan berulang tanpa dampak buruk, jangan lakukan sama sekali."
+    },
+    {
+      "id": "S2-14",
+      "simulasi": 2,
+      "nomor": 14,
+      "tipe": "pilihan_ganda",
+      "topik": "Evolusi infrastruktur",
+      "pertanyaan": "Era infrastruktur TI yang dimulai sekitar tahun 1981 dengan komputasi mandiri di meja kerja pengguna adalah...",
+      "opsi": {
+        "A": "Mainframe era",
+        "B": "Personal computer era",
+        "C": "Client/server era",
+        "D": "Cloud and mobile era"
+      },
+      "jawaban": "B",
+      "pembahasan": "PC era: sejak 1981."
+    },
+    {
+      "id": "S2-15",
+      "simulasi": 2,
+      "nomor": 15,
+      "tipe": "pilihan_ganda",
+      "topik": "Hukum teknologi",
+      "pertanyaan": "Menurut Law of Mass Digital Storage, jumlah data digital yang tersimpan di dunia berlipat ganda kira-kira setiap...",
+      "opsi": {
+        "A": "6 bulan",
+        "B": "2 tahun",
+        "C": "5 tahun",
+        "D": "1 tahun"
+      },
+      "jawaban": "D",
+      "pembahasan": "Data digital berlipat setiap tahun; Moore berlipat tiap sekitar 2 tahun."
+    },
+    {
+      "id": "S2-16",
+      "simulasi": 2,
+      "nomor": 16,
+      "tipe": "pilihan_ganda",
+      "topik": "Hardware",
+      "pertanyaan": "Perbedaan utama chip mobile dibanding chip desktop adalah...",
+      "opsi": {
+        "A": "Mengejar kecepatan maksimum tanpa batas daya",
+        "B": "Fokus pada efisiensi daya dan manajemen panas",
+        "C": "Hanya untuk server",
+        "D": "Tidak memiliki prosesor"
+      },
+      "jawaban": "B",
+      "pembahasan": "Chip mobile hemat daya dan panas; chip desktop mengejar kecepatan."
+    },
+    {
+      "id": "S2-17",
+      "simulasi": 2,
+      "nomor": 17,
+      "tipe": "pilihan_ganda",
+      "topik": "Normalisasi",
+      "pertanyaan": "Pada tabel LINE_ITEM hasil normalisasi, primary key yang tepat adalah...",
+      "opsi": {
+        "A": "Order_Date saja",
+        "B": "Part_Name",
+        "C": "Order_Number + Part_Number (composite key)",
+        "D": "Supplier_Number"
+      },
+      "jawaban": "C",
+      "pembahasan": "LINE_ITEM adalah associative entity dengan composite primary key."
+    },
+    {
+      "id": "S2-18",
+      "simulasi": 2,
+      "nomor": 18,
+      "tipe": "pilihan_ganda",
+      "topik": "Normalisasi",
+      "pertanyaan": "Alamat pemasok berubah sehingga harus diperbarui pada setiap baris pesanan yang memuat pemasok itu. Masalah ini disebut...",
+      "opsi": {
+        "A": "Update anomaly",
+        "B": "Insertion anomaly",
+        "C": "Deletion anomaly",
+        "D": "Orphan record"
+      },
+      "jawaban": "A",
+      "pembahasan": "Update anomaly: perubahan harus dilakukan di banyak tempat."
+    },
+    {
+      "id": "S2-19",
+      "simulasi": 2,
+      "nomor": 19,
+      "tipe": "pilihan_ganda",
+      "topik": "DBMS",
+      "pertanyaan": "Fungsi data dictionary adalah...",
+      "opsi": {
+        "A": "Mengenkripsi seluruh data",
+        "B": "Menggabungkan dua tabel",
+        "C": "Menyimpan definisi, tipe, format, dan aturan validasi elemen data",
+        "D": "Membuat laporan penjualan"
+      },
+      "jawaban": "C",
+      "pembahasan": "Data dictionary menyimpan metadata elemen data."
+    },
+    {
+      "id": "S2-20",
+      "simulasi": 2,
+      "nomor": 20,
+      "tipe": "pilihan_ganda",
+      "topik": "OLTP vs OLAP",
+      "pertanyaan": "Perbedaan yang BENAR antara OLTP dan OLAP adalah...",
+      "opsi": {
+        "A": "OLTP read-optimized, OLAP write-optimized",
+        "B": "Keduanya sama",
+        "C": "OLAP hanya untuk transaksi kasir",
+        "D": "OLTP write-optimized untuk transaksi harian, OLAP read-optimized untuk analisis"
+      },
+      "jawaban": "D",
+      "pembahasan": "OLTP untuk transaksi; OLAP untuk analisis multidimensi."
+    },
+    {
+      "id": "S2-21",
+      "simulasi": 2,
+      "nomor": 21,
+      "tipe": "pilihan_ganda",
+      "topik": "Value chain",
+      "pertanyaan": "Truk bahan baku tiba di pabrik garmen, lalu kain diperiksa dan disimpan di gudang. Aktivitas utama Porter ini adalah...",
+      "opsi": {
+        "A": "Outbound Logistics",
+        "B": "Operations",
+        "C": "Inbound Logistics",
+        "D": "Service"
+      },
+      "jawaban": "C",
+      "pembahasan": "Menerima dan menyimpan bahan baku = inbound logistics."
+    },
+    {
+      "id": "S2-22",
+      "simulasi": 2,
+      "nomor": 22,
+      "tipe": "pilihan_ganda",
+      "topik": "Lima kekuatan Porter",
+      "pertanyaan": "Pemasok tunggal chip menaikkan harga dan perusahaan sulit menolaknya. Kekuatan kompetitif yang terlihat adalah...",
+      "opsi": {
+        "A": "Bargaining power of customers",
+        "B": "Bargaining power of suppliers",
+        "C": "Threat of new entrants",
+        "D": "Threat of substitute products"
+      },
+      "jawaban": "B",
+      "pembahasan": "Posisi tawar pemasok tinggi bila pilihan terbatas."
+    },
+    {
+      "id": "S2-23",
+      "simulasi": 2,
+      "nomor": 23,
+      "tipe": "pilihan_ganda",
+      "topik": "Karakteristik cloud (NIST)",
+      "pertanyaan": "Banyak penyewa berbagi kumpulan sumber daya fisik yang sama dan dialokasikan dinamis. Karakteristik NIST ini disebut...",
+      "opsi": {
+        "A": "Resource pooling",
+        "B": "Measured service",
+        "C": "On-demand self-service",
+        "D": "Rapid elasticity"
+      },
+      "jawaban": "A",
+      "pembahasan": "Resource pooling = sumber daya dibagi lintas pelanggan."
+    },
+    {
+      "id": "S2-24",
+      "simulasi": 2,
+      "nomor": 24,
+      "tipe": "pilihan_ganda",
+      "topik": "Data mining",
+      "pertanyaan": "Pembeli laptop baru ternyata membeli tas laptop sekitar sebulan kemudian. Teknik data mining yang menemukan pola ini adalah...",
+      "opsi": {
+        "A": "Clustering",
+        "B": "Classification",
+        "C": "Associations",
+        "D": "Sequences"
+      },
+      "jawaban": "D",
+      "pembahasan": "Sequences = peristiwa yang terhubung dalam urutan waktu; associations = pada transaksi yang sama."
+    },
+    {
+      "id": "S2-25",
+      "simulasi": 2,
+      "nomor": 25,
+      "tipe": "pilihan_ganda",
+      "topik": "Kekayaan intelektual",
+      "pertanyaan": "Logo dan nama merek yang melindungi konsumen dari kebingungan antarproduk dan dapat diperpanjang tanpa batas waktu dilindungi oleh...",
+      "opsi": {
+        "A": "Patent",
+        "B": "Trademark",
+        "C": "Copyright",
+        "D": "Trade secret"
+      },
+      "jawaban": "B",
+      "pembahasan": "Trademark melindungi merek, simbol, dan gambar."
+    },
+    {
+      "id": "S2-26",
+      "simulasi": 2,
+      "nomor": 26,
+      "tipe": "isian_singkat",
+      "topik": "Strategi",
+      "pertanyaan": "Faktor yang membuat pelanggan enggan berpindah ke pesaing karena kehilangan data, riwayat, atau biaya adaptasi disebut ...",
+      "jawaban": "Switching costs",
+      "jawaban_alternatif": [
+        "Biaya beralih",
+        "Switching cost"
+      ],
+      "pembahasan": "Switching costs menjadi hambatan perpindahan pelanggan."
+    },
+    {
+      "id": "S2-27",
+      "simulasi": 2,
+      "nomor": 27,
+      "tipe": "isian_singkat",
+      "topik": "Hirarki data",
+      "pertanyaan": "Kumpulan field yang saling terkait dan mendeskripsikan satu entitas disebut ...",
+      "jawaban": "Record",
+      "jawaban_alternatif": [
+        "Rekaman"
+      ],
+      "pembahasan": "Record tersusun dari beberapa field."
+    },
+    {
+      "id": "S2-28",
+      "simulasi": 2,
+      "nomor": 28,
+      "tipe": "isian_singkat",
+      "topik": "Jenis SI",
+      "pertanyaan": "Singkatan (Bahasa Inggris) sistem yang melayani manajemen senior dengan dashboard dan data eksternal adalah ...",
+      "jawaban": "ESS",
+      "jawaban_alternatif": [
+        "Executive Support System",
+        "Executive Support Systems"
+      ],
+      "pembahasan": "ESS mendukung keputusan strategis non-rutin."
+    },
+    {
+      "id": "S2-29",
+      "simulasi": 2,
+      "nomor": 29,
+      "tipe": "isian_singkat",
+      "topik": "Database",
+      "pertanyaan": "Field yang mengidentifikasi secara unik setiap record dalam sebuah tabel disebut ...",
+      "jawaban": "Primary key",
+      "jawaban_alternatif": [
+        "Kunci primer",
+        "Primary Key"
+      ],
+      "pembahasan": "Contoh: Supplier_Number pada tabel SUPPLIER."
+    },
+    {
+      "id": "S2-30",
+      "simulasi": 2,
+      "nomor": 30,
+      "tipe": "isian_singkat",
+      "topik": "Aktivitas SI",
+      "pertanyaan": "Aktivitas sistem informasi yang mengubah data mentah menjadi bentuk yang bermakna disebut ...",
+      "jawaban": "Processing",
+      "jawaban_alternatif": [
+        "Pemrosesan",
+        "Process"
+      ],
+      "pembahasan": "Input, processing, output, feedback."
+    },
+    {
+      "id": "S2-31",
+      "simulasi": 2,
+      "nomor": 31,
+      "tipe": "isian_singkat",
+      "topik": "Prinsip etika",
+      "pertanyaan": "Prinsip yang menyatakan hampir semua objek berwujud maupun tidak berwujud dimiliki seseorang kecuali dinyatakan sebaliknya adalah ...",
+      "jawaban": "No Free Lunch",
+      "jawaban_alternatif": [
+        "No Free Lunch Rule",
+        "Ethical No Free Lunch Rule"
+      ],
+      "pembahasan": "Dasar penghormatan terhadap hak milik intelektual."
+    },
+    {
+      "id": "S2-32",
+      "simulasi": 2,
+      "nomor": 32,
+      "tipe": "isian_singkat",
+      "topik": "Cloud",
+      "pertanyaan": "Model deployment cloud yang menggabungkan infrastruktur privat dengan cloud publik disebut ...",
+      "jawaban": "Hybrid cloud",
+      "jawaban_alternatif": [
+        "Hybrid Cloud",
+        "Cloud hybrid"
+      ],
+      "pembahasan": "Contoh: sistem inti di server sendiri, kapasitas tambahan dari cloud publik."
+    },
+    {
+      "id": "S2-33",
+      "simulasi": 2,
+      "nomor": 33,
+      "tipe": "isian_singkat",
+      "topik": "Data mining",
+      "pertanyaan": "Teknik data mining yang mengelompokkan data ke dalam segmen baru tanpa kategori yang ditentukan sebelumnya adalah ...",
+      "jawaban": "Clustering",
+      "jawaban_alternatif": [
+        "Klasterisasi",
+        "Cluster"
+      ],
+      "pembahasan": "Classification memakai kategori yang sudah diketahui; clustering tidak."
+    },
+    {
+      "id": "S2-34",
+      "simulasi": 2,
+      "nomor": 34,
+      "tipe": "isian_singkat",
+      "topik": "Kekayaan intelektual",
+      "pertanyaan": "Perlindungan yang melindungi ekspresi suatu karya (bukan ide) dan berlaku seumur hidup pencipta ditambah 70 tahun adalah ...",
+      "jawaban": "Copyright",
+      "jawaban_alternatif": [
+        "Hak cipta"
+      ],
+      "pembahasan": "Copyright melindungi ekspresi."
+    },
+    {
+      "id": "S2-35",
+      "simulasi": 2,
+      "nomor": 35,
+      "tipe": "isian_singkat",
+      "topik": "Big data",
+      "pertanyaan": "Sistem file terdistribusi yang menjadi layanan inti Hadoop untuk penyimpanan data adalah ...",
+      "jawaban": "HDFS",
+      "jawaban_alternatif": [
+        "Hadoop Distributed File System"
+      ],
+      "pembahasan": "HDFS menyimpan data terdistribusi di banyak komputer."
+    },
+    {
+      "id": "S2-36",
+      "simulasi": 2,
+      "nomor": 36,
+      "tipe": "menjodohkan",
+      "topik": "Kekayaan intelektual",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "Patent",
+        "Trademark",
+        "Copyright",
+        "Trade Secret"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Logo dan nama merek toko roti dilindungi agar tidak ditiru",
+          "jawaban": "Trademark"
+        },
+        {
+          "no": 2,
+          "teks": "Inventor mendapat hak eksklusif atas alat baru selama sekitar 20 tahun",
+          "jawaban": "Patent"
+        },
+        {
+          "no": 3,
+          "teks": "Lagu ciptaan musisi dilindungi sepanjang hidupnya ditambah 70 tahun",
+          "jawaban": "Copyright"
+        },
+        {
+          "no": 4,
+          "teks": "Formula minuman dirahasiakan lewat NDA tanpa didaftarkan",
+          "jawaban": "Trade Secret"
+        }
+      ],
+      "pembahasan": "Patent = invensi; trademark = merek; copyright = ekspresi karya; trade secret = rahasia yang dijaga."
+    },
+    {
+      "id": "S2-37",
+      "simulasi": 2,
+      "nomor": 37,
+      "tipe": "menjodohkan",
+      "topik": "Dimensi sistem informasi",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "Organizations",
+        "Technology",
+        "Management"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Server, jaringan, dan basis data perusahaan",
+          "jawaban": "Technology"
+        },
+        {
+          "no": 2,
+          "teks": "Budaya kerja dan prosedur standar operasional",
+          "jawaban": "Organizations"
+        },
+        {
+          "no": 3,
+          "teks": "Manajer menetapkan strategi bersaing perusahaan",
+          "jawaban": "Management"
+        },
+        {
+          "no": 4,
+          "teks": "Pembagian departemen dan hierarki wewenang",
+          "jawaban": "Organizations"
+        },
+        {
+          "no": 5,
+          "teks": "Manajer mengalokasikan anggaran dan memantau proyek TI",
+          "jawaban": "Management"
+        },
+        {
+          "no": 6,
+          "teks": "Perangkat lunak aplikasi dan sistem operasi",
+          "jawaban": "Technology"
+        }
+      ],
+      "pembahasan": "Tiga dimensi SI: organisasi, manajemen, dan teknologi."
+    },
+    {
+      "id": "S2-38",
+      "simulasi": 2,
+      "nomor": 38,
+      "tipe": "menjodohkan",
+      "topik": "Aset komplementer",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "Organizational assets",
+        "Managerial assets",
+        "Social assets"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Perusahaan merancang ulang alur kerja agar selaras dengan sistem baru",
+          "jawaban": "Organizational assets"
+        },
+        {
+          "no": 2,
+          "teks": "Manajemen memberi insentif bagi tim yang berinovasi memakai sistem baru",
+          "jawaban": "Managerial assets"
+        },
+        {
+          "no": 3,
+          "teks": "Memanfaatkan infrastruktur Internet publik yang tersedia luas",
+          "jawaban": "Social assets"
+        },
+        {
+          "no": 4,
+          "teks": "Menetapkan model bisnis baru yang sesuai kapabilitas teknologi",
+          "jawaban": "Organizational assets"
+        },
+        {
+          "no": 5,
+          "teks": "Mengadopsi standar teknologi terbuka yang diterima luas oleh industri",
+          "jawaban": "Social assets"
+        },
+        {
+          "no": 6,
+          "teks": "Pimpinan melatih ulang staf dan mendorong budaya kerja kolaboratif",
+          "jawaban": "Managerial assets"
+        }
+      ],
+      "pembahasan": "Mengikuti kunci latihan: proses dan model bisnis = organisasional; insentif, pelatihan, budaya oleh pimpinan = manajerial; infrastruktur dan standar publik = sosial."
+    },
+    {
+      "id": "S2-39",
+      "simulasi": 2,
+      "nomor": 39,
+      "tipe": "menjodohkan",
+      "topik": "Operasi relasional",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "SELECT",
+        "JOIN",
+        "PROJECT"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Menampilkan hanya pelanggan yang berdomisili di Bogor",
+          "jawaban": "SELECT"
+        },
+        {
+          "no": 2,
+          "teks": "Menggabungkan tabel PART dan SUPPLIER melalui Supplier_Number",
+          "jawaban": "JOIN"
+        },
+        {
+          "no": 3,
+          "teks": "Menampilkan hanya kolom nama dan nomor telepon",
+          "jawaban": "PROJECT"
+        },
+        {
+          "no": 4,
+          "teks": "Menyaring pesanan dengan nilai di atas Rp1 juta",
+          "jawaban": "SELECT"
+        }
+      ],
+      "pembahasan": "SELECT = baris; PROJECT = kolom; JOIN = gabung tabel."
+    },
+    {
+      "id": "S2-40",
+      "simulasi": 2,
+      "nomor": 40,
+      "tipe": "menjodohkan",
+      "topik": "Evolusi infrastruktur TI",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "Mainframe and Minicomputer Era",
+        "Personal Computer Era",
+        "Client/Server Era",
+        "Enterprise Computing Era",
+        "Cloud and Mobile Computing Era"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Bank memakai terminal pasif terhubung ke komputer pusat besar",
+          "jawaban": "Mainframe and Minicomputer Era"
+        },
+        {
+          "no": 2,
+          "teks": "Karyawan memakai desktop mandiri untuk mengolah spreadsheet",
+          "jawaban": "Personal Computer Era"
+        },
+        {
+          "no": 3,
+          "teks": "Aplikasi dan data diakses lewat smartphone dari pusat data jarak jauh",
+          "jawaban": "Cloud and Mobile Computing Era"
+        },
+        {
+          "no": 4,
+          "teks": "Komputer client meminta layanan dari server file dalam jaringan",
+          "jawaban": "Client/Server Era"
+        },
+        {
+          "no": 5,
+          "teks": "Seluruh jaringan kampus dan cabang dihubungkan memakai standar TCP/IP",
+          "jawaban": "Enterprise Computing Era"
+        }
+      ],
+      "pembahasan": "Urutan: mainframe (1959), PC (1981), client/server (1983), enterprise (1992), cloud and mobile (2000)."
+    },
+    {
+      "id": "S2-41",
+      "simulasi": 2,
+      "nomor": 41,
+      "tipe": "menjodohkan",
+      "topik": "Strategi kompetitif generik",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "Low-cost leadership",
+        "Product differentiation",
+        "Customer and supplier intimacy"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Maskapai bertarif murah menekan biaya lewat otomasi operasional",
+          "jawaban": "Low-cost leadership"
+        },
+        {
+          "no": 2,
+          "teks": "Produsen sepatu menawarkan kustomisasi desain secara daring",
+          "jawaban": "Product differentiation"
+        },
+        {
+          "no": 3,
+          "teks": "Hotel mengingat preferensi setiap tamu untuk layanan personal",
+          "jawaban": "Customer and supplier intimacy"
+        },
+        {
+          "no": 4,
+          "teks": "Pemasok onderdil terhubung langsung ke jadwal produksi pabrikan sehingga sulit digantikan",
+          "jawaban": "Customer and supplier intimacy"
+        }
+      ],
+      "pembahasan": "Tiga strategi generik di soal ini; ikuti kunci latihan."
+    },
+    {
+      "id": "S2-42",
+      "simulasi": 2,
+      "nomor": 42,
+      "tipe": "menjodohkan",
+      "topik": "Teknik data mining",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "Associations",
+        "Classification",
+        "Clustering",
+        "Sequences"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Pembeli sepatu olahraga juga membeli kaus kaki pada transaksi yang sama",
+          "jawaban": "Associations"
+        },
+        {
+          "no": 2,
+          "teks": "Pelanggan dikelompokkan ke segmen baru tanpa kategori sebelumnya",
+          "jawaban": "Clustering"
+        },
+        {
+          "no": 3,
+          "teks": "Email ditandai spam berdasarkan contoh yang sudah berlabel",
+          "jawaban": "Classification"
+        },
+        {
+          "no": 4,
+          "teks": "Pembeli ponsel baru membeli casing satu minggu kemudian",
+          "jawaban": "Sequences"
+        }
+      ],
+      "pembahasan": "Associations = satu peristiwa; sequences = berurutan waktu; clustering = kelompok baru; classification = kategori yang sudah ada."
+    },
+    {
+      "id": "S2-43",
+      "simulasi": 2,
+      "nomor": 43,
+      "tipe": "menjodohkan",
+      "topik": "Infrastruktur business intelligence",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "Data Warehouse",
+        "Data Mart",
+        "Hadoop",
+        "Data Lake",
+        "In-Memory Computing"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Repositori terpusat berisi data historis dan terkini yang sudah dibersihkan dari berbagai sistem OLTP",
+          "jawaban": "Data Warehouse"
+        },
+        {
+          "no": 2,
+          "teks": "Subset data khusus untuk divisi pemasaran",
+          "jawaban": "Data Mart"
+        },
+        {
+          "no": 3,
+          "teks": "Kumpulan data mentah beragam format yang disimpan apa adanya",
+          "jawaban": "Data Lake"
+        },
+        {
+          "no": 4,
+          "teks": "Pemrosesan paralel data berskala petabyte pada ribuan komputer murah",
+          "jawaban": "Hadoop"
+        },
+        {
+          "no": 5,
+          "teks": "Analisis dipercepat dengan menyimpan data di RAM, bukan di disk",
+          "jawaban": "In-Memory Computing"
+        }
+      ],
+      "pembahasan": "Komponen infrastruktur BI."
+    },
+    {
+      "id": "S2-44",
+      "simulasi": 2,
+      "nomor": 44,
+      "tipe": "menjodohkan",
+      "topik": "Masalah file tradisional",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "Data Redundancy and Inconsistency",
+        "Program-Data Dependence",
+        "Lack of Flexibility",
+        "Poor Security",
+        "Lack of Data Sharing and Availability"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Alamat pelanggan yang sama disimpan di tiga file dengan nilai berbeda",
+          "jawaban": "Data Redundancy and Inconsistency"
+        },
+        {
+          "no": 2,
+          "teks": "Mengubah panjang field mengharuskan penulisan ulang banyak program",
+          "jawaban": "Program-Data Dependence"
+        },
+        {
+          "no": 3,
+          "teks": "Manajer meminta laporan mendadak tetapi tim IT butuh berminggu-minggu",
+          "jawaban": "Lack of Flexibility"
+        },
+        {
+          "no": 4,
+          "teks": "Tidak ada kontrol terpusat atas siapa yang mengakses atau mengubah data",
+          "jawaban": "Poor Security"
+        },
+        {
+          "no": 5,
+          "teks": "Divisi penjualan tidak dapat melihat data milik divisi keuangan",
+          "jawaban": "Lack of Data Sharing and Availability"
+        }
+      ],
+      "pembahasan": "Enam masalah file tradisional dari materi."
+    },
+    {
+      "id": "S2-45",
+      "simulasi": 2,
+      "nomor": 45,
+      "tipe": "menjodohkan",
+      "topik": "Konsep dasar etika",
+      "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+      "pilihan": [
+        "Responsibility",
+        "Accountability",
+        "Liability",
+        "Due Process"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Direktur menerima konsekuensi atas keputusannya menerapkan sebuah sistem",
+          "jawaban": "Responsibility"
+        },
+        {
+          "no": 2,
+          "teks": "Struktur organisasi menentukan siapa penanggung jawab keputusan",
+          "jawaban": "Accountability"
+        },
+        {
+          "no": 3,
+          "teks": "Korban menuntut ganti rugi lewat pengadilan",
+          "jawaban": "Liability"
+        },
+        {
+          "no": 4,
+          "teks": "Karyawan berhak mengetahui aturan dan mengajukan banding ke otoritas lebih tinggi",
+          "jawaban": "Due Process"
+        }
+      ],
+      "pembahasan": "Responsibility = menerima tanggung jawab; accountability = siapa yang bertanggung jawab; liability = ganti rugi; due process = aturan jelas dan banding."
+    }
+  ]
+}

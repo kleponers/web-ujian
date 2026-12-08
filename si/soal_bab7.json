@@ -1,0 +1,628 @@
+{
+ "meta": {
+  "judul": "Contoh Soal Bab 7: Telekomunikasi, Internet, dan Teknologi Nirkabel",
+  "total_soal": 32,
+  "komposisi": {
+   "pilihan_ganda": 20,
+   "isian_singkat": 6,
+   "menjodohkan": 6
+  },
+  "catatan": [
+   "Satu set menjodohkan dihitung 1 soal.",
+   "Pembahasan ditampilkan setelah tiap soal dijawab.",
+   "Isian singkat: cocokkan 'jawaban' atau 'jawaban_alternatif' (abaikan huruf besar/kecil)."
+  ]
+ },
+ "questions": [
+  {
+   "id": "B7-01",
+   "nomor": 1,
+   "tipe": "pilihan_ganda",
+   "topik": "Komponen jaringan",
+   "pertanyaan": "Sebuah kantor ingin agar data hanya diteruskan ke komputer tujuan, bukan disiarkan ke semua komputer yang terhubung. Perangkat yang tepat adalah...",
+   "opsi": {
+    "A": "Switch",
+    "B": "Hub",
+    "C": "Modem",
+    "D": "NIC"
+   },
+   "jawaban": "A",
+   "pembahasan": "Switch meneruskan data hanya ke tujuan spesifik, sedangkan hub mengirim ke semua perangkat."
+  },
+  {
+   "id": "B7-02",
+   "nomor": 2,
+   "tipe": "pilihan_ganda",
+   "topik": "Komponen jaringan",
+   "pertanyaan": "Perangkat yang merutekan paket data antarjaringan, misalnya dari jaringan kantor ke Internet, adalah...",
+   "opsi": {
+    "A": "Hub",
+    "B": "Switch",
+    "C": "NIC",
+    "D": "Router"
+   },
+   "jawaban": "D",
+   "pembahasan": "Router menghubungkan dan merutekan paket antar jaringan."
+  },
+  {
+   "id": "B7-03",
+   "nomor": 3,
+   "tipe": "pilihan_ganda",
+   "topik": "Komponen jaringan",
+   "pertanyaan": "Sebuah komputer membutuhkan komponen agar dapat terhubung ke jaringan. Komponen yang dipasang pada tiap komputer untuk keperluan ini adalah...",
+   "opsi": {
+    "A": "NOS",
+    "B": "SDN",
+    "C": "NIC (Network Interface Card)",
+    "D": "Router"
+   },
+   "jawaban": "C",
+   "pembahasan": "NIC menghubungkan tiap komputer ke jaringan; NOS adalah software pengelola jaringan."
+  },
+  {
+   "id": "B7-04",
+   "nomor": 4,
+   "tipe": "pilihan_ganda",
+   "topik": "Komponen jaringan",
+   "pertanyaan": "Sebuah perusahaan ingin seluruh jaringannya dikontrol oleh satu program pusat. Pendekatan ini disebut...",
+   "opsi": {
+    "A": "Peer-to-peer",
+    "B": "Software-Defined Networking (SDN)",
+    "C": "Packet switching",
+    "D": "VoIP"
+   },
+   "jawaban": "B",
+   "pembahasan": "SDN: kontrol jaringan dikelola satu program pusat."
+  },
+  {
+   "id": "B7-05",
+   "nomor": 5,
+   "tipe": "pilihan_ganda",
+   "topik": "Jenis jaringan",
+   "pertanyaan": "Jaringan yang menghubungkan komputer-komputer pada beberapa gedung di satu kampus dengan jangkauan hingga sekitar 1.000 meter disebut...",
+   "opsi": {
+    "A": "CAN (Campus Area Network)",
+    "B": "LAN",
+    "C": "MAN",
+    "D": "WAN"
+   },
+   "jawaban": "A",
+   "pembahasan": "LAN hingga 500 m; CAN hingga 1.000 m; MAN skala kota; WAN regional atau global."
+  },
+  {
+   "id": "B7-06",
+   "nomor": 6,
+   "tipe": "pilihan_ganda",
+   "topik": "Jenis jaringan",
+   "pertanyaan": "Jaringan terluas di dunia, yang mencakup banyak negara dan benua, termasuk jenis...",
+   "opsi": {
+    "A": "LAN",
+    "B": "CAN",
+    "C": "PAN",
+    "D": "WAN"
+   },
+   "jawaban": "D",
+   "pembahasan": "Internet adalah WAN terluas."
+  },
+  {
+   "id": "B7-07",
+   "nomor": 7,
+   "tipe": "pilihan_ganda",
+   "topik": "Jenis jaringan",
+   "pertanyaan": "Sebuah kantor kecil dengan 8 komputer ingin berbagi file tanpa server terpisah. Jenis LAN yang paling sesuai adalah...",
+   "opsi": {
+    "A": "Client/server dengan server khusus",
+    "B": "WAN",
+    "C": "Peer-to-peer",
+    "D": "MAN"
+   },
+   "jawaban": "C",
+   "pembahasan": "Peer-to-peer cocok untuk jaringan kecil (10 pengguna atau kurang) tanpa server terpisah."
+  },
+  {
+   "id": "B7-08",
+   "nomor": 8,
+   "tipe": "pilihan_ganda",
+   "topik": "TCP/IP",
+   "pertanyaan": "Dalam pasangan protokol TCP/IP, tugas TCP adalah...",
+   "opsi": {
+    "A": "Memberi alamat unik pada tiap perangkat",
+    "B": "Menetapkan koneksi dan memastikan paket terkirim berurutan",
+    "C": "Menerjemahkan nama domain menjadi IP",
+    "D": "Mengenkripsi seluruh data"
+   },
+   "jawaban": "B",
+   "pembahasan": "TCP menjamin koneksi dan urutan paket; IP mengurus pengalamatan dan pengiriman."
+  },
+  {
+   "id": "B7-09",
+   "nomor": 9,
+   "tipe": "pilihan_ganda",
+   "topik": "Packet switching",
+   "pertanyaan": "Dalam packet switching, pesan yang dikirim lewat jaringan...",
+   "opsi": {
+    "A": "Dipecah menjadi paket bernomor, dikirim lewat jalur berbeda, lalu disusun ulang di tujuan",
+    "B": "Dikirim utuh lewat satu jalur khusus",
+    "C": "Disimpan permanen di router",
+    "D": "Dienkripsi lalu dikompres menjadi satu file"
+   },
+   "jawaban": "A",
+   "pembahasan": "Paket dapat melewati jalur berbeda dan dirakit ulang di tujuan."
+  },
+  {
+   "id": "B7-10",
+   "nomor": 10,
+   "tipe": "pilihan_ganda",
+   "topik": "DNS",
+   "pertanyaan": "Sistem server hierarkis yang mengonversi nama domain menjadi alamat IP adalah...",
+   "opsi": {
+    "A": "TCP",
+    "B": "VPN",
+    "C": "RSS",
+    "D": "DNS"
+   },
+   "jawaban": "D",
+   "pembahasan": "DNS mengonversi nama domain ke IP; domain name adalah versi bahasa alami dari alamat IP."
+  },
+  {
+   "id": "B7-11",
+   "nomor": 11,
+   "tipe": "pilihan_ganda",
+   "topik": "Lembaga Internet",
+   "pertanyaan": "Lembaga yang mengelola sistem nama domain (DNS) adalah...",
+   "opsi": {
+    "A": "W3C",
+    "B": "IAB",
+    "C": "ICANN",
+    "D": "DARPA"
+   },
+   "jawaban": "C",
+   "pembahasan": "IAB menetapkan struktur Internet, ICANN mengelola DNS, W3C menetapkan standar HTML dan web."
+  },
+  {
+   "id": "B7-12",
+   "nomor": 12,
+   "tipe": "pilihan_ganda",
+   "topik": "Pengalamatan",
+   "pertanyaan": "Alamat IP versi 128-bit yang menyediakan jumlah alamat jauh lebih besar adalah...",
+   "opsi": {
+    "A": "IPv4",
+    "B": "IPv6",
+    "C": "DNS",
+    "D": "URL"
+   },
+   "jawaban": "B",
+   "pembahasan": "IPv4 32-bit dan alamatnya mulai habis."
+  },
+  {
+   "id": "B7-13",
+   "nomor": 13,
+   "tipe": "pilihan_ganda",
+   "topik": "Layanan Internet",
+   "pertanyaan": "Seorang karyawan bekerja dari rumah dan mengakses jaringan perusahaan lewat terowongan terenkripsi di atas Internet publik. Teknologi ini adalah...",
+   "opsi": {
+    "A": "VPN",
+    "B": "VoIP",
+    "C": "RSS",
+    "D": "SEO"
+   },
+   "jawaban": "A",
+   "pembahasan": "VPN adalah jaringan privat terenkripsi dalam jaringan publik (tunneling) dan jauh lebih murah dari jaringan privat khusus."
+  },
+  {
+   "id": "B7-14",
+   "nomor": 14,
+   "tipe": "pilihan_ganda",
+   "topik": "Layanan Internet",
+   "pertanyaan": "Panggilan suara yang didigitalkan menjadi paket data lalu dikirim lewat jaringan IP disebut...",
+   "opsi": {
+    "A": "VPN",
+    "B": "Unified communications",
+    "C": "IMAP",
+    "D": "VoIP"
+   },
+   "jawaban": "D",
+   "pembahasan": "VoIP menurunkan biaya komunikasi suara jangka panjang."
+  },
+  {
+   "id": "B7-15",
+   "nomor": 15,
+   "tipe": "pilihan_ganda",
+   "topik": "Web",
+   "pertanyaan": "Sebuah toko menayangkan iklan sponsored links di hasil pencarian dan membayar per klik. Strategi ini disebut...",
+   "opsi": {
+    "A": "SEO",
+    "B": "RSS",
+    "C": "SEM (Search Engine Marketing)",
+    "D": "Semantic search"
+   },
+   "jawaban": "C",
+   "pembahasan": "SEO memperbaiki peringkat organik tanpa bayar klik."
+  },
+  {
+   "id": "B7-16",
+   "nomor": 16,
+   "tipe": "pilihan_ganda",
+   "topik": "Web",
+   "pertanyaan": "Mesin pencari yang memahami makna kueri lewat natural language processing disebut...",
+   "opsi": {
+    "A": "Predictive search",
+    "B": "Semantic search",
+    "C": "Visual search",
+    "D": "Voice search"
+   },
+   "jawaban": "B",
+   "pembahasan": "Predictive menebak maksud saat mengetik; visual memakai gambar; voice memakai suara."
+  },
+  {
+   "id": "B7-17",
+   "nomor": 17,
+   "tipe": "pilihan_ganda",
+   "topik": "Web",
+   "pertanyaan": "Halaman web yang bersifat proprietary dan tidak mudah diakses mesin pencari umum disebut...",
+   "opsi": {
+    "A": "Deep web",
+    "B": "Dark web",
+    "C": "Homepage",
+    "D": "Hotspot"
+   },
+   "jawaban": "A",
+   "pembahasan": "Dark web sengaja disembunyikan dan sering dipakai untuk aktivitas ilegal."
+  },
+  {
+   "id": "B7-18",
+   "nomor": 18,
+   "tipe": "pilihan_ganda",
+   "topik": "Nirkabel",
+   "pertanyaan": "Teknologi nirkabel jarak dekat (sekitar 10 meter) yang dapat menghubungkan hingga 7 perangkat dan memakai standar 802.15 adalah...",
+   "opsi": {
+    "A": "Wi-Fi",
+    "B": "WiMax",
+    "C": "RFID",
+    "D": "Bluetooth"
+   },
+   "jawaban": "D",
+   "pembahasan": "Bluetooth = 802.15, Wi-Fi = 802.11, WiMax = 802.16."
+  },
+  {
+   "id": "B7-19",
+   "nomor": 19,
+   "tipe": "pilihan_ganda",
+   "topik": "Nirkabel",
+   "pertanyaan": "Teknologi nirkabel yang mengatasi keterbatasan jangkauan Wi-Fi hingga sekitar 31 mil adalah...",
+   "opsi": {
+    "A": "Bluetooth",
+    "B": "NFC",
+    "C": "WiMax (802.16)",
+    "D": "3G"
+   },
+   "jawaban": "C",
+   "pembahasan": "WiMax menjangkau area luas."
+  },
+  {
+   "id": "B7-20",
+   "nomor": 20,
+   "tipe": "pilihan_ganda",
+   "topik": "Nirkabel",
+   "pertanyaan": "Sebuah rumah sakit membutuhkan jaringan nirkabel khusus untuk organisasinya dengan latensi rendah, kapasitas besar, dan keamanan berbasis SIM. Pilihan yang tepat adalah...",
+   "opsi": {
+    "A": "Wi-Fi publik",
+    "B": "5G privat",
+    "C": "Bluetooth",
+    "D": "3G"
+   },
+   "jawaban": "B",
+   "pembahasan": "5G privat (contoh Cleveland Clinic) unggul dibanding Wi-Fi dalam latensi, kapasitas, dan keamanan."
+  },
+  {
+   "id": "B7-21",
+   "nomor": 21,
+   "tipe": "isian_singkat",
+   "topik": "Komponen jaringan",
+   "pertanyaan": "Perangkat yang mengubah sinyal digital menjadi analog dan sebaliknya disebut ...",
+   "jawaban": "Modem",
+   "jawaban_alternatif": [],
+   "pembahasan": "Modem menerjemahkan sinyal digital dan analog."
+  },
+  {
+   "id": "B7-22",
+   "nomor": 22,
+   "tipe": "isian_singkat",
+   "topik": "Jaringan",
+   "pertanyaan": "Kapasitas sebuah saluran komunikasi (bukan kecepatan aliran), dianalogikan dengan lebar selang air, disebut ...",
+   "jawaban": "Bandwidth",
+   "jawaban_alternatif": [
+    "Lebar pita"
+   ],
+   "pembahasan": "Bandwidth adalah kapasitas saluran."
+  },
+  {
+   "id": "B7-23",
+   "nomor": 23,
+   "tipe": "isian_singkat",
+   "topik": "TCP/IP",
+   "pertanyaan": "Lembaga yang mengembangkan TCP/IP pada awal 1970-an adalah ...",
+   "jawaban": "DARPA",
+   "jawaban_alternatif": [
+    "Departemen Pertahanan AS"
+   ],
+   "pembahasan": "Internet bermula dari proyek Departemen Pertahanan AS."
+  },
+  {
+   "id": "B7-24",
+   "nomor": 24,
+   "tipe": "isian_singkat",
+   "topik": "Layanan Internet",
+   "pertanyaan": "Singkatan jaringan privat terenkripsi di dalam jaringan publik adalah ...",
+   "jawaban": "VPN",
+   "jawaban_alternatif": [
+    "Virtual Private Network"
+   ],
+   "pembahasan": "VPN memakai tunneling dan enkripsi."
+  },
+  {
+   "id": "B7-25",
+   "nomor": 25,
+   "tipe": "isian_singkat",
+   "topik": "Nirkabel",
+   "pertanyaan": "Teknologi tag mikrocip yang mengirim sinyal radio ke reader tanpa perlu line-of-sight adalah ...",
+   "jawaban": "RFID",
+   "jawaban_alternatif": [
+    "Radio Frequency Identification"
+   ],
+   "pembahasan": "Contoh: Walmart dan NFL Next Gen Stats."
+  },
+  {
+   "id": "B7-26",
+   "nomor": 26,
+   "tipe": "isian_singkat",
+   "topik": "Web",
+   "pertanyaan": "Alamat lengkap sebuah halaman web yang terdiri dari protokol, domain, path, dan nama file disebut ...",
+   "jawaban": "URL",
+   "jawaban_alternatif": [
+    "Uniform Resource Locator"
+   ],
+   "pembahasan": "HTTP adalah protokol transfer halaman web, bukan alamatnya."
+  },
+  {
+   "id": "B7-27",
+   "nomor": 27,
+   "tipe": "menjodohkan",
+   "topik": "Perangkat jaringan",
+   "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+   "pilihan": [
+    "Hub",
+    "Switch",
+    "Router",
+    "Modem",
+    "NIC"
+   ],
+   "butir": [
+    {
+     "no": 1,
+     "teks": "Mengirim paket ke semua perangkat yang terhubung",
+     "jawaban": "Hub"
+    },
+    {
+     "no": 2,
+     "teks": "Meneruskan data hanya ke tujuan spesifik",
+     "jawaban": "Switch"
+    },
+    {
+     "no": 3,
+     "teks": "Merutekan paket antarjaringan",
+     "jawaban": "Router"
+    },
+    {
+     "no": 4,
+     "teks": "Mengubah sinyal digital menjadi analog dan sebaliknya",
+     "jawaban": "Modem"
+    },
+    {
+     "no": 5,
+     "teks": "Menghubungkan tiap komputer ke jaringan",
+     "jawaban": "NIC"
+    }
+   ],
+   "pembahasan": "Lima perangkat jaringan dan fungsinya."
+  },
+  {
+   "id": "B7-28",
+   "nomor": 28,
+   "tipe": "menjodohkan",
+   "topik": "Jenis jaringan",
+   "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+   "pilihan": [
+    "LAN",
+    "CAN",
+    "MAN",
+    "WAN"
+   ],
+   "butir": [
+    {
+     "no": 1,
+     "teks": "Jaringan satu lantai gedung dengan jangkauan hingga 500 meter",
+     "jawaban": "LAN"
+    },
+    {
+     "no": 2,
+     "teks": "Jaringan antargedung di satu kampus, hingga 1.000 meter",
+     "jawaban": "CAN"
+    },
+    {
+     "no": 3,
+     "teks": "Jaringan yang mencakup satu kota",
+     "jawaban": "MAN"
+    },
+    {
+     "no": 4,
+     "teks": "Jaringan transkontinental, Internet adalah contoh terluas",
+     "jawaban": "WAN"
+    }
+   ],
+   "pembahasan": "Urutan jangkauan: LAN < CAN < MAN < WAN."
+  },
+  {
+   "id": "B7-29",
+   "nomor": 29,
+   "tipe": "menjodohkan",
+   "topik": "Lembaga Internet",
+   "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+   "pilihan": [
+    "IAB",
+    "ICANN",
+    "W3C"
+   ],
+   "butir": [
+    {
+     "no": 1,
+     "teks": "Menetapkan struktur keseluruhan Internet",
+     "jawaban": "IAB"
+    },
+    {
+     "no": 2,
+     "teks": "Mengelola sistem nama domain (DNS)",
+     "jawaban": "ICANN"
+    },
+    {
+     "no": 3,
+     "teks": "Menetapkan standar HTML dan pemrograman web",
+     "jawaban": "W3C"
+    }
+   ],
+   "pembahasan": "Tiga lembaga pengelola Internet."
+  },
+  {
+   "id": "B7-30",
+   "nomor": 30,
+   "tipe": "menjodohkan",
+   "topik": "Teknologi nirkabel",
+   "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+   "pilihan": [
+    "Bluetooth",
+    "Wi-Fi",
+    "WiMax",
+    "NFC",
+    "RFID",
+    "WSN"
+   ],
+   "butir": [
+    {
+     "no": 1,
+     "teks": "Standar 802.15, sekitar 10 meter, hingga 7 perangkat",
+     "jawaban": "Bluetooth"
+    },
+    {
+     "no": 2,
+     "teks": "Standar 802.11 dengan access point dan hotspot",
+     "jawaban": "Wi-Fi"
+    },
+    {
+     "no": 3,
+     "teks": "Standar 802.16 hingga 31 mil",
+     "jawaban": "WiMax"
+    },
+    {
+     "no": 4,
+     "teks": "Pembayaran tap-and-go jarak beberapa sentimeter",
+     "jawaban": "NFC"
+    },
+    {
+     "no": 5,
+     "teks": "Tag mikrocip yang terbaca tanpa line-of-sight",
+     "jawaban": "RFID"
+    },
+    {
+     "no": 6,
+     "teks": "Ratusan hingga ribuan node yang memantau lingkungan fisik",
+     "jawaban": "WSN"
+    }
+   ],
+   "pembahasan": "Pasangkan teknologi dengan standar dan jangkauan."
+  },
+  {
+   "id": "B7-31",
+   "nomor": 31,
+   "tipe": "menjodohkan",
+   "topik": "Generasi seluler",
+   "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+   "pilihan": [
+    "3G",
+    "4G",
+    "5G",
+    "6G"
+   ],
+   "butir": [
+    {
+     "no": 1,
+     "teks": "144 Kbps sampai 2 Mbps, sudah dihentikan operator besar AS",
+     "jawaban": "3G"
+    },
+    {
+     "no": 2,
+     "teks": "Hingga 100 Mbps unduh",
+     "jawaban": "4G"
+    },
+    {
+     "no": 3,
+     "teks": "Rentang gigabit, latensi rendah, mendukung kendaraan otonom dan smart city",
+     "jawaban": "5G"
+    },
+    {
+     "no": 4,
+     "teks": "Masih R&D, target latensi 1 mikrodetik",
+     "jawaban": "6G"
+    }
+   ],
+   "pembahasan": "Generasi seluler dan cirinya."
+  },
+  {
+   "id": "B7-32",
+   "nomor": 32,
+   "tipe": "menjodohkan",
+   "topik": "Web dan pencarian",
+   "pertanyaan": "Cocokkan setiap butir dengan istilah yang paling sesuai. Satu istilah boleh dipakai lebih dari sekali.",
+   "pilihan": [
+    "Semantic search",
+    "Predictive search",
+    "Visual search",
+    "Voice search",
+    "SEM",
+    "SEO"
+   ],
+   "butir": [
+    {
+     "no": 1,
+     "teks": "Memahami makna kueri lewat NLP",
+     "jawaban": "Semantic search"
+    },
+    {
+     "no": 2,
+     "teks": "Menebak maksud pengguna saat mengetik",
+     "jawaban": "Predictive search"
+    },
+    {
+     "no": 3,
+     "teks": "Mencari memakai gambar",
+     "jawaban": "Visual search"
+    },
+    {
+     "no": 4,
+     "teks": "Mencari memakai suara",
+     "jawaban": "Voice search"
+    },
+    {
+     "no": 5,
+     "teks": "Iklan sponsored links dibayar per klik",
+     "jawaban": "SEM"
+    },
+    {
+     "no": 6,
+     "teks": "Meningkatkan peringkat organik halaman",
+     "jawaban": "SEO"
+    }
+   ],
+   "pembahasan": "Jenis pencarian dan pemasaran mesin pencari."
+  }
+ ]
+}
