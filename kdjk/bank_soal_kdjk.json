@@ -1,0 +1,2367 @@
+{
+  "meta": {
+    "judul": "Bank Soal Komprehensif UTS KDJK (KOM1314 / KOM312 IPB)",
+    "total_soal": 120,
+    "total_simulasi": 3,
+    "durasi_menit": 120,
+    "keterangan": "Paket A (Simulasi 1), Paket B (Simulasi 2), dan Paket C (Simulasi 3: Kontrak Kuliah, Benar/Salah & Hitungan Manual)"
+  },
+  "questions": [
+    {
+      "id": "S1-01",
+      "simulasi": 1,
+      "nomor": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "ARQ - Go-Back-N",
+      "pertanyaan": "Pada protokol Go-Back-N ARQ dengan penomoran urut m-bit (rentang nomor urut 0 sampai 2^m - 1), ukuran maksimum jendela pemancar (Ws) dibatasi sebesar Ws <= 2^m - 1. Alasan utama mengapa ukuran jendela Ws TIDAK BOLEH sama dengan 2^m adalah...",
+      "opsi": {
+        "A": "Buffer pemancar tidak memiliki kapasitas memori yang cukup untuk menampung 2^m frame",
+        "B": "Jika seluruh ACK hilang di saluran, penerima tidak dapat membedakan apakah frame yang tiba adalah retransmisi frame lama atau frame baru pada siklus berikutnya",
+        "C": "Waktu timeout pemancar akan menjadi terlalu singkat sehingga memicu retransmisi prematur",
+        "D": "Penerima akan dipaksa mengalokasikan jendela penerimaan (Wr) yang lebih besar dari 1"
+      },
+      "jawaban": "B",
+      "pembahasan": "Jika Ws = 2^m, saat seluruh frame dalam jendela diterima tetapi semua ACK hilang, nomor urut penerima (Rnext) berputar kembali ke awal. Saat pemancar timeout dan mengirim ulang frame pertama, penerima mengira frame lama tersebut adalah frame baru pada putaran berikutnya karena nomor urutnya cocok dengan Rnext."
+    },
+    {
+      "id": "S1-02",
+      "simulasi": 1,
+      "nomor": 2,
+      "tipe": "pilihan_ganda",
+      "topik": "ARQ - Selective Repeat",
+      "pertanyaan": "Karakteristik operasional yang membedakan Selective Repeat ARQ dari Go-Back-N ARQ adalah...",
+      "opsi": {
+        "A": "Penerima hanya menerima frame yang tiba secara sekuensial sempurna dan membuang frame out-of-sequence",
+        "B": "Penerima memiliki ukuran jendela Wr > 1 dan menyimpan frame out-of-sequence yang bebas galat ke dalam buffer hingga frame yang hilang tiba",
+        "C": "Ukuran jendela pemancar dapat diatur sebesar Ws = 2^m",
+        "D": "Pemancar mengirim ulang seluruh frame yang dimulai dari frame pertama yang mengalami kegagalan"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada Selective Repeat, penerima mengalokasikan receive window (Wr > 1) untuk menyimpan frame yang tiba di luar urutan (out-of-sequence) selama frame tersebut bebas galat, lalu meminta retransmisi hanya untuk frame spesifik yang rusak/hilang."
+    },
+    {
+      "id": "S1-03",
+      "simulasi": 1,
+      "nomor": 3,
+      "tipe": "pilihan_ganda",
+      "topik": "ARQ - Stop-and-Wait",
+      "pertanyaan": "Pada protokol Stop-and-Wait ARQ, mengapa frame data dan sinyal ACK wajib dilengkapi dengan nomor urut 1-bit (0 dan 1)?",
+      "opsi": {
+        "A": "Untuk memungkinkan pengiriman banyak frame secara simultan tanpa menunggu konfirmasi",
+        "B": "Untuk mencegah pemancar salah menafsirkan ACK lama yang tertunda sebagai konfirmasi untuk frame baru saat terjadi premature timeout",
+        "C": "Untuk mempercepat laju transmisi bit melintasi saluran dengan Delay-Bandwidth Product tinggi",
+        "D": "Agar penerima dapat melakukan fungsi multiplexing antar-proses aplikasi"
+      },
+      "jawaban": "B",
+      "pembahasan": "Jika ACK tidak diberi nomor urut, penundaan ACK akibat jaringan dapat tiba setelah pemancar melakukan timeout dan mengirim frame baru. Pemancar akan salah mengira ACK lama sebagai konfirmasi frame baru. Penomoran 1-bit (Slast dan Rnext) cukup untuk membedakan frame baru dari duplikatnya."
+    },
+    {
+      "id": "S1-04",
+      "simulasi": 1,
+      "nomor": 4,
+      "tipe": "pilihan_ganda",
+      "topik": "Efisiensi ARQ",
+      "pertanyaan": "Suatu saluran komunikasi memiliki Delay-Bandwidth Product (2 * tprop * R) yang sangat besar. Mengapa protokol Stop-and-Wait ARQ menghasilkan efisiensi transmisi yang sangat rendah (mendekati 0%) pada kondisi ini?",
+      "opsi": {
+        "A": "Ukuran header kontrol frame menjadi jauh lebih besar daripada muatan payload",
+        "B": "Sebagian besar waktu saluran dihabiskan dalam keadaan menganggur (idle) menunggu sinyal konfirmasi ACK merambat bolak-balik",
+        "C": "Penerima mengalami buffer overflow akibat banjir paket data",
+        "D": "Probabilitas kerusakan frame meningkat secara eksponensial terhadap jarak"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada Stop-and-Wait, saluran 'panjang dan/atau lebar' memiliki kapasitas pipa bit yang besar (2*tprop*R). Karena pengirim berhenti dan menunggu ACK untuk setiap 1 frame, pipa transmisi sebagian besar kosong/idle, sehingga efisiensi anjlok."
+    },
+    {
+      "id": "S1-05",
+      "simulasi": 1,
+      "nomor": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "Efisiensi ARQ - Selective Repeat",
+      "pertanyaan": "Formula efisiensi Selective Repeat ARQ adalah eta = (1 - Pf) * (1 - no/nf). Hal mendasar yang menjadi keunggulan matematis dari formula ini dibandingkan Go-Back-N dan Stop-and-Wait adalah...",
+      "opsi": {
+        "A": "Efisiensi Selective Repeat tidak dipengaruhi oleh bit error rate saluran",
+        "B": "Efisiensi Selective Repeat sepenuhnya independen dari waktu tunda propagasi bolak-balik (tprop) dan ukuran jendela Ws",
+        "C": "Efisiensi bernilai 100% meskipun probabilitas kerusakan frame Pf bernilai 1",
+        "D": "Selective Repeat tidak membutuhkan pemeriksaan galat CRC pada header"
+      },
+      "jawaban": "B",
+      "pembahasan": "Karena Selective Repeat hanya mentransmisikan ulang frame yang rusak secara individu tanpa mengulang frame lain dalam jendela, rata-rata transmisi per frame adalah 1/(1 - Pf). Formula efisiensinya tidak memuat variabel tprop maupun Ws, menjadikannya sangat unggul pada link berkecepatan tinggi dan berjarak jauh."
+    },
+    {
+      "id": "S1-06",
+      "simulasi": 1,
+      "nomor": 6,
+      "tipe": "pilihan_ganda",
+      "topik": "Fungsi Adaptasi - Bit Stuffing",
+      "pertanyaan": "Pada protokol Data Link berbasis bit (seperti HDLC) yang menggunakan pola flag pembatas 01111110, mekanisme Bit Stuffing yang dijalankan oleh pemancar adalah...",
+      "opsi": {
+        "A": "Menyisipkan satu bit 1 secara otomatis setelah menemukan lima bit 0 berturut-turut",
+        "B": "Menyisipkan satu bit 0 secara otomatis setelah menemukan lima bit 1 berturut-turut di dalam data payload",
+        "C": "Mengganti pola 01111110 di payload dengan karakter DLE (0x10)",
+        "D": "Menghapus bit 0 yang berada di antara deretan enam bit 1"
+      },
+      "jawaban": "B",
+      "pembahasan": "Agar pola flag 01111110 (enam bit 1 diapit bit 0) tidak muncul secara tidak sengaja di dalam payload data, pemancar secara otomatis menyisipkan bit 0 setiap kali menemukan lima bit 1 berturut-turut. Penerima kemudian membuang bit 0 tersebut (destuffing)."
+    },
+    {
+      "id": "S1-07",
+      "simulasi": 1,
+      "nomor": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Fungsi Adaptasi - Byte Stuffing PPP",
+      "pertanyaan": "Pada Point-to-Point Protocol (PPP) berbasis byte stuffing, flag pembatas adalah 0x7E dan escape character adalah 0x7D. Jika byte data bernilai 0x7E muncul di dalam payload, byte tersebut akan ditransformasikan menjadi...",
+      "opsi": {
+        "A": "0x7E 0x7E",
+        "B": "0x7D 0x5E",
+        "C": "0x7D 0x5D",
+        "D": "0x10 0x7E"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada PPP, byte 0x7E ditransformasikan menjadi dua byte: karakter escape 0x7D diikuti hasil operasi XOR byte asli dengan 0x20. Perhitungan: 0x7E ^ 0x20 = 0x5E, sehingga menghasilkan pasangan byte 0x7D 0x5E. (Sedangkan 0x7D ditransformasikan menjadi 0x7D 0x5D)."
+    },
+    {
+      "id": "S1-08",
+      "simulasi": 1,
+      "nomor": 8,
+      "tipe": "pilihan_ganda",
+      "topik": "Fungsi Adaptasi - Enkapsulasi",
+      "pertanyaan": "Pernyataan yang BENAR mengenai hubungan struktural antara SDU (Service Data Unit) dan PDU (Protocol Data Unit) dalam enkapsulasi berlapis adalah...",
+      "opsi": {
+        "A": "SDU lapisan n terbentuk dari penambahan header lapisan n ke dalam PDU lapisan n+1",
+        "B": "PDU lapisan n dibentuk dengan membungkus SDU yang diserahkan lapisan n+1 menggunakan header dan/atau trailer lapisan n",
+        "C": "Ukuran PDU lapisan n selalu lebih kecil daripada ukuran SDU yang diterimanya",
+        "D": "Lapisan fisik menghasilkan SDU berupa frame yang diserahkan ke lapisan data link"
+      },
+      "jawaban": "B",
+      "pembahasan": "Formula enkapsulasi: PDU_n = Header_n + SDU_(n+1) (+ Trailer_n). Entitas lapisan atas menyerahkan SDU melalui SAP, lalu lapisan di bawahnya menambahkan informasi kontrol (header/trailer) untuk menghasilkan PDU."
+    },
+    {
+      "id": "S1-09",
+      "simulasi": 1,
+      "nomor": 9,
+      "tipe": "pilihan_ganda",
+      "topik": "Flow Control - XON/XOFF",
+      "pertanyaan": "Pada mekanisme kontrol aliran XON/XOFF, penerima harus memancarkan sinyal XOFF sebelum buffer penuh. Ambang batas minimum sisa kapasitas buffer penerima saat XOFF dipicu dirumuskan sebesar...",
+      "opsi": {
+        "A": "tprop * R bit",
+        "B": "2 * tprop * R bit",
+        "C": "4 * tprop * R bit",
+        "D": "Ws * L bit"
+      },
+      "jawaban": "B",
+      "pembahasan": "Sisa buffer minimal harus menampung data yang sedang 'in-flight' di saluran: (1) data yang sudah dikirim pemancar dan sedang merambat ke penerima (tprop*R bit), ditambah (2) data yang terus dikirim pemancar selama sinyal XOFF merambat balik dari penerima ke pemancar (tprop*R bit). Total = 2 * tprop * R bit."
+    },
+    {
+      "id": "S1-10",
+      "simulasi": 1,
+      "nomor": 10,
+      "tipe": "pilihan_ganda",
+      "topik": "Flow Control - TCP",
+      "pertanyaan": "Pada kontrol aliran TCP berbasis Advertised Window (WA), jika kapasitas total buffer penerima adalah WR = 4096 byte, indeks byte tertinggi yang diterima bebas galat adalah Rnew = 6000, dan indeks byte tertinggi yang telah dibaca aplikasi adalah Rlast = 4000, maka nilai jendela yang diiklankan (WA) adalah...",
+      "opsi": {
+        "A": "4096 byte",
+        "B": "2048 byte",
+        "C": "2096 byte",
+        "D": "1000 byte"
+      },
+      "jawaban": "C",
+      "pembahasan": "Rumus TCP Flow Control: WA = WR - (Rnew - Rlast). Substitusi nilai: WA = 4096 - (6000 - 4000) = 4096 - 2000 = 2096 byte. Pemancar dilarang mengirim data melayang melebihi WA ini."
+    },
+    {
+      "id": "S1-11",
+      "simulasi": 1,
+      "nomor": 11,
+      "tipe": "pilihan_ganda",
+      "topik": "Addressing - IP vs MAC",
+      "pertanyaan": "Sebuah paket IP dikirim dari Komputer A di Jaringan 1 menuju Komputer B di Jaringan 2 melalui Router R. Saat frame melintasi Jaringan 1 menuju Router R, bagaimanakah status pengalamatan IP dan MAC pada paket tersebut?",
+      "opsi": {
+        "A": "IP tujuan adalah IP Router R, dan MAC tujuan adalah MAC Router R",
+        "B": "IP tujuan adalah IP Komputer B, tetapi MAC tujuan pada frame adalah MAC Router R",
+        "C": "IP tujuan adalah IP Komputer B, dan MAC tujuan adalah MAC Komputer B",
+        "D": "IP sumber diubah menjadi IP Router R, sedangkan MAC tujuan tetap MAC Komputer B"
+      },
+      "jawaban": "B",
+      "pembahasan": "Alamat IP tujuan bersifat logis end-to-end dan TIDAK PERNAH berubah (tetap IP Komputer B). Namun pada Data Link Layer, frame dikirim ke next-hop lokal, sehingga MAC tujuan adalah MAC interface Router R (gateway)."
+    },
+    {
+      "id": "S1-12",
+      "simulasi": 1,
+      "nomor": 12,
+      "tipe": "pilihan_ganda",
+      "topik": "Addressing - MAC Address",
+      "pertanyaan": "Karakteristik yang BENAR mengenai Media Access Control (MAC) Address adalah...",
+      "opsi": {
+        "A": "Memiliki panjang 32-bit dan disusun hierarkis menjadi netid dan hostid",
+        "B": "Berukuran 48-bit (6 byte), bersifat flat/perangkat keras, dan 24-bit pertamanya adalah Organizationally Unique Identifier (OUI) yang dialokasikan IEEE",
+        "C": "Dikonfigurasi secara dinamis oleh protokol DHCP setiap kali perangkat menyala",
+        "D": "Digunakan oleh router untuk menentukan rute terbaik lintas benua di Internet"
+      },
+      "jawaban": "B",
+      "pembahasan": "MAC address berukuran 48-bit (6 byte), dinyatakan dalam format heksadesimal. 24-bit pertama adalah OUI (kode pabrikan yang dikeluarkan IEEE) dan 24-bit berikutnya adalah nomor seri unik antarmuka kartu jaringan (NIC)."
+    },
+    {
+      "id": "S1-13",
+      "simulasi": 1,
+      "nomor": 13,
+      "tipe": "pilihan_ganda",
+      "topik": "Data Link Control - Connection Modes",
+      "pertanyaan": "Perbedaan mendasar antara model layanan Connection-Oriented dan Connectionless pada lapisan data link atau transport adalah...",
+      "opsi": {
+        "A": "Connection-oriented tidak memerlukan nomor urut, sedangkan connectionless memerlukan nomor urut pada setiap frame",
+        "B": "Connection-oriented wajib melewati 3 fase (Setup, SDU Transfer, Release) dan mereservasi buffer/status, sedangkan connectionless mengirim pesan secara mandiri tanpa setup",
+        "C": "Connectionless selalu lebih lambat daripada connection-oriented",
+        "D": "Connection-oriented hanya dapat diimplementasikan pada media nirkabel"
+      },
+      "jawaban": "B",
+      "pembahasan": "Layanan connection-oriented melalui 3 fase terstruktur (Setup -> SDU Transfer -> Release/Disconnect), menegosiasikan parameter status (ISN, buffer), dan menggunakan pengenal koneksi ringkas. Sebaliknya, connectionless mengirim paket independen tanpa negosiasi status awal."
+    },
+    {
+      "id": "S1-14",
+      "simulasi": 1,
+      "nomor": 14,
+      "tipe": "pilihan_ganda",
+      "topik": "Data Link Control - HDLC Modes",
+      "pertanyaan": "Pada protokol High-Level Data Link Control (HDLC), mode transfer data di mana kedua stasiun memiliki kedudukan setara (combined stations) dan dapat menginisiasi transmisi tanpa izin polling adalah...",
+      "opsi": {
+        "A": "Normal Response Mode (NRM)",
+        "B": "Asynchronous Balanced Mode (ABM)",
+        "C": "Asynchronous Response Mode (ARM)",
+        "D": "Slotted Response Mode (SRM)"
+      },
+      "jawaban": "B",
+      "pembahasan": "ABM (Asynchronous Balanced Mode) beroperasi pada link point-to-point seimbang, di mana kedua stasiun berstatus combined/setara dan dapat mengirim data kapan saja tanpa menunggu perintah polling dari stasiun primer."
+    },
+    {
+      "id": "S1-15",
+      "simulasi": 1,
+      "nomor": 15,
+      "tipe": "pilihan_ganda",
+      "topik": "Manajemen Sesi Link - PPP",
+      "pertanyaan": "Urutan fase siklus hidup koneksi Point-to-Point Protocol (PPP) yang BENAR dari awal hingga akhir adalah...",
+      "opsi": {
+        "A": "Dead -> Establish (LCP) -> Authenticate -> Network (NCP) -> Open -> Terminate",
+        "B": "Establish -> Network -> Authenticate -> Open -> Dead -> Terminate",
+        "C": "Dead -> Network (NCP) -> Establish (LCP) -> Authenticate -> Open",
+        "D": "Open -> Establish -> Authenticate -> Network -> Terminate -> Dead"
+      },
+      "jawaban": "A",
+      "pembahasan": "Siklus hidup PPP: (1) Dead (link mati) -> (2) Establish (LCP negosiasi opsi) -> (3) Authenticate (PAP/CHAP opsional) -> (4) Network (NCP/IPCP konfigurasi layer 3) -> (5) Open (transfer data) -> (6) Terminate (putus link)."
+    },
+    {
+      "id": "S1-16",
+      "simulasi": 1,
+      "nomor": 16,
+      "tipe": "pilihan_ganda",
+      "topik": "Manajemen Sesi Link - Autentikasi PPP",
+      "pertanyaan": "Mengapa protokol autentikasi CHAP (Challenge-Handshake Authentication Protocol) jauh lebih aman dibandingkan PAP (Password Authentication Protocol) pada PPP?",
+      "opsi": {
+        "A": "PAP mengenkripsi kata sandi menggunakan kunci publik RSA, sedangkan CHAP menggunakan DES",
+        "B": "PAP mengirimkan ID dan kata sandi dalam bentuk teks polos (plain text), sedangkan CHAP tidak pernah mengirimkan kata sandi melintasi saluran melainkan menggunakan mekanisme challenge-response dengan shared secret",
+        "C": "CHAP membatasi panjang frame menjadi 64 byte",
+        "D": "PAP hanya dapat beroperasi di atas kabel koaksial"
+      },
+      "jawaban": "B",
+      "pembahasan": "PAP rentan penyadapan karena password dikirim plain text. CHAP mengirim pesan 'challenge' acak, lalu pengirim merespons dengan hasil hash (misal MD5) dari challenge + password rahasia (shared secret). Password asli tidak pernah dikirim melintasi kabel."
+    },
+    {
+      "id": "S1-17",
+      "simulasi": 1,
+      "nomor": 17,
+      "tipe": "pilihan_ganda",
+      "topik": "Batasan Transmisi - Shannon",
+      "pertanyaan": "Saluran transmisi berderau Gaussian memiliki lebar pita W = 3000 Hz dan nilai Signal-to-Noise Ratio SNR = 1023. Berapakah kapasitas teoretis maksimum Shannon dari saluran tersebut?",
+      "opsi": {
+        "A": "30.000 bps",
+        "B": "6.000 bps",
+        "C": "300.000 bps",
+        "D": "15.000 bps"
+      },
+      "jawaban": "A",
+      "pembahasan": "Rumus Shannon: C = W * log2(1 + SNR). Substitusi: C = 3000 * log2(1 + 1023) = 3000 * log2(1024). Karena 1024 = 2^10, maka log2(1024) = 10. Jadi C = 3000 * 10 = 30.000 bps."
+    },
+    {
+      "id": "S1-18",
+      "simulasi": 1,
+      "nomor": 18,
+      "tipe": "pilihan_ganda",
+      "topik": "Batasan Transmisi - Nyquist",
+      "pertanyaan": "Menurut kriteria Nyquist untuk saluran ideal low-pass bebas derau ber-bandwidth Wc, jika pulsa ditransmisikan melebihi laju 2 * Wc pulsa/detik, fenomena gangguan yang akan terjadi pada saat pencacahan sampel adalah...",
+      "opsi": {
+        "A": "Thermal Noise Explosion",
+        "B": "Inter-Symbol Interference (ISI)",
+        "C": "Atenuasi frekuensi radio",
+        "D": "Quantization Error"
+      },
+      "jawaban": "B",
+      "pembahasan": "Nyquist membuktikan batas laju pulsa bebas ISI adalah 2*Wc pulsa/detik. Jika dipancarkan lebih rapat dari batas ini, pelebaran gelombang samping (ringing) dari satu pulsa akan bertumpuk dengan pulsa berikutnya pada instan pencacahan, memicu ISI."
+    },
+    {
+      "id": "S1-19",
+      "simulasi": 1,
+      "nomor": 19,
+      "tipe": "pilihan_ganda",
+      "topik": "Transmisi Digital - Repeaters vs Regenerators",
+      "pertanyaan": "Mengapa sistem transmisi digital jarak jauh sanggup menempuh ribuan kilometer tanpa degradasi kualitas sinyal, sedangkan sistem analog dibatasi oleh jarak?",
+      "opsi": {
+        "A": "Penguat analog memerlukan daya listrik sepuluh kali lipat lebih besar",
+        "B": "Regenerator digital membandingkan sinyal terhadap ambang batas keputusan, membuang derau di bawah ambang, dan memancarkan pulsa baru yang bersih sehingga mereset akumulasi derau",
+        "C": "Sinyal analog tidak dapat ditransmisikan melalui kabel serat optik",
+        "D": "Digital regenerator menggunakan algoritma kompresi lossless di setiap hop"
+      },
+      "jawaban": "B",
+      "pembahasan": "Analog repeater mengamplifikasi sinyal beserta derau secara tak terbedakan sehingga derau terakumulasi linier di setiap hop (distance-limited). Digital regenerator mendeteksi bit biner terhadap ambang x0, membuang derau di bawah ambang, dan membangkitkan sinyal biner baru yang bersih (BER direset)."
+    },
+    {
+      "id": "S1-20",
+      "simulasi": 1,
+      "nomor": 20,
+      "tipe": "pilihan_ganda",
+      "topik": "Line Coding - Eliminasi DC",
+      "pertanyaan": "Salah satu kriteria pemilihan skema Line Coding adalah eliminasi komponen frekuensi rendah / arus searah (DC Elimination). Dampak buruk yang terjadi jika sinyal memiliki komponen DC pada saluran berkopling AC/transformator adalah...",
+      "opsi": {
+        "A": "Terjadinya fenomena signal droop (penurunan tegangan) pada level sinyal",
+        "B": "Hilangnya kemampuan deteksi kesalahan CRC",
+        "C": "Terjadinya pembalikan polaritas kabel secara fisik",
+        "D": "Kapasitas saluran Shannon menurun menjadi nol"
+      },
+      "jawaban": "A",
+      "pembahasan": "Saluran berkopling transformator atau kapasitor memblokir arus DC. Jika deretan bit menghasilkan tegangan konstan +A atau -A dalam durasi panjang, muatan pada kapasitor/transformator akan meluruh, menyebabkan penurunan tegangan sinyal yang disebut signal droop."
+    },
+    {
+      "id": "S1-21",
+      "simulasi": 1,
+      "nomor": 21,
+      "tipe": "pilihan_ganda",
+      "topik": "Multiplexing - FDM Guard Band",
+      "pertanyaan": "Sebanyak N = 4 kanal komunikasi masing-masing membutuhkan bandwidth 50 kHz. Jika di antara setiap kanal yang bersebelahan disisipkan guard band sebesar 5 kHz, berapakah lebar pita minimum media transmisi (Blink) yang diperlukan?",
+      "opsi": {
+        "A": "220 kHz",
+        "B": "215 kHz",
+        "C": "200 kHz",
+        "D": "235 kHz"
+      },
+      "jawaban": "B",
+      "pembahasan": "Jumlah guard band di antara N = 4 kanal adalah G = N - 1 = 3 buah. Lebar pita total: Blink = (N * Bkanal) + (G * Bguard) = (4 * 50 kHz) + (3 * 5 kHz) = 200 kHz + 15 kHz = 215 kHz."
+    },
+    {
+      "id": "S1-22",
+      "simulasi": 1,
+      "nomor": 22,
+      "tipe": "pilihan_ganda",
+      "topik": "Multiplexing - Hierarki Telco",
+      "pertanyaan": "Pada hierarki FDM telekomunikasi analog tradisional, satu unit 'Supergrup' dibentuk dari penggabungan...",
+      "opsi": {
+        "A": "12 kanal suara dengan lebar pita total 48 kHz",
+        "B": "5 Grup (setara 60 kanal suara) dengan lebar pita total 240 kHz",
+        "C": "10 Supergrup (setara 600 kanal suara) dengan lebar pita total 2400 kHz",
+        "D": "24 kanal suara TDM dengan lebar pita 1,544 MHz"
+      },
+      "jawaban": "B",
+      "pembahasan": "Hierarki FDM: (1) Grup = 12 kanal suara (48 kHz, rentang 60-108 kHz); (2) Supergrup = 5 grup = 60 kanal suara (240 kHz, rentang 312-552 kHz); (3) Mastergrup = 10 supergrup = 600 kanal suara (2400 kHz = 2,4 MHz)."
+    },
+    {
+      "id": "S1-23",
+      "simulasi": 1,
+      "nomor": 23,
+      "tipe": "pilihan_ganda",
+      "topik": "Signaling SS7 - Pemetaan OSI",
+      "pertanyaan": "Pada arsitektur jaringan signaling SS7, protokol yang setara dengan OSI Transport Layer dan bertugas menyediakan transfer pesan berorientasi koneksi/tanpa koneksi serta Global Title Translation adalah...",
+      "opsi": {
+        "A": "MTP Level 1",
+        "B": "MTP Level 3",
+        "C": "SCCP (Signaling Connection Control Part)",
+        "D": "ISUP (ISDN User Part)"
+      },
+      "jawaban": "C",
+      "pembahasan": "SCCP setara dengan Transport Layer OSI. SCCP berada di atas MTP Level 3 (Network Layer) dan menyediakan layanan koneksi end-to-end serta Global Title Translation (GTT). ISUP setara upper layers (5-7)."
+    },
+    {
+      "id": "S1-24",
+      "simulasi": 1,
+      "nomor": 24,
+      "tipe": "pilihan_ganda",
+      "topik": "MAC - CSMA/CD Minimum Frame Size",
+      "pertanyaan": "Pada standar Ethernet klasik 10 Mbps berbasis CSMA/CD, ukuran frame minimum ditetapkan secara ketat sebesar 64 byte (512 bit). Alasan teknis fisik dari aturan ini adalah...",
+      "opsi": {
+        "A": "Agar frame dapat menampung alamat MAC pengirim dan penerima secara lengkap",
+        "B": "Memastikan waktu transmisi frame (X) tidak selesai sebelum sinyal benturan dari jarak maksimum (2,5 km) merambat kembali ke pemancar (X >= 2 * tprop)",
+        "C": "Mencegah buffer switch mengalami overflow saat beban lalu lintas tinggi",
+        "D": "Memenuhi batasan MTU maksimum pada kabel koaksial"
+      },
+      "jawaban": "B",
+      "pembahasan": "Waktu bolak-balik terburuk jaringan (round-trip propagation) adalah 2*tprop = 51,2 mikrodetik. Pada 10 Mbps, 51,2 mikrodetik setara dengan 512 bit = 64 byte. Jika frame lebih pendek dari 64 byte, pengirim sudah selesai memancarkan frame sebelum sinyal tabrakan dari ujung kabel kembali, sehingga pengirim salah mengira transmisi sukses padahal frame bertabrakan."
+    },
+    {
+      "id": "S1-25",
+      "simulasi": 1,
+      "nomor": 25,
+      "tipe": "pilihan_ganda",
+      "topik": "MAC - Pure vs Slotted ALOHA",
+      "pertanyaan": "Throughput maksimum teoretis dari protokol Slotted ALOHA adalah 36,8% (1/e), tepat DUA KALI LIPAT dari Pure ALOHA yang hanya 18,4% (1/(2e)). Hal ini terjadi karena...",
+      "opsi": {
+        "A": "Slotted ALOHA menggunakan sinyal carrier sensing sebelum transmisi",
+        "B": "Sinkronisasi slot waktu pada Slotted ALOHA memangkas periode rentan (vulnerable period) dari 2X menjadi hanya sebesar X",
+        "C": "Slotted ALOHA mengeliminasi seluruh kemungkinan tabrakan antar-stasiun",
+        "D": "Slotted ALOHA menggunakan pengkodean multitingkat 4-level"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada Pure ALOHA, transmisi frame pada rentang [t0-X, t0+X] akan memicu benturan (vulnerable period = 2X). Pada Slotted ALOHA, stasiun hanya boleh mengirim di awal slot waktu X, sehingga vulnerable period terpangkas menjadi X detik saja, melipatgandakan throughput maksimum dari 1/(2e) ke 1/e."
+    },
+    {
+      "id": "S1-26",
+      "simulasi": 1,
+      "nomor": 26,
+      "tipe": "isian_singkat",
+      "topik": "ARQ - Go-Back-N",
+      "pertanyaan": "Pada protokol Go-Back-N ARQ yang menggunakan penomoran urut m-bit, rumus matematis batas atas ukuran jendela pengirim maksimum (Ws) adalah ...",
+      "jawaban": "2^m - 1",
+      "jawaban_alternatif": [
+        "2^m-1",
+        "2^m - 1",
+        "(2^m)-1",
+        "2^m -1"
+      ],
+      "pembahasan": "Batasan mutlak ukuran jendela pengirim Go-Back-N adalah Ws <= 2^m - 1 guna mencegah kerancuan antara frame baru dan frame retransmisi lama saat seluruh ACK hilang."
+    },
+    {
+      "id": "S1-27",
+      "simulasi": 1,
+      "nomor": 27,
+      "tipe": "isian_singkat",
+      "topik": "Fungsi Adaptasi - Bit Stuffing",
+      "pertanyaan": "Pada proses Bit Stuffing protokol berorientasi bit, pemancar akan menyisipkan satu bit 0 secara otomatis setiap kali mendeteksi deretan bit 1 berturut-turut sebanyak ... bit.",
+      "jawaban": "5",
+      "jawaban_alternatif": [
+        "lima",
+        "5 bit"
+      ],
+      "pembahasan": "Bit 0 disisipkan setelah 5 bit 1 berturut-turut agar pola flag 01111110 (enam bit 1) tidak muncul di dalam data."
+    },
+    {
+      "id": "S1-28",
+      "simulasi": 1,
+      "nomor": 28,
+      "tipe": "isian_singkat",
+      "topik": "Flow Control - Buffer XON/XOFF",
+      "pertanyaan": "Formula matematis ambang batas sisa kapasitas buffer penerima minimum saat sinyal kendali XOFF harus diaktifkan adalah ... (gunakan simbol tprop dan R).",
+      "jawaban": "2 tprop R",
+      "jawaban_alternatif": [
+        "2*tprop*R",
+        "2tpropR",
+        "2 * tprop * R",
+        "2 x tprop x R"
+      ],
+      "pembahasan": "Sisa buffer minimal = 2 * tprop * R bit untuk menampung data yang masih melayang di kabel pada kedua arah."
+    },
+    {
+      "id": "S1-29",
+      "simulasi": 1,
+      "nomor": 29,
+      "tipe": "isian_singkat",
+      "topik": "Addressing - MAC Address",
+      "pertanyaan": "Jumlah total panjang bit dari alamat fisik Media Access Control (MAC address) pada kartu antarmuka jaringan (NIC) adalah ... bit.",
+      "jawaban": "48",
+      "jawaban_alternatif": [
+        "48 bit",
+        "48 bits",
+        "6 byte",
+        "6 bytes"
+      ],
+      "pembahasan": "MAC address standar IEEE 802 memiliki panjang 48 bit (6 byte), terdiri dari 24-bit OUI dan 24-bit vendor assigned."
+    },
+    {
+      "id": "S1-30",
+      "simulasi": 1,
+      "nomor": 30,
+      "tipe": "isian_singkat",
+      "topik": "Manajemen Sesi Link - PPP LCP",
+      "pertanyaan": "Singkatan (Bahasa Inggris) sub-protokol pada suite PPP yang bertugas menegosiasikan opsi tautan, menguji kualitas koneksi, dan mengonfigurasi jalur fisik sebelum tahap autentikasi adalah ...",
+      "jawaban": "LCP",
+      "jawaban_alternatif": [
+        "Link Control Protocol"
+      ],
+      "pembahasan": "LCP (Link Control Protocol) mengelola pembentukan, konfigurasi opsi, dan pemutusan koneksi data link pada PPP."
+    },
+    {
+      "id": "S1-31",
+      "simulasi": 1,
+      "nomor": 31,
+      "tipe": "isian_singkat",
+      "topik": "Manajemen Sesi Link - HDLC Frame",
+      "pertanyaan": "Jenis frame HDLC yang diawali dengan bit 11 pada bidang kontrol dan digunakan untuk perintah manajemen tautan seperti SABM dan DISC disebut ...",
+      "jawaban": "U-Frame",
+      "jawaban_alternatif": [
+        "Unnumbered Frame",
+        "U frame",
+        "U-frame",
+        "Unnumbered frame"
+      ],
+      "pembahasan": "U-Frame (Unnumbered Frame) digunakan untuk fungsi manajemen tautan tanpa penomoran urut (contoh: SABM, UA, DISC)."
+    },
+    {
+      "id": "S1-32",
+      "simulasi": 1,
+      "nomor": 32,
+      "tipe": "isian_singkat",
+      "topik": "Batasan Transmisi - Kapasitas Shannon",
+      "pertanyaan": "Rumus kapasitas teoretis saluran berderau Gaussian menurut Claude Shannon adalah C = W * log2(1 + ...). Istilah di dalam tanda kurung tersebut adalah singkatan dari ...",
+      "jawaban": "SNR",
+      "jawaban_alternatif": [
+        "Signal to Noise Ratio",
+        "Signal-to-Noise Ratio"
+      ],
+      "pembahasan": "C = W * log2(1 + SNR), di mana SNR adalah rasio linier daya sinyal rata-rata terhadap daya derau rata-rata."
+    },
+    {
+      "id": "S1-33",
+      "simulasi": 1,
+      "nomor": 33,
+      "tipe": "isian_singkat",
+      "topik": "Model OSI - PDU Data Link",
+      "pertanyaan": "Istilah formal untuk Protocol Data Unit (PDU) pada Lapisan Data Link (OSI Layer 2) adalah ...",
+      "jawaban": "Frame",
+      "jawaban_alternatif": [
+        "Bingkai",
+        "Data Frame"
+      ],
+      "pembahasan": "Unit data pada Layer 1 adalah Bit, Layer 2 adalah Frame, Layer 3 adalah Paket, Layer 4 adalah Segmen/Datagram."
+    },
+    {
+      "id": "S1-34",
+      "simulasi": 1,
+      "nomor": 34,
+      "tipe": "isian_singkat",
+      "topik": "MAC - Ethernet Minimum Frame",
+      "pertanyaan": "Ukuran minimum frame Ethernet klasik 10 Mbps agar mekanisme Collision Detection (CSMA/CD) berfungsi valid adalah sebesar ... byte.",
+      "jawaban": "64",
+      "jawaban_alternatif": [
+        "64 byte",
+        "64 bytes",
+        "512 bit"
+      ],
+      "pembahasan": "Ukuran minimum frame Ethernet adalah 64 byte (512 bit), setara dengan slot time 51,2 mikrodetik."
+    },
+    {
+      "id": "S1-35",
+      "simulasi": 1,
+      "nomor": 35,
+      "tipe": "isian_singkat",
+      "topik": "MAC - Slotted ALOHA Throughput",
+      "pertanyaan": "Nilai persentase throughput maksimum teoretis dari protokol Slotted ALOHA (setara 1/e) adalah sekitar ... persen.",
+      "jawaban": "36.8%",
+      "jawaban_alternatif": [
+        "36.8",
+        "36,8%",
+        "36,8",
+        "37%"
+      ],
+      "pembahasan": "Throughput maksimum Slotted ALOHA adalah 1/e = 0,368 atau sekitar 36,8% pada beban G = 1,0."
+    },
+    {
+      "id": "S1-36",
+      "simulasi": 1,
+      "nomor": 36,
+      "tipe": "menjodohkan",
+      "topik": "3 Varian Protokol ARQ",
+      "pertanyaan": "Cocokkan setiap skenario operasional berikut dengan varian protokol ARQ yang paling sesuai.",
+      "pilihan": [
+        "Stop-and-Wait ARQ",
+        "Go-Back-N ARQ",
+        "Selective Repeat ARQ"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Pemancar mengirim 1 frame lalu berhenti total menunggu ACK sebelum memancarkan frame berikutnya",
+          "jawaban": "Stop-and-Wait ARQ"
+        },
+        {
+          "no": 2,
+          "teks": "Penerima memiliki ukuran jendela Wr = 1 dan membuang seluruh frame yang tiba di luar urutan",
+          "jawaban": "Go-Back-N ARQ"
+        },
+        {
+          "no": 3,
+          "teks": "Penerima mengalokasikan buffer besar untuk menyimpan frame out-of-sequence dan hanya meminta retransmisi frame spesifik yang hilang",
+          "jawaban": "Selective Repeat ARQ"
+        },
+        {
+          "no": 4,
+          "teks": "Ukuran jendela pemancar dibatasi oleh rumus Ws <= 2^m - 1",
+          "jawaban": "Go-Back-N ARQ"
+        },
+        {
+          "no": 5,
+          "teks": "Efisiensi transmisi sepenuhnya independen dari Delay-Bandwidth Product saluran",
+          "jawaban": "Selective Repeat ARQ"
+        }
+      ],
+      "pembahasan": "Stop-and-Wait: Ws=1, Wr=1. Go-Back-N: Ws <= 2^m - 1, Wr=1, buang out-of-sequence. Selective Repeat: buffer besar, retransmisi selektif, efisiensi independen dari tprop."
+    },
+    {
+      "id": "S1-37",
+      "simulasi": 1,
+      "nomor": 37,
+      "tipe": "menjodohkan",
+      "topik": "Model Referensi OSI 7 Lapis",
+      "pertanyaan": "Cocokkan setiap fungsi fungsional komunikasi dengan lapisan model referensi OSI yang bertanggung jawab.",
+      "pilihan": [
+        "Physical Layer",
+        "Data Link Layer",
+        "Network Layer",
+        "Transport Layer",
+        "Presentation Layer"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Mentransmisikan aliran bit mentah melintasi kabel tembaga atau serat optik",
+          "jawaban": "Physical Layer"
+        },
+        {
+          "no": 2,
+          "teks": "Membentuk frame, menjalankan deteksi kesalahan CRC, dan mengatur akses media pada jaringan lokal",
+          "jawaban": "Data Link Layer"
+        },
+        {
+          "no": 3,
+          "teks": "Menjalankan algoritma ruting dan pengalamatan logis IP melintasi jaringan heterogen",
+          "jawaban": "Network Layer"
+        },
+        {
+          "no": 4,
+          "teks": "Menyediakan transfer data end-to-end antar-proses dengan multiplexing nomor port",
+          "jawaban": "Transport Layer"
+        },
+        {
+          "no": 5,
+          "teks": "Menangani representasi data independen mesin, translasi sintaks, dan kompresi data",
+          "jawaban": "Presentation Layer"
+        }
+      ],
+      "pembahasan": "Physical = bit; Data Link = frame & CRC; Network = paket & ruting; Transport = segmen & port end-to-end; Presentation = format/translasi sintaks."
+    },
+    {
+      "id": "S1-38",
+      "simulasi": 1,
+      "nomor": 38,
+      "tipe": "menjodohkan",
+      "topik": "Fungsi Adaptasi dan Metode Framing",
+      "pertanyaan": "Cocokkan setiap teknik pembatasan batas frame (framing) dengan deskripsi mekanismenya yang tepat.",
+      "pilihan": [
+        "Character Counts",
+        "Character-Oriented (Byte Stuffing DLE)",
+        "Bit-Oriented (Bit Stuffing 01111110)",
+        "PPP Byte Stuffing (XOR 0x20)",
+        "Generic Framing Procedure (GFP)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Menyisipkan satu bit 0 secara otomatis setelah mendeteksi lima bit 1 berturut-turut pada payload",
+          "jawaban": "Bit-Oriented (Bit Stuffing 01111110)"
+        },
+        {
+          "no": 2,
+          "teks": "Mengubah kemunculan byte 0x7E menjadi 0x7D 0x5E di dalam aliran data",
+          "jawaban": "PPP Byte Stuffing (XOR 0x20)"
+        },
+        {
+          "no": 3,
+          "teks": "Menyisipkan karakter kontrol escape DLE (0x10) di depan karakter DLE yang muncul pada data ASCII",
+          "jawaban": "Character-Oriented (Byte Stuffing DLE)"
+        },
+        {
+          "no": 4,
+          "teks": "Menggunakan penanda panjang PLI dengan perlindungan CRC cHEC dan pengacakan payload untuk SONET",
+          "jawaban": "Generic Framing Procedure (GFP)"
+        },
+        {
+          "no": 5,
+          "teks": "Menyisipkan angka penunjuk jumlah total karakter di awal frame (rawan jika bit korup)",
+          "jawaban": "Character Counts"
+        }
+      ],
+      "pembahasan": "Bit stuffing = sisipkan 0 setelah lima 1; PPP = XOR 0x20 dengan escape 0x7D; DLE escape = character-oriented; GFP = SONET optik; Character counts = angka total byte di header."
+    },
+    {
+      "id": "S1-39",
+      "simulasi": 1,
+      "nomor": 39,
+      "tipe": "menjodohkan",
+      "topik": "Siklus Hidup Protokol PPP",
+      "pertanyaan": "Cocokkan setiap fase dalam siklus hidup Point-to-Point Protocol (PPP) dengan aktivitas yang berlangsung di dalamnya.",
+      "pilihan": [
+        "Fase Dead",
+        "Fase Establish (LCP)",
+        "Fase Authenticate",
+        "Fase Network (NCP)",
+        "Fase Open"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Link fisik mati atau belum terdeteksi adanya sinyal pembawa (carrier)",
+          "jawaban": "Fase Dead"
+        },
+        {
+          "no": 2,
+          "teks": "Protokol LCP mengirim paket konfigurasi untuk menegosiasikan opsi tautan",
+          "jawaban": "Fase Establish (LCP)"
+        },
+        {
+          "no": 3,
+          "teks": "Pengirim dan penerima memverifikasi identitas pengguna menggunakan PAP atau CHAP",
+          "jawaban": "Fase Authenticate"
+        },
+        {
+          "no": 4,
+          "teks": "Protokol IPCP mengonfigurasi dan menetapkan alamat IP untuk lapisan jaringan",
+          "jawaban": "Fase Network (NCP)"
+        },
+        {
+          "no": 5,
+          "teks": "Koneksi data link sepenuhnya aktif dan paket data aplikasi ditransmisikan melintasi tautan",
+          "jawaban": "Fase Open"
+        }
+      ],
+      "pembahasan": "Urutan: Dead (belum ada link) -> Establish (LCP negosiasi) -> Authenticate (PAP/CHAP) -> Network (NCP konfigurasi IP) -> Open (transfer data berjalan)."
+    },
+    {
+      "id": "S1-40",
+      "simulasi": 1,
+      "nomor": 40,
+      "tipe": "menjodohkan",
+      "topik": "Format Frame Protokol HDLC",
+      "pertanyaan": "Cocokkan setiap jenis atau kode frame HDLC dengan fungsinya yang sesuai.",
+      "pilihan": [
+        "I-Frame (Information Frame)",
+        "S-Frame: RR (Receive Ready)",
+        "S-Frame: REJ (Reject)",
+        "S-Frame: RNR (Receive Not Ready)",
+        "U-Frame: SABM"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Membawa muatan data aplikasi pengguna serta nomor urut pengiriman N(S) dan konfirmasi N(R)",
+          "jawaban": "I-Frame (Information Frame)"
+        },
+        {
+          "no": 2,
+          "teks": "Sinyal ACK positif yang mengonfirmasi penerimaan frame hingga N(R)-1 dan siap menerima data baru",
+          "jawaban": "S-Frame: RR (Receive Ready)"
+        },
+        {
+          "no": 3,
+          "teks": "Sinyal NAK negatif yang meminta pengirim mengulang transmisi mulai dari frame N(R) (Go-Back-N)",
+          "jawaban": "S-Frame: REJ (Reject)"
+        },
+        {
+          "no": 4,
+          "teks": "Mengonfirmasi penerimaan data tetapi meminta pemancar menunda transmisi sementara (Flow Control)",
+          "jawaban": "S-Frame: RNR (Receive Not Ready)"
+        },
+        {
+          "no": 5,
+          "teks": "Perintah manajemen tautan tanpa nomor urut untuk mengaktifkan mode Asynchronous Balanced Mode",
+          "jawaban": "U-Frame: SABM"
+        }
+      ],
+      "pembahasan": "I-Frame = data; RR = ACK siap; REJ = NAK GBN; RNR = flow control tahan; SABM = set Asynchronous Balanced Mode pada U-frame."
+    },
+    {
+      "id": "S1-41",
+      "simulasi": 1,
+      "nomor": 41,
+      "tipe": "menjodohkan",
+      "topik": "Addressing dan Perilaku Paket di Jaringan",
+      "pertanyaan": "Cocokkan setiap komponen pengalamatan berikut dengan peran dan perilakunya saat paket melintasi router.",
+      "pilihan": [
+        "Alamat IP Tujuan",
+        "Alamat IP Sumber",
+        "Alamat MAC Tujuan pada Frame",
+        "Alamat MAC Sumber pada Frame"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Alamat logika yang tetap konstan dari komputer pengirim awal hingga komputer penerima akhir",
+          "jawaban": "Alamat IP Tujuan"
+        },
+        {
+          "no": 2,
+          "teks": "Alamat fisik pada frame yang diubah menjadi MAC kartu jaringan router saat paket dikirim keluar dari subnet lokal",
+          "jawaban": "Alamat MAC Tujuan pada Frame"
+        },
+        {
+          "no": 3,
+          "teks": "Alamat logika komputer pemancar awal yang tidak diubah selama transit melintasi router",
+          "jawaban": "Alamat IP Sumber"
+        },
+        {
+          "no": 4,
+          "teks": "Alamat fisik yang diperbarui menjadi MAC interface router pemancar saat frame diteruskan ke segmen berikutnya",
+          "jawaban": "Alamat MAC Sumber pada Frame"
+        }
+      ],
+      "pembahasan": "IP Sumber & Tujuan bersifat end-to-end (tidak berubah). MAC Sumber & Tujuan diperbarui di setiap hop router (hop-by-hop)."
+    },
+    {
+      "id": "S1-42",
+      "simulasi": 1,
+      "nomor": 42,
+      "tipe": "menjodohkan",
+      "topik": "Model Layanan Jaringan",
+      "pertanyaan": "Cocokkan setiap atribut berikut dengan klasifikasi model layanannya (Connection-Oriented vs Connectionless).",
+      "pilihan": [
+        "Connection-Oriented Service",
+        "Connectionless Service"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Memerlukan pertukaran sinyal penyiapan (setup) untuk menginisialisasi nomor urut dan buffer sebelum data dikirim",
+          "jawaban": "Connection-Oriented Service"
+        },
+        {
+          "no": 2,
+          "teks": "Setiap paket membawa alamat tujuan lengkap dan dikirimkan secara independen tanpa negosiasi status",
+          "jawaban": "Connectionless Service"
+        },
+        {
+          "no": 3,
+          "teks": "Paket data selanjutnya dapat menggunakan connection identifier yang pendek untuk menghemat overhead",
+          "jawaban": "Connection-Oriented Service"
+        },
+        {
+          "no": 4,
+          "teks": "Diimplementasikan oleh protokol UDP pada transport layer dan IP pada network layer",
+          "jawaban": "Connectionless Service"
+        },
+        {
+          "no": 5,
+          "teks": "Diimplementasikan oleh protokol TCP pada transport layer dan PPP pada data link layer",
+          "jawaban": "Connection-Oriented Service"
+        }
+      ],
+      "pembahasan": "Connection-oriented: 3 fase, reservasi buffer, identifier pendek (TCP, PPP). Connectionless: tanpa setup, alamat lengkap di tiap paket (UDP, IP)."
+    },
+    {
+      "id": "S1-43",
+      "simulasi": 1,
+      "nomor": 43,
+      "tipe": "menjodohkan",
+      "topik": "Hierarki FDM Telekomunikasi",
+      "pertanyaan": "Cocokkan setiap tingkatan hierarki FDM berikut dengan jumlah kanal dan bandwidth yang sesuai.",
+      "pilihan": [
+        "Kanal Suara Dasar",
+        "Grup (Group)",
+        "Supergrup (Supergroup)",
+        "Mastergrup (Mastergroup)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Kanal suara analog tunggal dengan lebar pita standar 4 kHz",
+          "jawaban": "Kanal Suara Dasar"
+        },
+        {
+          "no": 2,
+          "teks": "Penggabungan 12 kanal suara dengan lebar pita total 48 kHz (rentang 60-108 kHz)",
+          "jawaban": "Grup (Group)"
+        },
+        {
+          "no": 3,
+          "teks": "Penggabungan 5 grup (setara 60 kanal suara) dengan lebar pita total 240 kHz (rentang 312-552 kHz)",
+          "jawaban": "Supergrup (Supergroup)"
+        },
+        {
+          "no": 4,
+          "teks": "Penggabungan 10 supergrup (setara 600 kanal suara) dengan lebar pita total 2400 kHz (2,4 MHz)",
+          "jawaban": "Mastergrup (Mastergroup)"
+        }
+      ],
+      "pembahasan": "Kanal dasar = 4 kHz; Grup = 12 kanal (48 kHz); Supergrup = 60 kanal (240 kHz); Mastergrup = 600 kanal (2,4 MHz)."
+    },
+    {
+      "id": "S1-44",
+      "simulasi": 1,
+      "nomor": 44,
+      "tipe": "menjodohkan",
+      "topik": "Signaling SS7 dan Pemetaan OSI",
+      "pertanyaan": "Cocokkan setiap komponen arsitektur SS7 berikut dengan padanannya pada Model Referensi OSI.",
+      "pilihan": [
+        "Physical Layer",
+        "Data Link Layer",
+        "Network Layer",
+        "Transport Layer",
+        "Upper Layers (Session, Presentation, Application)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "MTP Level 1 (Antarmuka fisik sinyal digital E-1 2,048 Mbps dan T-1 1,544 Mbps)",
+          "jawaban": "Physical Layer"
+        },
+        {
+          "no": 2,
+          "teks": "MTP Level 2 (Framing Signal Units dan deteksi galat tautan tunggal)",
+          "jawaban": "Data Link Layer"
+        },
+        {
+          "no": 3,
+          "teks": "MTP Level 3 (Ruting paket penyinyalan antar-node dan kontrol kepadatan)",
+          "jawaban": "Network Layer"
+        },
+        {
+          "no": 4,
+          "teks": "SCCP (Layanan kendali koneksi end-to-end dan Global Title Translation)",
+          "jawaban": "Transport Layer"
+        },
+        {
+          "no": 5,
+          "teks": "ISUP dan TCAP (Setup trunk panggilan ISDN/PSTN dan transaksi roaming GSM)",
+          "jawaban": "Upper Layers (Session, Presentation, Application)"
+        }
+      ],
+      "pembahasan": "MTP-1 = Physical; MTP-2 = Data Link; MTP-3 = Network; SCCP = Transport; ISUP/TCAP = Upper Layers."
+    },
+    {
+      "id": "S1-45",
+      "simulasi": 1,
+      "nomor": 45,
+      "tipe": "menjodohkan",
+      "topik": "Protokol Medium Access Control (MAC)",
+      "pertanyaan": "Cocokkan setiap protokol MAC berikut dengan karakteristik atau rumus throughput maksimumnya.",
+      "pilihan": [
+        "Pure ALOHA",
+        "Slotted ALOHA",
+        "1-Persistent CSMA",
+        "CSMA/CD",
+        "Token Ring"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Throughput maksimum dibatasi sebesar 1/(2e) atau sekitar 18,4% dengan vulnerable period 2X",
+          "jawaban": "Pure ALOHA"
+        },
+        {
+          "no": 2,
+          "teks": "Throughput maksimum mencapai 1/e atau sekitar 36,8% dengan vulnerable period X",
+          "jawaban": "Slotted ALOHA"
+        },
+        {
+          "no": 3,
+          "teks": "Mendengarkan saluran terus menerus dan langsung mengirim dengan probabilitas p=1 saat saluran idle",
+          "jawaban": "1-Persistent CSMA"
+        },
+        {
+          "no": 4,
+          "teks": "Menghentikan transmisi seketika jika benturan terdeteksi, dengan efisiensi 1 / (1 + 6.44a)",
+          "jawaban": "CSMA/CD"
+        },
+        {
+          "no": 5,
+          "teks": "Bebas tabrakan menggunakan frame token berputar dengan efisiensi 1 / (1 + a')",
+          "jawaban": "Token Ring"
+        }
+      ],
+      "pembahasan": "Pure ALOHA = 18,4%; Slotted ALOHA = 36,8%; 1-Persistent = greedy p=1; CSMA/CD = abort collision 1/(1+6.44a); Token Ring = token bebas tabrakan."
+    },
+    {
+      "id": "S2-01",
+      "simulasi": 2,
+      "nomor": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Efisiensi ARQ - Go-Back-N",
+      "pertanyaan": "Formula efisiensi protokol Go-Back-N adalah eta = [(1 - Pf) / (1 + (Ws - 1)Pf)] * (1 - no/nf). Apa yang terjadi pada kinerja efisiensi Go-Back-N jika probabilitas galat frame Pf meningkat mendekati 1 pada saluran berkecepatan tinggi?",
+      "opsi": {
+        "A": "Efisiensi tetap stabil di atas 90% karena ditopang oleh ukuran jendela Ws",
+        "B": "Efisiensi anjlok secara drastis karena pemancar harus mengulang Ws frame setiap kali terjadi satu kehilangan frame",
+        "C": "Efisiensi berubah menjadi sama persis dengan Selective Repeat",
+        "D": "Penerima beralih secara otomatis ke mode XON/XOFF"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada Go-Back-N, penyebut memuat faktor (Ws - 1)Pf. Jika Pf tinggi, setiap 1 frame rusak memaksa pemancar mengulang seluruh Ws frame dalam jendela. Ini menyebabkan pipa transmisi dipenuhi retransmisi duplikat, merosotkan efisiensi hingga mendekati Stop-and-Wait."
+    },
+    {
+      "id": "S2-02",
+      "simulasi": 2,
+      "nomor": 2,
+      "tipe": "pilihan_ganda",
+      "topik": "ARQ - Buffer Penerima",
+      "pertanyaan": "Sebuah sistem komunikasi data mengimplementasikan Selective Repeat ARQ dengan nomor urut m = 3 bit. Berapakah alokasi ukuran jendela penerima (Wr) dan pemancar (Ws) yang lazim digunakan secara simetris?",
+      "opsi": {
+        "A": "Ws = 7 dan Wr = 1",
+        "B": "Ws = 4 dan Wr = 4",
+        "C": "Ws = 8 dan Wr = 8",
+        "D": "Ws = 3 dan Wr = 3"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada Selective Repeat, batasan adalah Ws + Wr <= 2^m. Untuk m = 3 bit, 2^3 = 8. Alokasi simetris yang optimal adalah Ws = Wr = 2^(m-1) = 2^(3-1) = 4."
+    },
+    {
+      "id": "S2-03",
+      "simulasi": 2,
+      "nomor": 3,
+      "tipe": "pilihan_ganda",
+      "topik": "Fungsi Adaptasi - PPP Byte Stuffing",
+      "pertanyaan": "Pada protokol PPP, jika di dalam muatan data pengguna terdapat byte data bernilai 0x7D (karakter escape itu sendiri), bagaimanakah PPP mentransformasikan byte tersebut?",
+      "opsi": {
+        "A": "Byte 0x7D dibiarkan apa adanya tanpa transformasi",
+        "B": "Byte 0x7D ditransformasikan menjadi pasangan byte 0x7D 0x5D",
+        "C": "Byte 0x7D ditransformasikan menjadi pasangan byte 0x7D 0x5E",
+        "D": "Byte 0x7D dihapus dari payload"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada PPP, byte 0x7D di-escape dengan 0x7D diikuti hasil XOR 0x7D ^ 0x20. Perhitungan: 0x7D ^ 0x20 = 0x5D. Maka byte 0x7D diubah menjadi urutan dua byte: 0x7D 0x5D."
+    },
+    {
+      "id": "S2-04",
+      "simulasi": 2,
+      "nomor": 4,
+      "tipe": "pilihan_ganda",
+      "topik": "Fungsi Adaptasi - GFP Payload Scrambling",
+      "pertanyaan": "Pada Generic Framing Procedure (GFP) untuk transmisi data di atas jaringan optik sinkron (SONET), mengapa muatan payload wajib melewati proses pengacakan (Payload Scrambling)?",
+      "opsi": {
+        "A": "Untuk mengompresi data agar ukurannya lebih kecil",
+        "B": "Mencegah penyusupan deretan bit 0 atau 1 yang panjang oleh pengguna, yang dapat menyebabkan peralatan regenerator SONET kehilangan sinkronisasi jam fisik (clock recovery)",
+        "C": "Untuk mengenkripsi data agar tidak dapat disadap",
+        "D": "Agar ukuran frame selalu kelipatan 64 byte"
+      },
+      "jawaban": "B",
+      "pembahasan": "Jaringan sinkron SONET mengandalkan transisi bit dalam sinyal untuk mengekstrak timing jam fisik. Jika pengguna mengirim deretan 0 atau 1 panjang, tidak ada transisi tegangan/cahaya, sehingga receiver kehilangan sinkronisasi. Scrambler GFP mengacak bit untuk menjamin transisi yang cukup."
+    },
+    {
+      "id": "S2-05",
+      "simulasi": 2,
+      "nomor": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "Flow Control - TCP Advertised Window",
+      "pertanyaan": "Jika penerima TCP mengirimkan segmen dengan nomor Ack = 4000 dan ukuran jendela Window Size WA = 0, apa yang harus dilakukan oleh pemancar TCP?",
+      "opsi": {
+        "A": "Pemancar memutuskan koneksi secara sepihak (abort connection)",
+        "B": "Pemancar wajib menghentikan pengiriman data payload baru hingga menerima segmen konfirmasi berikutnya dengan nilai WA > 0",
+        "C": "Pemancar terus memancarkan data dengan kecepatan penuh",
+        "D": "Pemancar beralih ke mode UDP"
+      },
+      "jawaban": "B",
+      "pembahasan": "Window Size WA = 0 (Zero Window) menandakan bahwa buffer penerima penuh. Pemancar wajib menghentikan pengiriman data baru (flow control) untuk mencegah buffer overflow di penerima, dan hanya mengirimkan probe segmen berkala untuk memeriksa status buffer."
+    },
+    {
+      "id": "S2-06",
+      "simulasi": 2,
+      "nomor": 6,
+      "tipe": "pilihan_ganda",
+      "topik": "Flow Control - Sliding Window Credit",
+      "pertanyaan": "Pada kontrol aliran berbasis Sliding Window, setiap sinyal ACK yang diterima oleh pengirim tidak hanya berfungsi sebagai konfirmasi keberhasilan pengiriman data, tetapi juga bertindak sebagai...",
+      "opsi": {
+        "A": "Sinyal pembatalan koneksi logis",
+        "B": "Kredit atau izin baru (permit) bagi pemancar untuk menggeser jendelanya dan mengirim frame berikutnya",
+        "C": "Instruksi untuk mengubah algoritma enkripsi",
+        "D": "Penanda bahwa saluran transmisi mengalami tabrakan"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada sliding window flow control, ACK mengonfirmasi data yang sudah diterima sekaligus memberikan kredit/izin bagi pengirim untuk menggeser tepi kiri jendela dan memancarkan data baru sesuai batas jendela."
+    },
+    {
+      "id": "S2-07",
+      "simulasi": 2,
+      "nomor": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Addressing - Forwarding di Link Heterogen",
+      "pertanyaan": "Sebuah server di jaringan Ethernet mengirim paket IP ke klien yang terhubung melalui saluran serial Point-to-Point (PPP) melalui Router Gateway. Ketika router meneruskan paket ke link PPP, bagaimanakah pengkapsulan Data Link yang terjadi?",
+      "opsi": {
+        "A": "Router tetap mempertahankan frame Ethernet asli menuju link PPP",
+        "B": "Router melepas header/trailer frame Ethernet, membaca alamat IP tujuan pada paket IP, lalu membungkus paket IP ke dalam frame PPP baru",
+        "C": "Router mengubah alamat IP sumber menjadi alamat MAC PPP",
+        "D": "Router membuang paket IP dan hanya meneruskan frame Ethernet"
+      },
+      "jawaban": "B",
+      "pembahasan": "Router beroperasi di Layer 3. Router menerima frame Ethernet, melepas header/trailer Layer 2 (Ethernet), memeriksa IP tujuan pada Layer 3, lalu mengenkapsulasi paket IP ke dalam frame Layer 2 baru yang sesuai dengan media keluaran (frame PPP)."
+    },
+    {
+      "id": "S2-08",
+      "simulasi": 2,
+      "nomor": 8,
+      "tipe": "pilihan_ganda",
+      "topik": "Addressing - DNS Name Resolution",
+      "pertanyaan": "Ketika pengguna mengetik URL www.nytimes.com di browser, mengapa aplikasi browser tidak dapat langsung mengirimkan permintaan HTTP ke server tanpa bantuan DNS?",
+      "opsi": {
+        "A": "Karena server web menolak koneksi yang tidak membawa domain name",
+        "B": "Karena infrastruktur pengarahan Internet (IP Layer) secara mutlak membutuhkan alamat IP logika 32-bit untuk merutekan paket ke tujuan",
+        "C": "Karena protokol TCP hanya dapat beroperasi dengan nama domain",
+        "D": "Karena browser membutuhkan kunci enkripsi TLS dari DNS"
+      },
+      "jawaban": "B",
+      "pembahasan": "URL hanya berisi nama host (human-readable). Lapisan jaringan Internet (IP) membutuhkan alamat IP 32-bit biner untuk menentukan rute dan meneruskan paket. Oleh karena itu, DNS di Application Layer harus menerjemahkan nama host menjadi alamat IP terlebih dahulu."
+    },
+    {
+      "id": "S2-09",
+      "simulasi": 2,
+      "nomor": 9,
+      "tipe": "pilihan_ganda",
+      "topik": "Data Link Control - Overhead Header",
+      "pertanyaan": "Sebuah aplikasi interaktif mengirimkan pesan penekanan tombol keyboard sebesar 1 byte data melalui koneksi TCP/IP di jaringan Ethernet. Fenomena efisiensi transmisi yang terjadi adalah...",
+      "opsi": {
+        "A": "Efisiensi transmisi mendekati 100% karena paket sangat ringan",
+        "B": "Efisiensi transmisi sangat rendah (< 2%) karena total header kontrol (TCP 20B + IP 20B + Ethernet 18B = 58B) jauh mendominasi ukuran paket",
+        "C": "Paket data dibuang oleh kartu jaringan karena melanggar MTU",
+        "D": "Koneksi TCP beralih ke mode UDP secara otomatis"
+      },
+      "jawaban": "B",
+      "pembahasan": "Overhead ratio = payload / total_size. Untuk 1 byte data: 1 / (1 + 20 + 20 + 18) = 1 / 59 = 1,7%. Sebagian besar kapasitas jaringan terbuang untuk bit kontrol header."
+    },
+    {
+      "id": "S2-10",
+      "simulasi": 2,
+      "nomor": 10,
+      "tipe": "pilihan_ganda",
+      "topik": "Data Link Control - End-to-End vs Hop-by-Hop",
+      "pertanyaan": "Mengapa arsitektur Internet modern menempatkan kontrol keandalan data (seperti retransmisi TCP) pada batas End-to-End (lapisan transport di komputer ujung), bukan pada setiap hop router perantara?",
+      "opsi": {
+        "A": "Karena router perantara tidak memiliki kartu antarmuka jaringan",
+        "B": "Sesuai prinsip End-to-End argument, menjaga inti jaringan (core) tetap sederhana dan tanpa status menghasilkan skalabilitas masif dan performa tinggi",
+        "C": "Karena saluran transmisi fisik di Internet dijamin 100% bebas dari derau",
+        "D": "Karena kontrol hop-by-hop memerlukan kabel serat optik"
+      },
+      "jawaban": "B",
+      "pembahasan": "Prinsip End-to-End: fungsi yang hanya bisa diselesaikan dengan benar oleh titik ujung (end-points) harus ditempatkan di tepi jaringan (edge). Menjaga core router sederhana (hanya forward paket IP) membuat Internet sangat skalabel dan cepat."
+    },
+    {
+      "id": "S2-11",
+      "simulasi": 2,
+      "nomor": 11,
+      "tipe": "pilihan_ganda",
+      "topik": "Manajemen Sesi Link - Protokol CHAP",
+      "pertanyaan": "Dalam prosedur Three-Way Handshake autentikasi CHAP pada PPP, apa yang dikirimkan oleh klien (peer) ke server autentikasi sebagai balasan atas pesan 'Challenge'?",
+      "opsi": {
+        "A": "Kata sandi asli pengguna dalam bentuk teks terbuka",
+        "B": "Nilai hash kriptografis yang dihitung dari kombinasi ID, secret password bersama, dan angka acak challenge",
+        "C": "Paket LCP Configure-Ack",
+        "D": "Alamat IP lokal yang dialokasikan oleh IPCP"
+      },
+      "jawaban": "B",
+      "pembahasan": "Server mengirim Challenge (ID + angka acak). Klien menghitung Response = Hash(ID + shared secret + challenge) menggunakan fungsi satu arah seperti MD5, lalu mengirimkan nilai hash tersebut. Password asli tidak pernah dikirim."
+    },
+    {
+      "id": "S2-12",
+      "simulasi": 2,
+      "nomor": 12,
+      "tipe": "pilihan_ganda",
+      "topik": "Manajemen Sesi Link - HDLC Supervisory Frame",
+      "pertanyaan": "Pada protokol HDLC, jika stasiun penerima mendeteksi satu frame rusak dan ingin meminta retransmisi HANYA untuk frame tersebut tanpa membatalkan frame-frame sesudahnya yang sudah tersimpan di buffer, stasiun tersebut mengirimkan S-Frame tipe...",
+      "opsi": {
+        "A": "RR (Receive Ready)",
+        "B": "REJ (Reject)",
+        "C": "SREJ (Selective Reject)",
+        "D": "RNR (Receive Not Ready)"
+      },
+      "jawaban": "C",
+      "pembahasan": "REJ adalah NAK untuk Go-Back-N (mengulang dari N(R) ke atas). SREJ (Selective Reject) adalah NAK untuk Selective Repeat, yang hanya meminta pengiriman ulang frame spesifik bernomor N(R)."
+    },
+    {
+      "id": "S2-13",
+      "simulasi": 2,
+      "nomor": 13,
+      "tipe": "pilihan_ganda",
+      "topik": "Digitalisasi Sinyal - Suara PCM",
+      "pertanyaan": "Berdasarkan standar Pulse Code Modulation (PCM) pada jaringan telepon digital (DS0), sinyal suara analog dibatasi pada bandwidth 4 kHz. Dengan laju pencacahan sampel Nyquist dan alokasi 8 bit per sampel, laju data digital yang dihasilkan adalah...",
+      "opsi": {
+        "A": "32 kbps",
+        "B": "64 kbps",
+        "C": "128 kbps",
+        "D": "1,544 Mbps"
+      },
+      "jawaban": "B",
+      "pembahasan": "Sampling rate fs = 2 * 4000 Hz = 8000 sampel/detik. Bit rate = 8 bit/sampel * 8000 sampel/detik = 64.000 bps = 64 kbps (DS0)."
+    },
+    {
+      "id": "S2-14",
+      "simulasi": 2,
+      "nomor": 14,
+      "tipe": "pilihan_ganda",
+      "topik": "Batasan Transmisi - Nyquist Multilevel",
+      "pertanyaan": "Suatu saluran komunikasi bebas derau memiliki lebar pita W = 1 MHz. Jika sistem menggunakan pengkodean sinyal 4-level (M = 4 tingkat amplitudo), berapakah kapasitas laju bit transmisi maksimum menurut Nyquist?",
+      "opsi": {
+        "A": "1 Mbps",
+        "B": "2 Mbps",
+        "C": "4 Mbps",
+        "D": "8 Mbps"
+      },
+      "jawaban": "C",
+      "pembahasan": "Untuk M = 4, m = log2(4) = 2 bit/pulsa. Formula Nyquist: Bit Rate = 2 * m * W = 2 * 2 * 1 MHz = 4 Mbps."
+    },
+    {
+      "id": "S2-15",
+      "simulasi": 2,
+      "nomor": 15,
+      "tipe": "pilihan_ganda",
+      "topik": "Batasan Transmisi - SNR dalam dB",
+      "pertanyaan": "Jika nilai Signal-to-Noise Ratio suatu saluran transmisi adalah 30 dB, nilai rasio daya linier (SNR) yang harus disubstitusikan ke dalam formula Kapasitas Shannon C = W * log2(1 + SNR) adalah...",
+      "opsi": {
+        "A": "30",
+        "B": "300",
+        "C": "1000",
+        "D": "100"
+      },
+      "jawaban": "C",
+      "pembahasan": "SNR (dB) = 10 * log10(SNR). Maka 30 = 10 * log10(SNR) -> log10(SNR) = 3 -> SNR = 10^3 = 1000. Nilai rasio linier inilah yang dimasukkan ke rumus Shannon: C = W * log2(1 + 1000)."
+    },
+    {
+      "id": "S2-16",
+      "simulasi": 2,
+      "nomor": 16,
+      "tipe": "pilihan_ganda",
+      "topik": "Line Coding - Clock Recovery",
+      "pertanyaan": "Pada pemilihan kode saluran (Line Coding), mengapa pemulihan waktu bit (Bit Timing / Clock Recovery) menjadi kriteria yang sangat krusial di sisi penerima?",
+      "opsi": {
+        "A": "Untuk menghitung ukuran frame CRC",
+        "B": "Agar penerima dapat mengekstrak frekuensi detak pemancar dari transisi tegangan sinyal guna menentukan instan waktu pengambilan sampel bit yang tepat",
+        "C": "Untuk mencegah kabel mengalami kenaikan suhu",
+        "D": "Untuk mengubah sinyal analog menjadi digital"
+      },
+      "jawaban": "B",
+      "pembahasan": "Penerima digital harus tahu persis kapan waktu mengambil sampel di tengah-tengah durasi bit. Transisi tegangan dalam sinyal kode saluran menyediakan informasi bagi sirkuit phase-locked loop (PLL) untuk mengunci detak jam pemancar."
+    },
+    {
+      "id": "S2-17",
+      "simulasi": 2,
+      "nomor": 17,
+      "tipe": "pilihan_ganda",
+      "topik": "Multiplexing - Statistical Multiplexing",
+      "pertanyaan": "Mengapa Statistical Multiplexing jauh lebih unggul dan efisien dibandingkan Synchronous TDM saat melayani lalu lintas data komputer di Internet?",
+      "opsi": {
+        "A": "Karena Statistical Multiplexing tidak membutuhkan alamat tujuan pada paket",
+        "B": "Karena lalu lintas komputer bersifat sporadis (bursty); Statistical Multiplexing mengalokasikan slot secara dinamis hanya untuk pengguna aktif sehingga tidak ada slot waktu yang terbuang kosong",
+        "C": "Karena Statistical Multiplexing tidak menimbulkan penundaan antrean",
+        "D": "Karena kabel serat optik hanya mendukung Statistical Multiplexing"
+      },
+      "jawaban": "B",
+      "pembahasan": "TDM statis memesan slot tetap; saat terminal idle, slot terbuang sia-sia. Statistical Multiplexing membagi saluran secara dinamis on-demand dengan mem-buffer paket, mengoptimalkan bandwidth untuk trafik bursty."
+    },
+    {
+      "id": "S2-18",
+      "simulasi": 2,
+      "nomor": 18,
+      "tipe": "pilihan_ganda",
+      "topik": "Multiplexing - WDM Optik",
+      "pertanyaan": "Pada teknologi Wavelength Division Multiplexing (WDM) serat optik, perangkat pada sisi penerima yang berfungsi memisahkan berkas cahaya gabungan menjadi saluran panjang gelombang individual menuju detektor masing-masing disebut...",
+      "opsi": {
+        "A": "Optical Multiplexer (MUX)",
+        "B": "Optical Demultiplexer (deMUX)",
+        "C": "Transceiver Ethernet",
+        "D": "Regenerator Elektronik"
+      },
+      "jawaban": "B",
+      "pembahasan": "Optical deMUX (Demultiplexer) memisahkan berkas cahaya komposit multi-panjang gelombang menjadi masing-masing lambda_1, lambda_2, dst. menuju detektor fotodioda penerima."
+    },
+    {
+      "id": "S2-19",
+      "simulasi": 2,
+      "nomor": 19,
+      "tipe": "pilihan_ganda",
+      "topik": "Signaling SS7 - TCAP",
+      "pertanyaan": "Pada jaringan seluler GSM dan telepon pintar modern, komponen arsitektur SS7 yang bertugas menangani pertukaran transaksi pesan non-koneksi dengan basis data HLR/VLR (untuk melacak lokasi pengguna dan roaming) adalah...",
+      "opsi": {
+        "A": "ISUP (ISDN User Part)",
+        "B": "MTP Level 1",
+        "C": "TCAP (Transaction Capabilities Application Part)",
+        "D": "TUP (Telephone User Part)"
+      },
+      "jawaban": "C",
+      "pembahasan": "TCAP (Transaction Capabilities Application Part) mendukung interaksi database terdistribusi non-koneksi seperti verifikasi nomor kartu kredit, caller ID, dan query database roaming HLR/VLR pada jaringan seluler."
+    },
+    {
+      "id": "S2-20",
+      "simulasi": 2,
+      "nomor": 20,
+      "tipe": "pilihan_ganda",
+      "topik": "MAC - Parameter a",
+      "pertanyaan": "Parameter Normalized Delay-Bandwidth Product didefinisikan sebagai a = tprop / (L/R). Jika kecepatan bit saluran (R) atau jarak media (d) dinaikkan secara drastis sehingga a >= 1, bagaimanakah dampak langsungnya terhadap kinerja protokol CSMA/CD?",
+      "opsi": {
+        "A": "Throughput maksimum meningkat mendekati 100%",
+        "B": "Efisiensi CSMA/CD tererosi drastis hingga kinerjanya berada di bawah Pure ALOHA karena waktu propagasi mendominasi dan status saluran yang dideteksi sudah usang",
+        "C": "Ukuran minimum frame Ethernet otomatis mengecil menjadi 1 byte",
+        "D": "Tabrakan sinyal di saluran tidak akan pernah terjadi lagi"
+      },
+      "jawaban": "B",
+      "pembahasan": "Efisiensi CSMA/CD = 1 / (1 + 6.44a). Saat a membesar mendekati atau melebihi 1, efisiensi merosot tajam. Pada a >= 1, waktu propagasi begitu lama sehingga saat stasiun mendeteksi saluran idle, sinyal stasiun lain sudah berada di tengah kabel, memicu tabrakan massal."
+    },
+    {
+      "id": "S2-21",
+      "simulasi": 2,
+      "nomor": 21,
+      "tipe": "pilihan_ganda",
+      "topik": "MAC - CSMA/CD Resolusi Kontensi",
+      "pertanyaan": "Dalam penurunan matematika resolusi kontensi CSMA/CD dengan n stasiun sibuk pada slot kontensi, peluang keberhasilan transmisi maksimum saat n mendekati tak hingga adalah lim (1 - 1/n)^(n-1) = 1/e. Berapakah jumlah slot kontensi rata-rata yang terbuang sebelum satu stasiun berhasil merebut saluran?",
+      "opsi": {
+        "A": "1 slot",
+        "B": "e slot (sekitar 2,718 slot)",
+        "C": "10 slot",
+        "D": "64 slot"
+      },
+      "jawaban": "B",
+      "pembahasan": "Rata-rata slot percobaan hingga sukses adalah 1 / P_success = 1 / (1/e) = e approx 2,718 slot. Karena 1 slot kontensi berdurasi 2*tprop, maka rata-rata durasi periode kontensi adalah 2*e*tprop approx 5,44 * tprop detik."
+    },
+    {
+      "id": "S2-22",
+      "simulasi": 2,
+      "nomor": 22,
+      "tipe": "pilihan_ganda",
+      "topik": "MAC - Truncated Binary Exponential Backoff",
+      "pertanyaan": "Pada algoritma Truncated Binary Exponential Backoff Ethernet, setelah mengalami benturan (collision) ke-3, stasiun akan memilih selang waktu tunda acak (k) dari himpunan nilai...",
+      "opsi": {
+        "A": "{0, 1, 2}",
+        "B": "{0, 1, ..., 7} (yaitu 0 hingga 2^3 - 1)",
+        "C": "{0, 1, ..., 15}",
+        "D": "{0, 1, ..., 1023}"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada benturan ke-n, stasiun memilih nilai acak dari 0 sampai 2^k - 1, di mana k = min(n, 10). Untuk n = 3, k = 3, sehingga interval pilihan adalah {0, 1, ..., 2^3 - 1} = {0, 1, 2, 3, 4, 5, 6, 7}."
+    },
+    {
+      "id": "S2-23",
+      "simulasi": 2,
+      "nomor": 23,
+      "tipe": "pilihan_ganda",
+      "topik": "MAC - Polling vs Token Ring",
+      "pertanyaan": "Pada sistem scheduling Token Ring, mode operasi di mana token bebas baru dilepaskan ke dalam ring setelah seluruh bit dari frame data yang dipancarkan diterima kembali secara utuh oleh stasiun pemancar disebut...",
+      "opsi": {
+        "A": "Multi-token operation",
+        "B": "Single-token operation",
+        "C": "Single-frame operation",
+        "D": "Slotted-ring operation"
+      },
+      "jawaban": "C",
+      "pembahasan": "Single-frame operation: token bebas baru dimasukkan setelah pemancar menerima kembali seluruh frame datanya. Mode ini setara dengan menambahkan trailer sebesar latensi ring pada frame data."
+    },
+    {
+      "id": "S2-24",
+      "simulasi": 2,
+      "nomor": 24,
+      "tipe": "pilihan_ganda",
+      "topik": "Teori Antrean - Model M/M/1 vs M/D/1",
+      "pertanyaan": "Berdasarkan teori antrean untuk buffer tak terbatas, model M/D/1 (ukuran paket tetap / konstan) menghasilkan waktu tunggu rata-rata (waiting time) yang LEBIH PENDEK dibanding model M/M/1 (ukuran paket eksponensial acak) karena...",
+      "opsi": {
+        "A": "Model M/D/1 membuang 50% paket yang tiba",
+        "B": "Ketiadaan variasi waktu layanan pada M/D/1 memangkas komponen penundaan antrean tepat menjadi separuh dari M/M/1 (rho / (2 * mu * (1 - rho)))",
+        "C": "Model M/D/1 beroperasi pada kecepatan kabel 10 Gbps",
+        "D": "Model M/D/1 tidak memiliki antrean sama sekali"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada M/M/1, variabilitas ukuran paket menambah waiting time sebesar rho / (mu * (1 - rho)). Pada M/D/1, karena panjang paket konstan (deterministik), variabilitas nol dan waktu tunggu tereduksi tepat 50% menjadi rho / (2 * mu * (1 - rho))."
+    },
+    {
+      "id": "S2-25",
+      "simulasi": 2,
+      "nomor": 25,
+      "tipe": "pilihan_ganda",
+      "topik": "Berkeley Sockets API",
+      "pertanyaan": "Pada pemrograman Berkeley Sockets API di sisi Server, panggilan fungsi accept() memiliki sifat operasional blocking, yang artinya...",
+      "opsi": {
+        "A": "Server akan langsung memutus koneksi jika klien tidak mengirim data dalam 1 milidetik",
+        "B": "Eksekusi program server akan ditangguhkan (menunggu) pada titik tersebut hingga ada permintaan koneksi masuk dari klien, lalu menghasilkan socket descriptor baru yang terhubung",
+        "C": "Fungsi accept() memblokir seluruh paket data asing dari firewall",
+        "D": "Fungsi accept() mengikat port lokal ke kartu jaringan"
+      },
+      "jawaban": "B",
+      "pembahasan": "Panggilan accept() bersifat blocking: proses server tidur/menunggu sampai ada klien yang menghubungi via TCP connect(). Begitu koneksi terjadi, accept() bangun dan mengembalikan descriptor socket baru yang siap untuk read()/write()."
+    },
+    {
+      "id": "S2-26",
+      "simulasi": 2,
+      "nomor": 26,
+      "tipe": "isian_singkat",
+      "topik": "ARQ - Selective Repeat Window",
+      "pertanyaan": "Pada protokol Selective Repeat ARQ dengan nomor urut m-bit, batas atas ukuran jendela pengirim (Ws) dan penerima (Wr) yang simetris adalah ... (tuliskan rumusnya dalam m).",
+      "jawaban": "2^(m-1)",
+      "jawaban_alternatif": [
+        "2^(m - 1)",
+        "2^(m-1)",
+        "2^{m-1}",
+        "2^(m-1)"
+      ],
+      "pembahasan": "Batasan Ws + Wr <= 2^m. Jika simetris Ws = Wr, maka Ws = Wr <= 2^(m-1)."
+    },
+    {
+      "id": "S2-27",
+      "simulasi": 2,
+      "nomor": 27,
+      "tipe": "isian_singkat",
+      "topik": "Efisiensi ARQ - Selective Repeat",
+      "pertanyaan": "Formula efisiensi protokol Selective Repeat pada saluran dengan probabilitas kerusakan frame Pf dan overhead no/nf adalah ... (gunakan simbol Pf, no, nf).",
+      "jawaban": "(1 - Pf)(1 - no/nf)",
+      "jawaban_alternatif": [
+        "(1 - Pf) * (1 - no/nf)",
+        "(1-Pf)*(1-no/nf)",
+        "(1-Pf)(1-no/nf)"
+      ],
+      "pembahasan": "Efisiensi Selective Repeat: eta = (1 - Pf) * (1 - no/nf)."
+    },
+    {
+      "id": "S2-28",
+      "simulasi": 2,
+      "nomor": 28,
+      "tipe": "isian_singkat",
+      "topik": "Fungsi Adaptasi - PPP Flag",
+      "pertanyaan": "Nilai heksadesimal dari pola flag pembatas awal dan akhir frame pada protokol PPP dan HDLC adalah 0x...",
+      "jawaban": "7E",
+      "jawaban_alternatif": [
+        "0x7E",
+        "7e",
+        "0x7e"
+      ],
+      "pembahasan": "Flag pembatas HDLC dan PPP adalah biner 01111110 yang setara dengan heksadesimal 0x7E."
+    },
+    {
+      "id": "S2-29",
+      "simulasi": 2,
+      "nomor": 29,
+      "tipe": "isian_singkat",
+      "topik": "Addressing - Alamat Logis",
+      "pertanyaan": "Sebutan untuk skema pengalamatan logis 32-bit yang bersifat hierarkis (terdiri dari netid dan hostid) dan tidak berubah dari sumber ke tujuan adalah alamat ...",
+      "jawaban": "IP",
+      "jawaban_alternatif": [
+        "Alamat IP",
+        "IP Address",
+        "IPv4",
+        "IP address"
+      ],
+      "pembahasan": "Alamat IP (IPv4) berukuran 32-bit, ditulis dalam format dotted decimal int1.int2.int3.int4."
+    },
+    {
+      "id": "S2-30",
+      "simulasi": 2,
+      "nomor": 30,
+      "tipe": "isian_singkat",
+      "topik": "Flow Control - TCP Window",
+      "pertanyaan": "Istilah bidang kontrol pada header TCP yang digunakan oleh penerima untuk mengumumkan sisa kapasitas buffernya kepada pengirim guna mencegah buffer overflow adalah ... Window.",
+      "jawaban": "Advertised",
+      "jawaban_alternatif": [
+        "Advertised Window",
+        "Receive",
+        "Receive Window",
+        "Window Size"
+      ],
+      "pembahasan": "TCP Flow Control menggunakan Advertised Window (WA) atau Receive Window (rwnd)."
+    },
+    {
+      "id": "S2-31",
+      "simulasi": 2,
+      "nomor": 31,
+      "tipe": "isian_singkat",
+      "topik": "Manajemen Sesi Link - PPP IPCP",
+      "pertanyaan": "Singkatan (Bahasa Inggris) sub-protokol keluarga NCP pada suite PPP yang bertugas khusus untuk menegosiasikan dan menetapkan alamat IP pada link serial adalah ...",
+      "jawaban": "IPCP",
+      "jawaban_alternatif": [
+        "Internet Protocol Control Protocol"
+      ],
+      "pembahasan": "IPCP (Internet Protocol Control Protocol) adalah bagian dari keluarga NCP untuk konfigurasi IP di atas PPP."
+    },
+    {
+      "id": "S2-32",
+      "simulasi": 2,
+      "nomor": 32,
+      "tipe": "isian_singkat",
+      "topik": "Transmisi Digital - Perangkat Pemulih",
+      "pertanyaan": "Perangkat pada jaringan digital yang memulihkan urutan bit asli dengan membuang derau di bawah ambang keputusan dan membangkitkan kembali pulsa biner baru yang bersih disebut Digital ...",
+      "jawaban": "Regenerator",
+      "jawaban_alternatif": [
+        "Regenerators",
+        "regenerator",
+        "Penggenerasi Ulang"
+      ],
+      "pembahasan": "Digital Regenerator melakukan pemulihan sinyal diskrit dan mereset BER di setiap simpul."
+    },
+    {
+      "id": "S2-33",
+      "simulasi": 2,
+      "nomor": 33,
+      "tipe": "isian_singkat",
+      "topik": "Line Coding - Fenomena Droop",
+      "pertanyaan": "Istilah penurunan level tegangan sinyal pada saluran komunikasi berkopling AC akibat adanya komponen arus searah (DC) yang tertahan adalah Signal ...",
+      "jawaban": "Droop",
+      "jawaban_alternatif": [
+        "droop",
+        "signal droop"
+      ],
+      "pembahasan": "Signal droop adalah penurunan amplitudo akibat pelemahan muatan kopling frekuensi rendah."
+    },
+    {
+      "id": "S2-34",
+      "simulasi": 2,
+      "nomor": 34,
+      "tipe": "isian_singkat",
+      "topik": "MAC - Pure ALOHA Throughput",
+      "pertanyaan": "Nilai persentase throughput maksimum teoretis dari protokol Pure ALOHA (setara 1/(2e)) adalah sekitar ... persen.",
+      "jawaban": "18.4%",
+      "jawaban_alternatif": [
+        "18.4",
+        "18,4%",
+        "18,4",
+        "18%"
+      ],
+      "pembahasan": "Throughput maksimum Pure ALOHA adalah 1/(2e) approx 0,184 atau sekitar 18,4% pada beban G = 0,5."
+    },
+    {
+      "id": "S2-35",
+      "simulasi": 2,
+      "nomor": 35,
+      "tipe": "isian_singkat",
+      "topik": "MAC - CSMA/CD Waktu Tabrakan",
+      "pertanyaan": "Waktu maksimum terburuk yang dibutuhkan oleh pemancar untuk mendeteksi adanya tabrakan di seluruh bentang kabel jaringan adalah ... (tuliskan dalam tprop).",
+      "jawaban": "2 tprop",
+      "jawaban_alternatif": [
+        "2*tprop",
+        "2tprop",
+        "2 t_prop",
+        "2*t_prop"
+      ],
+      "pembahasan": "Worst case collision detection time adalah 2 * tprop (round-trip propagation time)."
+    },
+    {
+      "id": "S2-36",
+      "simulasi": 2,
+      "nomor": 36,
+      "tipe": "menjodohkan",
+      "topik": "Perbandingan Kinerja 3 Protokol ARQ",
+      "pertanyaan": "Cocokkan karakteristik efisiensi berikut dengan protokol ARQ yang paling tepat.",
+      "pilihan": [
+        "Stop-and-Wait ARQ",
+        "Go-Back-N ARQ",
+        "Selective Repeat ARQ"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Efisiensinya anjlok mendekati 0 jika jarak jangkauan kabel sangat jauh (tprop besar)",
+          "jawaban": "Stop-and-Wait ARQ"
+        },
+        {
+          "no": 2,
+          "teks": "Efisiensinya merosot tajam pada bit error rate tinggi karena faktor (Ws - 1)Pf di penyebut",
+          "jawaban": "Go-Back-N ARQ"
+        },
+        {
+          "no": 3,
+          "teks": "Memiliki efisiensi tertinggi yang independen dari Delay-Bandwidth Product saluran",
+          "jawaban": "Selective Repeat ARQ"
+        },
+        {
+          "no": 4,
+          "teks": "Membutuhkan kapasitas memori buffer penerima yang paling besar",
+          "jawaban": "Selective Repeat ARQ"
+        }
+      ],
+      "pembahasan": "Stop-and-Wait peka terhadap tprop; GBN peka terhadap Pf tinggi; Selective Repeat efisiensi independen dari tprop tapi butuh buffer besar."
+    },
+    {
+      "id": "S2-37",
+      "simulasi": 2,
+      "nomor": 37,
+      "tipe": "menjodohkan",
+      "topik": "Jenis-Jenis Gangguan Transmisi",
+      "pertanyaan": "Cocokkan setiap jenis gangguan transmisi sinyal berikut dengan definisinya yang tepat.",
+      "pilihan": [
+        "Atenuasi (Attenuation)",
+        "Distorsi (Distortion)",
+        "Thermal Noise",
+        "Crosstalk",
+        "Intermodulation Noise"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Kehilangan daya atau pelemahan amplitudo sinyal seiring pertambahan jarak media (dinyatakan dalam dB)",
+          "jawaban": "Atenuasi (Attenuation)"
+        },
+        {
+          "no": 2,
+          "teks": "Perubahan bentuk gelombang karena komponen frekuensi berbeda merambat dengan kecepatan berbeda",
+          "jawaban": "Distorsi (Distortion)"
+        },
+        {
+          "no": 3,
+          "teks": "Derau elektronik tak terhindarkan akibat agitasi termal acak elektron di dalam konduktor",
+          "jawaban": "Thermal Noise"
+        },
+        {
+          "no": 4,
+          "teks": "Gandengan induktif atau interferensi sinyal dari kabel saluran tetangga yang bersebelahan",
+          "jawaban": "Crosstalk"
+        },
+        {
+          "no": 5,
+          "teks": "Pembentukan komponen frekuensi liar akibat interaksi frekuensi berbeda pada media non-linear",
+          "jawaban": "Intermodulation Noise"
+        }
+      ],
+      "pembahasan": "Atenuasi = hilang daya; Distorsi = bentuk berubah; Thermal noise = elektron acak; Crosstalk = induksi tetangga; Intermodulation = non-linear mixing."
+    },
+    {
+      "id": "S2-38",
+      "simulasi": 2,
+      "nomor": 38,
+      "tipe": "menjodohkan",
+      "topik": "Mekanisme Framing pada Lapisan Data Link",
+      "pertanyaan": "Cocokkan setiap contoh transformasi framing berikut dengan istilah teknisnya.",
+      "pilihan": [
+        "Bit Stuffing",
+        "PPP Byte Stuffing",
+        "Character-Oriented DLE Stuffing",
+        "GFP Scrambling"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Deretan 11111 diubah menjadi 111110 oleh pemancar",
+          "jawaban": "Bit Stuffing"
+        },
+        {
+          "no": 2,
+          "teks": "Byte 0x7D diubah menjadi 0x7D 0x5D",
+          "jawaban": "PPP Byte Stuffing"
+        },
+        {
+          "no": 3,
+          "teks": "Karakter DLE diubah menjadi DLE DLE di dalam data ASCII",
+          "jawaban": "Character-Oriented DLE Stuffing"
+        },
+        {
+          "no": 4,
+          "teks": "Pengacakan pola bit data menggunakan polinomial biner pada link SONET",
+          "jawaban": "GFP Scrambling"
+        }
+      ],
+      "pembahasan": "111110 = bit stuffing; 0x7D 0x5D = PPP byte stuffing; DLE DLE = character stuffing; Polinomial biner = GFP scrambling."
+    },
+    {
+      "id": "S2-39",
+      "simulasi": 2,
+      "nomor": 39,
+      "tipe": "menjodohkan",
+      "topik": "Komponen Suite Protokol PPP",
+      "pertanyaan": "Cocokkan setiap komponen pada suite Point-to-Point Protocol (PPP) dengan perannya.",
+      "pilihan": [
+        "Link Control Protocol (LCP)",
+        "Internet Protocol Control Protocol (IPCP)",
+        "Password Authentication Protocol (PAP)",
+        "Challenge-Handshake Authentication Protocol (CHAP)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Menegosiasikan ukuran frame maksimum (MRU) dan menguji kualitas link sebelum fase jaringan",
+          "jawaban": "Link Control Protocol (LCP)"
+        },
+        {
+          "no": 2,
+          "teks": "Menetapkan dan mengonfigurasi alamat IP serta DNS bagi komputer klien",
+          "jawaban": "Internet Protocol Control Protocol (IPCP)"
+        },
+        {
+          "no": 3,
+          "teks": "Mengirimkan kredensial otorisasi dalam format teks polos (plain text) tanpa enkripsi",
+          "jawaban": "Password Authentication Protocol (PAP)"
+        },
+        {
+          "no": 4,
+          "teks": "Menggunakan pertukaran challenge acak dan fungsi hash satu arah untuk verifikasi identitas",
+          "jawaban": "Challenge-Handshake Authentication Protocol (CHAP)"
+        }
+      ],
+      "pembahasan": "LCP = opsi link; IPCP = konfigurasi IP; PAP = teks polos; CHAP = challenge-response hash aman."
+    },
+    {
+      "id": "S2-40",
+      "simulasi": 2,
+      "nomor": 40,
+      "tipe": "menjodohkan",
+      "topik": "Kode Supervisi (S-Frame) pada HDLC",
+      "pertanyaan": "Cocokkan setiap kode bidang kendali S-Frame HDLC (bit SS) dengan maknanya.",
+      "pilihan": [
+        "Receive Ready (RR - SS=00)",
+        "Reject (REJ - SS=01)",
+        "Receive Not Ready (RNR - SS=10)",
+        "Selective Reject (SREJ - SS=11)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "ACK positif: Mengonfirmasi frame hingga N(R)-1 dan siap menerima frame selanjutnya",
+          "jawaban": "Receive Ready (RR - SS=00)"
+        },
+        {
+          "no": 2,
+          "teks": "NAK Go-Back-N: Meminta transmisi ulang mulai dari frame bernomor N(R)",
+          "jawaban": "Reject (REJ - SS=01)"
+        },
+        {
+          "no": 3,
+          "teks": "Flow Control: Mengonfirmasi data hingga N(R)-1 tetapi meminta pengirim menunda pengiriman frame",
+          "jawaban": "Receive Not Ready (RNR - SS=10)"
+        },
+        {
+          "no": 4,
+          "teks": "NAK Selective Repeat: Meminta retransmisi hanya untuk frame spesifik bernomor N(R)",
+          "jawaban": "Selective Reject (SREJ - SS=11)"
+        }
+      ],
+      "pembahasan": "SS=00: RR (ACK); SS=01: REJ (NAK GBN); SS=10: RNR (flow control pause); SS=11: SREJ (NAK SR)."
+    },
+    {
+      "id": "S2-41",
+      "simulasi": 2,
+      "nomor": 41,
+      "tipe": "menjodohkan",
+      "topik": "Peran Lapisan Protokol dalam Forwarding",
+      "pertanyaan": "Cocokkan setiap lapisan jaringan dengan unit pengalamatan dan tanggung jawabnya saat memindahkan data.",
+      "pilihan": [
+        "Physical Layer",
+        "Data Link Layer",
+        "Network Layer",
+        "Transport Layer"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Modulasi sinyal gelombang pulsa dan transmisi bit",
+          "jawaban": "Physical Layer"
+        },
+        {
+          "no": 2,
+          "teks": "Pengalamatan MAC perangkat keras dan pengiriman frame antar-node lokal yang berdampingan",
+          "jawaban": "Data Link Layer"
+        },
+        {
+          "no": 3,
+          "teks": "Pengalamatan IP logis hierarkis dan penentuan rute hop-by-hop melintasi internetwork",
+          "jawaban": "Network Layer"
+        },
+        {
+          "no": 4,
+          "teks": "Pengalamatan nomor port dan penyediaan koneksi end-to-end antar-proses aplikasi",
+          "jawaban": "Transport Layer"
+        }
+      ],
+      "pembahasan": "Layer 1: Bit & sinyal; Layer 2: MAC & frame lokal; Layer 3: IP & ruting; Layer 4: Port & end-to-end transport."
+    },
+    {
+      "id": "S2-42",
+      "simulasi": 2,
+      "nomor": 42,
+      "tipe": "menjodohkan",
+      "topik": "Fungsi-Fungsi Berkeley Sockets API",
+      "pertanyaan": "Cocokkan setiap panggilan fungsi Berkeley Sockets API berikut dengan peran operasionalnya.",
+      "pilihan": [
+        "bind()",
+        "listen()",
+        "accept()",
+        "connect()",
+        "read()"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Mengaitkan socket descriptor dengan alamat IP lokal dan nomor port server tertentu",
+          "jawaban": "bind()"
+        },
+        {
+          "no": 2,
+          "teks": "Mengubah status socket menjadi mode pasif untuk mendengarkan permintaan koneksi masuk",
+          "jawaban": "listen()"
+        },
+        {
+          "no": 3,
+          "teks": "Menerima koneksi masuk dari klien (bersifat blocking) dan menghasilkan socket descriptor baru",
+          "jawaban": "accept()"
+        },
+        {
+          "no": 4,
+          "teks": "Memulai inisiasi negosiasi Three-Way Handshake TCP dari sisi klien ke server",
+          "jawaban": "connect()"
+        },
+        {
+          "no": 5,
+          "teks": "Membaca data dari socket buffer ke dalam memori aplikasi (bersifat blocking jika buffer kosong)",
+          "jawaban": "read()"
+        }
+      ],
+      "pembahasan": "bind = asosiasi port/IP; listen = mode pasif; accept = terima klien (blocking); connect = inisiasi TCP handshake; read = baca data (blocking)."
+    },
+    {
+      "id": "S2-43",
+      "simulasi": 2,
+      "nomor": 43,
+      "tipe": "menjodohkan",
+      "topik": "Varian Protokol CSMA",
+      "pertanyaan": "Cocokkan setiap varian Carrier Sensing Multiple Access (CSMA) dengan strategi perilakunya.",
+      "pilihan": [
+        "1-Persistent CSMA",
+        "Non-Persistent CSMA",
+        "p-Persistent CSMA",
+        "CSMA/CD"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Jika saluran sibuk, terus memantau hingga idle, lalu seketika memancarkan frame dengan probabilitas 1",
+          "jawaban": "1-Persistent CSMA"
+        },
+        {
+          "no": 2,
+          "teks": "Jika saluran sibuk, langsung menjadwalkan waktu tunda acak tanpa menunggui saluran (paling pasif)",
+          "jawaban": "Non-Persistent CSMA"
+        },
+        {
+          "no": 3,
+          "teks": "Saat saluran idle, mentransmisikan data dengan peluang p atau menunda sebesar satu mini-slot dengan peluang 1-p",
+          "jawaban": "p-Persistent CSMA"
+        },
+        {
+          "no": 4,
+          "teks": "Memantau saluran selama transmisi berlangsung dan segera menghentikan pengiriman jika mendeteksi tabrakan",
+          "jawaban": "CSMA/CD"
+        }
+      ],
+      "pembahasan": "1-Persistent = agresif p=1; Non-Persistent = tunda acak; p-Persistent = slot coin toss p & 1-p; CSMA/CD = deteksi tabrakan saat kirim."
+    },
+    {
+      "id": "S2-44",
+      "simulasi": 2,
+      "nomor": 44,
+      "tipe": "menjodohkan",
+      "topik": "Parameter Teori Antrean Jaringan",
+      "pertanyaan": "Cocokkan setiap simbol atau parameter antrean berikut dengan artinya yang tepat.",
+      "pilihan": [
+        "Laju Kedatangan (lambda)",
+        "Waktu Layanan Rata-Rata (1/mu)",
+        "Intensitas Beban Sistem (rho = lambda / mu)",
+        "Model M/M/1",
+        "Model M/D/1"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Rata-rata jumlah paket yang tiba di sistem per satuan waktu",
+          "jawaban": "Laju Kedatangan (lambda)"
+        },
+        {
+          "no": 2,
+          "teks": "Rata-rata waktu yang dibutuhkan server untuk mentransmisikan satu paket (L / R)",
+          "jawaban": "Waktu Layanan Rata-Rata (1/mu)"
+        },
+        {
+          "no": 3,
+          "teks": "Rasio pemanfaatan sistem (utilisasi server), di mana rho >= 0.7 memicu lonjakan eksponensial penundaan",
+          "jawaban": "Intensitas Beban Sistem (rho = lambda / mu)"
+        },
+        {
+          "no": 4,
+          "teks": "Model antrean dengan waktu layanan variabel eksponensial (paket acak)",
+          "jawaban": "Model M/M/1"
+        },
+        {
+          "no": 5,
+          "teks": "Model antrean dengan waktu layanan konstan deterministik (paket ukuran tetap)",
+          "jawaban": "Model M/D/1"
+        }
+      ],
+      "pembahasan": "lambda = arrival rate; 1/mu = service time; rho = offered load/utilization; M/M/1 = exponential service; M/D/1 = deterministic service."
+    },
+    {
+      "id": "S2-45",
+      "simulasi": 2,
+      "nomor": 45,
+      "tipe": "menjodohkan",
+      "topik": "7 Kisi-Kisi Utama UTS Bu Shelvie",
+      "pertanyaan": "Cocokkan setiap topik kisi-kisi utama UTS Bu Shelvie dengan konsep kunci intinya.",
+      "pilihan": [
+        "Varian Protokol ARQ",
+        "Cara Menghitung Efisiensi",
+        "Fungsi Adaptasi Framing",
+        "Flow Control",
+        "Addressing Fisik vs Logik",
+        "Data Link Control",
+        "Manajemen Sesi Link PPP"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Stop-and-Wait, Go-Back-N (Ws <= 2^m - 1), dan Selective Repeat (Ws + Wr <= 2^m)",
+          "jawaban": "Varian Protokol ARQ"
+        },
+        {
+          "no": 2,
+          "teks": "Formula eta untuk SW, GBN, dan SR serta formula efisiensi CSMA/CD 1 / (1 + 6.44a)",
+          "jawaban": "Cara Menghitung Efisiensi"
+        },
+        {
+          "no": 3,
+          "teks": "Bit stuffing (sisipkan 0 setelah lima 1) dan PPP byte stuffing (XOR 0x20 dengan escape 0x7D)",
+          "jawaban": "Fungsi Adaptasi Framing"
+        },
+        {
+          "no": 4,
+          "teks": "Ambang batas sisa buffer XOFF 2 * tprop * R dan TCP Advertised Window WA = WR - (Rnew - Rlast)",
+          "jawaban": "Flow Control"
+        },
+        {
+          "no": 5,
+          "teks": "Alamat MAC 48-bit hop-by-hop berubah di router, sedangkan alamat IP 32-bit tetap end-to-end",
+          "jawaban": "Addressing Fisik vs Logik"
+        }
+      ],
+      "pembahasan": "Kisi-kisi Bu Shelvie: ARQ window limits; Perhitungan efisiensi eta; Framing bit/byte stuffing; Flow control buffer; Addressing IP vs MAC."
+    },
+    {
+      "id": "S3-01",
+      "simulasi": 3,
+      "nomor": 1,
+      "tipe": "benar_salah",
+      "topik": "Model Referensi OSI & TCP/IP",
+      "pertanyaan": "Pada arsitektur protokol TCP/IP, fungsi Session Layer (sinkronisasi dialog) dan Presentation Layer (translasi format data) ditiadakan sepenuhnya dan tidak dapat dioperasikan oleh aplikasi modern.",
+      "opsi": {
+        "A": "BENAR",
+        "B": "SALAH"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pernyataan SALAH. Fungsi Session dan Presentation pada TCP/IP tidak dihilangkan, melainkan diserap dan dikelola langsung di dalam Application Layer oleh protokol aplikasi seperti TLS/SSL, HTTP, dan RPC."
+    },
+    {
+      "id": "S3-02",
+      "simulasi": 3,
+      "nomor": 2,
+      "tipe": "benar_salah",
+      "topik": "Addressing - IP vs MAC",
+      "pertanyaan": "Ketika sebuah frame data dikirim dari Host A ke Host B melintasi beberapa router jaringan, alamat IP sumber dan IP tujuan pada paket selalu berubah di setiap router hop.",
+      "opsi": {
+        "A": "BENAR",
+        "B": "SALAH"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pernyataan SALAH. Alamat IP sumber dan tujuan pada paket bersifat statis (tidak pernah berubah sepanjang perjalanan, kecuali ada NAT). Yang selalu diperbarui di setiap hop router adalah alamat MAC pada frame Lapis 2."
+    },
+    {
+      "id": "S3-03",
+      "simulasi": 3,
+      "nomor": 3,
+      "tipe": "benar_salah",
+      "topik": "Batasan Transmisi - Nyquist vs Shannon",
+      "pertanyaan": "Teorema Nyquist mengukur batas laju transmisi maksimum pada saluran ideal tanpa derau (noiseless), sedangkan Teorema Kapasitas Shannon memperhitungkan keberadaan derau termal Gaussian (AWGN).",
+      "opsi": {
+        "A": "BENAR",
+        "B": "SALAH"
+      },
+      "jawaban": "A",
+      "pembahasan": "Pernyataan BENAR. Nyquist (C = 2W log2 M) berlaku untuk saluran noiseless, sedangkan Shannon (C = W log2(1 + SNR)) menghitung kapasitas teoretis saluran berderau termal Gaussian."
+    },
+    {
+      "id": "S3-04",
+      "simulasi": 3,
+      "nomor": 4,
+      "tipe": "benar_salah",
+      "topik": "Line Coding - Manchester",
+      "pertanyaan": "Pengkodean Manchester (IEEE 802.3) menghasilkan sinyal tanpa komponen arus searah (DC = 0) dan memiliki transisi tegangan pada setiap pertengahan interval bit yang berfungsi sebagai detak sinkronisasi clock.",
+      "opsi": {
+        "A": "BENAR",
+        "B": "SALAH"
+      },
+      "jawaban": "A",
+      "pembahasan": "Pernyataan BENAR. Sinyal Manchester selalu memiliki transisi tegangan di tengah bit interval (tinggi-ke-rendah untuk bit 0, rendah-ke-tinggi untuk bit 1 pada IEEE 802.3), sehingga bebas komponen DC dan bersifat self-clocking."
+    },
+    {
+      "id": "S3-05",
+      "simulasi": 3,
+      "nomor": 5,
+      "tipe": "benar_salah",
+      "topik": "Fungsi Adaptasi - Bit Stuffing",
+      "pertanyaan": "Pada protokol bit-oriented seperti HDLC, pengirim menyisipkan satu bit 0 otomatis setelah mendeteksi deretan 6 bit 1 berturut-turut pada payload data.",
+      "opsi": {
+        "A": "BENAR",
+        "B": "SALAH"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pernyataan SALAH. Bit stuffing pada HDLC menyisipkan bit 0 setelah LIMA bit 1 berturut-turut (bukan 6). Jika dibiarkan mencapai 6 bit 1, bit stream tersebut akan disalahartikan sebagai flag pembatas frame (01111110)."
+    },
+    {
+      "id": "S3-06",
+      "simulasi": 3,
+      "nomor": 6,
+      "tipe": "benar_salah",
+      "topik": "ARQ - Go-Back-N Window",
+      "pertanyaan": "Pada protokol Go-Back-N dengan ruang penomoran m-bit, ukuran jendela pengirim maksimum dapat disetel hingga Ws = 2^m frame tanpa menimbulkan risiko duplikasi data.",
+      "opsi": {
+        "A": "BENAR",
+        "B": "SALAH"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pernyataan SALAH. Ukuran jendela pengirim maksimum Go-Back-N dibatasi oleh Ws <= 2^m - 1. Jika Ws = 2^m, saat semua ACK hilang pengirim akan mengirim ulang frame lama bernomor 0 yang akan disalahartikan penerima sebagai frame 0 baru pada siklus berikutnya."
+    },
+    {
+      "id": "S3-07",
+      "simulasi": 3,
+      "nomor": 7,
+      "tipe": "benar_salah",
+      "topik": "ARQ - Selective Repeat Buffer",
+      "pertanyaan": "Berbeda dengan Go-Back-N yang hanya membutuhkan buffer penerima 1 frame, protokol Selective Repeat memerlukan ukuran buffer penerima Wr = 2^(m-1) frame untuk menyimpan frame yang tiba di luar urutan (out-of-sequence).",
+      "opsi": {
+        "A": "BENAR",
+        "B": "SALAH"
+      },
+      "jawaban": "A",
+      "pembahasan": "Pernyataan BENAR. Selective Repeat menerima dan menyimpan frame di luar urutan, sehingga memerlukan jendela penerima Wr = Ws <= 2^(m-1) dan buffer berukuran sepadan."
+    },
+    {
+      "id": "S3-08",
+      "simulasi": 3,
+      "nomor": 8,
+      "tipe": "benar_salah",
+      "topik": "ARQ - Efisiensi Saluran",
+      "pertanyaan": "Pada saluran transmisi satelit geostasioner dengan propagation delay bolak-balik yang sangat tinggi, efisiensi protokol Stop-and-Wait ARQ akan mendekati 100% apabila ukuran payload diperbesar dua kali lipat.",
+      "opsi": {
+        "A": "BENAR",
+        "B": "SALAH"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pernyataan SALAH. Karena delay bolak-balik satelit geostasioner sangat besar (2*tprop sekitar 540 ms), nilai parameter a = tprop/tframe sangat besar (a >> 1), sehingga efisiensi Stop-and-Wait tetap anjlok (di bawah 5%) meskipun ukuran frame diperbesar."
+    },
+    {
+      "id": "S3-09",
+      "simulasi": 3,
+      "nomor": 9,
+      "tipe": "benar_salah",
+      "topik": "Flow Control - XON/XOFF",
+      "pertanyaan": "Sinyal kendali aliran XOFF harus dikirimkan oleh pihak penerima tepat saat memori buffer penampung telah terisi penuh 100%.",
+      "opsi": {
+        "A": "BENAR",
+        "B": "SALAH"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pernyataan SALAH. Sinyal XOFF wajib dikirim saat buffer masih menyisakan ruang minimal 2*tprop*R bit untuk menampung frame in-flight yang sedang melayang di saluran sebelum pengirim merespons sinyal XOFF."
+    },
+    {
+      "id": "S3-10",
+      "simulasi": 3,
+      "nomor": 10,
+      "tipe": "benar_salah",
+      "topik": "LAN Bridges - Collision vs Broadcast Domain",
+      "pertanyaan": "Sebuah Switch Lapis 2 memecah satu collision domain menjadi beberapa collision domain independen pada setiap port-nya, namun tetap mempertahankan seluruh port dalam satu broadcast domain yang sama.",
+      "opsi": {
+        "A": "BENAR",
+        "B": "SALAH"
+      },
+      "jawaban": "A",
+      "pembahasan": "Pernyataan BENAR. Setiap port switch membentuk collision domain tersendiri (bebas tabrakan), namun frame broadcast tetap di-flooding ke seluruh port dalam satu broadcast domain bersama. Hanya Router yang memecah broadcast domain."
+    },
+    {
+      "id": "S3-11",
+      "simulasi": 3,
+      "nomor": 11,
+      "tipe": "benar_salah",
+      "topik": "LAN Bridges - Spanning Tree Protocol",
+      "pertanyaan": "Protokol Spanning Tree (STP IEEE 802.1D) mencegah terjadinya broadcast storm dengan memutus jalur fisik redundan secara permanen dan menghapusnya dari switch forwarding table.",
+      "opsi": {
+        "A": "BENAR",
+        "B": "SALAH"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pernyataan SALAH. STP tidak memutus kabel fisik secara permanen, melainkan memblokir port cadangan secara logis (status Blocking). Jika link utama putus, port cadangan otomatis diaktifkan kembali menjadi Forwarding."
+    },
+    {
+      "id": "S3-12",
+      "simulasi": 3,
+      "nomor": 12,
+      "tipe": "benar_salah",
+      "topik": "Circuit Switches - TSI",
+      "pertanyaan": "Sakelar Time-Slot Interchange (TSI) melakukan pertukaran saluran suara secara fisik menggunakan jutaan titik silang kabel tembaga (crosspoints).",
+      "opsi": {
+        "A": "BENAR",
+        "B": "SALAH"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pernyataan SALAH. TSI adalah sakelar time-division digital yang tidak memiliki titik silang fisik sama sekali. TSI menukar slot waktu dengan menulis sampel suara ke memori RAM Data Store secara sekuensial dan membacanya secara selektif berbasis Control Store."
+    },
+    {
+      "id": "S3-13",
+      "simulasi": 3,
+      "nomor": 13,
+      "tipe": "benar_salah",
+      "topik": "MAC - Minimum Frame Ethernet",
+      "pertanyaan": "Panjang minimum frame Ethernet CSMA/CD ditetapkan 64 byte (512 bit) untuk memastikan stasiun pengirim masih aktif memancarkan frame ketika sinyal tabrakan dari ujung terjauh kabel kembali ke pengirim.",
+      "opsi": {
+        "A": "BENAR",
+        "B": "SALAH"
+      },
+      "jawaban": "A",
+      "pembahasan": "Pernyataan BENAR. Syarat deteksi tabrakan CSMA/CD adalah tframe >= 2*tprop. Pada 10 Mbps Ethernet dengan round-trip delay 51,2 us, panjang minimum frame adalah 10 Mbps * 51,2 us = 512 bit = 64 byte."
+    },
+    {
+      "id": "S3-14",
+      "simulasi": 3,
+      "nomor": 14,
+      "tipe": "benar_salah",
+      "topik": "Media Transmisi Fisik - UTP Pinout",
+      "pertanyaan": "Pada konektor RJ-45 kabel UTP standar 10Base-T dan 100Base-TX, seluruh 8 pin tembaga digunakan secara aktif untuk transmisi sinyal data dua arah.",
+      "opsi": {
+        "A": "BENAR",
+        "B": "SALAH"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pernyataan SALAH. Ethernet 10Base-T dan 100Base-TX hanya menggunakan 4 pin aktif: Pin 1 dan 2 untuk Transmit (TX), serta Pin 3 dan 6 untuk Receive (RX). Empat pin sisanya tidak digunakan untuk transfer data."
+    },
+    {
+      "id": "S3-15",
+      "simulasi": 3,
+      "nomor": 15,
+      "tipe": "benar_salah",
+      "topik": "LAN Standard - FDDI Dual Ring",
+      "pertanyaan": "Jaringan cincin serat optik FDDI memiliki fitur self-healing di mana jika salah satu serat optik terputus, stasiun di dekat titik putus akan melakukan mekanisme wrap-around untuk menggabungkan cincin primer dan sekunder menjadi satu cincin tertutup.",
+      "opsi": {
+        "A": "BENAR",
+        "B": "SALAH"
+      },
+      "jawaban": "A",
+      "pembahasan": "Pernyataan BENAR. FDDI memanfaatkan Dual Counter-Rotating Rings; saat terjadi kabel putus (cable break), stasiun di kedua sisi titik putus melakukan wrap-around sehingga topologi cincin tetap utuh dan komunikasi tidak terhenti."
+    },
+    {
+      "id": "S3-16",
+      "simulasi": 3,
+      "nomor": 16,
+      "tipe": "pilihan_ganda",
+      "topik": "Batasan Transmisi - Kapasitas Shannon",
+      "pertanyaan": "Sebuah saluran transmisi telepon memiliki bandwidth B = 3000 Hz dan rasio daya sinyal terhadap derau SNR = 30 dB. Berapakah kapasitas teoretis maksimum saluran tersebut menurut Teorema Shannon?",
+      "opsi": {
+        "A": "30.000 bps",
+        "B": "10.000 bps",
+        "C": "3.000 bps",
+        "D": "90.000 bps"
+      },
+      "jawaban": "A",
+      "pembahasan": "SNR = 30 dB = 10^(30/10) = 1000 linier. Nilai 1 + SNR = 1001 ~= 1024 = 2^10. Maka log2(1 + SNR) ~= 10. Kapasitas Shannon C = B * log2(1 + SNR) = 3000 * 10 = 30.000 bps."
+    },
+    {
+      "id": "S3-17",
+      "simulasi": 3,
+      "nomor": 17,
+      "tipe": "pilihan_ganda",
+      "topik": "Batasan Transmisi - Nyquist Multilevel",
+      "pertanyaan": "Suatu saluran transmisi data tanpa derau (noiseless) memiliki bandwidth 4 kHz. Jika sinyal dikodekan menggunakan 16 level tegangan diskrit (M = 16), berapakah laju bit maksimum saluran tersebut?",
+      "opsi": {
+        "A": "16 kbps",
+        "B": "32 kbps",
+        "C": "64 kbps",
+        "D": "128 kbps"
+      },
+      "jawaban": "B",
+      "pembahasan": "Rumus Nyquist: C = 2 * B * log2(M). B = 4000 Hz, log2(16) = 4. Maka C = 2 * 4000 * 4 = 32.000 bps = 32 kbps."
+    },
+    {
+      "id": "S3-18",
+      "simulasi": 3,
+      "nomor": 18,
+      "tipe": "pilihan_ganda",
+      "topik": "Deteksi Kesalahan - Hamming Distance",
+      "pertanyaan": "Jika sebuah skema pengkodean saluran dirancang untuk MENDETEKSI hingga 3 bit galat dan MENGOREKSI hingga 1 bit galat, berapakah jarak Hamming minimum (d_min) yang mutlak harus dipenuhi oleh himpunan codeword skema tersebut?",
+      "opsi": {
+        "A": "d_min = 3",
+        "B": "d_min = 4",
+        "C": "d_min = 5",
+        "D": "d_min = 7"
+      },
+      "jawaban": "B",
+      "pembahasan": "Syarat deteksi s bit: d_min >= s + 1 = 3 + 1 = 4. Syarat koreksi t bit: d_min >= 2t + 1 = 2(1) + 1 = 3. Nilai minimum yang memenuhi kedua syarat adalah max(4, 3) = 4."
+    },
+    {
+      "id": "S3-19",
+      "simulasi": 3,
+      "nomor": 19,
+      "tipe": "pilihan_ganda",
+      "topik": "Digitalisasi Informasi - Suara PCM",
+      "pertanyaan": "Sinyal suara manusia dengan batas frekuensi tertinggi 4 kHz disampling pada laju Nyquist dan dikuantisasi menjadi 256 level. Berapakah bit rate yang dihasilkan oleh encoder PCM tersebut?",
+      "opsi": {
+        "A": "32 kbps",
+        "B": "56 kbps",
+        "C": "64 kbps",
+        "D": "128 kbps"
+      },
+      "jawaban": "C",
+      "pembahasan": "Frekuensi sampling Nyquist fs = 2 * 4 kHz = 8000 sampel/detik. Jumlah bit per sampel n = log2(256) = 8 bit. Bit rate PCM R = 8000 * 8 = 64.000 bps = 64 kbps (standar DS-0)."
+    },
+    {
+      "id": "S3-20",
+      "simulasi": 3,
+      "nomor": 20,
+      "tipe": "pilihan_ganda",
+      "topik": "Circuit Switches - Clos Network",
+      "pertanyaan": "Menurut Teorema Clos, sebuah sakelar ruang 3-tahap (Multistage Clos Switch) dengan ukuran blok tahap pertama n masukan akan bersifat strictly non-blocking jika jumlah modul sakelar pada tahap tengah (m) memenuhi kriteria ...",
+      "opsi": {
+        "A": "m >= n",
+        "B": "m >= 2n - 1",
+        "C": "m >= 2n + 1",
+        "D": "m = n^2"
+      },
+      "jawaban": "B",
+      "pembahasan": "Kriteria Clos untuk sakelar strictly non-blocking adalah m >= 2n - 1. Hal ini menjamin bahwa selalu ada modul sakelar tengah yang bebas untuk menghubungkan pasangan masukan dan keluaran baru."
+    },
+    {
+      "id": "S3-21",
+      "simulasi": 3,
+      "nomor": 21,
+      "tipe": "pilihan_ganda",
+      "topik": "Multiplexing - FDM Guard Band",
+      "pertanyaan": "Terdapat 5 kanal suara analog, masing-masing memiliki bandwidth 4 kHz. Jika kelima kanal dimultiplex menggunakan FDM dengan guard band sebesar 1 kHz di antara setiap pasangan kanal yang berdampingan, berapakah bandwidth minimum saluran transmisi gabungan tersebut?",
+      "opsi": {
+        "A": "20 kHz",
+        "B": "24 kHz",
+        "C": "25 kHz",
+        "D": "29 kHz"
+      },
+      "jawaban": "B",
+      "pembahasan": "Jumlah kanal N = 5. Jumlah guard band = N - 1 = 4. Bandwidth total = (5 * 4 kHz) + (4 * 1 kHz) = 20 kHz + 4 kHz = 24 kHz."
+    },
+    {
+      "id": "S3-22",
+      "simulasi": 3,
+      "nomor": 22,
+      "tipe": "pilihan_ganda",
+      "topik": "Line Coding - Bipolar AMI",
+      "pertanyaan": "Karakteristik utama dari pengkodean saluran Bipolar AMI (Alternate Mark Inversion) adalah ...",
+      "opsi": {
+        "A": "Bit 0 direpresentasikan oleh tegangan +V dan bit 1 oleh -V",
+        "B": "Bit 0 direpresentasikan oleh tegangan 0V, sedangkan bit 1 bergantian antara +V dan -V",
+        "C": "Terjadi transisi di setiap pertengahan interval bit",
+        "D": "Memerlukan bandwidth dua kali lipat lebih besar dibanding pengkodean unipolar"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada Bipolar AMI, bit 0 selalu diberi tegangan 0V, sedangkan bit 1 diberi pulsa tegangan positif (+V) dan negatif (-V) secara bergantian. Keuntungannya adalah menghilangkan komponen DC rata-rata (DC = 0)."
+    },
+    {
+      "id": "S3-23",
+      "simulasi": 3,
+      "nomor": 23,
+      "tipe": "pilihan_ganda",
+      "topik": "Addressing - Subnetting IPv4",
+      "pertanyaan": "Sebuah alamat IP 192.168.1.75/26 memiliki Subnet Mask 255.255.255.192. Berapakah Network ID (alamat subnet) dari host tersebut?",
+      "opsi": {
+        "A": "192.168.1.0",
+        "B": "192.168.1.64",
+        "C": "192.168.1.72",
+        "D": "192.168.1.127"
+      },
+      "jawaban": "B",
+      "pembahasan": "Prefix /26 menyisakan 6 bit host, ukuran blok subnet = 2^6 = 64. Blok subnet: 0-63, 64-127, 128-191, 192-255. Angka 75 berada di rentang 64 s.d. 127, sehingga Network ID adalah 192.168.1.64."
+    },
+    {
+      "id": "S3-24",
+      "simulasi": 3,
+      "nomor": 24,
+      "tipe": "pilihan_ganda",
+      "topik": "LAN Standard - LLC vs MAC",
+      "pertanyaan": "Pada arsitektur LAN standar IEEE 802, pemisahan lapisan Data Link menjadi sublayer LLC (IEEE 802.2) dan sublayer MAC bertujuan untuk ...",
+      "opsi": {
+        "A": "Menggabungkan fungsi routing Network Layer ke dalam kartu antarmuka jaringan (NIC)",
+        "B": "Menyediakan antarmuka seragam (LLC) ke Network Layer sehingga menyembunyikan perbedaan perangkat keras media fisik (MAC)",
+        "C": "Menghilangkan kebutuhan akan alamat fisik MAC 48-bit",
+        "D": "Mengizinkan enkripsi data end-to-end pada lapisan fisik"
+      },
+      "jawaban": "B",
+      "pembahasan": "Sublayer LLC (IEEE 802.2) menyediakan layanan protokol transfer data yang seragam dan independen media kepada Network Layer, sedangkan MAC mengatur mekanisme akses fisik yang spesifik (Ethernet, Token Ring, Wi-Fi)."
+    },
+    {
+      "id": "S3-25",
+      "simulasi": 3,
+      "nomor": 25,
+      "tipe": "pilihan_ganda",
+      "topik": "Modulasi Digital - QPSK",
+      "pertanyaan": "Pada modulasi digital Quadrature Phase Shift Keying (QPSK), setiap simbol gelombang pembawa mentransmisikan ...",
+      "opsi": {
+        "A": "1 bit data",
+        "B": "2 bit data",
+        "C": "4 bit data",
+        "D": "8 bit data"
+      },
+      "jawaban": "B",
+      "pembahasan": "QPSK memiliki 4 nilai pergeseran fasa (M = 4). Karena M = 2^m, maka setiap perubahan simbol fasa mentransmisikan m = log2(4) = 2 bit data."
+    },
+    {
+      "id": "S3-26",
+      "simulasi": 3,
+      "nomor": 26,
+      "tipe": "isian_singkat",
+      "topik": "Deteksi Kesalahan - Hamming Distance",
+      "pertanyaan": "Hitung jarak Hamming antara codeword biner 10101010 dan 11001100 (tuliskan angka saja)!",
+      "jawaban": "4",
+      "jawaban_alternatif": [
+        "4",
+        "empat",
+        "4 bit"
+      ],
+      "pembahasan": "Operasi XOR: 10101010 XOR 11001100 = 01100110. Jumlah bit 1 pada hasil XOR adalah 4, sehingga jarak Hamming d = 4."
+    },
+    {
+      "id": "S3-27",
+      "simulasi": 3,
+      "nomor": 27,
+      "tipe": "isian_singkat",
+      "topik": "ARQ - Selective Repeat Window",
+      "pertanyaan": "Pada protokol Selective Repeat ARQ dengan nomor urut 4 bit (m = 4), ukuran jendela pengirim maksimum (Ws) agar tidak terjadi kerancuan penerimaan adalah ...",
+      "jawaban": "8",
+      "jawaban_alternatif": [
+        "8",
+        "8 frame"
+      ],
+      "pembahasan": "Batas ukuran jendela Selective Repeat adalah Ws <= 2^(m-1). Untuk m = 4, Ws <= 2^(4-1) = 2^3 = 8."
+    },
+    {
+      "id": "S3-28",
+      "simulasi": 3,
+      "nomor": 28,
+      "tipe": "isian_singkat",
+      "topik": "Line Coding - Manchester Baud Rate",
+      "pertanyaan": "Jika sebuah jaringan Ethernet 10Base-T mentransmisikan data pada laju bit 10 Mbps menggunakan pengkodean Manchester, berapakah laju simbol (baud rate) pada kabel tersebut dalam satuan Mbaud (tuliskan angka saja)?",
+      "jawaban": "20",
+      "jawaban_alternatif": [
+        "20",
+        "20 Mbaud",
+        "20 MBaud"
+      ],
+      "pembahasan": "Pengkodean Manchester menghasilkan transisi di tengah setiap interval bit, sehingga laju baud adalah 2 kali lipat laju bit: R_baud = 2 * 10 Mbps = 20 Mbaud."
+    },
+    {
+      "id": "S3-29",
+      "simulasi": 3,
+      "nomor": 29,
+      "tipe": "isian_singkat",
+      "topik": "Circuit Switches - Crossbar Switch",
+      "pertanyaan": "Sebuah sakelar crossbar (Space-Division) menghubungkan 100 saluran masukan (inlets) ke 100 saluran keluaran (outlets). Berapakah jumlah titik silang (crosspoints) fisik yang dibutuhkan pada sakelar tersebut (tuliskan angka saja)?",
+      "jawaban": "10000",
+      "jawaban_alternatif": [
+        "10000",
+        "10.000",
+        "10000 titik",
+        "10.000 titik"
+      ],
+      "pembahasan": "Jumlah crosspoints pada matriks crossbar N x N adalah N^2. Untuk N = 100 inlets/outlets: 100 * 100 = 10.000 titik silang."
+    },
+    {
+      "id": "S3-30",
+      "simulasi": 3,
+      "nomor": 30,
+      "tipe": "isian_singkat",
+      "topik": "Transmisi Digital - T-1 Carrier",
+      "pertanyaan": "Berapakah laju transmisi standar sistem pembawa digital T-1 (DS-1) dalam satuan Mbps (tuliskan angka desimalnya)?",
+      "jawaban": "1.544",
+      "jawaban_alternatif": [
+        "1.544",
+        "1,544",
+        "1.544 Mbps",
+        "1,544 Mbps"
+      ],
+      "pembahasan": "Sistem T-1 memultiplex 24 kanal PCM 64 kbps ditambah 8 kbps framing bit = (24 * 8 + 1) * 8000 = 1,544 Mbps."
+    }
+  ]
+}
