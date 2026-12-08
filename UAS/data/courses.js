@@ -22,8 +22,8 @@ window.UAS_COURSES = [
     subtitle: 'Pertemuan 8–14: Memori Utama, Memori Virtual, Mass Storage, File-System Interface & Implementation, Security, Virtual Machine',
     accent: '#8b5cf6',
     accentSoft: 'rgba(139, 92, 246, 0.14)',
-    status: 'upcoming',
-    examInfo: 'Pertemuan 8–14 · Menunggu bahan slide/ringkasan',
+    status: 'ready',
+    examInfo: 'Pertemuan 8–14 (Silberschatz Bab 9–18) · Materi & Checklist Siap (Soal menyusul)',
     repoUrl: 'https://class.ipb.ac.id/course/view.php?id=794',
     repoLabel: 'LMS CLASS-IPB',
     dataKey: 'so_kuliah'
@@ -36,8 +36,8 @@ window.UAS_COURSES = [
     subtitle: 'Kuliah 8–13: Inference & FOL, Naive Bayes, Bayesian Network, Decision Tree, Neural Network (Backprop), Deep Learning',
     accent: '#0ea5e9',
     accentSoft: 'rgba(14, 165, 233, 0.14)',
-    status: 'upcoming',
-    examInfo: 'Kuliah 8–13 · Menunggu bahan slide/ringkasan',
+    status: 'ready',
+    examInfo: 'Kuliah 8–13 · Materi & Checklist Siap (Soal menyusul)',
     repoUrl: 'https://class.ipb.ac.id/course/view.php?id=797',
     repoLabel: 'LMS CLASS-IPB',
     dataKey: 'ai'
@@ -50,8 +50,8 @@ window.UAS_COURSES = [
     subtitle: 'Pertemuan 8–13: Divide & Conquer, Dynamic Programming, Greedy, Backtracking, Algoritma Graf, P vs NP',
     accent: '#10b981',
     accentSoft: 'rgba(16, 185, 129, 0.14)',
-    status: 'upcoming',
-    examInfo: 'Pertemuan 8–13 · Menunggu bahan slide/ringkasan',
+    status: 'ready',
+    examInfo: 'Pertemuan 8–13 · Materi & Checklist Siap (Soal menyusul)',
     repoUrl: 'https://class.ipb.ac.id/course/view.php?id=793',
     repoLabel: 'LMS CLASS-IPB',
     dataKey: 'analgor'
@@ -64,8 +64,8 @@ window.UAS_COURSES = [
     subtitle: 'Pertemuan 9–15: Packet-Switching, IPv4 Classful & CIDR, IPv6, TCP/UDP, Routing Statis/RIPv2/OSPF, Network Security, QoS',
     accent: '#f59e0b',
     accentSoft: 'rgba(245, 158, 11, 0.14)',
-    status: 'upcoming',
-    examInfo: 'Pertemuan 9–15 · Menunggu bahan slide/ringkasan',
+    status: 'ready',
+    examInfo: 'Pertemuan 9–15 (Slide + Leon-Garcia) · Materi & Checklist Siap (Soal menyusul)',
     repoUrl: 'https://class.ipb.ac.id/course/view.php?id=795',
     repoLabel: 'LMS CLASS-IPB',
     dataKey: 'kdjk'
