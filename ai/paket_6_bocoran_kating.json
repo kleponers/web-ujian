@@ -1,0 +1,1259 @@
+{
+ "meta": {
+  "catatan": [
+   "Paket 6 mengikuti bocoran kating: 1) perbedaan pendekatan AI era 1990-an vs 2000-an, 2) pernyataan dikelompokkan ke tipe agent/environment, 3) PEAS, 4) tabel search, 5) CSP + backtracking, 6) pembuktian Wumpus, 7) FOL dua arah.",
+   "Pembagian poin 10/15/10/20/20/15/10 dan kode dosen (MKD soal 1 sampai 4, KPR soal 5 sampai 7) adalah ASUMSI.",
+   "Soal 1 dan soal 2 berasal dari ingatan kating; cek ke slide dosen. Tipe butir baru: menjodohkan (pilihan, butir {no,teks,jawaban,bobot}).",
+   "Konvensi search: tree search, goal test saat expand, tie-break FIFO."
+  ]
+ },
+ "paket": [
+  {
+   "id": "P6",
+   "judul": "Paket Simulasi 6 (sesuai bocoran kating: 7 soal)",
+   "durasi_menit": 120,
+   "total_poin": 100,
+   "sifat": "tertutup",
+   "aturan": [
+    "Soal ujian wajib dikumpulkan kembali",
+    "Sifat ujian catatan tertutup",
+    "Soal dikerjakan sejujur-jujurnya dengan mendahulukan soal yang dianggap mudah",
+    "Soal search memakai TREE SEARCH (tulis asumsimu di jawaban)",
+    "Paket ini berisi 7 soal besar mengikuti ingatan kating"
+   ],
+   "bagian": [
+    {
+     "id": "P6-B1",
+     "kode": "MKD",
+     "nomor": 1,
+     "judul": "Pendahuluan Artificial Intelligence",
+     "topik": "Pendahuluan AI",
+     "bobot": 10,
+     "pengantar": "",
+     "lampiran": null,
+     "butir": [
+      {
+       "id": "P6-B1-a",
+       "label": "a",
+       "topik": "Pendahuluan AI",
+       "subtopik": "Pendekatan logical vs statistical",
+       "tipe": "esai",
+       "kesulitan": 2,
+       "bobot": 10,
+       "pertanyaan": "Jelaskan perbedaan pendekatan Artificial Intelligence pada era 1990-an dengan era 2000-an, ditinjau dari cara pengetahuan diperoleh, cara menangani ketidakpastian, dan contoh metode atau aplikasinya.",
+       "rubrik": [
+        {
+         "poin": "Era 1990-an: pendekatan logical/symbolic; pengetahuan ditulis manual oleh pakar (aturan, logika, knowledge base) dan dinalar dengan inferensi",
+         "bobot": 3,
+         "kata_kunci": [
+          "logical",
+          "symbolic",
+          "knowledge base",
+          "pakar"
+         ]
+        },
+        {
+         "poin": "Era 2000-an: pendekatan statistical/machine learning; pengetahuan dipelajari dari data",
+         "bobot": 3,
+         "kata_kunci": [
+          "statistical",
+          "machine learning",
+          "data"
+         ]
+        },
+        {
+         "poin": "Ketidakpastian: logika bersifat benar atau salah, sedangkan pendekatan statistik memakai probabilitas (mis. Naive Bayes, Bayesian network)",
+         "bobot": 2,
+         "kata_kunci": [
+          "probabilitas",
+          "ketidakpastian"
+         ]
+        },
+        {
+         "poin": "Alasan pergeseran atau keterbatasan: knowledge base manual mahal dan rapuh; data dan komputasi melimpah",
+         "bobot": 2,
+         "kata_kunci": [
+          "data melimpah",
+          "komputasi",
+          "rapuh"
+         ]
+        }
+       ],
+       "contoh_jawaban": "Pada 1990-an AI banyak bertumpu pada pendekatan logis dan simbolik: pengetahuan dituliskan sebagai aturan atau logika (propositional logic, FOL) di dalam knowledge base lalu dinalar dengan inferensi, misalnya expert system dan agen berbasis pengetahuan. Pendekatan ini kuat untuk masalah yang pasti tetapi lemah menghadapi ketidakpastian, dan membangun knowledge base secara manual itu mahal serta rapuh bila situasi di luar aturan. Memasuki 2000-an, AI bergeser ke pendekatan statistik dan pembelajaran mesin karena data dan daya komputasi melimpah. Pengetahuan dipelajari dari data, ketidakpastian dimodelkan dengan probabilitas (Naive Bayes, Bayesian network), dan metodenya mencakup klasifikasi seperti KNN dan decision tree, hingga neural network.",
+       "pembahasan": "Kunci kontras: logical = pengetahuan ditulis manual + deterministik; statistical = pengetahuan dipelajari dari data + probabilistik. Alur silabus KOM321 mengikuti pergeseran ini (logika klasik, lalu statistik, lalu ML dan deep learning). Nuansa: pergeseran ini tidak benar-benar tegas; Bayesian network sudah berkembang sejak akhir 1980-an. Soal ini berasal dari ingatan kating, cek ke slide dosen."
+      }
+     ]
+    },
+    {
+     "id": "P6-B2",
+     "kode": "MKD",
+     "nomor": 2,
+     "judul": "Intelligent Agents",
+     "topik": "Intelligent Agents",
+     "bobot": 15,
+     "pengantar": "Kelompokkan pernyataan ke kategori yang tepat.",
+     "lampiran": null,
+     "butir": [
+      {
+       "id": "P6-B2-a",
+       "label": "a",
+       "topik": "Intelligent Agents",
+       "subtopik": "Jenis agent",
+       "tipe": "menjodohkan",
+       "kesulitan": 2,
+       "bobot": 7.5,
+       "pertanyaan": "A. Tentukan jenis agent yang paling tepat untuk tiap pernyataan berikut (satu jenis boleh dipakai lebih dari sekali).",
+       "pilihan": [
+        "Simple reflex agent",
+        "Model-based reflex agent",
+        "Goal-based agent",
+        "Utility-based agent",
+        "Learning agent"
+       ],
+       "butir": [
+        {
+         "no": 1,
+         "teks": "Sebuah termostat menyalakan pemanas bila suhu pada saat ini di bawah 20 derajat Celsius.",
+         "jawaban": "Simple reflex agent",
+         "bobot": 1.5
+        },
+        {
+         "no": 2,
+         "teks": "Robot penyedot debu yang sensornya hanya melihat petak di bawahnya, sehingga ia mengingat petak mana yang sudah dibersihkan.",
+         "jawaban": "Model-based reflex agent",
+         "bobot": 1.5
+        },
+        {
+         "no": 3,
+         "teks": "Aplikasi navigasi yang memakai algoritme search untuk menemukan rute agar sampai ke alamat tujuan.",
+         "jawaban": "Goal-based agent",
+         "bobot": 1.5
+        },
+        {
+         "no": 4,
+         "teks": "Aplikasi navigasi yang memilih rute dengan menimbang waktu tempuh, biaya tol, dan kenyamanan menjadi satu nilai kepuasan.",
+         "jawaban": "Utility-based agent",
+         "bobot": 1.5
+        },
+        {
+         "no": 5,
+         "teks": "Filter spam yang memperbaiki aturannya berdasarkan umpan balik pengguna yang menandai email sebagai spam.",
+         "jawaban": "Learning agent",
+         "bobot": 1.5
+        }
+       ],
+       "pembahasan": "1. Simple reflex agent. Isyarat: aturan kondisi-aksi dari percept saat ini saja.\n2. Model-based reflex agent. Isyarat: menyimpan internal state karena observasi parsial.\n3. Goal-based agent. Isyarat: memakai search/planning untuk mencapai tujuan; tujuan biner.\n4. Utility-based agent. Isyarat: menimbang tingkat kepuasan (utilitas) dari state.\n5. Learning agent. Isyarat: memperbaiki perilaku dari umpan balik (critic dan learning element).\nJebakan: no.3 dan no.4 sama-sama memakai search; pembedanya utilitas (tingkat kepuasan) pada no.4."
+      },
+      {
+       "id": "P6-B2-b",
+       "label": "b",
+       "topik": "Intelligent Agents",
+       "subtopik": "Properti environment",
+       "tipe": "menjodohkan",
+       "kesulitan": 3,
+       "bobot": 7.5,
+       "pertanyaan": "B. Tentukan properti task environment yang paling tepat untuk tiap pernyataan berikut (satu istilah boleh dipakai lebih dari sekali).",
+       "pilihan": [
+        "Episodic",
+        "Sequential",
+        "Fully observable",
+        "Partially observable",
+        "Deterministic",
+        "Stochastic",
+        "Static",
+        "Semi-dynamic",
+        "Dynamic"
+       ],
+       "butir": [
+        {
+         "no": 1,
+         "teks": "Robot penyortir gambar menilai tiap gambar secara terpisah; keputusan pada satu gambar tidak memengaruhi gambar berikutnya.",
+         "jawaban": "Episodic",
+         "bobot": 1.5
+        },
+        {
+         "no": 2,
+         "teks": "Pada permainan poker, kartu lawan tidak terlihat oleh pemain.",
+         "jawaban": "Partially observable",
+         "bobot": 1.5
+        },
+        {
+         "no": 3,
+         "teks": "Pada Sudoku, hasil mengisi sebuah angka selalu pasti sesuai aksi, tanpa unsur kebetulan.",
+         "jawaban": "Deterministic",
+         "bobot": 1.5
+        },
+        {
+         "no": 4,
+         "teks": "Mobil otonom di jalan raya: kondisi lalu lintas terus berubah saat agent sedang berpikir.",
+         "jawaban": "Dynamic",
+         "bobot": 1.5
+        },
+        {
+         "no": 5,
+         "teks": "Catur dengan jam: papan tidak berubah saat pemain berpikir, tetapi skor (sisa waktu) berkurang.",
+         "jawaban": "Semi-dynamic",
+         "bobot": 1.5
+        }
+       ],
+       "pembahasan": "1. Episodic: episode independen. 2. Partially observable: sensor tidak melihat state lengkap. 3. Deterministic: state berikut ditentukan penuh oleh state sekarang dan aksi. 4. Dynamic: lingkungan itu sendiri berubah. 5. Semi-dynamic: lingkungan tetap tetapi skor dipengaruhi waktu. Jebakan: no.5 sering salah dijawab Dynamic atau Static; kunci pembeda ada pada siapa yang berubah (lingkungan atau skor). Static = tidak ada yang berubah oleh waktu."
+      }
+     ]
+    },
+    {
+     "id": "P6-B3",
+     "kode": "MKD",
+     "nomor": 3,
+     "judul": "PEAS",
+     "topik": "Intelligent Agents",
+     "bobot": 10,
+     "pengantar": "",
+     "lampiran": null,
+     "butir": [
+      {
+       "id": "P6-B3-a",
+       "label": "a",
+       "topik": "Intelligent Agents",
+       "subtopik": "PEAS",
+       "tipe": "isian_terstruktur",
+       "kesulitan": 2,
+       "bobot": 10,
+       "penilaian": "mandiri",
+       "pertanyaan": "Sebuah robot pemadam kebakaran otonom bertugas di gedung bertingkat. Robot menjelajahi lorong, mendeteksi sumber api dan asap, menyemprotkan air atau busa pada api, dan menolong orang yang terjebak dengan menuntunnya ke pintu darurat. Lengkapi komponen PEAS (Performance, Environment, Actuators, Sensors) dengan 2 indikator utama pada setiap komponen.",
+       "kolom": [
+        {
+         "id": "P1",
+         "label": "Performance 1",
+         "bobot": 1.25,
+         "contoh_jawaban": [
+          "Api berhasil dipadamkan sepenuhnya",
+          "Waktu hingga api padam singkat"
+         ],
+         "rubrik": [
+          "keberhasilan memadamkan api atau kecepatan"
+         ]
+        },
+        {
+         "id": "P2",
+         "label": "Performance 2",
+         "bobot": 1.25,
+         "contoh_jawaban": [
+          "Jumlah korban yang berhasil diselamatkan",
+          "Robot dan bangunan sedikit rusak / konsumsi air dan energi efisien"
+         ],
+         "rubrik": [
+          "keselamatan orang atau efisiensi"
+         ]
+        },
+        {
+         "id": "E1",
+         "label": "Environment 1",
+         "bobot": 1.25,
+         "contoh_jawaban": [
+          "Lorong, ruangan, tangga, dan pintu darurat gedung",
+          "Api, asap, dan suhu tinggi"
+         ],
+         "rubrik": [
+          "tata ruang dan kondisi kebakaran"
+         ]
+        },
+        {
+         "id": "E2",
+         "label": "Environment 2",
+         "bobot": 1.25,
+         "contoh_jawaban": [
+          "Orang yang terjebak dan petugas pemadam",
+          "Perabot dan material penghalang yang runtuh"
+         ],
+         "rubrik": [
+          "objek dan agen lain"
+         ]
+        },
+        {
+         "id": "A1",
+         "label": "Actuators 1",
+         "bobot": 1.25,
+         "contoh_jawaban": [
+          "Roda atau track penggerak",
+          "Lengan robot untuk membuka pintu atau mengangkat penghalang"
+         ],
+         "rubrik": [
+          "perangkat gerak atau manipulasi"
+         ]
+        },
+        {
+         "id": "A2",
+         "label": "Actuators 2",
+         "bobot": 1.25,
+         "contoh_jawaban": [
+          "Nozel penyemprot air atau busa",
+          "Speaker atau lampu untuk memandu korban"
+         ],
+         "rubrik": [
+          "perangkat pemadam atau sinyal"
+         ]
+        },
+        {
+         "id": "S1",
+         "label": "Sensors 1",
+         "bobot": 1.25,
+         "contoh_jawaban": [
+          "Kamera termal",
+          "Sensor asap dan gas"
+         ],
+         "rubrik": [
+          "deteksi api dan asap"
+         ]
+        },
+        {
+         "id": "S2",
+         "label": "Sensors 2",
+         "bobot": 1.25,
+         "contoh_jawaban": [
+          "LIDAR atau sensor jarak",
+          "Mikrofon untuk mendengar suara korban, sensor suhu"
+         ],
+         "rubrik": [
+          "navigasi atau deteksi korban"
+         ]
+        }
+       ],
+       "pembahasan": "Performance berbasis hasil nyata di lingkungan (api padam, korban selamat), bukan kondisi internal robot. Environment: gedung, api, asap, orang, penghalang. Actuators: penggerak, lengan, nozel, alat sinyal. Sensors: kamera termal, sensor asap/gas, LIDAR, mikrofon. Jawaban lain yang relevan diterima. Kesalahan umum: menukar actuators dan sensors, atau menulis performance berupa 'robot bekerja baik'."
+      }
+     ]
+    },
+    {
+     "id": "P6-B4",
+     "kode": "MKD",
+     "nomor": 4,
+     "judul": "Uninformed dan Informed Search Strategies",
+     "topik": "Search",
+     "bobot": 20,
+     "pengantar": "Isi tabel untuk DFS, BFS, UCS, Greedy, dan A*.",
+     "lampiran": {
+      "jenis": "graf_pencarian",
+      "berarah": true,
+      "start": "S",
+      "goal": [
+       "G"
+      ],
+      "node": [
+       {
+        "id": "S",
+        "h": 8
+       },
+       {
+        "id": "A",
+        "h": 2
+       },
+       {
+        "id": "B",
+        "h": 6
+       },
+       {
+        "id": "C",
+        "h": 3
+       },
+       {
+        "id": "G",
+        "h": 0
+       }
+      ],
+      "sisi": [
+       {
+        "dari": "S",
+        "ke": "A",
+        "cost": 9
+       },
+       {
+        "dari": "S",
+        "ke": "B",
+        "cost": 2
+       },
+       {
+        "dari": "A",
+        "ke": "C",
+        "cost": 1
+       },
+       {
+        "dari": "A",
+        "ke": "A",
+        "cost": 11
+       },
+       {
+        "dari": "B",
+        "ke": "C",
+        "cost": 3
+       },
+       {
+        "dari": "B",
+        "ke": "G",
+        "cost": 7
+       },
+       {
+        "dari": "C",
+        "ke": "G",
+        "cost": 3
+       }
+      ],
+      "aturan": {
+       "urutan_successor": "sesuai urutan anak pada deskripsi (kiri ke kanan); anak A adalah (C, A)",
+       "goal_test": "saat node diekspansi (goal ikut dicantumkan pada Order of Expansion)",
+       "jenis_pencarian": "TREE SEARCH tanpa explored set (state yang sama boleh diekspansi berulang)",
+       "tie_break": "jika prioritas seri, yang lebih dulu masuk frontier didahulukan"
+      },
+      "deskripsi_teks": "Graf berarah start S, goal G. Successor: S → A (cost 9), B (cost 2); A → C (cost 1), A (cost 11); B → C (cost 3), G (cost 7); C → G (cost 3); G → (tidak ada successor). Nilai heuristik: h(S)=8, h(A)=2, h(B)=6, h(C)=3, h(G)=0. Perhatikan self-loop pada A."
+     },
+     "butir": [
+      {
+       "id": "P6-B4-a",
+       "label": "a",
+       "topik": "Search",
+       "subtopik": "Tracing tree search",
+       "tipe": "isian_terstruktur",
+       "kesulitan": 3,
+       "bobot": 15,
+       "penilaian": "otomatis",
+       "pertanyaan": "Perhatikan state search graph pada lampiran. Pencarian dimulai dari S dan berakhir di G. Gunakan TREE SEARCH (tanpa explored set), goal test saat node diekspansi, anak A adalah (C, A), tie-break FIFO. Lengkapi Tabel 1: Order of Expansion, Path Found, dan Cost Path Found tiap strategi. Tulis none bila goal tidak pernah ditemukan; untuk urutan yang tak berakhir tulis S-A-A-A-...",
+       "kolom": [
+        {
+         "id": "DFS.order",
+         "label": "Depth First Search: Order of Expansion",
+         "bobot": 1,
+         "jawaban": "S-A-C-G",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "DFS.path",
+         "label": "Depth First Search: Path Found",
+         "bobot": 1,
+         "jawaban": "S-A-C-G",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "DFS.cost",
+         "label": "Depth First Search: Cost Path Found",
+         "bobot": 1,
+         "jawaban": "13",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "BFS.order",
+         "label": "Breadth First Search: Order of Expansion",
+         "bobot": 1,
+         "jawaban": "S-A-B-C-A-C-G",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "BFS.path",
+         "label": "Breadth First Search: Path Found",
+         "bobot": 1,
+         "jawaban": "S-B-G",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "BFS.cost",
+         "label": "Breadth First Search: Cost Path Found",
+         "bobot": 1,
+         "jawaban": "9",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "UCS.order",
+         "label": "Uniform Cost Search: Order of Expansion",
+         "bobot": 1,
+         "jawaban": "S-B-C-G",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "UCS.path",
+         "label": "Uniform Cost Search: Path Found",
+         "bobot": 1,
+         "jawaban": "S-B-C-G",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "UCS.cost",
+         "label": "Uniform Cost Search: Cost Path Found",
+         "bobot": 1,
+         "jawaban": "8",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "GREEDY.order",
+         "label": "Greedy (Best-First) Search: Order of Expansion",
+         "bobot": 1,
+         "jawaban": "S-A-A-A-...",
+         "jawaban_alternatif": [
+          "S-A-A-A",
+          "S-A-A-A...",
+          "loop"
+         ]
+        },
+        {
+         "id": "GREEDY.path",
+         "label": "Greedy (Best-First) Search: Path Found",
+         "bobot": 1,
+         "jawaban": "none",
+         "jawaban_alternatif": [
+          "None"
+         ]
+        },
+        {
+         "id": "GREEDY.cost",
+         "label": "Greedy (Best-First) Search: Cost Path Found",
+         "bobot": 1,
+         "jawaban": "none",
+         "jawaban_alternatif": [
+          "None",
+          "-"
+         ]
+        },
+        {
+         "id": "ASTAR.order",
+         "label": "A* Search: Order of Expansion",
+         "bobot": 1,
+         "jawaban": "S-B-C-G",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "ASTAR.path",
+         "label": "A* Search: Path Found",
+         "bobot": 1,
+         "jawaban": "S-B-C-G",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "ASTAR.cost",
+         "label": "A* Search: Cost Path Found",
+         "bobot": 1,
+         "jawaban": "8",
+         "jawaban_alternatif": []
+        }
+       ],
+       "pembahasan": "Konvensi: TREE SEARCH tanpa explored set; goal test saat diekspansi; tie-break FIFO. Tulis asumsi ini di jawabanmu.\n\n[Depth First Search]\nEkspansi 1: S. Frontier: [A, B].\nEkspansi 2: A. Frontier: [C, A, B].\nEkspansi 3: C. Frontier: [G, A, B].\nEkspansi 4: G adalah goal (cost 13). Berhenti.\nHasil: order S-A-C-G; path S-A-C-G; cost 13.\n\n[Breadth First Search]\nEkspansi 1: S. Frontier: [A, B].\nEkspansi 2: A. Frontier: [B, C, A].\nEkspansi 3: B. Frontier: [C, A, C, G].\nEkspansi 4: C. Frontier: [A, C, G, G].\nEkspansi 5: A. Frontier: [C, G, G, C, A].\nEkspansi 6: C. Frontier: [G, G, C, A, G].\nEkspansi 7: G adalah goal (cost 9). Berhenti.\nHasil: order S-A-B-C-A-C-G; path S-B-G; cost 9.\n\n[Uniform Cost Search]\nEkspansi 1: S (g=0). Frontier: [B(2), A(9)].\nEkspansi 2: B (g=2). Frontier: [C(5), A(9), G(9)].\nEkspansi 3: C (g=5). Frontier: [G(8), A(9), G(9)].\nEkspansi 4: G adalah goal (cost 8). Berhenti.\nHasil: order S-B-C-G; path S-B-C-G; cost 8.\n\n[Greedy (Best-First) Search]\nEkspansi 1: S. Frontier: [A(2), B(6)].\nEkspansi 2: A. Frontier: [A(2), C(3), B(6)].\nEkspansi 3: A. Frontier: [A(2), C(3), C(3), B(6)].\nEkspansi 4: A. Frontier: [A(2), C(3), C(3), C(3), B(6)].\n... dan seterusnya. Setelah S, node A (h=2) dipilih karena h terkecil. Anak A: C (h=3) dan A' (h=2, salinan A lewat self-loop). A' (h=2) lebih kecil daripada C, jadi A' dipilih; anaknya lagi C dan A'', dan seterusnya tanpa akhir. G tidak pernah dikeluarkan dari frontier. Order S-A-A-A-..., Path none, cost none.\n\n[A* Search]\nEkspansi 1: S (g=0). Frontier: [B(8), A(11)].\nEkspansi 2: B (g=2). Frontier: [C(8), G(9), A(11)].\nEkspansi 3: C (g=5). Frontier: [G(8), G(9), A(11)].\nEkspansi 4: G adalah goal (cost 8). Berhenti.\nHasil: order S-B-C-G; path S-B-C-G; cost 8.\n\nCatatan: pada graph search (explored set) Greedy akan menemukan G lewat S-B-G; jawaban none hanya berlaku untuk tree search."
+      },
+      {
+       "id": "P6-B4-b",
+       "label": "b",
+       "topik": "Search",
+       "subtopik": "Perbandingan hasil",
+       "tipe": "isian_singkat",
+       "kesulitan": 2,
+       "bobot": 2,
+       "pertanyaan": "Strategi manakah yang menghasilkan Cost Path Found terendah? (boleh lebih dari satu)",
+       "jawaban": "UCS, A*",
+       "jawaban_alternatif": [
+        "A*, UCS",
+        "UCS dan A*",
+        "A* dan UCS",
+        "UCS,A*",
+        "Uniform Cost Search, A*"
+       ],
+       "pembahasan": "Cost: DFS 13, BFS 9, UCS 8, Greedy none, A* 8. Terendah 8: UCS dan A*."
+      },
+      {
+       "id": "P6-B4-c",
+       "label": "c",
+       "topik": "Search",
+       "subtopik": "Greedy dan self-loop",
+       "tipe": "esai",
+       "kesulitan": 3,
+       "bobot": 3,
+       "pertanyaan": "Mengapa Greedy Best-First Search pada graf ini tidak pernah menemukan goal bila dijalankan sebagai tree search? Apa yang berubah bila memakai graph search dengan explored set?",
+       "rubrik": [
+        {
+         "poin": "Greedy hanya memakai h(n) dan mengabaikan g(n): A (h=2) dan salinannya selalu lebih kecil daripada C (h=3)",
+         "bobot": 1,
+         "kata_kunci": [
+          "h(n)",
+          "mengabaikan g(n)"
+         ]
+        },
+        {
+         "poin": "Self-loop membuat A muncul lagi tanpa akhir pada tree search sehingga frontier selalu memilih A, goal tidak tercapai",
+         "bobot": 1,
+         "kata_kunci": [
+          "self-loop",
+          "tanpa akhir"
+         ]
+        },
+        {
+         "poin": "Dengan explored set, A tidak dimasukkan lagi setelah diekspansi sehingga Greedy lanjut ke node lain dan menemukan G",
+         "bobot": 1,
+         "kata_kunci": [
+          "explored set"
+         ]
+        }
+       ],
+       "contoh_jawaban": "Greedy memilih node dengan h terkecil dan tidak mempertimbangkan biaya yang sudah ditempuh. Setelah S, A (h=2) dipilih. Setiap ekspansi A menghasilkan salinan A lewat self-loop dengan h=2 yang selalu lebih kecil daripada h(C)=3, sehingga frontier terus memilih salinan A dan G tidak pernah tercapai (tidak complete pada tree search). Dengan graph search, A yang sudah diekspansi tidak dimasukkan lagi sehingga C atau B terpilih berikutnya dan G ditemukan.",
+       "pembahasan": "Kunci: Greedy tidak complete pada tree search yang memiliki siklus atau self-loop. Explored set memutus loop."
+      }
+     ]
+    },
+    {
+     "id": "P6-B5",
+     "kode": "KPR",
+     "nomor": 5,
+     "judul": "Constraint Satisfaction Problem (CSP)",
+     "topik": "CSP",
+     "bobot": 20,
+     "pengantar": "",
+     "lampiran": null,
+     "butir": [
+      {
+       "id": "P6-B5-a",
+       "label": "a",
+       "topik": "CSP",
+       "subtopik": "Formulasi CSP",
+       "tipe": "isian_terstruktur",
+       "kesulitan": 1,
+       "bobot": 6,
+       "penilaian": "mandiri",
+       "pertanyaan": "Empat tugas proyek (T1, T2, T3, T4) akan dikerjakan pada hari Senin, Selasa, Rabu, dan Kamis; setiap hari hanya satu tugas dan setiap tugas dikerjakan tepat satu hari. Ketentuan: (1) T1 dikerjakan lebih awal daripada T2; (2) T3 lebih awal daripada T4; (3) T2 dan T3 tidak boleh dikerjakan pada hari yang berurutan; (4) T3 tidak boleh dikerjakan pada hari Senin. Tentukan variabel, domain, dan constraint (eksplisit), dan sebutkan jenis tiap constraint.",
+       "kolom": [
+        {
+         "id": "var",
+         "label": "Variabel",
+         "bobot": 1,
+         "contoh_jawaban": [
+          "T1, T2, T3, T4"
+         ],
+         "rubrik": [
+          "empat variabel"
+         ]
+        },
+        {
+         "id": "dom",
+         "label": "Domain",
+         "bobot": 2,
+         "contoh_jawaban": [
+          "D(Ti) = {Senin, Selasa, Rabu, Kamis} untuk tiap Ti (atau 1..4)"
+         ],
+         "rubrik": [
+          "empat hari untuk tiap variabel"
+         ]
+        },
+        {
+         "id": "con",
+         "label": "Constraint",
+         "bobot": 3,
+         "contoh_jawaban": [
+          "alldiff (Ti ≠ Tj, binary); T1 < T2 (binary); T3 < T4 (binary); |T2 − T3| ≠ 1 (binary); T3 ≠ Senin (unary, setara memangkas domain T3 menjadi {Selasa, Rabu, Kamis})"
+         ],
+         "rubrik": [
+          "alldiff",
+          "dua constraint urutan",
+          "constraint tidak berurutan",
+          "constraint unary T3"
+         ]
+        }
+       ],
+       "pembahasan": "X = {T1,T2,T3,T4}; D(Ti) = {Senin,Selasa,Rabu,Kamis}. Constraint: (i) Ti ≠ Tj untuk semua pasangan (alldiff, binary); (ii) T1 < T2 (binary); (iii) T3 < T4 (binary); (iv) |T2 − T3| ≠ 1 (binary); (v) T3 ≠ Senin (unary).",
+       "lampiran": {
+        "jenis": "csp",
+        "variabel": [
+         "T1",
+         "T2",
+         "T3",
+         "T4"
+        ],
+        "domain": {
+         "T1": [
+          "Senin",
+          "Selasa",
+          "Rabu",
+          "Kamis"
+         ],
+         "T2": [
+          "Senin",
+          "Selasa",
+          "Rabu",
+          "Kamis"
+         ],
+         "T3": [
+          "Senin",
+          "Selasa",
+          "Rabu",
+          "Kamis"
+         ],
+         "T4": [
+          "Senin",
+          "Selasa",
+          "Rabu",
+          "Kamis"
+         ]
+        },
+        "constraint": [
+         "Setiap tugas pada hari berbeda (alldiff)",
+         "T1 lebih awal dari T2",
+         "T3 lebih awal dari T4",
+         "T2 dan T3 tidak boleh pada hari yang berurutan",
+         "T3 tidak boleh pada hari Senin"
+        ],
+        "deskripsi_teks": "Empat tugas T1 sampai T4 dijadwalkan pada Senin sampai Kamis, satu tugas per hari."
+       }
+      },
+      {
+       "id": "P6-B5-b",
+       "label": "b",
+       "topik": "CSP",
+       "subtopik": "Backtracking langkah demi langkah",
+       "tipe": "isian_terstruktur",
+       "kesulitan": 3,
+       "bobot": 7,
+       "penilaian": "mandiri",
+       "pertanyaan": "Empat tugas proyek (T1, T2, T3, T4) akan dikerjakan pada hari Senin, Selasa, Rabu, dan Kamis; setiap hari hanya satu tugas dan setiap tugas dikerjakan tepat satu hari. Ketentuan: (1) T1 dikerjakan lebih awal daripada T2; (2) T3 lebih awal daripada T4; (3) T2 dan T3 tidak boleh dikerjakan pada hari yang berurutan; (4) T3 tidak boleh dikerjakan pada hari Senin. Gunakan backtracking dengan urutan variabel T1, T2, T3, T4 dan urutan hari Senin, Selasa, Rabu, Kamis. Tuliskan langkah penugasannya secara sistematis (tandai backtrack). Tulis solusi dengan format Rabu,Senin,Kamis,Selasa (nama hari urut T1 sampai T4; ini hanya contoh format) dan jumlah percobaan penugasan (berapa kali sebuah hari dicoba diberikan kepada tugas, termasuk yang ditolak).",
+       "kolom": [
+        {
+         "id": "sol",
+         "label": "Solusi (T1,T2,T3,T4)",
+         "bobot": 2,
+         "jawaban": "Senin,Kamis,Selasa,Rabu",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "att",
+         "label": "Jumlah percobaan penugasan (backtracking)",
+         "bobot": 2,
+         "jawaban": "22",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "langkah",
+         "label": "Langkah backtracking",
+         "bobot": 3,
+         "contoh_jawaban": [
+          "Penugasan berurutan T1 sampai T4; tiap nilai yang melanggar constraint ditolak; bila semua nilai sebuah variabel gagal, mundur ke variabel sebelumnya dan coba nilai berikutnya; berakhir pada solusi"
+         ],
+         "rubrik": [
+          "urutan penugasan benar",
+          "backtrack dilakukan saat semua nilai gagal",
+          "solusi akhir benar"
+         ]
+        }
+       ],
+       "pembahasan": "Constraint dicek begitu semua variabel dalam scope-nya terisi.\nT1=Senin: konsisten.\nT2=Senin: melanggar hari T1≠T2.\nT2=Selasa: konsisten.\nT3=Senin: melanggar hari T1≠T3.\nT3=Selasa: melanggar hari T2≠T3.\nT3=Rabu: melanggar T2 tidak berurutan dengan T3.\nT3=Kamis: konsisten.\nT4=Senin: melanggar hari T1≠T4.\nT4=Selasa: melanggar hari T2≠T4.\nT4=Rabu: melanggar T3 sebelum T4.\nT4=Kamis: melanggar hari T3≠T4.\nSemua nilai T4 gagal, backtrack.\nKembali ke T3 (backtrack).\nSemua nilai T3 gagal, backtrack.\nKembali ke T2 (backtrack).\nT2=Rabu: konsisten.\nT3=Senin: melanggar hari T1≠T3.\nT3=Selasa: melanggar T2 tidak berurutan dengan T3.\nT3=Rabu: melanggar hari T2≠T3.\nT3=Kamis: melanggar T2 tidak berurutan dengan T3.\nSemua nilai T3 gagal, backtrack.\nKembali ke T2 (backtrack).\nT2=Kamis: konsisten.\nT3=Senin: melanggar hari T1≠T3.\nT3=Selasa: konsisten.\nT4=Senin: melanggar hari T1≠T4.\nT4=Selasa: melanggar hari T3≠T4.\nT4=Rabu: konsisten.\nJumlah percobaan = 22. Solusi: T1=Senin, T2=Kamis, T3=Selasa, T4=Rabu.",
+       "lampiran": {
+        "jenis": "csp",
+        "variabel": [
+         "T1",
+         "T2",
+         "T3",
+         "T4"
+        ],
+        "domain": {
+         "T1": [
+          "Senin",
+          "Selasa",
+          "Rabu",
+          "Kamis"
+         ],
+         "T2": [
+          "Senin",
+          "Selasa",
+          "Rabu",
+          "Kamis"
+         ],
+         "T3": [
+          "Senin",
+          "Selasa",
+          "Rabu",
+          "Kamis"
+         ],
+         "T4": [
+          "Senin",
+          "Selasa",
+          "Rabu",
+          "Kamis"
+         ]
+        },
+        "constraint": [
+         "Setiap tugas pada hari berbeda (alldiff)",
+         "T1 lebih awal dari T2",
+         "T3 lebih awal dari T4",
+         "T2 dan T3 tidak boleh pada hari yang berurutan",
+         "T3 tidak boleh pada hari Senin"
+        ],
+        "deskripsi_teks": "Empat tugas T1 sampai T4 dijadwalkan pada Senin sampai Kamis, satu tugas per hari."
+       }
+      },
+      {
+       "id": "P6-B5-c",
+       "label": "c",
+       "topik": "CSP",
+       "subtopik": "Backtracking + forward checking",
+       "tipe": "isian_terstruktur",
+       "kesulitan": 3,
+       "bobot": 7,
+       "penilaian": "mandiri",
+       "pertanyaan": "Empat tugas proyek (T1, T2, T3, T4) akan dikerjakan pada hari Senin, Selasa, Rabu, dan Kamis; setiap hari hanya satu tugas dan setiap tugas dikerjakan tepat satu hari. Ketentuan: (1) T1 dikerjakan lebih awal daripada T2; (2) T3 lebih awal daripada T4; (3) T2 dan T3 tidak boleh dikerjakan pada hari yang berurutan; (4) T3 tidak boleh dikerjakan pada hari Senin. Selesaikan kembali dengan backtracking + forward checking (urutan variabel dan nilai sama; constraint unary T3 diterapkan lebih dulu pada domain). Tuliskan penghapusan domain tiap penugasan. Tulis jumlah percobaan penugasan dan jumlah kejadian domain kosong (dead-end).",
+       "kolom": [
+        {
+         "id": "att",
+         "label": "Jumlah percobaan penugasan (BT+FC)",
+         "bobot": 2,
+         "jawaban": "7",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "wipe",
+         "label": "Jumlah kejadian domain kosong",
+         "bobot": 2,
+         "jawaban": "2",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "langkah",
+         "label": "Langkah forward checking",
+         "bobot": 3,
+         "contoh_jawaban": [
+          "Setelah tiap penugasan hapus nilai tetangga yang konflik; bila domain kosong, batalkan dan coba nilai berikut"
+         ],
+         "rubrik": [
+          "penghapusan domain tiap langkah",
+          "pembatalan saat domain kosong",
+          "solusi sama dengan backtracking"
+         ]
+        }
+       ],
+       "pembahasan": "Domain awal setelah unary: T3={Selasa,Rabu,Kamis}; lainnya penuh.\nT1=Senin: T4: hapus Senin; T2: hapus Senin.\nT2=Selasa: T3: hapus Selasa, Rabu; T4: hapus Selasa.\nT3=Kamis: T4: hapus Rabu, Kamis. Domain T4 kosong, batalkan.\nKembali ke T2 (backtrack).\nT2=Rabu: T3: hapus Selasa, Rabu, Kamis. Domain T3 kosong, batalkan.\nT2=Kamis: T3: hapus Rabu, Kamis; T4: hapus Kamis.\nT3=Selasa: T4: hapus Selasa.\nT4=Rabu: tidak ada nilai dihapus.\nJumlah percobaan = 7; domain kosong = 2. Solusi sama: Senin,Kamis,Selasa,Rabu. Perbedaan: FC memangkas domain tetangga tiap penugasan sehingga dead-end terdeteksi lebih awal (7 percobaan dibanding 22).",
+       "lampiran": {
+        "jenis": "csp",
+        "variabel": [
+         "T1",
+         "T2",
+         "T3",
+         "T4"
+        ],
+        "domain": {
+         "T1": [
+          "Senin",
+          "Selasa",
+          "Rabu",
+          "Kamis"
+         ],
+         "T2": [
+          "Senin",
+          "Selasa",
+          "Rabu",
+          "Kamis"
+         ],
+         "T3": [
+          "Senin",
+          "Selasa",
+          "Rabu",
+          "Kamis"
+         ],
+         "T4": [
+          "Senin",
+          "Selasa",
+          "Rabu",
+          "Kamis"
+         ]
+        },
+        "constraint": [
+         "Setiap tugas pada hari berbeda (alldiff)",
+         "T1 lebih awal dari T2",
+         "T3 lebih awal dari T4",
+         "T2 dan T3 tidak boleh pada hari yang berurutan",
+         "T3 tidak boleh pada hari Senin"
+        ],
+        "deskripsi_teks": "Empat tugas T1 sampai T4 dijadwalkan pada Senin sampai Kamis, satu tugas per hari."
+       }
+      }
+     ]
+    },
+    {
+     "id": "P6-B6",
+     "kode": "KPR",
+     "nomor": 6,
+     "judul": "Propositional Logic (Wumpus World)",
+     "topik": "Propositional Logic",
+     "bobot": 15,
+     "pengantar": "",
+     "lampiran": null,
+     "butir": [
+      {
+       "id": "P6-B6-a",
+       "label": "a",
+       "topik": "Propositional Logic",
+       "subtopik": "Knowledge base",
+       "tipe": "isian_terstruktur",
+       "kesulitan": 2,
+       "bobot": 5,
+       "penilaian": "mandiri",
+       "pertanyaan": "Perhatikan dunia Wumpus berikut (hanya pits dan breeze). Simbol P(i,j) pit di baris i kolom j; B(i,j) breeze di baris i kolom j; petak bertetangga adalah atas, bawah, kiri, kanan. Buatlah knowledge base (KB) propositional logic untuk situasi pada gambar.",
+       "kolom": [
+        {
+         "id": "persepsi",
+         "label": "Fakta persepsi",
+         "bobot": 1,
+         "contoh_jawaban": [
+          "¬B(1,1) ∧ B(1,2) ∧ ¬B(2,1)"
+         ],
+         "rubrik": [
+          "tiga persepsi benar"
+         ]
+        },
+        {
+         "id": "aman",
+         "label": "Petak dikunjungi aman",
+         "bobot": 1,
+         "contoh_jawaban": [
+          "¬P(1,1) ∧ ¬P(1,2) ∧ ¬P(2,1)"
+         ],
+         "rubrik": [
+          "tiga petak tanpa pit"
+         ]
+        },
+        {
+         "id": "aturan",
+         "label": "Aturan breeze",
+         "bobot": 3,
+         "contoh_jawaban": [
+          "B(1,1) ⇔ (P(1,2) ∨ P(2,1)); B(1,2) ⇔ (P(1,1) ∨ P(1,3) ∨ P(2,2)); B(2,1) ⇔ (P(1,1) ∨ P(3,1) ∨ P(2,2))"
+         ],
+         "rubrik": [
+          "bikondisional",
+          "tetangga benar untuk tiga petak"
+         ]
+        }
+       ],
+       "pembahasan": "KB: ¬B(1,1); B(1,2); ¬B(2,1); ¬P(1,1); ¬P(1,2); ¬P(2,1); B(1,1) ⇔ (P(1,2) ∨ P(2,1)); B(1,2) ⇔ (P(1,1) ∨ P(1,3) ∨ P(2,2)); B(2,1) ⇔ (P(1,1) ∨ P(3,1) ∨ P(2,2)). Gunakan bikondisional; implikasi satu arah tidak cukup untuk memakai ¬B.",
+       "lampiran": {
+        "jenis": "grid",
+        "baris": 4,
+        "kolom": 4,
+        "sel": [
+         {
+          "i": 1,
+          "j": 1,
+          "isi": "A"
+         },
+         {
+          "i": 1,
+          "j": 2,
+          "isi": "A,B"
+         },
+         {
+          "i": 2,
+          "j": 1,
+          "isi": "A"
+         },
+         {
+          "i": 2,
+          "j": 2,
+          "isi": "?"
+         },
+         {
+          "i": 1,
+          "j": 3,
+          "isi": "?"
+         },
+         {
+          "i": 3,
+          "j": 1,
+          "isi": "?"
+         }
+        ],
+        "legenda": {
+         "A": "petak yang sudah dikunjungi",
+         "B": "breeze",
+         "?": "belum dikunjungi"
+        },
+        "deskripsi_teks": "Grid 4x4 (i = baris, j = kolom). Agen mengunjungi (1,1) tanpa percept, lalu (1,2) yang berbreeze, lalu (2,1) yang tidak berbreeze. Hanya pits dan breeze (tanpa stench dan wumpus)."
+       }
+      },
+      {
+       "id": "P6-B6-b",
+       "label": "b",
+       "topik": "Propositional Logic",
+       "subtopik": "Pembuktian dengan aturan inferensi",
+       "tipe": "isian_terstruktur",
+       "kesulitan": 3,
+       "bobot": 6,
+       "penilaian": "mandiri",
+       "pertanyaan": "Perhatikan dunia Wumpus berikut (hanya pits dan breeze). Simbol P(i,j) pit di baris i kolom j; B(i,j) breeze di baris i kolom j; petak bertetangga adalah atas, bawah, kiri, kanan. Buktikan dengan logical equivalence dan aturan inferensi (tulis nama aturan di setiap langkah) bahwa KB ⊨ ¬P(2,2) (petak (2,2) aman dari pit) dan KB ⊨ P(1,3).",
+       "kolom": [
+        {
+         "id": "bukti1",
+         "label": "Pembuktian ¬P(2,2)",
+         "bobot": 3,
+         "contoh_jawaban": [
+          "¬B(2,1) dan B(2,1) ⇔ (P(1,1) ∨ P(3,1) ∨ P(2,2)). Biconditional elimination: (P(1,1) ∨ P(3,1) ∨ P(2,2)) ⇒ B(2,1). Modus tollens: ¬(P(1,1) ∨ P(3,1) ∨ P(2,2)). De Morgan: ¬P(1,1) ∧ ¬P(3,1) ∧ ¬P(2,2). And-elimination: ¬P(2,2)."
+         ],
+         "rubrik": [
+          "biconditional elimination",
+          "modus tollens",
+          "De Morgan",
+          "And-elimination"
+         ]
+        },
+        {
+         "id": "bukti2",
+         "label": "Pembuktian P(1,3)",
+         "bobot": 3,
+         "contoh_jawaban": [
+          "B(1,2) dan B(1,2) ⇔ (P(1,1) ∨ P(1,3) ∨ P(2,2)). Biconditional elimination + modus ponens: P(1,1) ∨ P(1,3) ∨ P(2,2). Dengan ¬P(1,1) dan ¬P(2,2), disjunctive syllogism: P(1,3)."
+         ],
+         "rubrik": [
+          "modus ponens",
+          "disjunctive syllogism",
+          "kesimpulan P(1,3)"
+         ]
+        }
+       ],
+       "pembahasan": "Bukti 1 (¬P(2,2)):\n1. ¬B(2,1) [persepsi]\n2. B(2,1) ⇔ (P(1,1) ∨ P(3,1) ∨ P(2,2)) [aturan]\n3. (P(1,1) ∨ P(3,1) ∨ P(2,2)) ⇒ B(2,1) [biconditional elimination, dari 2]\n4. ¬(P(1,1) ∨ P(3,1) ∨ P(2,2)) [modus tollens, 1 dan 3]\n5. ¬P(1,1) ∧ ¬P(3,1) ∧ ¬P(2,2) [De Morgan, 4]\n6. ¬P(2,2) [And-elimination, 5]\nBukti 2 (P(1,3)):\n7. B(1,2) [persepsi]\n8. B(1,2) ⇔ (P(1,1) ∨ P(1,3) ∨ P(2,2)) [aturan]\n9. B(1,2) ⇒ (P(1,1) ∨ P(1,3) ∨ P(2,2)) [biconditional elimination, 8]\n10. P(1,1) ∨ P(1,3) ∨ P(2,2) [modus ponens, 7 dan 9]\n11. P(1,3) [disjunctive syllogism, 10 dengan ¬P(1,1) dan ¬P(2,2) dari langkah 6 dan fakta aman]\nKesimpulan: KB ⊨ ¬P(2,2) sehingga (2,2) aman, dan KB ⊨ P(1,3) sehingga (1,3) pasti berpit. Kesalahan umum: melompat dari B(1,2) langsung ke P(1,3) tanpa menyingkirkan P(1,1) dan P(2,2).",
+       "lampiran": {
+        "jenis": "grid",
+        "baris": 4,
+        "kolom": 4,
+        "sel": [
+         {
+          "i": 1,
+          "j": 1,
+          "isi": "A"
+         },
+         {
+          "i": 1,
+          "j": 2,
+          "isi": "A,B"
+         },
+         {
+          "i": 2,
+          "j": 1,
+          "isi": "A"
+         },
+         {
+          "i": 2,
+          "j": 2,
+          "isi": "?"
+         },
+         {
+          "i": 1,
+          "j": 3,
+          "isi": "?"
+         },
+         {
+          "i": 3,
+          "j": 1,
+          "isi": "?"
+         }
+        ],
+        "legenda": {
+         "A": "petak yang sudah dikunjungi",
+         "B": "breeze",
+         "?": "belum dikunjungi"
+        },
+        "deskripsi_teks": "Grid 4x4 (i = baris, j = kolom). Agen mengunjungi (1,1) tanpa percept, lalu (1,2) yang berbreeze, lalu (2,1) yang tidak berbreeze. Hanya pits dan breeze (tanpa stench dan wumpus)."
+       }
+      },
+      {
+       "id": "P6-B6-c",
+       "label": "c",
+       "topik": "Propositional Logic",
+       "subtopik": "Pemeriksaan dengan model checking",
+       "tipe": "isian_terstruktur",
+       "kesulitan": 2,
+       "bobot": 4,
+       "penilaian": "otomatis",
+       "pertanyaan": "Perhatikan dunia Wumpus berikut (hanya pits dan breeze). Simbol P(i,j) pit di baris i kolom j; B(i,j) breeze di baris i kolom j; petak bertetangga adalah atas, bawah, kiri, kanan. Gunakan model checking dengan variabel P(2,2), P(3,1), P(1,3) (8 model; petak dikunjungi tidak berisi pit) untuk memeriksa hasil pembuktian. Berapa jumlah model yang memenuhi KB? Apakah KB ⊨ P(1,3)? Apakah KB ⊨ (2,2) aman?",
+       "kolom": [
+        {
+         "id": "n",
+         "label": "Jumlah model yang memenuhi KB",
+         "bobot": 2,
+         "jawaban": "1",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "p13",
+         "label": "KB ⊨ P(1,3)? (Ya/Tidak)",
+         "bobot": 1,
+         "jawaban": "Ya",
+         "jawaban_alternatif": [
+          "ya"
+         ]
+        },
+        {
+         "id": "a22",
+         "label": "KB ⊨ (2,2) aman? (Ya/Tidak)",
+         "bobot": 1,
+         "jawaban": "Ya",
+         "jawaban_alternatif": [
+          "ya"
+         ]
+        }
+       ],
+       "pembahasan": "KB menyaratkan ¬P(3,1) ∧ ¬P(2,2) (dari ¬B(2,1)) dan P(1,3) ∨ P(2,2) (dari B(1,2)). Satu-satunya model: P(2,2)=F, P(3,1)=F, P(1,3)=T. Jumlah model = 1; P(1,3) benar dan P(2,2) salah di model itu, jadi kedua entailment bernilai Ya. Hasil sejalan dengan pembuktian pada (b): model checking dan derivasi harus memberi kesimpulan yang sama (soundness dan completeness).",
+       "lampiran": {
+        "jenis": "grid",
+        "baris": 4,
+        "kolom": 4,
+        "sel": [
+         {
+          "i": 1,
+          "j": 1,
+          "isi": "A"
+         },
+         {
+          "i": 1,
+          "j": 2,
+          "isi": "A,B"
+         },
+         {
+          "i": 2,
+          "j": 1,
+          "isi": "A"
+         },
+         {
+          "i": 2,
+          "j": 2,
+          "isi": "?"
+         },
+         {
+          "i": 1,
+          "j": 3,
+          "isi": "?"
+         },
+         {
+          "i": 3,
+          "j": 1,
+          "isi": "?"
+         }
+        ],
+        "legenda": {
+         "A": "petak yang sudah dikunjungi",
+         "B": "breeze",
+         "?": "belum dikunjungi"
+        },
+        "deskripsi_teks": "Grid 4x4 (i = baris, j = kolom). Agen mengunjungi (1,1) tanpa percept, lalu (1,2) yang berbreeze, lalu (2,1) yang tidak berbreeze. Hanya pits dan breeze (tanpa stench dan wumpus)."
+       }
+      }
+     ]
+    },
+    {
+     "id": "P6-B7",
+     "kode": "KPR",
+     "nomor": 7,
+     "judul": "First Order Logic",
+     "topik": "First Order Logic",
+     "bobot": 10,
+     "pengantar": "Terjemahkan dua arah: dari FOL ke bahasa natural, dan dari bahasa natural ke FOL.",
+     "lampiran": null,
+     "butir": [
+      {
+       "id": "P6-B7-a1",
+       "label": "a1",
+       "topik": "First Order Logic",
+       "subtopik": "FOL ke natural",
+       "tipe": "isian_terstruktur",
+       "kesulitan": 3,
+       "bobot": 2.5,
+       "penilaian": "mandiri",
+       "pertanyaan": "Terjemahkan ke bahasa natural (predikat: Burung(x), Sarang(y), Membuat(x,y) = x membuat y).\n∀x (Burung(x) ⇒ ∃y (Sarang(y) ∧ Membuat(x,y)))",
+       "kolom": [
+        {
+         "id": "jawaban",
+         "label": "Jawaban",
+         "bobot": 2.5,
+         "contoh_jawaban": [
+          "Setiap burung membuat setidaknya satu sarang."
+         ],
+         "rubrik": [
+          "kuantor benar",
+          "konektif benar (∀⇒, ∃∧)",
+          "predikat dan argumen benar"
+         ]
+        }
+       ],
+       "pembahasan": "Jawaban model: Setiap burung membuat setidaknya satu sarang.\n∀ dengan ⇒ di luar, ∃ dengan ∧ di dalam; sarang boleh berbeda untuk tiap burung."
+      },
+      {
+       "id": "P6-B7-a2",
+       "label": "a2",
+       "topik": "First Order Logic",
+       "subtopik": "FOL ke natural",
+       "tipe": "isian_terstruktur",
+       "kesulitan": 3,
+       "bobot": 2.5,
+       "penilaian": "mandiri",
+       "pertanyaan": "Terjemahkan ke bahasa natural (predikat: Dosen(x), Mahasiswa(y), Mengenal(x,y) = x mengenal y).\n∃x (Dosen(x) ∧ ∀y (Mahasiswa(y) ⇒ Mengenal(x,y)))",
+       "kolom": [
+        {
+         "id": "jawaban",
+         "label": "Jawaban",
+         "bobot": 2.5,
+         "contoh_jawaban": [
+          "Ada seorang dosen yang mengenal semua mahasiswa."
+         ],
+         "rubrik": [
+          "kuantor benar",
+          "konektif benar (∀⇒, ∃∧)",
+          "predikat dan argumen benar"
+         ]
+        }
+       ],
+       "pembahasan": "Jawaban model: Ada seorang dosen yang mengenal semua mahasiswa.\n∃x di luar: dosen yang sama mengenal setiap mahasiswa. Bandingkan dengan ∀y ∃x yang berarti tiap mahasiswa dikenal oleh suatu dosen (bisa berbeda)."
+      },
+      {
+       "id": "P6-B7-b1",
+       "label": "b1",
+       "topik": "First Order Logic",
+       "subtopik": "Natural ke FOL",
+       "tipe": "isian_terstruktur",
+       "kesulitan": 3,
+       "bobot": 2.5,
+       "penilaian": "mandiri",
+       "pertanyaan": "Terjemahkan ke FOL (predikat: Mahasiswa(x), Dosen(y), Suka(x,y) = x menyukai y).\n\"Tidak ada mahasiswa yang menyukai semua dosen.\"",
+       "kolom": [
+        {
+         "id": "jawaban",
+         "label": "Jawaban",
+         "bobot": 2.5,
+         "contoh_jawaban": [
+          "¬∃x (Mahasiswa(x) ∧ ∀y (Dosen(y) ⇒ Suka(x,y)))"
+         ],
+         "rubrik": [
+          "kuantor benar",
+          "konektif benar (∀⇒, ∃∧)",
+          "predikat dan argumen benar"
+         ]
+        }
+       ],
+       "pembahasan": "Jawaban model: ¬∃x (Mahasiswa(x) ∧ ∀y (Dosen(y) ⇒ Suka(x,y)))\nEkuivalen: ∀x (Mahasiswa(x) ⇒ ∃y (Dosen(y) ∧ ¬Suka(x,y))). Pasangan kanonik tetap dijaga: ∃ dengan ∧, ∀ dengan ⇒."
+      },
+      {
+       "id": "P6-B7-b2",
+       "label": "b2",
+       "topik": "First Order Logic",
+       "subtopik": "Natural ke FOL",
+       "tipe": "isian_terstruktur",
+       "kesulitan": 3,
+       "bobot": 2.5,
+       "penilaian": "mandiri",
+       "pertanyaan": "Terjemahkan ke FOL (predikat: Ketua(x), x = y untuk kesamaan).\n\"Terdapat tepat satu ketua kelas.\"",
+       "kolom": [
+        {
+         "id": "jawaban",
+         "label": "Jawaban",
+         "bobot": 2.5,
+         "contoh_jawaban": [
+          "∃x (Ketua(x) ∧ ∀y (Ketua(y) ⇒ y = x))"
+         ],
+         "rubrik": [
+          "kuantor benar",
+          "konektif benar (∀⇒, ∃∧)",
+          "predikat dan argumen benar"
+         ]
+        }
+       ],
+       "pembahasan": "Jawaban model: ∃x (Ketua(x) ∧ ∀y (Ketua(y) ⇒ y = x))\nBagian ∃ menjamin minimal satu; ∀y (... ⇒ y = x) menjamin tidak ada ketua lain. Kesalahan umum: hanya menulis ∃x Ketua(x), yang berarti 'minimal satu'."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

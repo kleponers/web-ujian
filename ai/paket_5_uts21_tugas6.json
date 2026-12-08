@@ -1,0 +1,744 @@
+{
+ "paket": [
+  {
+   "id": "P5",
+   "judul": "Paket 5: UTS 2021 dan Tugas Pertemuan 6",
+   "durasi_menit": 120,
+   "total_poin": 100,
+   "sifat": "terbuka",
+   "aturan": [
+    "Sifat ujian: catatan terbuka dan dikerjakan secara mandiri",
+    "Soal dikerjakan sejujur-jujurnya dengan mendahulukan soal yang dianggap mudah",
+    "Soal search memakai TREE SEARCH (tulis asumsimu di jawaban)",
+    "Paket ini berisi 5 soal besar (bukan 6) karena meniru UTS 2021 ditambah Tugas Pertemuan 6"
+   ],
+   "bagian": [
+    {
+     "id": "P5-B1",
+     "kode": "MKD",
+     "nomor": 1,
+     "judul": "Artificial Intelligence in General",
+     "topik": "Pendahuluan AI",
+     "bobot": 10,
+     "pengantar": "",
+     "lampiran": null,
+     "butir": [
+      {
+       "id": "P5-B1-a",
+       "label": "a",
+       "topik": "Pendahuluan AI",
+       "subtopik": "Tren AI",
+       "tipe": "esai",
+       "kesulitan": 2,
+       "bobot": 10,
+       "pertanyaan": "Jelaskan secara singkat tren perkembangan Artificial Intelligence terkini dan berikan satu contoh teknologi yang menggunakan AI.",
+       "rubrik": [
+        {
+         "poin": "Tren pada tingkat konsep (mis. pembelajaran mesin/deep learning skala besar, model generatif, AI multimodal, AI bertanggung jawab dan etika)",
+         "bobot": 5,
+         "kata_kunci": [
+          "deep learning",
+          "generatif",
+          "etika"
+         ]
+        },
+        {
+         "poin": "Contoh teknologi yang tepat dan hubungannya dengan tren",
+         "bobot": 3,
+         "kata_kunci": [
+          "contoh"
+         ]
+        },
+        {
+         "poin": "Kaitkan dengan satu isu (bias, privasi, atau lingkungan)",
+         "bobot": 2,
+         "kata_kunci": [
+          "bias",
+          "privasi",
+          "lingkungan"
+         ]
+        }
+       ],
+       "contoh_jawaban": "Tren utama AI adalah pembelajaran mesin dan deep learning berskala besar yang melahirkan model generatif (teks, gambar) dan AI multimodal, disertai perhatian pada etika dan tata kelola AI. Contohnya chatbot berbasis model bahasa besar yang menjawab pertanyaan dan menulis kode. Isu yang menyertai antara lain bias data, privasi dan hak cipta data latih, serta konsumsi energi pelatihan model.",
+       "pembahasan": "Soal tren cepat berubah. Jawab pada tingkat konsep yang stabil dan cocokkan dengan slide dosen. Contoh spesifik tahun tertentu tidak wajib."
+      }
+     ]
+    },
+    {
+     "id": "P5-B2",
+     "kode": "MKD",
+     "nomor": 2,
+     "judul": "Intelligent Agent",
+     "topik": "Perumusan masalah pencarian",
+     "bobot": 27,
+     "pengantar": "",
+     "lampiran": null,
+     "butir": [
+      {
+       "id": "P5-B2-a",
+       "label": "a",
+       "topik": "Perumusan masalah pencarian",
+       "subtopik": "State representation",
+       "tipe": "isian_terstruktur",
+       "kesulitan": 3,
+       "bobot": 27,
+       "penilaian": "mandiri",
+       "pertanyaan": "Sebuah robot terjebak di dalam gedung dan harus mencari pintu keluar yang terkunci. Agar pintu terbuka, robot perlu menekan tombol. Robot bergerak satu langkah ke semua arah pada tiap time step selama tidak ada dinding. Tombol dan pintu statis. Goal: keluar dengan langkah sesedikit mungkin. Grid berukuran MxN. Berikan representasi states yang tepat (states, actions, successor, goal test); tidak perlu menyelesaikan labirin.",
+       "kolom": [
+        {
+         "id": "states",
+         "label": "States",
+         "bobot": 8,
+         "contoh_jawaban": [
+          "(x, y, pressed) dengan x dalam 1..M, y dalam 1..N pada sel bukan dinding, pressed dalam {False, True}; ukuran ruang state <= M x N x 2"
+         ],
+         "rubrik": [
+          "posisi robot",
+          "status tombol pressed di dalam state"
+         ]
+        },
+        {
+         "id": "actions",
+         "label": "Actions",
+         "bobot": 5,
+         "contoh_jawaban": [
+          "Up, Down, Left, Right (tambah 4 diagonal bila 'semua arah' termasuk diagonal); hanya bila sel tujuan bukan dinding dan di dalam grid"
+         ],
+         "rubrik": [
+          "gerak ke sel bersebelahan",
+          "tidak menembus dinding"
+         ]
+        },
+        {
+         "id": "successor",
+         "label": "Successor",
+         "bobot": 8,
+         "contoh_jawaban": [
+          "(x,y,p) --aksi--> (x',y',p'); (x',y') posisi hasil gerak; p' = True bila (x',y') adalah sel tombol, selain itu p' = p; cost 1 per langkah"
+         ],
+         "rubrik": [
+          "posisi baru",
+          "pembaruan status tombol",
+          "step cost 1"
+         ]
+        },
+        {
+         "id": "goal",
+         "label": "Goal test",
+         "bobot": 6,
+         "contoh_jawaban": [
+          "(x,y) = posisi pintu DAN pressed = True"
+         ],
+         "rubrik": [
+          "di pintu",
+          "tombol sudah ditekan"
+         ]
+        }
+       ],
+       "pembahasan": "Jawaban model: state = (x, y, pressed). Status tombol WAJIB masuk state: posisi saja tidak cukup untuk menentukan apakah pintu sudah bisa dibuka, sehingga goal test tidak dapat dievaluasi. Tombol dan pintu statis, jadi posisinya cukup menjadi konstanta masalah. Prinsip abstraksi: world state menyimpan semua detail, search state hanya yang dibutuhkan untuk planning. Karena step cost 1, BFS/UCS/A* (heuristik Manhattan) menghasilkan rencana terpendek. Kesalahan umum: lupa status tombol di dalam state.",
+       "lampiran": {
+        "jenis": "gambar",
+        "gambar": "assets/uts21-02_labirin_robot.png",
+        "deskripsi_teks": "Ilustrasi labirin: robot di tengah, tombol di pojok kanan atas, pintu keluar di bawah. Grid MxN."
+       }
+      }
+     ]
+    },
+    {
+     "id": "P5-B3",
+     "kode": "MKD",
+     "nomor": 3,
+     "judul": "Uninformed dan Informed Search Strategies",
+     "topik": "Search",
+     "bobot": 18,
+     "pengantar": "",
+     "lampiran": {
+      "jenis": "graf_pencarian",
+      "berarah": true,
+      "start": "S",
+      "goal": [
+       "G"
+      ],
+      "node": [
+       {
+        "id": "S",
+        "h": 6
+       },
+       {
+        "id": "O",
+        "h": 5
+       },
+       {
+        "id": "M",
+        "h": 8
+       },
+       {
+        "id": "P",
+        "h": 9
+       },
+       {
+        "id": "G",
+        "h": 0
+       }
+      ],
+      "sisi": [
+       {
+        "dari": "S",
+        "ke": "M",
+        "cost": 7
+       },
+       {
+        "dari": "S",
+        "ke": "O",
+        "cost": 2
+       },
+       {
+        "dari": "O",
+        "ke": "O",
+        "cost": 11
+       },
+       {
+        "dari": "O",
+        "ke": "P",
+        "cost": 5
+       },
+       {
+        "dari": "M",
+        "ke": "P",
+        "cost": 6
+       },
+       {
+        "dari": "P",
+        "ke": "G",
+        "cost": 11
+       }
+      ],
+      "aturan": {
+       "urutan_successor": "anak S = (M, O); successor left-to-right",
+       "goal_test": "saat node diekspansi",
+       "jenis_pencarian": "TREE SEARCH tanpa explored set (state yang sama boleh muncul berulang)",
+       "tie_break": "jika prioritas seri, node yang lebih dulu masuk frontier diekspansi lebih dulu"
+      },
+      "deskripsi_teks": "Graf berarah start S, goal G. Successor: S -> M (7), O (2); O -> O (11, self-loop), P (5); M -> P (6); P -> G (11). Heuristik: h(S)=6, h(O)=5, h(M)=8, h(P)=9, h(G)=0. Anak S adalah (M, O).",
+      "gambar": "assets/uts21-03_graf_search.png"
+     },
+     "butir": [
+      {
+       "id": "P5-B3-a",
+       "label": "a",
+       "topik": "Search",
+       "subtopik": "Tracing tree search",
+       "tipe": "isian_terstruktur",
+       "kesulitan": 3,
+       "bobot": 15,
+       "penilaian": "otomatis",
+       "pertanyaan": "Sebuah robot di S akan bergerak ke tanaman di G. Perhatikan state search graph pada lampiran. Gunakan TREE SEARCH (tanpa explored set); goal test saat node diekspansi; tie-break FIFO. Lengkapi Tabel 1 (Order of Expansion, Path Found, Cost Path Found). Tulis none bila goal tidak pernah ditemukan; untuk urutan yang tak berakhir cukup tulis S-O-O-O-...",
+       "kolom": [
+        {
+         "id": "DFS.order",
+         "label": "Depth First Search: Order of Expansion",
+         "bobot": 1,
+         "jawaban": "S-M-P-G",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "DFS.path",
+         "label": "Depth First Search: Path Found",
+         "bobot": 1,
+         "jawaban": "S-M-P-G",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "DFS.cost",
+         "label": "Depth First Search: Cost Path Found",
+         "bobot": 1,
+         "jawaban": "24",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "BFS.order",
+         "label": "Breadth First Search: Order of Expansion",
+         "bobot": 1,
+         "jawaban": "S-M-O-P-O-P-G",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "BFS.path",
+         "label": "Breadth First Search: Path Found",
+         "bobot": 1,
+         "jawaban": "S-M-P-G",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "BFS.cost",
+         "label": "Breadth First Search: Cost Path Found",
+         "bobot": 1,
+         "jawaban": "24",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "UCS.order",
+         "label": "Uniform Cost Search: Order of Expansion",
+         "bobot": 1,
+         "jawaban": "S-O-M-P-O-P-G",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "UCS.path",
+         "label": "Uniform Cost Search: Path Found",
+         "bobot": 1,
+         "jawaban": "S-O-P-G",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "UCS.cost",
+         "label": "Uniform Cost Search: Cost Path Found",
+         "bobot": 1,
+         "jawaban": "18",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "GREEDY.order",
+         "label": "Greedy (Best-First) Search: Order of Expansion",
+         "bobot": 1,
+         "jawaban": "S-O-O-O-...",
+         "jawaban_alternatif": [
+          "S-O-O-O",
+          "S-O-O-O...",
+          "loop"
+         ]
+        },
+        {
+         "id": "GREEDY.path",
+         "label": "Greedy (Best-First) Search: Path Found",
+         "bobot": 1,
+         "jawaban": "none",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "GREEDY.cost",
+         "label": "Greedy (Best-First) Search: Cost Path Found",
+         "bobot": 1,
+         "jawaban": "none",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "ASTAR.order",
+         "label": "A* Search: Order of Expansion",
+         "bobot": 1,
+         "jawaban": "S-O-M-P-O-G",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "ASTAR.path",
+         "label": "A* Search: Path Found",
+         "bobot": 1,
+         "jawaban": "S-O-P-G",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "ASTAR.cost",
+         "label": "A* Search: Cost Path Found",
+         "bobot": 1,
+         "jawaban": "18",
+         "jawaban_alternatif": []
+        }
+       ],
+       "pembahasan": "Konvensi: TREE SEARCH (tanpa explored set), goal test saat diekspansi, anak S = (M, O), tie-break FIFO. Tulis asumsi ini di jawaban uraian. O', P', O'' adalah salinan node O dan P yang muncul lagi lewat jalur lain atau self-loop.\n\n[DFS] Stack, anak pertama (M) diekspansi dulu. S -> M -> P -> G. Cost 7+6+11 = 24.\n\n[BFS] Queue. S; frontier [M, O]. Ekspansi M -> [O, P]. Ekspansi O -> [P, O', P']. Ekspansi P -> [O', P', G]. Ekspansi O' -> [P', G, O'', P'']. Ekspansi P' -> [G, O'', P'', G']. Ekspansi G (goal). Order S-M-O-P-O-P-G. Path S-M-P-G (G pertama dicapai lewat M), cost 24. Catatan: bila dihitung per state unik (graph search), order-nya S-M-O-P-G.\n\n[UCS] Prioritas g. S(0): M=7, O=2. Ekspansi O(2): O'=13, P=7. M dan P seri g=7; M lebih dulu masuk frontier, jadi M diekspansi dulu: P'=13. Ekspansi P(7): G=18. Frontier: O'(13), P'(13), G(18). Ekspansi O'(13): O''=24, P''=18. Ekspansi P'(13): G'=24. Frontier G(18) dan P''(18) seri; G lebih dulu masuk, jadi G diekspansi: goal. Order S-O-M-P-O-P-G. Path S-O-P-G = 2+5+11 = 18.\n\n[Greedy] Prioritas h. S: M(8), O(5) -> pilih O. Anak O: O'(5), P(9) -> pilih O' (h=5 lebih kecil dari 9) -> anaknya O''(5) dan P(9) -> pilih lagi O, dan seterusnya tanpa akhir. Order S-O-O-O-... Goal tidak pernah ditemukan -> Path none, cost none. Catatan: pada graph search (explored set), Greedy menemukan G lewat S-O-P-G cost 18; jawaban none hanya berlaku untuk tree search.\n\n[A*] f = g + h. S: f=6; M f=7+8=15, O f=2+5=7. Ekspansi O(7): O' f=13+5=18, P f=7+9=16. Ekspansi M(15): P' f=13+9=22. Ekspansi P(16): G f=18+0=18. Frontier O'(18) dan G(18) seri; O' lebih dulu masuk frontier, jadi O' diekspansi dulu (anak-anaknya f lebih besar: O'' 29, P'' 27), lalu G diambil. Order S-O-M-P-O-G. Path S-O-P-G cost 18.\n\nAdmissible: h*(S)=18, h*(O)=16, h*(M)=17, h*(P)=11; semua h <= h*, jadi A* optimal."
+      },
+      {
+       "id": "P5-B3-b",
+       "label": "b",
+       "topik": "Search",
+       "subtopik": "Perbandingan hasil",
+       "tipe": "isian_singkat",
+       "kesulitan": 2,
+       "bobot": 3,
+       "pertanyaan": "Strategi manakah yang menghasilkan cost path found terendah? (boleh lebih dari satu)",
+       "jawaban": "UCS, A*",
+       "jawaban_alternatif": [
+        "A*, UCS",
+        "UCS dan A*",
+        "A* dan UCS",
+        "UCS,A*",
+        "Uniform Cost Search, A*"
+       ],
+       "pembahasan": "Cost: DFS 24, BFS 24, UCS 18, Greedy none, A* 18. Terendah: UCS dan A* (18)."
+      }
+     ]
+    },
+    {
+     "id": "P5-B4",
+     "kode": "KPR",
+     "nomor": 4,
+     "judul": "Constraint Satisfaction Problem (CSP)",
+     "topik": "CSP",
+     "bobot": 25,
+     "pengantar": "",
+     "lampiran": null,
+     "butir": [
+      {
+       "id": "P5-B4-a",
+       "label": "a",
+       "topik": "CSP",
+       "subtopik": "Perbaikan backtracking",
+       "tipe": "esai",
+       "kesulitan": 2,
+       "bobot": 8,
+       "pertanyaan": "Jelaskan secara singkat teknik-teknik apa saja yang dapat digunakan untuk meningkatkan performa algoritme CSP yang telah dilengkapi dengan teknik backtracking.",
+       "rubrik": [
+        {
+         "poin": "MRV dan degree heuristic (urutan variabel)",
+         "bobot": 2,
+         "kata_kunci": [
+          "MRV",
+          "degree"
+         ]
+        },
+        {
+         "poin": "LCV (urutan nilai)",
+         "bobot": 1.5,
+         "kata_kunci": [
+          "LCV"
+         ]
+        },
+        {
+         "poin": "Forward checking dan arc consistency/AC-3/MAC",
+         "bobot": 2,
+         "kata_kunci": [
+          "forward checking",
+          "arc consistency"
+         ]
+        },
+        {
+         "poin": "Conflict-directed backjumping",
+         "bobot": 1,
+         "kata_kunci": [
+          "backjumping"
+         ]
+        },
+        {
+         "poin": "Struktur masalah: sub-masalah independen, tree-structured CSP, cutset conditioning",
+         "bobot": 1.5,
+         "kata_kunci": [
+          "tree-structured",
+          "cutset"
+         ]
+        }
+       ],
+       "contoh_jawaban": "Teknik: (1) heuristik urutan variabel MRV (pilih variabel dengan nilai legal paling sedikit, fail-first) dan degree heuristic sebagai pemutus seri; (2) heuristik urutan nilai LCV; (3) forward checking dan arc consistency (AC-3, dipakai dalam search sebagai MAC) untuk memangkas domain dan mendeteksi domain kosong lebih dini; (4) conflict-directed backjumping; (5) memanfaatkan struktur masalah: memecah sub-masalah independen, tree-structured CSP, dan cutset conditioning.",
+       "pembahasan": "Daftar ini adalah jawaban model soal asli. MRV, degree, LCV, FC, dan sub-masalah independen ada di materi dosen."
+      },
+      {
+       "id": "P5-B4-b",
+       "label": "b",
+       "topik": "CSP",
+       "subtopik": "Arc consistency",
+       "tipe": "isian_terstruktur",
+       "kesulitan": 3,
+       "bobot": 17,
+       "penilaian": "mandiri",
+       "pertanyaan": "Jelaskan definisi arc consistency dalam konteks CSP. Apakah arc (a,b) dan (b,a) pada lampiran arc consistent? Jelaskan. Buat graph tersebut arc consistent dan tuliskan domain yang telah diperbarui (urut menaik, dipisah koma tanpa spasi).",
+       "kolom": [
+        {
+         "id": "def",
+         "label": "Definisi arc consistency",
+         "bobot": 4,
+         "contoh_jawaban": [
+          "Arc X -> Y konsisten jika dan hanya jika untuk setiap nilai x di domain X (tail) ada minimal satu nilai y di domain Y (head) yang memenuhi constraint; nilai tanpa pendukung dihapus dari domain tail"
+         ],
+         "rubrik": [
+          "setiap nilai di tail",
+          "minimal satu nilai di head",
+          "hapus nilai tanpa pendukung"
+         ]
+        },
+        {
+         "id": "ab",
+         "label": "Arc (a,b) konsisten?",
+         "bobot": 2,
+         "jawaban": "Tidak",
+         "jawaban_alternatif": [
+          "tidak"
+         ]
+        },
+        {
+         "id": "ba",
+         "label": "Arc (b,a) konsisten?",
+         "bobot": 2,
+         "jawaban": "Tidak",
+         "jawaban_alternatif": [
+          "tidak"
+         ]
+        },
+        {
+         "id": "a",
+         "label": "Domain a setelah arc consistent",
+         "bobot": 4,
+         "jawaban": "13,14,15",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "b",
+         "label": "Domain b setelah arc consistent",
+         "bobot": 4,
+         "jawaban": "12,13,14",
+         "jawaban_alternatif": []
+        },
+        {
+         "id": "jelas",
+         "label": "Penjelasan pengecekan",
+         "bobot": 1,
+         "contoh_jawaban": [
+          "a=11 dan 12 tidak punya b yang lebih kecil; b=15 dan 16 tidak punya a yang lebih besar"
+         ],
+         "rubrik": [
+          "menyebut nilai yang tak punya pendukung"
+         ]
+        }
+       ],
+       "pembahasan": "Kondisi awal: a={11,12,13,14,15}, b={12,13,14,15,16}, constraint a > b.\nArc (a,b): a=11 butuh b<11 (tidak ada), a=12 butuh b<12 (b minimal 12, tidak ada), a=13 (b=12), 14, 15 punya pendukung. Tidak konsisten; hapus 11 dan 12 -> a={13,14,15}.\nArc (b,a): b=12,13,14 punya a yang lebih besar (13, 14, 15), b=15 butuh a>15 (tidak ada), b=16 juga tidak. Tidak konsisten; hapus 15 dan 16 -> b={12,13,14}.\nCek ulang: a->b: 13>12, 14>13, 15>14 terpenuhi. b->a: 12<13, 13<14, 14<15 terpenuhi. Keduanya konsisten, tidak perlu propagasi lanjutan.\nGraph yang diperbarui: a = {13,14,15} --- (a > b) --- b = {12,13,14}. Gambarkan sebagai dua kotak domain terhubung garis berlabel a>b.",
+       "lampiran": {
+        "jenis": "csp",
+        "variabel": [
+         "a",
+         "b"
+        ],
+        "domain": {
+         "a": [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15"
+         ],
+         "b": [
+          "12",
+          "13",
+          "14",
+          "15",
+          "16"
+         ]
+        },
+        "constraint": [
+         "a > b"
+        ],
+        "sisi_constraint": [
+         {
+          "dari": "a",
+          "ke": "b",
+          "relasi": "a > b"
+         }
+        ],
+        "gambar": "assets/uts21-04b_constraint_graph.png",
+        "deskripsi_teks": "Dua variabel: a dengan domain {11,12,13,14,15} dan b dengan domain {12,13,14,15,16}, constraint a > b."
+       }
+      }
+     ]
+    },
+    {
+     "id": "P5-B5",
+     "kode": "KPR",
+     "nomor": 5,
+     "judul": "Propositional Logic (Tugas Pertemuan 6)",
+     "topik": "Propositional Logic",
+     "bobot": 20,
+     "pengantar": "",
+     "lampiran": null,
+     "butir": [
+      {
+       "id": "P5-B5-a",
+       "label": "a",
+       "topik": "Propositional Logic",
+       "subtopik": "Knowledge base Wumpus",
+       "tipe": "isian_terstruktur",
+       "kesulitan": 2,
+       "bobot": 10,
+       "penilaian": "mandiri",
+       "pertanyaan": "Buatlah KB untuk agen berdasarkan kondisi pada gambar. Gunakan P(x,y) pit, W(x,y) wumpus, B(x,y) breeze, S(x,y) stench dengan (x,y) = (kolom, baris). Sebutkan konvensi koordinatmu.",
+       "kolom": [
+        {
+         "id": "persepsi",
+         "label": "Fakta persepsi",
+         "bobot": 2,
+         "contoh_jawaban": [
+          "¬B(1,1), ¬S(1,1), ¬B(2,1), S(2,1), B(1,2), ¬S(1,2)"
+         ],
+         "rubrik": [
+          "enam persepsi benar"
+         ]
+        },
+        {
+         "id": "aman",
+         "label": "Petak dikunjungi aman",
+         "bobot": 2,
+         "contoh_jawaban": [
+          "¬P(1,1) ∧ ¬W(1,1) ∧ ¬P(2,1) ∧ ¬W(2,1) ∧ ¬P(1,2) ∧ ¬W(1,2)"
+         ],
+         "rubrik": [
+          "tiga petak dikunjungi bebas pit dan wumpus"
+         ]
+        },
+        {
+         "id": "breeze",
+         "label": "Aturan breeze-pit",
+         "bobot": 3,
+         "contoh_jawaban": [
+          "B(1,1) ⇔ (P(1,2) ∨ P(2,1)); B(2,1) ⇔ (P(1,1) ∨ P(2,2) ∨ P(3,1)); B(1,2) ⇔ (P(1,1) ∨ P(2,2) ∨ P(1,3))"
+         ],
+         "rubrik": [
+          "bikondisional",
+          "tetangga benar"
+         ]
+        },
+        {
+         "id": "stench",
+         "label": "Aturan stench-wumpus",
+         "bobot": 3,
+         "contoh_jawaban": [
+          "S(1,1) ⇔ (W(1,2) ∨ W(2,1)); S(2,1) ⇔ (W(1,1) ∨ W(2,2) ∨ W(3,1)); S(1,2) ⇔ (W(1,1) ∨ W(2,2) ∨ W(1,3))"
+         ],
+         "rubrik": [
+          "bikondisional",
+          "tetangga benar"
+         ]
+        }
+       ],
+       "pembahasan": "KB = fakta percept + fakta petak aman + aturan dunia Wumpus (pit menyebabkan breeze di petak bersebelahan; wumpus menyebabkan stench di petak bersebelahan). Pakai bikondisional supaya ¬B dan ¬S dapat dipakai untuk menyimpulkan tidak adanya pit dan wumpus. Kesalahan umum: lupa menuliskan bahwa petak yang dikunjungi (2,1) dan (1,2) aman, dan tidak menyebut konvensi koordinat (soal UTS 2025 memakai (baris, kolom)).",
+       "lampiran": {
+        "jenis": "grid",
+        "baris": 4,
+        "kolom": 4,
+        "sel": [
+         {
+          "i": 1,
+          "j": 1,
+          "isi": "A"
+         },
+         {
+          "i": 1,
+          "j": 2,
+          "isi": "A,S"
+         },
+         {
+          "i": 2,
+          "j": 1,
+          "isi": "A,B"
+         },
+         {
+          "i": 2,
+          "j": 2,
+          "isi": "?"
+         },
+         {
+          "i": 3,
+          "j": 1,
+          "isi": "?"
+         }
+        ],
+        "gambar": "assets/tugas6-01_wumpus_world.png",
+        "legenda": {
+         "A": "petak yang sudah dikunjungi",
+         "S": "stench",
+         "B": "breeze",
+         "?": "kandidat pit (belum dikunjungi)"
+        },
+        "deskripsi_teks": "Konvensi soal ini: koordinat (kolom, baris), (1,1) di kiri-bawah. Agen mengunjungi (1,1) tanpa percept; (2,1): stench tanpa breeze; (1,2): breeze tanpa stench. Petak (2,2) dan (1,3) bertanda P?. Pada data grid, i = baris dan j = kolom."
+       }
+      },
+      {
+       "id": "P5-B5-b",
+       "label": "b",
+       "topik": "Propositional Logic",
+       "subtopik": "Inferensi (2,2) aman",
+       "tipe": "isian_terstruktur",
+       "kesulitan": 3,
+       "bobot": 10,
+       "penilaian": "mandiri",
+       "pertanyaan": "Gunakan logical equivalence dan inferensi untuk mendapat KB baru bahwa grid (2,2) aman. Tuliskan langkah derivasi dengan nama aturannya, dan tulis juga satu informasi tambahan yang dapat disimpulkan tentang pit dan satu tentang wumpus.",
+       "kolom": [
+        {
+         "id": "langkah",
+         "label": "Langkah derivasi",
+         "bobot": 6,
+         "contoh_jawaban": [
+          "1) ¬B(2,1) dan B(2,1) ⇔ (P(1,1) ∨ P(2,2) ∨ P(3,1)): biconditional elimination + modus tollens memberi ¬(P(1,1) ∨ P(2,2) ∨ P(3,1)); De Morgan: ¬P(1,1) ∧ ¬P(2,2) ∧ ¬P(3,1). 2) ¬S(1,2) dan S(1,2) ⇔ (W(1,1) ∨ W(2,2) ∨ W(1,3)): ¬W(1,1) ∧ ¬W(2,2) ∧ ¬W(1,3). 3) ¬P(2,2) ∧ ¬W(2,2) maka (2,2) aman."
+         ],
+         "rubrik": [
+          "biconditional elimination",
+          "De Morgan",
+          "modus tollens/ponens",
+          "kesimpulan ¬P(2,2) ∧ ¬W(2,2)"
+         ]
+        },
+        {
+         "id": "aman",
+         "label": "Kesimpulan (2,2)?",
+         "bobot": 1,
+         "jawaban": "Aman",
+         "jawaban_alternatif": [
+          "aman",
+          "ok"
+         ]
+        },
+        {
+         "id": "bonus",
+         "label": "Informasi tambahan",
+         "bobot": 3,
+         "contoh_jawaban": [
+          "P(1,3) dari B(1,2) ⇔ (P(1,1) ∨ P(2,2) ∨ P(1,3)) dengan ¬P(1,1), ¬P(2,2); W(3,1) dari S(2,1) ⇔ (W(1,1) ∨ W(2,2) ∨ W(3,1)) dengan ¬W(1,1), ¬W(2,2)"
+         ],
+         "rubrik": [
+          "pit di (1,3)",
+          "wumpus di (3,1)"
+         ]
+        }
+       ],
+       "pembahasan": "Langkah (nama aturan):\n(1) R2: ¬B(2,1) dan R: B(2,1) ⇔ (P(1,1) ∨ P(2,2) ∨ P(3,1)). Biconditional elimination: (P(1,1) ∨ P(2,2) ∨ P(3,1)) ⇒ B(2,1). Modus tollens dengan ¬B(2,1): ¬(P(1,1) ∨ P(2,2) ∨ P(3,1)). De Morgan: ¬P(1,1) ∧ ¬P(2,2) ∧ ¬P(3,1). And-elimination: ¬P(2,2).\n(2) ¬S(1,2) dan S(1,2) ⇔ (W(1,1) ∨ W(2,2) ∨ W(1,3)). Dengan cara sama: ¬W(1,1) ∧ ¬W(2,2) ∧ ¬W(1,3). And-elimination: ¬W(2,2).\n(3) ¬P(2,2) ∧ ¬W(2,2): petak (2,2) tidak berpit dan tidak berwumpus, jadi AMAN. Ini KB baru: OK(2,2).\nBonus: B(1,2) dengan ¬P(1,1) dan ¬P(2,2) memberi P(1,3) (disjunctive syllogism). S(2,1) dengan ¬W(1,1) dan ¬W(2,2) memberi W(3,1). Agen sebaiknya maju ke (2,2) dan menghindari (1,3) dan (3,1).",
+       "lampiran": {
+        "jenis": "grid",
+        "baris": 4,
+        "kolom": 4,
+        "sel": [
+         {
+          "i": 1,
+          "j": 1,
+          "isi": "A"
+         },
+         {
+          "i": 1,
+          "j": 2,
+          "isi": "A,S"
+         },
+         {
+          "i": 2,
+          "j": 1,
+          "isi": "A,B"
+         },
+         {
+          "i": 2,
+          "j": 2,
+          "isi": "?"
+         },
+         {
+          "i": 3,
+          "j": 1,
+          "isi": "?"
+         }
+        ],
+        "gambar": "assets/tugas6-01_wumpus_world.png",
+        "legenda": {
+         "A": "petak yang sudah dikunjungi",
+         "S": "stench",
+         "B": "breeze",
+         "?": "kandidat pit (belum dikunjungi)"
+        },
+        "deskripsi_teks": "Konvensi soal ini: koordinat (kolom, baris), (1,1) di kiri-bawah. Agen mengunjungi (1,1) tanpa percept; (2,1): stench tanpa breeze; (1,2): breeze tanpa stench. Petak (2,2) dan (1,3) bertanda P?. Pada data grid, i = baris dan j = kolom."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
