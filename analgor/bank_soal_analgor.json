@@ -1,0 +1,2693 @@
+{
+  "meta": {
+    "judul": "Bank Soal Simulasi Prediksi UTS Analisis Algoritma",
+    "total_soal": 145,
+    "jumlah_simulasi": 2,
+    "soal_per_simulasi": 45,
+    "durasi_menit": 120,
+    "komposisi_per_simulasi": {
+      "pilihan_ganda": 25,
+      "isian_singkat": 10,
+      "menjodohkan": 10
+    },
+    "catatan": [
+      "Satu set menjodohkan dihitung sebagai 1 butir soal.",
+      "Soal diacak otomatis dalam mode simulasi ujian.",
+      "Isian singkat toleran terhadap huruf besar/kecil dan sinonim istilah.",
+      "Setiap soal dilengkapi pembahasan komprehensif dan penurunan matematis."
+    ],
+    "materi_list": [
+      {
+        "id": "m1",
+        "nama": "Materi 1: Pengantar Analisis Algoritme & Landasan Matematika"
+      },
+      {
+        "id": "m2",
+        "nama": "Materi 2: Kebenaran Komputasi hingga Notasi Asimtotik"
+      },
+      {
+        "id": "m3",
+        "nama": "Materi 3: Efisiensi Asimtotik & Pembuktian Formal"
+      },
+      {
+        "id": "m4",
+        "nama": "Materi 4: Kompleksitas Algoritma Iteratif"
+      },
+      {
+        "id": "m5",
+        "nama": "Materi 5: Algoritme Rekursif & Relasi Rekurensi"
+      },
+      {
+        "id": "m6",
+        "nama": "Materi 6: Algoritme Pencarian (Searching)"
+      },
+      {
+        "id": "m7",
+        "nama": "Materi 7: Algoritme Pengurutan (Sorting)"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "AA-01",
+      "materi": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Definisi Algoritme",
+      "pertanyaan": "Secara formal dalam ilmu komputer teoretis, algoritme didefinisikan sebagai...",
+      "opsi": {
+        "A": "Sekumpulan sintaks dalam bahasa pemrograman tertentu yang dapat dieksekusi tanpa galat",
+        "B": "Prosedur langkah-demi-langkah yang terdefinisi pasti untuk menyelesaikan masalah dalam waktu terhingga",
+        "C": "Rumus matematika yang hanya berlaku untuk penyelesaian persoalan numerik diskrit",
+        "D": "Kode sumber program yang dioptimalkan khusus untuk arsitektur prosesor berkecepatan tinggi"
+      },
+      "jawaban": "B",
+      "pembahasan": "Algoritme didefinisikan sebagai prosedur langkah-demi-langkah (step-by-step procedure) yang terdefinisi secara pasti untuk menyelesaikan suatu masalah komputasi dalam jumlah waktu yang terhingga (finite amount of time)."
+    },
+    {
+      "id": "AA-02",
+      "materi": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Literatur Acuan",
+      "pertanyaan": "Buku rujukan internasional utama yang dijadikan acuan baku dalam perkuliahan Analisis Algoritme adalah...",
+      "opsi": {
+        "A": "The Art of Computer Programming oleh Donald E. Knuth",
+        "B": "Algorithms + Data Structures = Programs oleh Niklaus Wirth",
+        "C": "Introduction to Algorithms (CLRS) oleh Cormen, Leiserson, Rivest, dan Stein",
+        "D": "Clean Code: A Handbook of Agile Software Craftsmanship oleh Robert C. Martin"
+      },
+      "jawaban": "C",
+      "pembahasan": "Buku rujukan utama adalah Introduction to Algorithms Edisi Ketiga (MIT Press) yang ditulis oleh Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, dan Clifford Stein (dikenal sebagai CLRS)."
+    },
+    {
+      "id": "AA-03",
+      "materi": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Dua Parameter Kriteria",
+      "pertanyaan": "Dalam menentukan kandidat algoritme terbaik untuk menyelesaikan suatu masalah komputasi terstruktur, analisis bertumpu pada dua parameter utama, yaitu...",
+      "opsi": {
+        "A": "Kebenaran (Correctness) dan Portabilitas (Portability)",
+        "B": "Kebenaran (Correctness) dan Efisiensi (Efficiency)",
+        "C": "Kecepatan Mengetik Kode dan Efisiensi Memori",
+        "D": "Kompatibilitas Kompilator dan Keamanan Siber"
+      },
+      "jawaban": "B",
+      "pembahasan": "Dua parameter penentu utama algoritme adalah Kebenaran (Correctness - output sesuai spesifikasi dan selalu berhenti) dan Efisiensi (Efficiency - optimalisasi waktu komputasi dan ruang memori)."
+    },
+    {
+      "id": "AA-04",
+      "materi": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Studi Kasus Komputer A vs B",
+      "pertanyaan": "Komputer A mengeksekusi 10^9 instruksi/detik dengan algoritme 2n^2, sedangkan Komputer B mengeksekusi 10^7 instruksi/detik dengan algoritme 50n log2 n. Ketika memproses n = 10.000.000 data, hasil perbandingan kecepatannya adalah...",
+      "opsi": {
+        "A": "Komputer A 100 kali lebih cepat dari Komputer B karena spesifikasi perangkat kerasnya lebih tinggi",
+        "B": "Komputer A dan Komputer B menyelesaikan pengurutan dalam waktu yang persis sama",
+        "C": "Komputer B selesai dalam waktu sekitar 20 menit, sedangkan Komputer A membutuhkan waktu sekitar 2,3 hari",
+        "D": "Komputer B gagal menyelesaikan proses karena clock CPU terlalu lambat"
+      },
+      "jawaban": "C",
+      "pembahasan": "Pada n = 10^7, Komputer A (Insertion Sort 2n^2) butuh 198.720 detik (~2,3 hari), sedangkan Komputer B (Merge Sort 50 n log2 n) butuh 1.200 detik (~20 menit). Komputer B lebih dari 165x lebih cepat membuktikan spesifikasi hardware tinggi tidak mampu menolong algoritme berorde lambat."
+    },
+    {
+      "id": "AA-05",
+      "materi": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Prinsip Independensi",
+      "pertanyaan": "Mengapa pendekatan naif dengan mengukur waktu eksekusi program menggunakan stopwatch dianggap tidak objektif dalam analisis efisiensi algoritme?",
+      "opsi": {
+        "A": "Karena stopwatch digital memiliki latensi pembacaan milidetik",
+        "B": "Karena bias terhadap gaya pemrograman, spesifikasi hardware, dan variasi data uji spesifik",
+        "C": "Karena algoritme tidak dapat diukur sebelum ditulis dalam bahasa assembly",
+        "D": "Karena sistem operasi selalu mematikan aplikasi yang berjalan lebih dari 1 detik"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pendekatan naif sangat bias terhadap: (1) particular programming style/implementation, (2) particular computer specs, dan (3) specific data. Analisis harus independen dari ketiga faktor tersebut."
+    },
+    {
+      "id": "AA-06",
+      "materi": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Biaya Eksekusi Loop Tunggal",
+      "pertanyaan": "Pada struktur perulangan 'while (i <= n) { i = i + 1; sum = sum + i; }' dengan inisialisasi awal i = 1, frekuensi pemeriksaan kondisi 'while (i <= n)' dieksekusi sebanyak...",
+      "opsi": {
+        "A": "n kali",
+        "B": "n - 1 kali",
+        "C": "n + 1 kali",
+        "D": "2n kali"
+      },
+      "jawaban": "C",
+      "pembahasan": "Kondisi 'while (i <= n)' diperiksa sebanyak (n + 1) kali. Tambahan 1 pemeriksaan terakhir terjadi saat i = n + 1 bernilai false untuk menghentikan loop."
+    },
+    {
+      "id": "AA-07",
+      "materi": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Closed-Form Deret Kuadrat",
+      "pertanyaan": "Rumus bentuk tertutup (closed-form) untuk jumlahan deret kuadrat sum_{k=1}^n k^2 = 1^2 + 2^2 + ... + n^2 adalah...",
+      "opsi": {
+        "A": "[n(n + 1)] / 2",
+        "B": "[n(n + 1)(2n + 1)] / 6",
+        "C": "[n(2n + 1)] / 4",
+        "D": "[n^2 (n + 1)^2] / 4"
+      },
+      "jawaban": "B",
+      "pembahasan": "Rumus closed-form deret kuadrat adalah [n(n + 1)(2n + 1)] / 6, sedangkan [n(n + 1)] / 2 adalah deret aritmetika linier."
+    },
+    {
+      "id": "AA-08",
+      "materi": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Logika Penarikan Kesimpulan",
+      "pertanyaan": "Diberikan premis: (1) 'Jika p maka q' dan (2) '~q (ingkaran q)'. Kesimpulan yang sah berdasarkan aturan Modus Tollens adalah...",
+      "opsi": {
+        "A": "q",
+        "B": "p",
+        "C": "~p",
+        "D": "p dan q"
+      },
+      "jawaban": "C",
+      "pembahasan": "Modus Tollens: Dari premis (p => q) dan (~q), kesimpulan yang sah adalah ~p."
+    },
+    {
+      "id": "AA-09",
+      "materi": 2,
+      "tipe": "pilihan_ganda",
+      "topik": "Loop Invariant Framework",
+      "pertanyaan": "Tiga properti formal yang wajib dipenuhi dalam pembuktian Loop Invariant sesuai kerangka CLRS adalah...",
+      "opsi": {
+        "A": "Abstraksi, Dekomposisi, dan Evaluasi",
+        "B": "Inisialisasi (Initialization), Pemeliharaan (Maintenance), dan Terminasi (Termination)",
+        "C": "Best Case, Average Case, dan Worst Case",
+        "D": "Basis Induksi, Hipotesis, dan Generalisasi"
+      },
+      "jawaban": "B",
+      "pembahasan": "Tiga fase loop invariant: Initialization (benar sebelum loop mulai), Maintenance (benar dari satu iterasi ke iterasi berikutnya), dan Termination (memberikan bukti kebenaran saat loop berakhir)."
+    },
+    {
+      "id": "AA-10",
+      "materi": 2,
+      "tipe": "pilihan_ganda",
+      "topik": "Loop Invariant Faktorial",
+      "pertanyaan": "Pada algoritme faktorial iteratif (p = 1, i = 1, while i <= n: p = p * i; i = i + 1), sifat loop invariant yang terpelihara pada awal iterasi ke-k adalah...",
+      "opsi": {
+        "A": "p = k dan i = k",
+        "B": "p = k! dan i = k + 1",
+        "C": "p = (k + 1)! dan i = k",
+        "D": "p = n! dan i = 1"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada algoritme faktorial, setelah k kali iterasi berlaku p = k! dan i = k + 1. Saat terminasi i = n + 1 sehingga k = n dan terbukti p = n!."
+    },
+    {
+      "id": "AA-11",
+      "materi": 2,
+      "tipe": "pilihan_ganda",
+      "topik": "Komparasi Rata-1 vs Rata-2",
+      "pertanyaan": "Berdasarkan analisis bobot operasi (weighted cost), mengapa algoritme Rata-1 (menggunakan For-Next) lebih efisien dibanding Rata-2 (menggunakan While-Do)?",
+      "opsi": {
+        "A": "Rata-1 tidak membutuhkan variabel akumulator penampung nilai",
+        "B": "Konstruksi For menangani inisialisasi, inkremen, dan pengujian secara implisit teroptimasi tanpa instruksi inkremen manual tambahan",
+        "C": "Rata-2 memproses data dari belakang ke depan sehingga lebih berat",
+        "D": "Rata-1 berjalan dalam ruang memori cache L1 sedangkan Rata-2 di RAM utama"
+      },
+      "jawaban": "B",
+      "pembahasan": "Loop For menangani counter secara terpadu dalam pustaka eksekusi teroptimasi, sedangkan While butuh instruksi inkremen manual (i <= i + 1) dan pengujian boolean terpisah setiap iterasi."
+    },
+    {
+      "id": "AA-12",
+      "materi": 2,
+      "tipe": "pilihan_ganda",
+      "topik": "Operasi Dominan Masalah",
+      "pertanyaan": "Pada permasalahan perkalian dua matriks berukuran n x n, operasi dasar (basic operation) yang mendominasi kompleksitas komputasi adalah...",
+      "opsi": {
+        "A": "Perbandingan elemen",
+        "B": "Perkalian dua bilangan",
+        "C": "Operasi modulus dan pembagian biner",
+        "D": "Kunjungan simpul (vertex traversal)"
+      },
+      "jawaban": "B",
+      "pembahasan": "Perkalian matriks n x n didominasi oleh perkalian dua elemen bilangan skalar dengan total operasi n^3."
+    },
+    {
+      "id": "AA-13",
+      "materi": 2,
+      "tipe": "pilihan_ganda",
+      "topik": "Derivasi Worst Case Insertion Sort",
+      "pertanyaan": "Kondisi susunan data awal yang memicu kasus terburuk (worst case) pada Insertion Sort sehingga menghasilkan kompleksitas O(n^2) adalah...",
+      "opsi": {
+        "A": "Array sudah terurut secara menaik (ascending)",
+        "B": "Array memiliki seluruh elemen bernilai seragam/identik",
+        "C": "Array terurut secara terbalik / menurun (descending)",
+        "D": "Array hanya berisi bilangan bulat positif genap"
+      },
+      "jawaban": "C",
+      "pembahasan": "Pada data terurut terbalik (descending), setiap elemen ke-j harus dibandingkan dan digeser melintasi seluruh j-1 elemen sebelumnya, memicu deret sum_{j=2}^n (j-1) = n(n-1)/2 yang berorde O(n^2)."
+    },
+    {
+      "id": "AA-14",
+      "materi": 2,
+      "tipe": "pilihan_ganda",
+      "topik": "Skalabilitas Penggandaan Input",
+      "pertanyaan": "Jika suatu algoritme berorde O(n^2) memerlukan waktu 1 detik untuk memproses n = 8 elemen, berapakah estimasi waktu eksekusinya jika ukuran masukan digandakan menjadi n = 16?",
+      "opsi": {
+        "A": "2 detik",
+        "B": "4 detik",
+        "C": "8 detik",
+        "D": "16 detik"
+      },
+      "jawaban": "B",
+      "pembahasan": "T(16) / T(8) = (16/8)^2 = 2^2 = 4 kali lipat. Jadi waktu yang dibutuhkan adalah 1 detik x 4 = 4 detik."
+    },
+    {
+      "id": "AA-15",
+      "materi": 3,
+      "tipe": "pilihan_ganda",
+      "topik": "Titik Ambang Batas n0",
+      "pertanyaan": "Diberikan dua algoritme: f_a(n) = 30n + 408 dan f_b(n) = n^2 + 8. Titik ambang batas efisiensi non-negatif (n0) di mana kedua algoritme bernilai sama adalah...",
+      "opsi": {
+        "A": "n0 = 10",
+        "B": "n0 = 20",
+        "C": "n0 = 30",
+        "D": "n0 = 40"
+      },
+      "jawaban": "D",
+      "pembahasan": "n^2 + 8 = 30n + 408 <=> n^2 - 30n - 400 = 0 <=> (n + 10)(n - 40) = 0. Mengambil akar non-negatif menghasilkan n0 = 40."
+    },
+    {
+      "id": "AA-16",
+      "materi": 3,
+      "tipe": "pilihan_ganda",
+      "topik": "Perilaku Wilayah n0",
+      "pertanyaan": "Terkait fungsi f_a(n) = 30n + 408 dan f_b(n) = n^2 + 8 dengan titik potong n0 = 40, pernyataan yang BENAR mengenai wilayah n > 40 adalah...",
+      "opsi": {
+        "A": "Algoritma B lebih efisien dibanding Algoritma A",
+        "B": "Algoritma A jauh lebih efisien dibanding Algoritma B karena pertumbuhan kuadratik pada B mendominasi masif",
+        "C": "Kedua algoritma memiliki laju pertumbuhan yang persis identik",
+        "D": "Konstanta 408 pada Algoritma A membuat Algoritma A tetap lebih lambat"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada n > 40, f_b(n) > f_a(n). Pertumbuhan kuadratik n^2 membengkak sangat cepat, menjadikan Algoritma A (linier) jauh lebih efisien untuk masukan skala besar."
+    },
+    {
+      "id": "AA-17",
+      "materi": 3,
+      "tipe": "pilihan_ganda",
+      "topik": "Average Case Sequential Search",
+      "pertanyaan": "Pada Sequential Search dengan asumsi distribusi seragam kemunculan target di antara (n + 1) kemungkinan posisi, nilai harapan jumlah langkahnya adalah...",
+      "opsi": {
+        "A": "n langkah",
+        "B": "(n + 1) / 2 langkah",
+        "C": "(n + 2) / 2 = 0.5n + 1 langkah, berorde O(n)",
+        "D": "log2 n langkah"
+      },
+      "jawaban": "C",
+      "pembahasan": "Rerata langkah = [sum_{i=1}^{n+1} i] / (n + 1) = [(n+1)(n+2)/2] / (n+1) = (n+2)/2 = 0.5n + 1. Secara asimtotik berorde O(n)."
+    },
+    {
+      "id": "AA-18",
+      "materi": 3,
+      "tipe": "pilihan_ganda",
+      "topik": "Pembuktian Formal Big-O",
+      "pertanyaan": "Untuk membuktikan secara formal bahwa T(n) = 30n + 8 = O(n), pasangan konstanta c dan n0 yang valid adalah...",
+      "opsi": {
+        "A": "c = 31 dan n0 = 8",
+        "B": "c = 1 dan n0 = 1",
+        "C": "c = 8 dan n0 = 30",
+        "D": "c = 30 dan n0 = 0"
+      },
+      "jawaban": "A",
+      "pembahasan": "Pertidaksamaan 30n + 8 <= c*n <=> 30 + 8/n <= c. Dengan memilih n0 = 8, maka 8/n <= 1 untuk semua n >= 8, sehingga c = 30 + 1 = 31. Terbukti untuk c = 31 dan n0 = 8."
+    },
+    {
+      "id": "AA-19",
+      "materi": 3,
+      "tipe": "pilihan_ganda",
+      "topik": "Hukum Aljabar Asimtotik",
+      "pertanyaan": "Sebuah prosedur menjalankan perulangan luar n iterasi. Di dalam perulangan tersebut dipanggil method1 berkategori O(n) diikuti method2 berkategori O(n^2). Kompleksitas total prosedur tersebut adalah...",
+      "opsi": {
+        "A": "O(n^2)",
+        "B": "O(n^3)",
+        "C": "O(n^4)",
+        "D": "O(n + n^2)"
+      },
+      "jawaban": "B",
+      "pembahasan": "Di dalam loop berlaku hukum penjumlahan: max(O(n), O(n^2)) = O(n^2). Loop luar berjalan n kali (hukum perkalian): O(n) * O(n^2) = O(n^3)."
+    },
+    {
+      "id": "AA-20",
+      "materi": 3,
+      "tipe": "pilihan_ganda",
+      "topik": "Definisi Big-Theta",
+      "pertanyaan": "Kondisi yang menyatakan bahwa f(n) = Theta(g(n)) secara mutlak adalah...",
+      "opsi": {
+        "A": "f(n) = O(g(n)) saja",
+        "B": "f(n) = Omega(g(n)) saja",
+        "C": "f(n) = O(g(n)) sekaligus f(n) = Omega(g(n))",
+        "D": "f(n) tidak memiliki batas bawah"
+      },
+      "jawaban": "C",
+      "pembahasan": "Teorema formal menyatakan f(n) = Theta(g(n)) jika dan hanya jika f(n) diapit ketat, yaitu f(n) = O(g(n)) dan f(n) = Omega(g(n))."
+    },
+    {
+      "id": "AA-21",
+      "materi": 4,
+      "tipe": "pilihan_ganda",
+      "topik": "Inkremen Geometris",
+      "pertanyaan": "Potongan kode 'for (int i = 1; i <= n; i *= 2) { /* O(1) */ }' memiliki kompleksitas waktu asimtotik sebesar...",
+      "opsi": {
+        "A": "O(n)",
+        "B": "O(log2 n)",
+        "C": "O(n^2)",
+        "D": "O(sqrt(n))"
+      },
+      "jawaban": "B",
+      "pembahasan": "Karena i dilipatgandakan (i *= 2), nilai i membentuk deret 2^0, 2^1, ..., 2^k <= n, sehingga jumlah iterasi k = floor(log2 n) yang berorde O(log n)."
+    },
+    {
+      "id": "AA-22",
+      "materi": 4,
+      "tipe": "pilihan_ganda",
+      "topik": "Deret Harmonis",
+      "pertanyaan": "Potongan kode bersarang berikut: 'for (int i = 1; i <= n; i++) for (int j = 1; j <= n; j += i) printf(\"x\");' memiliki kompleksitas asimtotik sebesar...",
+      "opsi": {
+        "A": "O(n)",
+        "B": "O(n^2)",
+        "C": "O(n log n)",
+        "D": "O(n sqrt(n))"
+      },
+      "jawaban": "C",
+      "pembahasan": "Inner loop berjalan floor(n/i) kali. Total operasi adalah sum_{i=1}^n (n/i) = n * sum_{i=1}^n (1/i) = n * H_n = O(n log n) sesuai sifat Deret Harmonis."
+    },
+    {
+      "id": "AA-23",
+      "materi": 4,
+      "tipe": "pilihan_ganda",
+      "topik": "Akumulasi Kuadratik i",
+      "pertanyaan": "Potongan kode: 'int i = 0, s = 0; while (s <= n) { i++; s = s + i; }' memiliki kompleksitas waktu asimtotik sebesar...",
+      "opsi": {
+        "A": "O(n)",
+        "B": "O(log n)",
+        "C": "O(sqrt(n))",
+        "D": "O(n^2)"
+      },
+      "jawaban": "C",
+      "pembahasan": "Nilai s adalah akumulasi deret aritmetika i(i + 1)/2. Loop berhenti saat i^2 / 2 ~ n <=> i ~ sqrt(2n) = O(sqrt(n))."
+    },
+    {
+      "id": "AA-24",
+      "materi": 4,
+      "tipe": "pilihan_ganda",
+      "topik": "Divisor Counting Evaluation",
+      "pertanyaan": "Untuk menghitung banyaknya faktor pembagi dari bilangan n = 10^12 dengan server berkecepatan 10^8 ops/detik dan batas waktu 1 detik, pendekatan yang layak adalah...",
+      "opsi": {
+        "A": "Pendekatan naif O(n) karena membutuhkan waktu 0.1 detik",
+        "B": "Pendekatan optimal O(sqrt(n)) karena hanya butuh 10^6 operasi (~0,01 detik), sedangkan O(n) butuh ~2,77 jam",
+        "C": "Keduanya sama-sama gagal karena melebihi batas waktu 1 detik",
+        "D": "Pendekatan eksponensial O(2^n)"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada O(n), 10^12 / 10^8 = 10.000 detik (~2,77 jam -> TLE). Pada O(sqrt(n)), sqrt(10^12) = 10^6 operasi / 10^8 = 0,01 detik (Lolos)."
+    },
+    {
+      "id": "AA-25",
+      "materi": 4,
+      "tipe": "pilihan_ganda",
+      "topik": "Nested 3 Loop Berpangkat",
+      "pertanyaan": "Kompleksitas dari 'for (i=1; i<=n; i++) for (j=1; j<=i*i; j++) for (m=1; m<=n/2; m++)' adalah...",
+      "opsi": {
+        "A": "O(n^3)",
+        "B": "O(n^4)",
+        "C": "O(n^2 log n)",
+        "D": "O(n^5)"
+      },
+      "jawaban": "B",
+      "pembahasan": "Total iterasi = sum_{i=1}^n (i^2 * (n/2)) = (n/2) * sum_{i=1}^n i^2 = (n/2) * [n(n+1)(2n+1)/6] = O(n * n^3) = O(n^4)."
+    },
+    {
+      "id": "AA-26",
+      "materi": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "Komponen Fungsi Rekursif",
+      "pertanyaan": "Dua komponen struktur mendasar yang wajib dimiliki oleh sebuah fungsi rekursif adalah...",
+      "opsi": {
+        "A": "Inisialisasi pointer dan alokasi memori heap",
+        "B": "Langkah Basis (Base Step) dan Langkah Rekursif (Recursive Step)",
+        "C": "Try-catch block dan finalizer",
+        "D": "Outer loop dan inner loop"
+      },
+      "jawaban": "B",
+      "pembahasan": "Fungsi rekursif wajib memiliki: (1) Base Step (kondisi henti atomik) dan (2) Recursive Step (pemanggilan diri sendiri dengan parameter tereduksi)."
+    },
+    {
+      "id": "AA-27",
+      "materi": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "Fungsi Ackermann",
+      "pertanyaan": "Contoh fungsi matematika rekursif ekstrem yang tidak dapat diubah menjadi perulangan iteratif biasa secara sederhana tanpa struktur data stack manual adalah...",
+      "opsi": {
+        "A": "Fungsi Fibonacci",
+        "B": "Fungsi Faktorial",
+        "C": "Fungsi Ackermann",
+        "D": "Fungsi Euclid"
+      },
+      "jawaban": "C",
+      "pembahasan": "Fungsi Ackermann (misal A(4,2) menghasilkan angka raksasa puluhan ribu digit) memiliki laju pertumbuhan rekursif ekstrem yang membuktikan ada fungsi rekursif yang tidak bisa diwakili iterasi biasa tanpa stack."
+    },
+    {
+      "id": "AA-28",
+      "materi": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "Relasi Rekurensi Binary Search",
+      "pertanyaan": "Relasi rekurensi total waktu eksekusi T(n) untuk algoritme Binary Search adalah...",
+      "opsi": {
+        "A": "T(n) = 2T(n/2) + n",
+        "B": "T(n) = T(n/2) + 1",
+        "C": "T(n) = T(n - 1) + 1",
+        "D": "T(n) = 2T(n/2) + 1"
+      },
+      "jawaban": "B",
+      "pembahasan": "Binary search membagi 2 ruang pencarian (b=2) tetapi hanya melanjutkan ke 1 cabang (a=1) dengan biaya pembagian dan komparasi konstan f(n)=1, sehingga T(n) = T(n/2) + 1."
+    },
+    {
+      "id": "AA-29",
+      "materi": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "Pohon Rekursif Tak Simetris",
+      "pertanyaan": "Pada relasi rekurensi tak simetris T(n) = T(n/4) + T(n/2) + cn^2, total biaya komputasi diselesaikan dengan deret geometri tak hingga yang menghasilkan...",
+      "opsi": {
+        "A": "O(n log n)",
+        "B": "O(n^2)",
+        "C": "O(n^3)",
+        "D": "O(sqrt(n))"
+      },
+      "jawaban": "B",
+      "pembahasan": "Biaya level 0 = cn^2, level 1 = c(n/4)^2 + c(n/2)^2 = (5/16)cn^2. Rasio deret r = 5/16. S_infty = cn^2 / (1 - 5/16) = (16/11)cn^2 yang berorde O(n^2)."
+    },
+    {
+      "id": "AA-30",
+      "materi": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "Kegagalan Teorema Master",
+      "pertanyaan": "Mengapa Teorema Master TIDAK DAPAT diterapkan pada relasi T(n) = 2^n T(n/2) + n^n?",
+      "opsi": {
+        "A": "Karena nilai pembagi b = 2 adalah bilangan genap",
+        "B": "Karena koefisien subproblem a(n) = 2^n bukan nilai konstanta tetap, melainkan fungsi yang bertumbuh seiring n",
+        "C": "Karena fungsi f(n) = n^n adalah fungsi polinomial murni",
+        "D": "Karena Teorema Master hanya berlaku untuk fungsi bernilai negatif"
+      },
+      "jawaban": "B",
+      "pembahasan": "Syarat mutlak Teorema Master T(n) = a T(n/b) + f(n) adalah koefisien a harus berupa konstanta tetap (a >= 1). Pada 2^n, jumlah subproblem membesar secara eksponensial seiring bertambahnya n."
+    },
+    {
+      "id": "AA-31",
+      "materi": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "Kasus 2 Teorema Master",
+      "pertanyaan": "Relasi rekurensi Merge Sort adalah T(n) = 2T(n/2) + Theta(n). Mengapa relasi ini termasuk Kasus 2 Teorema Master?",
+      "opsi": {
+        "A": "Karena f(n) = n bertumbuh secara eksponensial",
+        "B": "Karena n^{log_b a} = n^{log_2 2} = n^1, yang memiliki orde pertumbuhan sama persis dengan f(n) = Theta(n)",
+        "C": "Karena nilai a lebih kecil dari nilai b",
+        "D": "Karena fungsi divide membutuhkan waktu kuadratik"
+      },
+      "jawaban": "B",
+      "pembahasan": "a = 2, b = 2 => c_crit = log_2 2 = 1. Karena f(n) = Theta(n^1) = Theta(n^{c_crit}), maka memenuhi Kasus 2 Teorema Master dengan solusi Theta(n log n)."
+    },
+    {
+      "id": "AA-32",
+      "materi": 6,
+      "tipe": "pilihan_ganda",
+      "topik": "Trade-off Preprocessing Pencarian",
+      "pertanyaan": "Dalam skenario apa Linear Search berbiaya O(n) lebih rasional dipilih dibandingkan Binary Search berbiaya O(log n)?",
+      "opsi": {
+        "A": "Pada data terurut berukuran 10^8 elemen yang sering dicari",
+        "B": "Ketika data awal dalam keadaan acak dan sistem hanya melakukan operasi pencarian tunggal (k = 1)",
+        "C": "Ketika sistem memiliki ruang memori tak terbatas",
+        "D": "Ketika target pencarian dipastikan berada di indeks terakhir"
+      },
+      "jawaban": "B",
+      "pembahasan": "Mengurutkan data acak membutuhkan biaya setidaknya O(n log n). Jika pencarian hanya dilakukan sekali (k = 1), Linear Search O(n) jauh lebih hemat dibanding mengurutkan data terlebih dahulu (O(n log n) + O(log n))."
+    },
+    {
+      "id": "AA-33",
+      "materi": 6,
+      "tipe": "pilihan_ganda",
+      "topik": "Asumsi Interpolation Search",
+      "pertanyaan": "Asumsi matematis mutlak yang harus dipenuhi agar Interpolation Search mencapai efisiensi rata-rata O(log log n) adalah...",
+      "opsi": {
+        "A": "Data bertipe string dan panjangnya seragam",
+        "B": "Data terurut dan nilainya terdistribusi secara seragam/merata (mendekati barisan aritmetika)",
+        "C": "Jumlah elemen n harus merupakan bilangan pangkat dua",
+        "D": "Array disimpan dalam memori non-volatil"
+      },
+      "jawaban": "B",
+      "pembahasan": "Interpolation search menggunakan rumus interpolasi garis lurus. Jika data terurut dan terdistribusi seragam, kompleksitasnya O(log log n). Jika distribusinya miring/eksponensial, bisa degenerasi ke O(n)."
+    },
+    {
+      "id": "AA-34",
+      "materi": 6,
+      "tipe": "pilihan_ganda",
+      "topik": "Rumus Posisi Interpolation",
+      "pertanyaan": "Rumus penghitungan indeks estimasi posisi (pos) pada Interpolation Search adalah...",
+      "opsi": {
+        "A": "pos = (L + R) / 2",
+        "B": "pos = L + floor[ (x - A[L]) * (R - L) / (A[R] - A[L]) ]",
+        "C": "pos = R - floor[ (A[R] - x) / 2 ]",
+        "D": "pos = L * 2"
+      },
+      "jawaban": "B",
+      "pembahasan": "Rumus interpolasi linier adalah pos = L + floor[ ((x - A[L]) * (R - L)) / (A[R] - A[L]) ]."
+    },
+    {
+      "id": "AA-35",
+      "materi": 6,
+      "tipe": "pilihan_ganda",
+      "topik": "Exponential Search",
+      "pertanyaan": "Algoritme Exponential Search dirancang sangat efektif untuk skenario...",
+      "opsi": {
+        "A": "Array acak dengan nilai elemen negatif",
+        "B": "Array terurut yang berukuran sangat besar atau tidak terbatas (unbounded array) di mana target berada dekat di awal",
+        "C": "Matriks 3 dimensi yang tidak memiliki indeks",
+        "D": "Struktur pohon biner tidak seimbang"
+      },
+      "jawaban": "B",
+      "pembahasan": "Exponential search melipatgandakan indeks (i *= 2) untuk menemukan rentang bound pada array unbounded/sangat besar, lalu mengeksekusi binary search pada rentang [i/2 + 1, min(i, n)]."
+    },
+    {
+      "id": "AA-36",
+      "materi": 6,
+      "tipe": "pilihan_ganda",
+      "topik": "Pencarian Matriks 2D Kondisi 3",
+      "pertanyaan": "Sebuah matriks A[m x n] memenuhi kondisi terurut monoton 2D kontinu: A[i][n] <= A[i+1][1]. Kompleksitas waktu pencarian optimal yang dapat dicapai adalah...",
+      "opsi": {
+        "A": "O(m * n)",
+        "B": "O(m log n)",
+        "C": "O(log(m * n))",
+        "D": "O(m + n)"
+      },
+      "jawaban": "C",
+      "pembahasan": "Karena elemen akhir baris <= awal baris berikutnya, matriks dapat dipetakan secara virtual ke array 1D berukuran m * n. Binary search tunggal pada array virtual ini menghasilkan O(log(m * n))."
+    },
+    {
+      "id": "AA-37",
+      "materi": 6,
+      "tipe": "pilihan_ganda",
+      "topik": "Konversi Indeks Virtual Matriks",
+      "pertanyaan": "Pada matriks m x n berbasis 0-indexed, konversi indeks virtual 1D k ke indeks baris (row) dan kolom (col) 2D adalah...",
+      "opsi": {
+        "A": "row = k * n; col = k / n",
+        "B": "row = floor(k / n); col = k mod n",
+        "C": "row = k mod m; col = floor(k / m)",
+        "D": "row = k - n; col = k + n"
+      },
+      "jawaban": "B",
+      "pembahasan": "Rumus pemetaan virtual 1D ke 2D (0-based) adalah row = floor(k / n) dan col = k % n."
+    },
+    {
+      "id": "AA-38",
+      "materi": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Kasus Terbaik Insertion Sort",
+      "pertanyaan": "Kasus terbaik Insertion Sort terjadi ketika array masukan sudah terurut menaik (ascending) dengan kompleksitas waktu...",
+      "opsi": {
+        "A": "Theta(1)",
+        "B": "Theta(n)",
+        "C": "Theta(n log n)",
+        "D": "Theta(n^2)"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada data terurut menaik, kondisi while (key < A[j]) langsung salah pada pemeriksaan pertama (0 pergeseran), sehingga hanya terjadi n - 1 perbandingan yang menghasilkan Theta(n)."
+    },
+    {
+      "id": "AA-39",
+      "materi": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Stabilitas Pengurutan",
+      "pertanyaan": "Suatu algoritme pengurutan dikatakan stabil (stable sort) apabila...",
+      "opsi": {
+        "A": "Algoritme tidak pernah mengalami crash pada memori kecil",
+        "B": "Urutan relatif dari elemen-elemen yang memiliki nilai kunci sama tetap dipertahankan setelah pengurutan",
+        "C": "Kompleksitas kasus terburuknya sama dengan kasus terbaiknya",
+        "D": "Algoritme tidak membutuhkan pemanggilan fungsi rekursif"
+      },
+      "jawaban": "B",
+      "pembahasan": "Stabilitas algoritme pengurutan berarti elemen dengan kunci identik akan tetap berada pada urutan relatif yang sama sebelum dan sesudah pengurutan."
+    },
+    {
+      "id": "AA-40",
+      "materi": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Kompleksitas Invarian Merge Sort",
+      "pertanyaan": "Mengapa kompleksitas waktu Merge Sort selalu bernilai konstan Theta(n log n) pada kasus terbaik, rata-rata, maupun terburuk?",
+      "opsi": {
+        "A": "Karena algoritme tidak pernah melakukan perbandingan elemen",
+        "B": "Karena array selalu dibelah tepat di tengah, kedalaman pohon selalu floor(log2 n) + 1, dan fungsi MERGE selalu memindai penuh kedua subarray tanpa early-exit",
+        "C": "Karena algoritme menggunakan memori pembantu berukuran O(1)",
+        "D": "Karena Merge Sort hanya bekerja pada bilangan bulat positif"
+      },
+      "jawaban": "B",
+      "pembahasan": "Merge sort invarian karena pembagian selalu simetris di tengah, tinggi pohon selalu log n, dan merge selalu memproses seluruh n elemen per level tanpa pintasan pemutus."
+    },
+    {
+      "id": "AA-41",
+      "materi": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Kasus Terburuk Quick Sort",
+      "pertanyaan": "Penyebab utama terjadinya kasus terburuk O(n^2) pada algoritme Quick Sort standar adalah...",
+      "opsi": {
+        "A": "Pembagian partisi selalu terbelah seimbang 50:50",
+        "B": "Fungsi partisi selalu menghasilkan pembagian yang sangat tidak seimbang (0 vs n-1), misalnya pada data yang sudah terurut saat pivot dipilih di ujung",
+        "C": "Penggunaan memori tambahan O(n) pada array bantuan",
+        "D": "Elemen array bernilai acak merata"
+      },
+      "jawaban": "B",
+      "pembahasan": "Worst case Quick sort O(n^2) terjadi saat partisi terburuk (0 vs n-1) terjadi terus menerus, menghasilkan relasi T(n) = T(n-1) + cn = O(n^2)."
+    },
+    {
+      "id": "AA-42",
+      "materi": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Karakteristik Counting Sort",
+      "pertanyaan": "Pernyataan yang BENAR mengenai algoritme Counting Sort adalah...",
+      "opsi": {
+        "A": "Merupakan algoritme berbasis perbandingan elemen (comparison-based)",
+        "B": "Merupakan algoritme non-komparatif berbasis pemetaan kunci/wadah dengan kompleksitas waktu dan ruang O(n + k)",
+        "C": "Sangat optimal digunakan jika rentang kunci k jauh lebih besar dari n (k >> n)",
+        "D": "Bekerja sangat baik untuk mengurutkan bilangan riil (floating point) acak"
+      },
+      "jawaban": "B",
+      "pembahasan": "Counting sort adalah algoritme non-komparatif dengan frekuensi array berukuran k, kompleksitas O(n + k) untuk waktu dan ruang. Tidak cocok jika k >> n dan hanya untuk nilai diskrit."
+    },
+    {
+      "id": "AA-43",
+      "materi": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Algoritme Pengurutan Hibrida",
+      "pertanyaan": "Algoritme pengurutan hibrida standar yang menggabungkan keunggulan Merge Sort dan Insertion Sort yang digunakan pada Python dan Java Arrays.sort() adalah...",
+      "opsi": {
+        "A": "Introsort",
+        "B": "Timsort",
+        "C": "Smoothsort",
+        "D": "Radixsort"
+      },
+      "jawaban": "B",
+      "pembahasan": "Timsort menggabungkan Merge Sort (untuk kestabilan O(n log n)) dan Insertion Sort (untuk data berukuran kecil n < 16 dan nearly sorted). Introsort menggabungkan Quick Sort, Heap Sort, dan Insertion Sort."
+    },
+    {
+      "id": "AA-44",
+      "materi": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "SLA Sistem Kritis Real-Time",
+      "pertanyaan": "Pada sistem transaksi finansial atau embedded system dengan batasan SLA waktu nyata yang sangat ketat, mengapa Merge Sort lebih dipilih dibanding Quick Sort?",
+      "opsi": {
+        "A": "Karena Merge Sort menggunakan memori tambahan lebih kecil daripada Quick Sort",
+        "B": "Karena Merge Sort memberikan jaminan batas atas invarian Theta(n log n) yang dapat diprediksi tanpa risiko degenerasi waktu ke O(n^2)",
+        "C": "Karena Merge Sort tidak memerlukan komparasi elemen",
+        "D": "Karena Merge Sort tidak menggunakan pemanggilan rekursif"
+      },
+      "jawaban": "B",
+      "pembahasan": "Sistem misi-kritis membutuhkan prediktabilitas waktu. Merge Sort menjamin waktu Theta(n log n) di semua skenario, sedangkan Quick Sort berisiko terdegradasi ke O(n^2)."
+    },
+    {
+      "id": "AA-45",
+      "materi": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Kompleksitas Ruang Sorting",
+      "pertanyaan": "Manakah algoritme pengurutan berikut yang membutuhkan memori tambahan (auxiliary space) sebesar O(n)?",
+      "opsi": {
+        "A": "Insertion Sort",
+        "B": "Bubble Sort",
+        "C": "Merge Sort",
+        "D": "Selection Sort"
+      },
+      "jawaban": "C",
+      "pembahasan": "Merge sort membutuhkan array pembantu L dan R selama fase MERGE dengan total alokasi memori tambahan O(n), sedangkan Insertion, Bubble, dan Selection sort bersifat in-place O(1)."
+    },
+    {
+      "id": "AA-46",
+      "materi": 1,
+      "tipe": "isian_singkat",
+      "topik": "Buku CLRS",
+      "pertanyaan": "Singkatan nama empat penulis buku 'Introduction to Algorithms' yang menjadi rujukan utama mata kuliah Analisis Algoritme adalah ...",
+      "jawaban": "CLRS",
+      "jawaban_alternatif": [
+        "Cormen Leiserson Rivest Stein",
+        "Cormen, Leiserson, Rivest, Stein"
+      ],
+      "pembahasan": "CLRS adalah singkatan dari Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, dan Clifford Stein."
+    },
+    {
+      "id": "AA-47",
+      "materi": 1,
+      "tipe": "isian_singkat",
+      "topik": "Matematika Diskrit",
+      "pertanyaan": "Berdasarkan definisi mutlak faktorial pada matematika, nilai dari 0! (nol faktorial) adalah ...",
+      "jawaban": "1",
+      "jawaban_alternatif": [
+        "Satu"
+      ],
+      "pembahasan": "Secara definisi mutlak dalam matematika dan kombinatorika, 0! = 1."
+    },
+    {
+      "id": "AA-48",
+      "materi": 1,
+      "tipe": "isian_singkat",
+      "topik": "Closed-Form Sigma",
+      "pertanyaan": "Hasil penjumlahan n bilangan bulat pertama sum_{k=1}^n k dinyatakan dalam rumus tertutup ...",
+      "jawaban": "n(n+1)/2",
+      "jawaban_alternatif": [
+        "n(n + 1)/2",
+        "(n*(n+1))/2",
+        "n*(n+1)/2",
+        "(n^2+n)/2"
+      ],
+      "pembahasan": "Rumus jumlah deret aritmetika 1 + 2 + ... + n adalah n(n+1)/2."
+    },
+    {
+      "id": "AA-49",
+      "materi": 1,
+      "tipe": "isian_singkat",
+      "topik": "Basis Logaritma",
+      "pertanyaan": "Basis logaritma baku yang paling sering digunakan dalam analisis algoritme (sering disingkat sebagai lg n) adalah basis ...",
+      "jawaban": "2",
+      "jawaban_alternatif": [
+        "Dua",
+        "Basis 2"
+      ],
+      "pembahasan": "Dalam ilmu komputer, lg n merujuk pada logaritma biner dengan basis 2 (log2 n)."
+    },
+    {
+      "id": "AA-50",
+      "materi": 2,
+      "tipe": "isian_singkat",
+      "topik": "Loop Invariant",
+      "pertanyaan": "Pernyataan logika matematis yang nilainya harus selalu benar sebelum, selama, dan sesudah setiap iterasi perulangan disebut loop ...",
+      "jawaban": "Invariant",
+      "jawaban_alternatif": [
+        "Invarian",
+        "Loop Invariant",
+        "Loop Invarian"
+      ],
+      "pembahasan": "Loop Invariant adalah predikat yang nilainya dipertahankan selalu benar sepanjang siklus perulangan."
+    },
+    {
+      "id": "AA-51",
+      "materi": 2,
+      "tipe": "isian_singkat",
+      "topik": "Operasi Dominan List",
+      "pertanyaan": "Operasi dasar (basic operation) yang mendominasi permasalahan pencarian nilai target dalam sebuah list atau array adalah ...",
+      "jawaban": "Perbandingan elemen",
+      "jawaban_alternatif": [
+        "Perbandingan",
+        "Komparasi",
+        "Komparasi elemen"
+      ],
+      "pembahasan": "Pada pencarian nilai dalam list, operasi dominan adalah perbandingan (komparasi) antara elemen list dengan nilai target."
+    },
+    {
+      "id": "AA-52",
+      "materi": 2,
+      "tipe": "isian_singkat",
+      "topik": "Operasi Graf",
+      "pertanyaan": "Ukuran masukan (input size) pada masalah graf umum direpresentasikan oleh dua parameter utama, yaitu jumlah vertex (|V|) dan jumlah ...",
+      "jawaban": "Edge",
+      "jawaban_alternatif": [
+        "Edges",
+        "Sisi",
+        "Garis",
+        "|E|"
+      ],
+      "pembahasan": "Masalah graf memiliki dua parameter ukuran: banyaknya simpul (|V| / Vertex) dan banyaknya sisi (|E| / Edge)."
+    },
+    {
+      "id": "AA-53",
+      "materi": 3,
+      "tipe": "isian_singkat",
+      "topik": "Ambang Batas n0",
+      "pertanyaan": "Titik ambang batas efisiensi non-negatif (n0) di mana kurva f_a(n) = 30n + 408 berpotongan dengan f_b(n) = n^2 + 8 bernilai ...",
+      "jawaban": "40",
+      "jawaban_alternatif": [
+        "Empat puluh"
+      ],
+      "pembahasan": "Penyelesaian aljabar n^2 - 30n - 400 = 0 menghasilkan akar positif n0 = 40."
+    },
+    {
+      "id": "AA-54",
+      "materi": 3,
+      "tipe": "isian_singkat",
+      "topik": "Batas Ketat",
+      "pertanyaan": "Simbol notasi asimtotik yang digunakan untuk menyatakan batas ketat (tight bound), di mana batas atas dan batas bawah berimpit pada orde yang sama, adalah Big-...",
+      "jawaban": "Theta",
+      "jawaban_alternatif": [
+        "Teta",
+        "Big-Theta",
+        "Big Theta"
+      ],
+      "pembahasan": "Notasi Big-Theta (Theta) menyatakan batas ketat (tight bound) asimtotik."
+    },
+    {
+      "id": "AA-55",
+      "materi": 3,
+      "tipe": "isian_singkat",
+      "topik": "Batas Bawah",
+      "pertanyaan": "Simbol notasi asimtotik yang digunakan untuk mendefinisikan batas bawah (lower bound) kompleksitas algoritme adalah Big-...",
+      "jawaban": "Omega",
+      "jawaban_alternatif": [
+        "Big-Omega",
+        "Big Omega"
+      ],
+      "pembahasan": "Big-Omega (Omega) mendefinisikan batas bawah asimtotik (asymptotic lower bound)."
+    },
+    {
+      "id": "AA-56",
+      "materi": 3,
+      "tipe": "isian_singkat",
+      "topik": "Batas Atas",
+      "pertanyaan": "Simbol notasi asimtotik standar yang menyatakan batas atas (upper bound) pada kasus terburuk adalah Big-...",
+      "jawaban": "O",
+      "jawaban_alternatif": [
+        "Oh",
+        "Big-O",
+        "Big O",
+        "Big-Oh"
+      ],
+      "pembahasan": "Big-O (O) mendefinisikan batas atas asimtotik (asymptotic upper bound)."
+    },
+    {
+      "id": "AA-57",
+      "materi": 4,
+      "tipe": "isian_singkat",
+      "topik": "Deret Harmonis",
+      "pertanyaan": "Nama deret matematika sum_{i=1}^n (1/i) yang memiliki nilai aproksimasi ln(n) dan mendasari kompleksitas loop 'for i=1..n for j=1..n step i' adalah deret ...",
+      "jawaban": "Harmonis",
+      "jawaban_alternatif": [
+        "Harmonik",
+        "Deret Harmonis",
+        "Deret Harmonik",
+        "Harmonic Series"
+      ],
+      "pembahasan": "Deret sum 1/i disebut Deret Harmonis (Harmonic Series, H_n) yang bernilai aproksimasi O(log n)."
+    },
+    {
+      "id": "AA-58",
+      "materi": 4,
+      "tipe": "isian_singkat",
+      "topik": "Divisor Counting Optimal",
+      "pertanyaan": "Kompleksitas waktu asimtotik optimal untuk menghitung banyaknya faktor pembagi dari bilangan bulat n adalah O( ... )",
+      "jawaban": "sqrt(n)",
+      "jawaban_alternatif": [
+        "akar(n)",
+        "akar n",
+        "sqrt n",
+        "n^0.5",
+        "O(sqrt(n))"
+      ],
+      "pembahasan": "Karena faktor selalu berpasangan simetris (d, n/d), perulangan cukup dilakukan hingga batas sqrt(n) sehingga kompleksitasnya O(sqrt(n))."
+    },
+    {
+      "id": "AA-59",
+      "materi": 4,
+      "tipe": "isian_singkat",
+      "topik": "Loop Geometris",
+      "pertanyaan": "Kompleksitas waktu dari perulangan yang melipatgandakan variabel kontrol 'i = i * 2' hingga mencapai n adalah O( ... )",
+      "jawaban": "log n",
+      "jawaban_alternatif": [
+        "log2 n",
+        "lg n",
+        "log(n)",
+        "log2(n)",
+        "O(log n)"
+      ],
+      "pembahasan": "Peningkatan geometris melompat eksponensial sehingga jumlah langkahnya adalah logaritma dari n (O(log n))."
+    },
+    {
+      "id": "AA-60",
+      "materi": 5,
+      "tipe": "isian_singkat",
+      "topik": "Master Theorem",
+      "pertanyaan": "Nama teorema yang menyediakan metode instan untuk menyelesaikan relasi rekurensi bentuk T(n) = aT(n/b) + f(n) adalah Teorema ...",
+      "jawaban": "Master",
+      "jawaban_alternatif": [
+        "Teorema Master",
+        "Master Theorem"
+      ],
+      "pembahasan": "Teorema Master (Master Theorem) menyelesaikan relasi rekursif berkoefisien konstan."
+    },
+    {
+      "id": "AA-61",
+      "materi": 5,
+      "tipe": "isian_singkat",
+      "topik": "Fungsi Ackermann",
+      "pertanyaan": "Fungsi rekursif dua variabel A(m, n) yang pertumbuhannya super-cepat dan bernilai puluhan ribu digit untuk A(4, 2) adalah fungsi ...",
+      "jawaban": "Ackermann",
+      "jawaban_alternatif": [
+        "Fungsi Ackermann",
+        "Ackermann function"
+      ],
+      "pembahasan": "Fungsi Ackermann adalah fungsi rekursif klasik yang membuktikan batasan fungsi rekursif terhadap perulangan iteratif biasa."
+    },
+    {
+      "id": "AA-62",
+      "materi": 5,
+      "tipe": "isian_singkat",
+      "topik": "Parameter Merge Sort",
+      "pertanyaan": "Pada relasi rekurensi Merge Sort T(n) = a T(n/b) + f(n), nilai dari koefisien subproblem a adalah ...",
+      "jawaban": "2",
+      "jawaban_alternatif": [
+        "Dua"
+      ],
+      "pembahasan": "Merge Sort membagi array menjadi dua subproblem yang keduanya harus diselesaikan, sehingga a = 2."
+    },
+    {
+      "id": "AA-63",
+      "materi": 6,
+      "tipe": "isian_singkat",
+      "topik": "Interpolation Search Average",
+      "pertanyaan": "Kompleksitas kasus rata-rata (average case) dari Interpolation Search pada data yang terdistribusi seragam adalah O( ... )",
+      "jawaban": "log log n",
+      "jawaban_alternatif": [
+        "log(log n)",
+        "log log(n)",
+        "log(log(n))",
+        "lg lg n",
+        "O(log log n)"
+      ],
+      "pembahasan": "Pada data terdistribusi seragam, ukuran sisa ruang berkurang menjadi n^{1/2^k}, menghasilkan efisiensi spektakuler O(log log n)."
+    },
+    {
+      "id": "AA-64",
+      "materi": 6,
+      "tipe": "isian_singkat",
+      "topik": "Exponential Search",
+      "pertanyaan": "Algoritme pencarian yang melipatgandakan indeks pencarian (i *= 2) sebelum menjalankan Binary Search khusus untuk unbounded array adalah ... Search",
+      "jawaban": "Exponential",
+      "jawaban_alternatif": [
+        "Eksponensial",
+        "Exponential Search",
+        "Pencarian Eksponensial"
+      ],
+      "pembahasan": "Exponential Search melipatgandakan jarak jangkauan sebelum mengeksekusi binary search pada rentang yang terisolasi."
+    },
+    {
+      "id": "AA-65",
+      "materi": 6,
+      "tipe": "isian_singkat",
+      "topik": "Translasi Kolom Virtual 2D",
+      "pertanyaan": "Pada matriks m x n berbasis 0-indexed, indeks kolom (col) yang dikonversi dari indeks virtual 1D k dirumuskan sebagai k mod ...",
+      "jawaban": "n",
+      "jawaban_alternatif": [
+        "N",
+        "n kolom",
+        "jumlah kolom"
+      ],
+      "pembahasan": "Indeks kolom adalah sisa pembagian indeks virtual k dengan jumlah kolom matriks n (col = k mod n)."
+    },
+    {
+      "id": "AA-66",
+      "materi": 7,
+      "tipe": "isian_singkat",
+      "topik": "Kasus Terbaik Insertion Sort",
+      "pertanyaan": "Kompleksitas asimtotik kasus terbaik (best case) dari Insertion Sort pada data yang sudah terurut menaik adalah Theta( ... )",
+      "jawaban": "n",
+      "jawaban_alternatif": [
+        "Theta(n)",
+        "O(n)"
+      ],
+      "pembahasan": "Jika data sudah terurut, inner loop langsung berhenti pada perbandingan pertama sehingga hanya butuh n - 1 komparasi = Theta(n)."
+    },
+    {
+      "id": "AA-67",
+      "materi": 7,
+      "tipe": "isian_singkat",
+      "topik": "Stabilitas Sorting",
+      "pertanyaan": "Sifat algoritme pengurutan yang menjamin urutan relatif elemen-elemen bernilai kunci sama tidak berubah disebut ...",
+      "jawaban": "Stabil",
+      "jawaban_alternatif": [
+        "Stable",
+        "Kestabilan",
+        "Stabilitas",
+        "Stable sort"
+      ],
+      "pembahasan": "Kestabilan (stable sort) mempertahankan urutan relatif awal elemen dengan nilai identik."
+    },
+    {
+      "id": "AA-68",
+      "materi": 7,
+      "tipe": "isian_singkat",
+      "topik": "Invarian Merge Sort",
+      "pertanyaan": "Algoritme pengurutan komparatif yang kompleksitas waktunya bersifat invarian Theta(n log n) pada best case, average case, maupun worst case adalah ... Sort",
+      "jawaban": "Merge",
+      "jawaban_alternatif": [
+        "Merge Sort",
+        "Penggabungan"
+      ],
+      "pembahasan": "Merge Sort memiliki struktur pembagian pohon dan pemindaian penggabungan yang selalu konstan Theta(n log n) di seluruh kondisi input."
+    },
+    {
+      "id": "AA-69",
+      "materi": 7,
+      "tipe": "isian_singkat",
+      "topik": "Counting Sort Non-Komparatif",
+      "pertanyaan": "Algoritme pengurutan non-komparatif untuk nilai integer terbatas yang memiliki kompleksitas waktu dan ruang O(n + k) adalah ... Sort",
+      "jawaban": "Counting",
+      "jawaban_alternatif": [
+        "Counting Sort",
+        "Pencacahan"
+      ],
+      "pembahasan": "Counting Sort menggunakan array frekuensi/wadah (bucket) untuk memetakan kunci secara langsung tanpa perbandingan elemen."
+    },
+    {
+      "id": "AA-70",
+      "materi": 7,
+      "tipe": "isian_singkat",
+      "topik": "Algoritme Hibrida Timsort",
+      "pertanyaan": "Algoritme pengurutan hibrida standar yang menggabungkan Merge Sort dan Insertion Sort di Python dan Java adalah ...",
+      "jawaban": "Timsort",
+      "jawaban_alternatif": [
+        "Tim sort",
+        "TimSort"
+      ],
+      "pembahasan": "Timsort diciptakan oleh Tim Peters pada 2002 dan menjadi algoritme standar di Python dan Java."
+    },
+    {
+      "id": "AA-71",
+      "materi": 1,
+      "tipe": "menjodohkan",
+      "topik": "5 Dimensi Evaluasi Algoritme",
+      "pertanyaan": "Cocokkan setiap dimensi evaluasi algoritme dengan definisi operasionalnya yang paling tepat:",
+      "pilihan": [
+        "Correctness",
+        "Time Complexity",
+        "Space Complexity",
+        "Simplicity",
+        "Optimality"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Menjamin algoritme menghasilkan keluaran valid sesuai spesifikasi dan selalu berhenti",
+          "jawaban": "Correctness"
+        },
+        {
+          "no": 2,
+          "teks": "Mengukur total banyaknya operasi dasar yang dieksekusi sebagai fungsi ukuran masukan n",
+          "jawaban": "Time Complexity"
+        },
+        {
+          "no": 3,
+          "teks": "Mengukur kapasitas alokasi memori tambahan yang dibutuhkan selama proses eksekusi",
+          "jawaban": "Space Complexity"
+        },
+        {
+          "no": 4,
+          "teks": "Membuktikan bahwa algoritme telah mencapai batas bawah teoretis dari masalah yang diselesaikan",
+          "jawaban": "Optimality"
+        },
+        {
+          "no": 5,
+          "teks": "Menilai kejelasan struktur logika sehingga mudah dipahami, diverifikasi, dan dipelihara",
+          "jawaban": "Simplicity"
+        }
+      ],
+      "pembahasan": "Lima dimensi evaluasi mencakup Kebenaran (Correctness), Kompleksitas Waktu, Kompleksitas Ruang, Keoptimalan (mencapai lower bound), dan Kesederhanaan."
+    },
+    {
+      "id": "AA-72",
+      "materi": 1,
+      "tipe": "menjodohkan",
+      "topik": "Aturan Logika Penarikan Kesimpulan",
+      "pertanyaan": "Cocokkan struktur premis logika berikut dengan nama kaidah penarikan kesimpulannya:",
+      "pilihan": [
+        "Modus Ponens",
+        "Modus Tollens",
+        "Silogisme Hipotetis",
+        "Silogisme Disjungtif"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Premis: (p => q) dan p. Kesimpulan: q",
+          "jawaban": "Modus Ponens"
+        },
+        {
+          "no": 2,
+          "teks": "Premis: (p => q) dan ~q. Kesimpulan: ~p",
+          "jawaban": "Modus Tollens"
+        },
+        {
+          "no": 3,
+          "teks": "Premis: (p => q) dan (q => r). Kesimpulan: (p => r)",
+          "jawaban": "Silogisme Hipotetis"
+        },
+        {
+          "no": 4,
+          "teks": "Premis: (p atau q) dan ~p. Kesimpulan: q",
+          "jawaban": "Silogisme Disjungtif"
+        }
+      ],
+      "pembahasan": "Kaidah penarikan kesimpulan formal: Modus Ponens, Modus Tollens, Silogisme Hipotetis (berantai), dan Silogisme Disjungtif (pilihan 'atau')."
+    },
+    {
+      "id": "AA-73",
+      "materi": 2,
+      "tipe": "menjodohkan",
+      "topik": "Operasi Dasar Masalah Komputasi",
+      "pertanyaan": "Cocokkan domain permasalahan komputasi berikut dengan operasi dasar (basic operation) yang mendominasi pekerjaannya:",
+      "pilihan": [
+        "Perbandingan elemen",
+        "Perkalian dua bilangan",
+        "Pembagian / Modulo",
+        "Kunjungan simpul / penelusuran sisi"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Pencarian key dalam sebuah list atau array",
+          "jawaban": "Perbandingan elemen"
+        },
+        {
+          "no": 2,
+          "teks": "Perkalian dua matriks berukuran n x n",
+          "jawaban": "Perkalian dua bilangan"
+        },
+        {
+          "no": 3,
+          "teks": "Pengecekan keprimaan bilangan bulat N",
+          "jawaban": "Pembagian / Modulo"
+        },
+        {
+          "no": 4,
+          "teks": "Penelusuran graf umum (Graph Traversal)",
+          "jawaban": "Kunjungan simpul / penelusuran sisi"
+        }
+      ],
+      "pembahasan": "Setiap domain masalah memiliki unit operasi dasar dominan yang dihitung frekuensinya terhadap ukuran masukan n."
+    },
+    {
+      "id": "AA-74",
+      "materi": 2,
+      "tipe": "menjodohkan",
+      "topik": "Skalabilitas Penggandaan Input n=8 ke n=16",
+      "pertanyaan": "Jika algoritme memerlukan waktu 1 detik saat n = 8, cocokkan kelas kompleksitas berikut dengan estimasi waktu eksekusi saat input digandakan menjadi n = 16:",
+      "pilihan": [
+        "1 detik",
+        "2 detik",
+        "4 detik",
+        "8 detik",
+        "256 detik"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Kompleksitas Konstan O(1)",
+          "jawaban": "1 detik"
+        },
+        {
+          "no": 2,
+          "teks": "Kompleksitas Linear O(n)",
+          "jawaban": "2 detik"
+        },
+        {
+          "no": 3,
+          "teks": "Kompleksitas Kuadratik O(n^2)",
+          "jawaban": "4 detik"
+        },
+        {
+          "no": 4,
+          "teks": "Kompleksitas Kubik O(n^3)",
+          "jawaban": "8 detik"
+        },
+        {
+          "no": 5,
+          "teks": "Kompleksitas Eksponensial O(2^n)",
+          "jawaban": "256 detik"
+        }
+      ],
+      "pembahasan": "Saat n digandakan 2x: O(1) tetap 1s, O(n) jadi 2s, O(n^2) jadi 2^2 = 4s, O(n^3) jadi 2^3 = 8s, dan O(2^n) melonjak 2^{16-8} = 2^8 = 256s."
+    },
+    {
+      "id": "AA-75",
+      "materi": 3,
+      "tipe": "menjodohkan",
+      "topik": "Notasi Asimtotik",
+      "pertanyaan": "Cocokkan simbol notasi asimtotik berikut dengan definisi batas matematisnya:",
+      "pilihan": [
+        "Big-O (O)",
+        "Big-Omega (Omega)",
+        "Big-Theta (Theta)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Mendefinisikan batas atas asimtotik: 0 <= f(n) <= c * g(n) untuk semua n >= n0",
+          "jawaban": "Big-O (O)"
+        },
+        {
+          "no": 2,
+          "teks": "Mendefinisikan batas bawah asimtotik: 0 <= c * g(n) <= f(n) untuk semua n >= n0",
+          "jawaban": "Big-Omega (Omega)"
+        },
+        {
+          "no": 3,
+          "teks": "Mendefinisikan batas ketat asimtotik: 0 <= c1 * g(n) <= f(n) <= c2 * g(n) untuk semua n >= n0",
+          "jawaban": "Big-Theta (Theta)"
+        }
+      ],
+      "pembahasan": "Big-O mewakili batas atas (upper bound), Big-Omega mewakili batas bawah (lower bound), dan Big-Theta mewakili batas ketat (tight bound)."
+    },
+    {
+      "id": "AA-76",
+      "materi": 3,
+      "tipe": "menjodohkan",
+      "topik": "Pasangan Konstanta Pembuktian Asimtotik",
+      "pertanyaan": "Cocokkan fungsi waktu T(n) berikut dengan pasangan konstanta (c, n0) yang membuktikan batas asimtotiknya secara valid:",
+      "pilihan": [
+        "c = 31, n0 = 8",
+        "c = 2, n0 = 1",
+        "c = 9, n0 = 1",
+        "c = 1, n0 = 1"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Membuktikan T(n) = 30n + 8 = O(n)",
+          "jawaban": "c = 31, n0 = 8"
+        },
+        {
+          "no": 2,
+          "teks": "Membuktikan T(n) = n^2 + 1 = O(n^2)",
+          "jawaban": "c = 2, n0 = 1"
+        },
+        {
+          "no": 3,
+          "teks": "Membuktikan T(n) = 2n^2 + 6n + 1 = O(n^2)",
+          "jawaban": "c = 9, n0 = 1"
+        },
+        {
+          "no": 4,
+          "teks": "Membuktikan T(n) = n^3 + 20n = Omega(n^2)",
+          "jawaban": "c = 1, n0 = 1"
+        }
+      ],
+      "pembahasan": "Pasangan konstanta formal: 30n+8 <= 31n (n0=8); n^2+1 <= 2n^2 (n0=1); 2n^2+6n+1 <= 9n^2 (n0=1); n^3+20n >= 1*n^2 (n0=1)."
+    },
+    {
+      "id": "AA-77",
+      "materi": 4,
+      "tipe": "menjodohkan",
+      "topik": "Kompleksitas Snippet Kode Loop",
+      "pertanyaan": "Cocokkan potongan kode (snippet) iteratif berikut dengan kompleksitas asimtotik waktu akhirnya:",
+      "pilihan": [
+        "O(log n)",
+        "O(sqrt(n))",
+        "O(n)",
+        "O(n log n)",
+        "O(n^2)",
+        "O(n^4)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "i:=1; while i<n do begin i:=i*2; end;",
+          "jawaban": "O(log n)"
+        },
+        {
+          "no": 2,
+          "teks": "int i=0, s=0; while(s<=n) { i++; s=s+i; }",
+          "jawaban": "O(sqrt(n))"
+        },
+        {
+          "no": 3,
+          "teks": "for(i=1; i<=n; i++) for(j=1; j<=n; j=j+i) printf(\"a\");",
+          "jawaban": "O(n log n)"
+        },
+        {
+          "no": 4,
+          "teks": "for(j=0; j<n; j++) for(i=0; i<=j; i++) printf(\"a\");",
+          "jawaban": "O(n^2)"
+        },
+        {
+          "no": 5,
+          "teks": "for(i=1; i<=n; i++) for(j=1; j<=i*i; j++) for(m=1; m<=n/2; m++) printf(\"a\");",
+          "jawaban": "O(n^4)"
+        }
+      ],
+      "pembahasan": "Snippet mencakup variasi geometri O(log n), akumulasi kuadratik O(sqrt(n)), deret harmonis O(n log n), dependent nested O(n^2), dan triple nested berpangkat O(n^4)."
+    },
+    {
+      "id": "AA-78",
+      "materi": 4,
+      "tipe": "menjodohkan",
+      "topik": "Pola Pembaruan Variabel Kontrol",
+      "pertanyaan": "Cocokkan pola modifikasi instruksi kontrol perulangan berikut dengan kelas kompleksitas waktu yang dihasilkan:",
+      "pilihan": [
+        "O(1)",
+        "O(log n)",
+        "O(log log n)",
+        "O(sqrt(n))"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Inkremen geometris: i *= c atau i /= c (dengan konstanta c > 1)",
+          "jawaban": "O(log n)"
+        },
+        {
+          "no": 2,
+          "teks": "Inkremen eksponensial: i = pow(i, c) (dengan konstanta c > 1)",
+          "jawaban": "O(log log n)"
+        },
+        {
+          "no": 3,
+          "teks": "Kondisi batas kuadratik: i * i <= n dengan inkremen linier i++",
+          "jawaban": "O(sqrt(n))"
+        },
+        {
+          "no": 4,
+          "teks": "Tidak ada bagian loop sama sekali dalam instruksi program",
+          "jawaban": "O(1)"
+        }
+      ],
+      "pembahasan": "Aturan modifikasi counter: geometris menghasilkan log n, eksponensial menghasilkan log log n, batas kuadrat menghasilkan sqrt(n), dan tanpa loop bernilai konstan O(1)."
+    },
+    {
+      "id": "AA-79",
+      "materi": 5,
+      "tipe": "menjodohkan",
+      "topik": "Kasus Teorema Master",
+      "pertanyaan": "Cocokkan relasi rekurensi T(n) = aT(n/b) + f(n) berikut dengan evaluasi kasus Teorema Master yang tepat:",
+      "pilihan": [
+        "Kasus 1: Theta(n^2)",
+        "Kasus 2: Theta(n^2 log n)",
+        "Kasus 3: Theta(n^2)",
+        "Kasus 3: Theta(2^n)",
+        "Tidak Dapat Diterapkan"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "T(n) = 16T(n/4) + n",
+          "jawaban": "Kasus 1: Theta(n^2)"
+        },
+        {
+          "no": 2,
+          "teks": "T(n) = 4T(n/2) + n^2",
+          "jawaban": "Kasus 2: Theta(n^2 log n)"
+        },
+        {
+          "no": 3,
+          "teks": "T(n) = 3T(n/2) + n^2",
+          "jawaban": "Kasus 3: Theta(n^2)"
+        },
+        {
+          "no": 4,
+          "teks": "T(n) = T(n/2) + 2^n",
+          "jawaban": "Kasus 3: Theta(2^n)"
+        },
+        {
+          "no": 5,
+          "teks": "T(n) = 2^n T(n/2) + n^n",
+          "jawaban": "Tidak Dapat Diterapkan"
+        }
+      ],
+      "pembahasan": "16T(n/4)+n: n^{log_4 16} = n^2 mendominasi n (Kasus 1); 4T(n/2)+n^2: n^2 sama kuat (Kasus 2); 3T(n/2)+n^2: n^2 mendominasi n^{1.58} (Kasus 3); T(n/2)+2^n: 2^n mendominasi 1 (Kasus 3); 2^n T(n/2): a bukan konstanta (gagal)."
+    },
+    {
+      "id": "AA-80",
+      "materi": 5,
+      "tipe": "menjodohkan",
+      "topik": "Metode Resolusi Rekurensi",
+      "pertanyaan": "Cocokkan metode penyelesaian relasi rekurensi berikut dengan karakteristik operasional utamanya:",
+      "pilihan": [
+        "Metode Substitusi",
+        "Metode Pohon Rekursif",
+        "Teorema Master"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Menebak bentuk batas asimtotik terlebih dahulu lalu membuktikannya via induksi matematika",
+          "jawaban": "Metode Substitusi"
+        },
+        {
+          "no": 2,
+          "teks": "Sangat ampuh memvisualisasikan biaya per level pada subproblem tak simetris seperti T(n/4) + T(n/2)",
+          "jawaban": "Metode Pohon Rekursif"
+        },
+        {
+          "no": 3,
+          "teks": "Menyediakan rumus instan dengan membandingkan f(n) terhadap n^{log_b a} untuk koefisien konstan",
+          "jawaban": "Teorema Master"
+        }
+      ],
+      "pembahasan": "Tiga metode resolusi: Substitusi (tebak & induksi), Pohon Rekursi (visual biaya & tak simetris), dan Teorema Master (formula instan koefisien konstan)."
+    },
+    {
+      "id": "AA-81",
+      "materi": 6,
+      "tipe": "menjodohkan",
+      "topik": "Kompleksitas Algoritme Pencarian",
+      "pertanyaan": "Cocokkan algoritme pencarian berikut dengan kompleksitas waktu kasus rata-rata (average case) terbaiknya:",
+      "pilihan": [
+        "O(n)",
+        "O(log n)",
+        "O(log log n)",
+        "O(m log n)",
+        "O(log(m * n))"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Linear Search pada array 1D acak",
+          "jawaban": "O(n)"
+        },
+        {
+          "no": 2,
+          "teks": "Binary Search pada array 1D terurut",
+          "jawaban": "O(log n)"
+        },
+        {
+          "no": 3,
+          "teks": "Interpolation Search pada data terurut berdistribusi seragam",
+          "jawaban": "O(log log n)"
+        },
+        {
+          "no": 4,
+          "teks": "Pencarian pada matriks 2D yang hanya terurut per baris",
+          "jawaban": "O(m log n)"
+        },
+        {
+          "no": 5,
+          "teks": "Pencarian pada matriks 2D terurut monoton kontinu (A[i][n] <= A[i+1][1])",
+          "jawaban": "O(log(m * n))"
+        }
+      ],
+      "pembahasan": "Karakteristik efisiensi pencarian: Linear O(n), Binary O(log n), Interpolation O(log log n), Matriks per baris O(m log n), Matriks monoton kontinu O(log(m*n))."
+    },
+    {
+      "id": "AA-82",
+      "materi": 6,
+      "tipe": "menjodohkan",
+      "topik": "Tiga Kondisi Matriks 2D",
+      "pertanyaan": "Cocokkan kondisi keterurutan matriks A[m x n] berikut dengan strategi pencarian yang paling tepat:",
+      "pilihan": [
+        "Scan sekuensial seluruh elemen: O(m x n)",
+        "Binary Search independen di setiap baris: O(m log n)",
+        "Pemetaan virtual 1D + Binary Search tunggal: O(log(m x n))"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Kondisi 1: Elemen matriks acak / tidak terurut sama sekali",
+          "jawaban": "Scan sekuensial seluruh elemen: O(m x n)"
+        },
+        {
+          "no": 2,
+          "teks": "Kondisi 2: Setiap baris terurut secara independen tanpa relasi antarbaris",
+          "jawaban": "Binary Search independen di setiap baris: O(m log n)"
+        },
+        {
+          "no": 3,
+          "teks": "Kondisi 3: Terurut monoton kontinu dengan hubungan A[i][n] <= A[i+1][1]",
+          "jawaban": "Pemetaan virtual 1D + Binary Search tunggal: O(log(m x n))"
+        }
+      ],
+      "pembahasan": "Tiga kondisi matriks menentukan strategi: acak harus scan penuh, terurut per baris di-binary search m kali, dan monoton kontinu dipetakan virtual 1D."
+    },
+    {
+      "id": "AA-83",
+      "materi": 7,
+      "tipe": "menjodohkan",
+      "topik": "Karakteristik Algoritme Pengurutan",
+      "pertanyaan": "Cocokkan algoritme pengurutan berikut dengan karakteristik operasional dan perilakunya:",
+      "pilihan": [
+        "Insertion Sort",
+        "Merge Sort",
+        "Quick Sort",
+        "Counting Sort"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Berbasis penyisipan, in-place, stabil, sangat efisien untuk data hampir terurut (Theta(n))",
+          "jawaban": "Insertion Sort"
+        },
+        {
+          "no": 2,
+          "teks": "Divide and conquer berbasis penggabungan, stabil, invarian Theta(n log n), butuh memori ekstra O(n)",
+          "jawaban": "Merge Sort"
+        },
+        {
+          "no": 3,
+          "teks": "Divide and conquer berbasis partisi pivot, in-place, tidak stabil, berisiko degenerasi ke O(n^2)",
+          "jawaban": "Quick Sort"
+        },
+        {
+          "no": 4,
+          "teks": "Non-komparatif berbasis pemetaan wadah/kunci, stabil, waktu dan ruang O(n + k)",
+          "jawaban": "Counting Sort"
+        }
+      ],
+      "pembahasan": "Karakteristik kunci: Insertion (penyisipan, in-place), Merge (penggabungan, O(n) memori, invarian), Quick (partisi pivot, tidak stabil), Counting (wadah non-komparatif)."
+    },
+    {
+      "id": "AA-84",
+      "materi": 7,
+      "tipe": "menjodohkan",
+      "topik": "Kompleksitas Kasus Terburuk Sorting",
+      "pertanyaan": "Cocokkan algoritme pengurutan berikut dengan kompleksitas waktu kasus terburuk (worst case) masing-masing:",
+      "pilihan": [
+        "O(n^2)",
+        "Theta(n log n)",
+        "O(n + k)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Kasus terburuk Bubble Sort",
+          "jawaban": "O(n^2)"
+        },
+        {
+          "no": 2,
+          "teks": "Kasus terburuk Insertion Sort",
+          "jawaban": "O(n^2)"
+        },
+        {
+          "no": 3,
+          "teks": "Kasus terburuk Quick Sort (partisi tidak seimbang di ujung)",
+          "jawaban": "O(n^2)"
+        },
+        {
+          "no": 4,
+          "teks": "Kasus terburuk Merge Sort",
+          "jawaban": "Theta(n log n)"
+        },
+        {
+          "no": 5,
+          "teks": "Kasus terburuk Counting Sort",
+          "jawaban": "O(n + k)"
+        }
+      ],
+      "pembahasan": "Worst case Bubble, Insertion, dan Quick sort adalah O(n^2); Merge sort tetap Theta(n log n); dan Counting sort O(n + k)."
+    },
+    {
+      "id": "AA-85",
+      "materi": 7,
+      "tipe": "menjodohkan",
+      "topik": "Rekomendasi Arsitektural Industri",
+      "pertanyaan": "Cocokkan skenario rekayasa industri berikut dengan algoritme pengurutan yang paling direkomendasikan:",
+      "pilihan": [
+        "Merge Sort",
+        "Insertion Sort",
+        "Quick Sort",
+        "Counting Sort"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Sistem finansial kritis waktu nyata dengan SLA ketat yang menuntut prediktabilitas waktu",
+          "jawaban": "Merge Sort"
+        },
+        {
+          "no": 2,
+          "teks": "Data pipeline yang menerima aliran data yang sebagian besar sudah terurut (nearly sorted)",
+          "jawaban": "Insertion Sort"
+        },
+        {
+          "no": 3,
+          "teks": "Perangkat IoT berkapasitas memori RAM sangat terbatas yang menuntut eksekusi in-place",
+          "jawaban": "Quick Sort"
+        },
+        {
+          "no": 4,
+          "teks": "Analisis agregasi data ber-volume masif dengan rentang nilai kunci sempit dan terikat",
+          "jawaban": "Counting Sort"
+        }
+      ],
+      "pembahasan": "Pemilihan industri: SLA ketat -> Merge Sort (invarian); nearly sorted -> Insertion Sort; memory-constrained -> Quick Sort (in-place); rentang kunci sempit -> Counting Sort."
+    },
+    {
+      "id": "AA-86",
+      "materi": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Interval Matematika",
+      "pertanyaan": "Notasi selang buka (a, b) dalam matematika mendefinisikan himpunan bilangan real x yang memenuhi...",
+      "opsi": {
+        "A": "a <= x <= b",
+        "B": "a < x < b",
+        "C": "a <= x < b",
+        "D": "x < a atau x > b"
+      },
+      "jawaban": "B",
+      "pembahasan": "Selang buka (a, b) adalah himpunan {x | a < x < b} di mana nilai batas a dan b TIDAK termasuk."
+    },
+    {
+      "id": "AA-87",
+      "materi": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Sifat Linearitas Sigma",
+      "pertanyaan": "Berdasarkan sifat linearitas notasi sigma, bentuk sum_{k=1}^n c * a_k (dengan c adalah konstanta) dapat ditulis ulang menjadi...",
+      "opsi": {
+        "A": "c^n * sum a_k",
+        "B": "c * sum_{k=1}^n a_k",
+        "C": "sum a_k + c",
+        "D": "(sum a_k) / c"
+      },
+      "jawaban": "B",
+      "pembahasan": "Konstanta c dapat dikeluarkan dari tanda penjumlahan: sum (c * a_k) = c * sum (a_k)."
+    },
+    {
+      "id": "AA-88",
+      "materi": 2,
+      "tipe": "pilihan_ganda",
+      "topik": "Fase Maintenance Loop Invariant",
+      "pertanyaan": "Fase Maintenance (Pemeliharaan) pada pembuktian Loop Invariant mengharuskan kita membuktikan bahwa...",
+      "opsi": {
+        "A": "Invariant bernilai benar sebelum iterasi pertama",
+        "B": "Jika invariant bernilai benar sebelum suatu iterasi, maka tetap bernilai benar sebelum iterasi berikutnya",
+        "C": "Loop pasti berhenti dalam waktu terhingga",
+        "D": "Kompleksitas memori bernilai konstan O(1)"
+      },
+      "jawaban": "B",
+      "pembahasan": "Maintenance menjamin bahwa jika invariant benar pada langkah ke-m, invariant tetap benar pada langkah ke-(m+1)."
+    },
+    {
+      "id": "AA-89",
+      "materi": 3,
+      "tipe": "pilihan_ganda",
+      "topik": "Sifat Transitivitas Asimtotik",
+      "pertanyaan": "Sifat transitivitas pada notasi asimtotik menyatakan bahwa jika g(n) = O(f(n)) dan f(n) = O(h(n)), maka...",
+      "opsi": {
+        "A": "h(n) = O(g(n))",
+        "B": "g(n) = O(h(n))",
+        "C": "f(n) = Omega(h(n))",
+        "D": "g(n) = Theta(f(n))"
+      },
+      "jawaban": "B",
+      "pembahasan": "Sifat transitivitas: g <= c1*f dan f <= c2*h, maka g <= (c1*c2)*h, sehingga g(n) = O(h(n))."
+    },
+    {
+      "id": "AA-90",
+      "materi": 4,
+      "tipe": "pilihan_ganda",
+      "topik": "Perulangan Tergantung Variabel Luar",
+      "pertanyaan": "Kompleksitas dari 'for (int j = 0; j < n; j++) for (int i = 0; i <= j; i++) print(\"a\");' adalah...",
+      "opsi": {
+        "A": "O(n)",
+        "B": "O(n log n)",
+        "C": "O(n^2)",
+        "D": "O(n^3)"
+      },
+      "jawaban": "C",
+      "pembahasan": "Total iterasi = sum_{j=0}^{n-1} (j + 1) = 1 + 2 + ... + n = n(n+1)/2 = O(n^2)."
+    },
+    {
+      "id": "AA-91",
+      "materi": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "Pentingnya Return Rekursif",
+      "pertanyaan": "Pada fungsi rekursif non-void dalam C/C++ seperti searchMax, mengapa pemanggilan rekursif wajib diawali pernyataan return ('return searchMax(...)')?",
+      "opsi": {
+        "A": "Agar kompilator mengaktifkan optimasi multithreading",
+        "B": "Agar nilai hasil dari pemanggilan tumpukan terdalam (deepest call stack) diteruskan kembali ke pemanggil utama",
+        "C": "Untuk mencegah loop invariant menjadi salah",
+        "D": "Untuk mengubah fungsi rekursif menjadi fungsi inline"
+      },
+      "jawaban": "B",
+      "pembahasan": "Tanpa return, nilai dari level terdalam call stack akan hilang dan fungsi mengembalikan nilai sampah (garbage value) ke pemanggil utama."
+    },
+    {
+      "id": "AA-92",
+      "materi": 6,
+      "tipe": "pilihan_ganda",
+      "topik": "Interpolation Search Worst Case",
+      "pertanyaan": "Pada kondisi distribusi data seperti apa Interpolation Search mengalami kasus terburuk O(n)?",
+      "opsi": {
+        "A": "Data terdistribusi seragam seperti barisan aritmetika 2, 4, 6, 8, ...",
+        "B": "Data terdistribusi sangat miring (skewed) atau eksponensial (misal 1, 2, 4, 8, 16, 100000)",
+        "C": "Data hanya terdiri dari bilangan ganjil",
+        "D": "Data berukuran tepat 2^k elemen"
+      },
+      "jawaban": "B",
+      "pembahasan": "Distribusi eksponensial/non-uniform membuat estimasi posisi pos selalu meleset di ujung sehingga hanya mengeliminasi 1 elemen per langkah (O(n))."
+    },
+    {
+      "id": "AA-93",
+      "materi": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Trade-off Counting Sort",
+      "pertanyaan": "Kelemahan paling fatal dari algoritme Counting Sort apabila diterapkan pada dataset dengan rentang kunci k >> n (misal n = 100, k = 10^8) adalah...",
+      "opsi": {
+        "A": "Algoritme menghasilkan urutan data terbalik",
+        "B": "Alokasi memori array frekuensi membengkak masif dan waktu inisialisasi O(k) menyebabkan pemborosan sumber daya ekstrem",
+        "C": "Algoritme secara otomatis beralih menjadi Quick Sort",
+        "D": "Data tidak dapat disimpan dalam bentuk biner"
+      },
+      "jawaban": "B",
+      "pembahasan": "Counting sort membutuhkan array frekuensi C berukuran k. Jika k = 10^8, alokasi memori membengkak ratusan megabyte meskipun data n hanya 100 elemen."
+    },
+    {
+      "id": "AA-94",
+      "materi": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "Kasus 3 Master Theorem",
+      "pertanyaan": "Pada relasi rekurensi T(n) = 3T(n/2) + n^2, nilai n^{log_b a} adalah n^{log_2 3} approx n^{1.58}. Hasil asimtotiknya adalah...",
+      "opsi": {
+        "A": "Theta(n^{1.58})",
+        "B": "Theta(n^2)",
+        "C": "Theta(n^2 log n)",
+        "D": "Theta(n^3)"
+      },
+      "jawaban": "B",
+      "pembahasan": "Karena f(n) = n^2 bertumbuh secara polinomial lebih cepat dari n^{log_2 3} = n^{1.58} dan memenuhi regularity condition 3(n/2)^2 <= c*n^2 (c = 3/4 < 1), maka sesuai Kasus 3 hasilnya Theta(n^2)."
+    },
+    {
+      "id": "AA-95",
+      "materi": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Operator Merge Sort",
+      "pertanyaan": "Pada pseudocode fungsi MERGE di Merge Sort, instruksi 'if L[i] <= R[j]' menggunakan operator '<=' (kurang dari sama dengan), bukan '<' (kurang dari). Tujuan utamanya adalah...",
+      "opsi": {
+        "A": "Meningkatkan kecepatan perbandingan CPU sebesar 2 kali lipat",
+        "B": "Menjaga stabilitas algoritme (stable sort) agar elemen bernilai sama dari subarray kiri dipindahkan terlebih dahulu",
+        "C": "Mencegah terjadinya stack overflow pada call stack",
+        "D": "Mengurangi memori array L dan R"
+      },
+      "jawaban": "B",
+      "pembahasan": "Operator <= memastikan jika ada elemen kembar, elemen subarray kiri (yang posisi awalnya lebih dulu) disalin terlebih dahulu ke array A, sehingga stabilitas urutan relatif terjaga."
+    },
+    {
+      "id": "AA-96",
+      "materi": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Fungsi Floor dan Ceiling",
+      "pertanyaan": "Definisi formal fungsi floor (lantai) floor(x) dalam matematika diskrit adalah...",
+      "opsi": {
+        "A": "Bilangan bulat terkecil yang lebih besar dari atau sama dengan x",
+        "B": "Bilangan bulat terbesar yang kurang dari atau sama dengan x",
+        "C": "Nilai mutlak non-negatif dari x",
+        "D": "Nilai pembulatan ke atas terdekat"
+      },
+      "jawaban": "B",
+      "pembahasan": "Floor floor(x) mengembalikan bilangan bulat terbesar yang <= x, sedangkan Ceiling ceil(x) mengembalikan bilangan bulat terkecil yang >= x."
+    },
+    {
+      "id": "AA-97",
+      "materi": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "Relasi Rekursi Quick Sort",
+      "pertanyaan": "Relasi rekurensi umum untuk algoritme Quick Sort di mana partisi menghasilkan i elemen di kiri dan n - i - 1 elemen di kanan dinyatakan sebagai...",
+      "opsi": {
+        "A": "T(n) = 2T(n/2) + Theta(n)",
+        "B": "T(n) = T(i) + T(n - i - 1) + cn",
+        "C": "T(n) = T(n - 1) + 1",
+        "D": "T(n) = T(n/4) + T(n/2) + n^2"
+      },
+      "jawaban": "B",
+      "pembahasan": "Quick Sort membagi array menjadi dua bagian berukuran i dan n - i - 1 melalui pemartisian berbiaya cn = O(n), sehingga T(n) = T(i) + T(n - i - 1) + cn."
+    },
+    {
+      "id": "AA-98",
+      "materi": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Komposisi Introsort",
+      "pertanyaan": "Algoritme pengurutan hibrida Introsort (yang dipakai dalam C++ std::sort) memadukan tiga algoritme, yaitu...",
+      "opsi": {
+        "A": "Bubble Sort, Selection Sort, dan Insertion Sort",
+        "B": "Quick Sort, Heap Sort, dan Insertion Sort",
+        "C": "Merge Sort, Counting Sort, dan Radix Sort",
+        "D": "Linear Sort, Binary Sort, dan Interpolation Sort"
+      },
+      "jawaban": "B",
+      "pembahasan": "Introsort memulai dengan Quick Sort, beralih ke Heap Sort jika kedalaman rekursi melampaui batas (mencegah O(n^2)), dan menggunakan Insertion Sort untuk subarray berukuran kecil."
+    },
+    {
+      "id": "AA-99",
+      "materi": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Permutasi vs Kombinasi",
+      "pertanyaan": "Perbedaan mendasar antara Permutasi P(n, r) dan Kombinasi C(n, r) terletak pada...",
+      "opsi": {
+        "A": "Permutasi memperhatikan urutan pemilihan objek, sedangkan Kombinasi tidak memperhatikan urutan",
+        "B": "Kombinasi selalu menghasilkan nilai numerik lebih besar dari Permutasi",
+        "C": "Permutasi hanya berlaku untuk bilangan prima",
+        "D": "Kombinasi hanya digunakan pada algoritme rekursif"
+      },
+      "jawaban": "A",
+      "pembahasan": "Permutasi P(n, r) = n! / (n-r)! memperhatikan urutan. Kombinasi C(n, r) = n! / ((n-r)! r!) tidak memperhatikan urutan."
+    },
+    {
+      "id": "AA-100",
+      "materi": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "Menara Hanoi",
+      "pertanyaan": "Relasi rekurensi jumlah langkah minimum pemindahan n piringan pada teka-teki Menara Hanoi adalah T(n) = 2T(n-1) + 1 dengan T(1) = 1. Jumlah langkah totalnya adalah...",
+      "opsi": {
+        "A": "2n - 1",
+        "B": "2^n - 1",
+        "C": "n^2",
+        "D": "n!"
+      },
+      "jawaban": "B",
+      "pembahasan": "Solusi rekursif Menara Hanoi adalah T(n) = 2^n - 1 langkah, yang bertumbuh secara eksponensial Theta(2^n)."
+    },
+    {
+      "id": "AA-101",
+      "materi": 7,
+      "tipe": "isian_singkat",
+      "topik": "Worst Case Quick Sort",
+      "pertanyaan": "Kompleksitas waktu kasus terburuk (worst case) dari algoritme Quick Sort standar adalah O( ... )",
+      "jawaban": "n^2",
+      "jawaban_alternatif": [
+        "n2",
+        "O(n^2)",
+        "O(n2)"
+      ],
+      "pembahasan": "Pada partisi terburuk yang sangat tidak seimbang, Quick Sort berdegenerasi menjadi O(n^2)."
+    },
+    {
+      "id": "AA-102",
+      "materi": 7,
+      "tipe": "isian_singkat",
+      "topik": "Best Case Merge Sort",
+      "pertanyaan": "Kompleksitas waktu kasus terbaik (best case) dari algoritme Merge Sort adalah Theta( ... )",
+      "jawaban": "n log n",
+      "jawaban_alternatif": [
+        "n log2 n",
+        "n lg n",
+        "n*log(n)",
+        "Theta(n log n)"
+      ],
+      "pembahasan": "Kompleksitas waktu Merge Sort invarian Theta(n log n) di semua kasus: best, average, dan worst."
+    },
+    {
+      "id": "AA-103",
+      "materi": 7,
+      "tipe": "isian_singkat",
+      "topik": "Algoritme Pivot",
+      "pertanyaan": "Algoritme Divide and Conquer yang mengatur elemen berdasarkan nilai pembanding pivot adalah ... Sort",
+      "jawaban": "Quick",
+      "jawaban_alternatif": [
+        "Quick Sort",
+        "Quicksort"
+      ],
+      "pembahasan": "Quick Sort mempartisi elemen terhadap nilai pivot."
+    },
+    {
+      "id": "AA-104",
+      "materi": 1,
+      "tipe": "isian_singkat",
+      "topik": "Deret Geometri",
+      "pertanyaan": "Rumus jumlah n suku pertama deret geometri dengan rasio r != 1 dan suku pertama a adalah a(r^n - 1)/( ... )",
+      "jawaban": "r - 1",
+      "jawaban_alternatif": [
+        "r-1",
+        "(r-1)"
+      ],
+      "pembahasan": "S_n = a(r^n - 1) / (r - 1)."
+    },
+    {
+      "id": "AA-105",
+      "materi": 6,
+      "tipe": "isian_singkat",
+      "topik": "Prasyarat Binary Search",
+      "pertanyaan": "Prasyarat mutlak struktur data array agar dapat diterapkan algoritme Binary Search adalah data harus dalam kondisi ...",
+      "jawaban": "Terurut",
+      "jawaban_alternatif": [
+        "Sorted",
+        "Urut",
+        "Sudah terurut"
+      ],
+      "pembahasan": "Binary Search hanya bekerja valid jika elemen-elemen dalam array sudah terurut (sorted)."
+    },
+    {
+      "id": "AA-106",
+      "materi": 6,
+      "tipe": "menjodohkan",
+      "topik": "Kasus Pencarian Sekuensial",
+      "pertanyaan": "Cocokkan kasus eksekusi pada Linear Search berikut dengan karakteristik posisinya:",
+      "pilihan": [
+        "Best Case: O(1)",
+        "Worst Case: O(n)",
+        "Average Case: O(n)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Target ditemukan tepat pada elemen pertama array A[0]",
+          "jawaban": "Best Case: O(1)"
+        },
+        {
+          "no": 2,
+          "teks": "Target tidak ditemukan di seluruh array atau terletak di elemen paling akhir",
+          "jawaban": "Worst Case: O(n)"
+        },
+        {
+          "no": 3,
+          "teks": "Ekspektasi posisi target diasumsikan terdistribusi seragam di antara n+1 kemungkinan",
+          "jawaban": "Average Case: O(n)"
+        }
+      ],
+      "pembahasan": "Linear search: Best case di awal O(1), Worst case di akhir/tidak ada O(n), Average case distribusi seragam O(n)."
+    },
+    {
+      "id": "AA-107",
+      "materi": 5,
+      "tipe": "menjodohkan",
+      "topik": "Relasi Rekurensi Algoritme Klasik",
+      "pertanyaan": "Cocokkan algoritme rekursif klasik berikut dengan formulasi relasi rekurensi T(n)-nya:",
+      "pilihan": [
+        "T(n) = T(n/2) + 1",
+        "T(n) = 2T(n/2) + n",
+        "T(n) = 2T(n-1) + 1",
+        "T(n) = T(n-1) + 1"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Binary Search",
+          "jawaban": "T(n) = T(n/2) + 1"
+        },
+        {
+          "no": 2,
+          "teks": "Merge Sort",
+          "jawaban": "T(n) = 2T(n/2) + n"
+        },
+        {
+          "no": 3,
+          "teks": "Teka-teki Menara Hanoi",
+          "jawaban": "T(n) = 2T(n-1) + 1"
+        },
+        {
+          "no": 4,
+          "teks": "Pencarian Linear Rekursif",
+          "jawaban": "T(n) = T(n-1) + 1"
+        }
+      ],
+      "pembahasan": "Binary search T(n/2)+1; Merge sort 2T(n/2)+n; Menara Hanoi 2T(n-1)+1; Linear rekursif T(n-1)+1."
+    },
+    {
+      "id": "AA-108",
+      "materi": 7,
+      "tipe": "menjodohkan",
+      "topik": "Memori dan Stabilitas Sorting",
+      "pertanyaan": "Cocokkan algoritme pengurutan berikut dengan status stabilitas dan memori tambahannya:",
+      "pilihan": [
+        "In-place dan Stabil",
+        "Out-of-place (O(n)) dan Stabil",
+        "In-place dan Tidak Stabil",
+        "Out-of-place (O(n+k)) dan Stabil"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Insertion Sort",
+          "jawaban": "In-place dan Stabil"
+        },
+        {
+          "no": 2,
+          "teks": "Merge Sort",
+          "jawaban": "Out-of-place (O(n)) dan Stabil"
+        },
+        {
+          "no": 3,
+          "teks": "Quick Sort",
+          "jawaban": "In-place dan Tidak Stabil"
+        },
+        {
+          "no": 4,
+          "teks": "Counting Sort",
+          "jawaban": "Out-of-place (O(n+k)) dan Stabil"
+        }
+      ],
+      "pembahasan": "Insertion: in-place & stabil; Merge: butuh O(n) & stabil; Quick: in-place & tidak stabil; Counting: butuh O(n+k) & stabil."
+    },
+    {
+      "id": "AA-109",
+      "materi": 6,
+      "tipe": "menjodohkan",
+      "topik": "Metode dan Karakteristik Pencarian",
+      "pertanyaan": "Cocokkan nama algoritme pencarian berikut dengan prinsip mekanisme utamanya:",
+      "pilihan": [
+        "Linear Search",
+        "Binary Search",
+        "Interpolation Search",
+        "Exponential Search"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Memeriksa elemen satu per satu dari indeks pertama tanpa syarat keterurutan",
+          "jawaban": "Linear Search"
+        },
+        {
+          "no": 2,
+          "teks": "Membagi ruang pencarian tepat di tengah pada data terurut",
+          "jawaban": "Binary Search"
+        },
+        {
+          "no": 3,
+          "teks": "Menebak posisi target menggunakan estimasi rumus garis linier pada data seragam",
+          "jawaban": "Interpolation Search"
+        },
+        {
+          "no": 4,
+          "teks": "Melipatgandakan indeks lompatan secara eksponensial sebelum Binary Search pada unbounded array",
+          "jawaban": "Exponential Search"
+        }
+      ],
+      "pembahasan": "Mekanisme pencarian: Linear (sekuensial), Binary (belah tengah), Interpolation (estimasi interpolasi), Exponential (lompatan eksponensial)."
+    },
+    {
+      "id": "AA-110",
+      "materi": 4,
+      "tipe": "menjodohkan",
+      "topik": "Loop Kompleks dan Deret",
+      "pertanyaan": "Cocokkan bentuk perulangan berikut dengan karakteristik laju pertumbuhannya:",
+      "pilihan": [
+        "O(log log n)",
+        "O(sqrt(n))",
+        "O(n log n)",
+        "O(n^2 log n)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Loop dengan update kuadratik variabel: i = pow(i, c) (c > 1)",
+          "jawaban": "O(log log n)"
+        },
+        {
+          "no": 2,
+          "teks": "Akumulasi penjumlahan: while (s <= n) { i++; s += i; }",
+          "jawaban": "O(sqrt(n))"
+        },
+        {
+          "no": 3,
+          "teks": "Deret harmonis: for(i=1..n) for(j=1..n step i)",
+          "jawaban": "O(n log n)"
+        },
+        {
+          "no": 4,
+          "teks": "Tiga loop: outer n/2, middle n/2, inner log2 n (m *= 2)",
+          "jawaban": "O(n^2 log n)"
+        }
+      ],
+      "pembahasan": "Pola deret dan counter khusus: pow(i, c) -> log log n; s += i -> sqrt(n); step i -> n log n; (n/2)*(n/2)*log n -> n^2 log n."
+    },
+    {
+      "id": "AA-111",
+      "materi": 3,
+      "tipe": "pilihan_ganda",
+      "topik": "Titik Potong Fungsi n0",
+      "pertanyaan": "Dua algoritme memiliki waktu eksekusi T_A(n) = 100n dan T_B(n) = 2n^2. Titik potong fungsi (ambang batas n0) di mana performa kedua algoritme seimbang (T_A(n0) = T_B(n0)) adalah n0 = ...",
+      "opsi": {
+        "A": "25",
+        "B": "50",
+        "C": "100",
+        "D": "200"
+      },
+      "jawaban": "B",
+      "pembahasan": "Menyamakan kedua fungsi: 100n = 2n^2. Untuk n > 0, bagi dengan n: 100 = 2n, sehingga n = 50. Jadi titik potong n0 = 50. Untuk n < 50, Algoritme B lebih cepat; untuk n > 50, Algoritme A lebih cepat."
+    },
+    {
+      "id": "AA-112",
+      "materi": 3,
+      "tipe": "isian_singkat",
+      "topik": "Ambang Batas Kuadratik vs Linier",
+      "pertanyaan": "Dua algoritme memiliki kompleksitas T_1(n) = 8n^2 dan T_2(n) = 64n. Nilai titik potong n0 di mana T_1(n0) = T_2(n0) adalah bilangan bulat...",
+      "jawaban": "8",
+      "jawaban_alternatif": [
+        "n = 8",
+        "delapan"
+      ],
+      "pembahasan": "8n^2 = 64n <=> 8n = 64 <=> n = 8."
+    },
+    {
+      "id": "AA-113",
+      "materi": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Komparasi Kinerja Asimtotik",
+      "pertanyaan": "Diketahui T_1(n) = 2^n dan T_2(n) = 1000n^3. Mengapa untuk ukuran masukan kecil n = 10, Algoritme 1 berjalan jauh lebih cepat dibanding Algoritme 2 meskipun secara asimtotik Algoritme 1 eksponensial?",
+      "opsi": {
+        "A": "Karena fungsi eksponensial selalu lebih cepat daripada fungsi kubik untuk semua rentang nilai n",
+        "B": "Karena konstanta pengali 1000 pada T_2 mendominasi untuk n kecil (1.000.000 ops vs 1.024 ops pada T_1)",
+        "C": "Karena Algoritme 1 dioptimasi oleh compiler sedangkan Algoritme 2 tidak",
+        "D": "Karena batas atas Big-O tidak berlaku pada bilangan bulat genap"
+      },
+      "jawaban": "B",
+      "pembahasan": "Pada n = 10, T_1(10) = 2^10 = 1.024 operasi, sedangkan T_2(10) = 1000 * 10^3 = 1.000.000 operasi. Konstanta 1000 membuat Algoritme 2 hampir 1.000 kali lebih lambat pada n kecil. Namun saat n membesar melampaui titik ambang batas, 2^n akan melesat mengalahkan n^3 secara masif."
+    },
+    {
+      "id": "AA-114",
+      "materi": 4,
+      "tipe": "pilihan_ganda",
+      "topik": "Frekuensi Pengujian Kondisi Loop",
+      "pertanyaan": "Pada analisis satuan waktu (step-count analysis) baris kode perulangan `while (i < n)`, jika badan perulangan di dalamnya dieksekusi sebanyak n kali, maka baris evaluasi kondisi `i < n` dieksekusi sebanyak...",
+      "opsi": {
+        "A": "n kali",
+        "B": "n - 1 kali",
+        "C": "n + 1 kali",
+        "D": "2n kali"
+      },
+      "jawaban": "C",
+      "pembahasan": "Kondisi dievaluasi n kali saat bernilai TRUE (untuk i = 0 sampai n-1), ditambah 1 kali terakhir saat bernilai FALSE (saat i = n) untuk memutuskan terminasi perulangan. Total = n + 1 kali."
+    },
+    {
+      "id": "AA-115",
+      "materi": 4,
+      "tipe": "isian_singkat",
+      "topik": "Deret Aritmetika Nested Loop",
+      "pertanyaan": "Banyaknya eksekusi operasi dasar pada loop bersarang: `for i = 1 to n do for j = 1 to i-1 do op()` adalah n(n-1)/2, yang setara dengan kompleksitas asimtotik Theta( ... )",
+      "jawaban": "n^2",
+      "jawaban_alternatif": [
+        "n^2",
+        "n kuadrat",
+        "Theta(n^2)",
+        "O(n^2)"
+      ],
+      "pembahasan": "Deret 0 + 1 + 2 + ... + (n-1) = n(n-1)/2 = (1/2)n^2 - (1/2)n = Theta(n^2)."
+    },
+    {
+      "id": "AA-116",
+      "materi": 5,
+      "tipe": "isian_singkat",
+      "topik": "Pangkat Master Theorem",
+      "pertanyaan": "Pada Teorema Master untuk relasi rekurensi T(n) = 4T(n/2) + n, nilai pembanding n^(log_b a) bernilai n pangkat ...",
+      "jawaban": "2",
+      "jawaban_alternatif": [
+        "n^2",
+        "dua",
+        "2"
+      ],
+      "pembahasan": "log_b a = log_2 4 = 2. Sehingga n^(log_2 4) = n^2. Karena f(n) = n lebih lambat secara polinomial dibanding n^2 (n = O(n^(2-1))), maka masuk Kasus 1: T(n) = Theta(n^2)."
+    },
+    {
+      "id": "AA-117",
+      "materi": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "Kasus 3 Master Theorem",
+      "pertanyaan": "Relasi rekurensi T(n) = 3T(n/4) + n^2 diselesaikan menggunakan Teorema Master Kasus ke-...",
+      "opsi": {
+        "A": "Kasus 1, karena n^2 didominasi oleh subproblem",
+        "B": "Kasus 2, karena f(n) dan n^(log_b a) tumbuh setara",
+        "C": "Kasus 3, karena f(n) = n^2 tumbuh lebih cepat secara polinomial dibanding n^(log_4 3) sekitar n^0.793",
+        "D": "Tidak dapat diselesaikan dengan Teorema Master karena b bukan perpangkatan 2"
+      },
+      "jawaban": "C",
+      "pembahasan": "n^(log_4 3) sekitar n^0.793. Fungsi f(n) = n^2 = Omega(n^(0.793 + epsilon)) dengan epsilon sekitar 1.2. Kondisi regularitas 3(n/4)^2 = (3/16)n^2 <= c n^2 terpenuhi untuk c = 3/16 < 1. Maka berlaku Kasus 3: T(n) = Theta(n^2)."
+    },
+    {
+      "id": "AA-118",
+      "materi": 6,
+      "tipe": "pilihan_ganda",
+      "topik": "Kasus Terburuk Interpolation Search",
+      "pertanyaan": "Interpolation Search memiliki kompleksitas waktu rata-rata O(log log n), namun dapat terdegenerasi menjadi kasus terburuk O(n) apabila...",
+      "opsi": {
+        "A": "Array berukuran ganjil",
+        "B": "Data terdistribusi eksponensial atau mengalami kepencengan ekstrem (skewed/outlier masif)",
+        "C": "Elemen array bertipe data string bukan integer",
+        "D": "Kunci target berada tepat di indeks tengah"
+      },
+      "jawaban": "B",
+      "pembahasan": "Rumus interpolasi mengasumsikan data terdistribusi seragam. Jika data terdistribusi eksponensial (misal A[i] = 2^i), rumus pecahan posisi probe selalu menghasilkan nilai mendekati batas ujung, sehingga hanya mengeliminasi 1 elemen per langkah (menjadi pencarian linier O(n))."
+    },
+    {
+      "id": "AA-119",
+      "materi": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Kasus Terburuk Insertion Sort",
+      "pertanyaan": "Kondisi susunan data masukan yang memicu terjadinya kasus terburuk (worst-case Theta(n^2)) pada Insertion Sort untuk pengurutan menaik (ascending) adalah...",
+      "opsi": {
+        "A": "Data sudah terurut menaik secara sempurna",
+        "B": "Data tersusun secara acak seragam",
+        "C": "Data terurut menurun (terbalik sempurna / descending)",
+        "D": "Semua elemen bernilai identik nol"
+      },
+      "jawaban": "C",
+      "pembahasan": "Ketika data terurut menurun (terbalik), setiap elemen baru key = A[i] selalu lebih kecil dari seluruh i-1 elemen di sub-array kiri, sehingga inner loop harus menggeser seluruh i-1 elemen ke kanan tanpa pernah berhenti awal."
+    },
+    {
+      "id": "AA-120",
+      "materi": 7,
+      "tipe": "isian_singkat",
+      "topik": "Total Pergeseran Worst Case Insertion Sort",
+      "pertanyaan": "Total pergeseran elemen pada kasus terburuk Insertion Sort untuk n elemen adalah 1 + 2 + ... + (n-1) = n(n-1)/2, yang menghasilkan kompleksitas waktu asimtotik Theta( ... )",
+      "jawaban": "n^2",
+      "jawaban_alternatif": [
+        "n^2",
+        "Theta(n^2)",
+        "O(n^2)",
+        "n kuadrat"
+      ],
+      "pembahasan": "Deret aritmetika 1 + 2 + ... + (n-1) = n(n-1)/2 = 0.5n^2 - 0.5n = Theta(n^2)."
+    },
+    {
+      "id": "AA-121",
+      "materi": 3,
+      "tipe": "pilihan_ganda",
+      "topik": "Titik Potong Fungsi n0 Varian 1",
+      "pertanyaan": "Algoritme P memiliki waktu eksekusi T_P(n) = 80n dan Algoritme Q memiliki T_Q(n) = 4n^2. Titik potong n0 di mana kedua algoritme memiliki efisiensi yang sama adalah...",
+      "opsi": {
+        "A": "n0 = 10",
+        "B": "n0 = 20",
+        "C": "n0 = 40",
+        "D": "n0 = 80"
+      },
+      "jawaban": "B",
+      "pembahasan": "80n = 4n^2 <=> 4n = 80 <=> n = 20. Untuk n < 20, Algoritme Q (4n^2) lebih cepat. Untuk n > 20, Algoritme P (80n) lebih cepat."
+    },
+    {
+      "id": "AA-122",
+      "materi": 3,
+      "tipe": "isian_singkat",
+      "topik": "Titik Potong n0 Logaritmik vs Kuadratik",
+      "pertanyaan": "Dua fungsi waktu T_A(n) = 16n log2(n) dan T_B(n) = 2n^2 memiliki titik potong n0 (untuk n > 1) saat nilai n0 sama dengan ...",
+      "jawaban": "16",
+      "jawaban_alternatif": [
+        "16",
+        "n = 16",
+        "enam belas"
+      ],
+      "pembahasan": "16n log2(n) = 2n^2 <=> 8 log2(n) = n. Uji n = 16: 8 * log2(16) = 8 * 4 = 32, dan ruas kanan 2 * 16 = 32. Terbukti n0 = 16."
+    },
+    {
+      "id": "AA-123",
+      "materi": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Dominasi Asimtotik Setelah n0",
+      "pertanyaan": "Berdasarkan definisi titik ambang batas asimtotik n0, pernyataan manakah yang PALING tepat mengenai perilaku fungsi pertumbuhan saat n > n0?",
+      "opsi": {
+        "A": "Konstanta pengali c menjadi faktor penentu utama performa algoritme",
+        "B": "Bentuk laju pertumbuhan kurva derajat tinggi akan mendominasi dan mengalahkan fungsi berderajat lebih rendah terlepas dari konstanta",
+        "C": "Algoritme dengan kompleksitas O(n^2) selalu lebih cepat daripada O(n)",
+        "D": "Titik potong n0 akan bergeser ke kiri jika spesifikasi CPU dipercepat"
+      },
+      "jawaban": "B",
+      "pembahasan": "Makna asimtotik adalah saat n melampaui n0, kurva laju pertumbuhan derajat tinggi (seperti n^2) tumbuh tak terkendali mengalahkan fungsi derajat rendah (seperti n), sehingga konstanta pengali tidak lagi mampu menolong performa."
+    },
+    {
+      "id": "AA-124",
+      "materi": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Komparasi Laju Eksponensial vs Polinomial",
+      "pertanyaan": "Diketahui T_A(n) = 3^n dan T_B(n) = 100n^4. Mengapa untuk ukuran masukan n = 4, Algoritme A berjalan lebih cepat, tetapi untuk n = 20 Algoritme B berbalik menjadi jauh lebih cepat?",
+      "opsi": {
+        "A": "Karena untuk n=4, 3^4 = 81 sedangkan 100(4^4) = 25.600, namun untuk n besar laju eksponensial 3^n melesat melampaui polinomial n^4",
+        "B": "Karena fungsi kubik selalu lebih lambat dari fungsi kuadratik",
+        "C": "Karena Algoritme A memiliki kompleksitas memori O(1) sedangkan B tidak",
+        "D": "Karena basis perpangkatan 3 berubah menjadi logaritmik saat n > 10"
+      },
+      "jawaban": "A",
+      "pembahasan": "Pada n kecil (n=4), konstanta 100 membuat Algoritme B lambat (25.600 ops vs 81 ops). Namun karena laju pertumbuhan eksponensial 3^n jauh melampaui n^4, saat n=20, 3^20 sekitar 3,48 x 10^9 sedangkan 100(20^4) hanya 1,6 x 10^7 (B ratusan kali lebih cepat)."
+    },
+    {
+      "id": "AA-125",
+      "materi": 3,
+      "tipe": "isian_singkat",
+      "topik": "Uji Limit Rasio Fungsi",
+      "pertanyaan": "Berdasarkan uji limit asimtotik L'Hopital, nilai dari limit n mendekati tak hingga untuk (n^3 / 2^n) adalah sama dengan bilangan bulat ...",
+      "jawaban": "0",
+      "jawaban_alternatif": [
+        "0",
+        "nol",
+        "zero"
+      ],
+      "pembahasan": "Menurunkan 3 kali: lim (6 / (2^n * (ln 2)^3)) = 6 / tak hingga = 0. Artinya n^3 tumbuh jauh lebih lambat daripada 2^n (n^3 = o(2^n))."
+    },
+    {
+      "id": "AA-126",
+      "materi": 1,
+      "tipe": "pilihan_ganda",
+      "topik": "Paradoks Komputer Cepat vs Algoritme Efisien",
+      "pertanyaan": "Superkomputer A (10^9 ops/detik) menjalankan Insertion Sort (2n^2) dan Komputer B (10^7 ops/detik, 100x lebih lambat) menjalankan Merge Sort (50 n log2 n). Pada ukuran masukan n = 10^7 data, kesimpulan yang benar adalah...",
+      "opsi": {
+        "A": "Komputer A lebih cepat karena memiliki throughput 100x lebih tinggi",
+        "B": "Komputer B lebih dari 160 kali lebih cepat selesai dibanding Komputer A (20 menit vs 2,3 hari)",
+        "C": "Kedua komputer selesai dalam waktu yang persis sama",
+        "D": "Komputer B mengalami memory overflow dan gagal menyelesaikan komputasi"
+      },
+      "jawaban": "B",
+      "pembahasan": "Komputer A butuh 2*(10^7)^2 / 10^9 = 200.000 detik (~55,5 jam / 2,3 hari). Komputer B butuh 50*(10^7)*24 / 10^7 = 1.200 detik (20 menit). Komputer B 166,6x lebih cepat."
+    },
+    {
+      "id": "AA-127",
+      "materi": 2,
+      "tipe": "pilihan_ganda",
+      "topik": "Melengkapi Kode Binary Search",
+      "pertanyaan": "Perhatikan algoritme Binary Search berikut:\n```\nwhile (low <= high) {\n    mid = (low + high) / 2;\n    if (A[mid] == target) return mid;\n    else if (A[mid] < target) low = ... [KOSONG] ...;\n    else high = mid - 1;\n}\n```\nBagian kode [KOSONG] yang benar agar pencarian bergerak ke separuh kanan adalah...",
+      "opsi": {
+        "A": "mid",
+        "B": "mid + 1",
+        "C": "mid - 1",
+        "D": "high + 1"
+      },
+      "jawaban": "B",
+      "pembahasan": "Jika A[mid] < target, elemen target pasti berada di sebelah kanan mid (karena array terurut menaik), sehingga batas kiri baru menjadi low = mid + 1."
+    },
+    {
+      "id": "AA-128",
+      "materi": 5,
+      "tipe": "isian_singkat",
+      "topik": "Melengkapi Kode Rekursif Fibonacci",
+      "pertanyaan": "Pada fungsi rekursif Fibonacci `int Fib(int n) { if (n <= 1) return n; return Fib(n - 1) + Fib( ... ); }`, ekspresi pada bagian kosong adalah...",
+      "jawaban": "n - 2",
+      "jawaban_alternatif": [
+        "n-2",
+        "n - 2"
+      ],
+      "pembahasan": "Definisi barisan Fibonacci adalah F(n) = F(n-1) + F(n-2) untuk n >= 2."
+    },
+    {
+      "id": "AA-129",
+      "materi": 4,
+      "tipe": "isian_singkat",
+      "topik": "Kompleksitas Deret Segitiga Loop",
+      "pertanyaan": "Diberikan potongan loop: `for i = 1 to n do for j = i to n do count++`. Banyaknya operasi count++ dieksekusi sebanyak n(n+1)/2 kali, yang memiliki kompleksitas asimtotik Theta( ... )",
+      "jawaban": "n^2",
+      "jawaban_alternatif": [
+        "n^2",
+        "Theta(n^2)",
+        "O(n^2)",
+        "n kuadrat"
+      ],
+      "pembahasan": "Loop luar i=1 sampai n, loop dalam j=i sampai n (banyaknya langkah = n - i + 1). Total langkah = n + (n-1) + ... + 1 = n(n+1)/2 = 0.5n^2 + 0.5n = Theta(n^2)."
+    },
+    {
+      "id": "AA-130",
+      "materi": 4,
+      "tipe": "pilihan_ganda",
+      "topik": "Melengkapi Algoritme Two Sum Terurut",
+      "pertanyaan": "Diberikan algoritme mencari pasangan A[i] + A[j] = S pada array terurut:\n```\nleft = 1; right = n;\nwhile (left < right) {\n    sum = A[left] + A[right];\n    if (sum == S) return true;\n    else if (sum < S) ... [AKSI 1] ...;\n    else right--;\n}\n```\nAksi [AKSI 1] dan kompleksitas waktu terburuk algoritme ini adalah...",
+      "opsi": {
+        "A": "left++, dengan kompleksitas O(n)",
+        "B": "left--, dengan kompleksitas O(n^2)",
+        "C": "right++, dengan kompleksitas O(log n)",
+        "D": "left = left + 2, dengan kompleksitas O(1)"
+      },
+      "jawaban": "A",
+      "pembahasan": "Jika sum < S, untuk memperbesar nilai penjumlahan, pointer kiri harus dimajukan ke elemen yang lebih besar: left++. Algoritme Two-Pointer ini menyelesaikan masalah dalam waktu linier O(n)."
+    },
+    {
+      "id": "AA-131",
+      "materi": 4,
+      "tipe": "pilihan_ganda",
+      "topik": "Evaluasi Kondisi Header Loop For",
+      "pertanyaan": "Pada perulangan `for (int i = 1; i <= n; i++)`, evaluasi kondisi `i <= n` dijalankan sebanyak...",
+      "opsi": {
+        "A": "n kali",
+        "B": "n + 1 kali",
+        "C": "n - 1 kali",
+        "D": "2n kali"
+      },
+      "jawaban": "B",
+      "pembahasan": "Kondisi i <= n diuji sebanyak n kali bernilai benar (saat i = 1, 2, ..., n) dan 1 kali bernilai salah saat i = n + 1 untuk keluar dari loop. Total = n + 1 kali."
+    },
+    {
+      "id": "AA-132",
+      "materi": 4,
+      "tipe": "isian_singkat",
+      "topik": "Perhitungan Total Satuan Waktu T(n)",
+      "pertanyaan": "Jika baris inisialisasi memerlukan c1 = 2 satuan waktu (1 kali), kondisi loop c2 = 1 satuan waktu ((n+1) kali), dan badan loop c3 = 3 satuan waktu (n kali), maka nilai konstanta b pada formula T(n) = 4n + b adalah ...",
+      "jawaban": "3",
+      "jawaban_alternatif": [
+        "3",
+        "tiga",
+        "b = 3"
+      ],
+      "pembahasan": "T(n) = c1(1) + c2(n+1) + c3(n) = 2(1) + 1(n+1) + 3(n) = 2 + n + 1 + 3n = 4n + 3. Nilai b = 3."
+    },
+    {
+      "id": "AA-133",
+      "materi": 2,
+      "tipe": "pilihan_ganda",
+      "topik": "Keunggulan Rata-2 vs Rata-1 pada Array Kosong",
+      "pertanyaan": "Pada pembahasan perkuliahan Dr. Annisa, apa alasan utama algoritme Rata-2 (While-Do) lebih tangguh dibanding Rata-1 (For-Next) saat menangani array kosong berukuran n = 0?",
+      "opsi": {
+        "A": "Karena While-Do langsung menguji kondisi i < n di awal sehingga badan loop tidak pernah dieksekusi untuk n = 0",
+        "B": "Karena For-Next mengkonsumsi memori RAM dua kali lebih banyak",
+        "C": "Karena While-Do otomatis mengisi array kosong dengan nilai nol",
+        "D": "Karena For-Next tidak mendukung tipe data floating point"
+      },
+      "jawaban": "A",
+      "pembahasan": "While-Do memeriksa kondisi i < n sebelum memasuki badan loop (pre-condition check). Jika n = 0, kondisi 0 < 0 langsung False, sehingga loop tidak dieksekusi dan terhindar dari potensi error indeks tak valid."
+    },
+    {
+      "id": "AA-134",
+      "materi": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "Master Theorem Kasus 2 Varian n^2",
+      "pertanyaan": "Diberikan relasi rekurensi T(n) = 9T(n/3) + n^2. Nilai a = 9, b = 3, dan n^(log_b a) = n^(log_3 9) = n^2. Karena f(n) = n^2, kasus Teorema Master dan solusi akhir yang tepat adalah...",
+      "opsi": {
+        "A": "Kasus 1, solusinya Theta(n^3)",
+        "B": "Kasus 2, solusinya Theta(n^2 log n)",
+        "C": "Kasus 3, solusinya Theta(n^2)",
+        "D": "Kasus 2, solusinya Theta(n log n)"
+      },
+      "jawaban": "B",
+      "pembahasan": "Karena f(n) = Theta(n^(log_b a)) = Theta(n^2), maka berlaku Kasus 2 Teorema Master CLRS. Solusinya adalah T(n) = Theta(n^(log_b a) * log n) = Theta(n^2 log n)."
+    },
+    {
+      "id": "AA-135",
+      "materi": 5,
+      "tipe": "isian_singkat",
+      "topik": "Solusi Master Theorem T(n) = 2T(n/2) + 1",
+      "pertanyaan": "Pada relasi rekurensi T(n) = 2T(n/2) + 1, nilai n^(log_2 2) = n. Karena f(n) = 1 = O(n^(1-e)), maka berlaku Kasus 1 dengan solusi akhir Theta( ... )",
+      "jawaban": "n",
+      "jawaban_alternatif": [
+        "n",
+        "Theta(n)",
+        "O(n)"
+      ],
+      "pembahasan": "log_2 2 = 1 => n^1 = n. f(n) = 1 = n^0. Karena 0 < 1 secara polinomial, daun mendominasi (Kasus 1): T(n) = Theta(n)."
+    },
+    {
+      "id": "AA-136",
+      "materi": 5,
+      "tipe": "pilihan_ganda",
+      "topik": "Syarat Regularitas Kasus 3 Master Theorem",
+      "pertanyaan": "Pada Teorema Master Kasus 3 di mana f(n) = Omega(n^(log_b a + epsilon)), syarat kondisi keteraturan (regularity condition) yang WAJIB dipenuhi agar solusi Theta(f(n)) sahih adalah...",
+      "opsi": {
+        "A": "a * f(n/b) <= c * f(n) untuk suatu konstanta c < 1 dan n cukup besar",
+        "B": "a * f(n/b) >= f(n) untuk semua n >= 1",
+        "C": "f(n) harus berupa fungsi polinomial murni tanpa logaritma",
+        "D": "Nilai a harus sama dengan nilai b"
+      },
+      "jawaban": "A",
+      "pembahasan": "Kondisi regularitas a * f(n/b) <= c * f(n) dengan c < 1 menjamin bahwa biaya kerja pada simpul akar mendominasi total biaya seluruh subproblem pada level di bawahnya."
+    },
+    {
+      "id": "AA-137",
+      "materi": 6,
+      "tipe": "pilihan_ganda",
+      "topik": "Tracing Binary Search Indeks Mid",
+      "pertanyaan": "Diberikan array terurut 1-indexed: A = [10, 20, 30, 40, 50, 60, 70, 80] (n = 8). Jika kita mencari target x = 70 dengan Binary Search (rumus mid = floor((low+high)/2)), elemen A[mid] yang diperiksa pada iterasi pertama adalah...",
+      "opsi": {
+        "A": "A[3] = 30",
+        "B": "A[4] = 40",
+        "C": "A[5] = 50",
+        "D": "A[6] = 60"
+      },
+      "jawaban": "B",
+      "pembahasan": "low = 1, high = 8. mid = floor((1 + 8) / 2) = floor(4.5) = 4. Elemen yang diperiksa adalah A[4] = 40. Karena 70 > 40, rentang bergeser ke low = mid + 1 = 5."
+    },
+    {
+      "id": "AA-138",
+      "materi": 6,
+      "tipe": "isian_singkat",
+      "topik": "Maksimum Pembandingan Binary Search",
+      "pertanyaan": "Banyaknya perbandingan maksimum pada kasus terburuk Binary Search untuk array berukuran n = 1000 elemen adalah sebanyak ... kali.",
+      "jawaban": "10",
+      "jawaban_alternatif": [
+        "10",
+        "sepuluh",
+        "10 kali"
+      ],
+      "pembahasan": "Maksimum langkah Binary Search adalah floor(log2(n)) + 1. floor(log2(1000)) + 1 = 9 + 1 = 10 kali perbandingan."
+    },
+    {
+      "id": "AA-139",
+      "materi": 6,
+      "tipe": "pilihan_ganda",
+      "topik": "Perhitungan Probe Pertama Interpolation Search",
+      "pertanyaan": "Diberikan array terurut 0-indexed berjarak seragam: A = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100] (low=0, high=9). Jika target x = 80, berapakah indeks probe pertama (pos)?",
+      "opsi": {
+        "A": "pos = 5",
+        "B": "pos = 6",
+        "C": "pos = 7",
+        "D": "pos = 8"
+      },
+      "jawaban": "C",
+      "pembahasan": "pos = low + floor(((x - A[low]) / (A[high] - A[low])) * (high - low)) = 0 + floor(((80 - 10) / (100 - 10)) * (9 - 0)) = floor((70/90) * 9) = floor(7) = 7. Nilai A[7] = 80 langsung ditemukan dalam 1 langkah."
+    },
+    {
+      "id": "AA-140",
+      "materi": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Tracing Pass 2 Insertion Sort",
+      "pertanyaan": "Diberikan larik A = [8, 3, 5, 2]. Bagaimanakah susunan elemen array A setelah iterasi i = 2 (saat key = 3 disisipkan ke posisi yang benar) selesai dieksekusi?",
+      "opsi": {
+        "A": "[3, 8, 5, 2]",
+        "B": "[8, 3, 5, 2]",
+        "C": "[2, 3, 5, 8]",
+        "D": "[3, 5, 8, 2]"
+      },
+      "jawaban": "A",
+      "pembahasan": "Pada i=2, key = 3. Bandingkan dengan A[1]=8. Karena 8 > 3, elemen 8 digeser ke kanan menjadi A[2]=8. Lalu key disisipkan di A[1]=3. Susunan array menjadi [3, 8, 5, 2]."
+    },
+    {
+      "id": "AA-141",
+      "materi": 7,
+      "tipe": "isian_singkat",
+      "topik": "Total Pergeseran Larik Terbalik Insertion Sort",
+      "pertanyaan": "Total pergeseran elemen yang terjadi saat mengurutkan larik terbalik A = [5, 4, 3, 2, 1] menjadi terurut menaik dengan Insertion Sort adalah sebanyak ... pergeseran.",
+      "jawaban": "10",
+      "jawaban_alternatif": [
+        "10",
+        "sepuluh",
+        "10 kali"
+      ],
+      "pembahasan": "Pergeseran pada tiap iterasi: i=2 butuh 1 geser, i=3 butuh 2 geser, i=4 butuh 3 geser, i=5 butuh 4 geser. Total = 1 + 2 + 3 + 4 = 10 pergeseran."
+    },
+    {
+      "id": "AA-142",
+      "materi": 7,
+      "tipe": "pilihan_ganda",
+      "topik": "Penyebab Matematis Worst Case Insertion Sort",
+      "pertanyaan": "Mengapa Insertion Sort mengalami kompleksitas kuadratik Theta(n^2) saat data masukan tersusun dalam urutan terbalik secara sempurna (descending)?",
+      "opsi": {
+        "A": "Karena algoritme memanggil fungsi rekursif sedalam n level",
+        "B": "Karena pada setiap iterasi i, elemen key selalu lebih kecil dari semua elemen sub-array terurut kiri sehingga inner loop harus menggeser seluruh i - 1 elemen",
+        "C": "Karena memori cache CPU mengalami miss secara terus menerus",
+        "D": "Karena algoritme terpaksa melakukan partisi acak seperti Quick Sort"
+      },
+      "jawaban": "B",
+      "pembahasan": "Saat data terbalik, key selalu bernilai minimum di antara elemen yang telah diproses. Akibatnya kondisi penghentian inner loop tidak pernah tercapai sebelum indeks mencapai nol, mewajibkan pergeseran penuh sum(i-1) = n(n-1)/2 = Theta(n^2)."
+    },
+    {
+      "id": "AA-143",
+      "materi": 5,
+      "tipe": "menjodohkan",
+      "topik": "Pasangan Relasi Rekurensi & Master Theorem",
+      "pertanyaan": "Cocokkan setiap relasi rekurensi divide and conquer berikut dengan solusi kompleksitas asimtotik Teorema Master yang tepat:",
+      "pilihan": [
+        "Theta(n^2)",
+        "Theta(n log n)",
+        "Theta(log n)",
+        "Theta(n^3 log n)",
+        "Theta(n)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "T(n) = 4T(n/2) + n (Kasus 1: n^(log_2 4) = n^2 mendominasi n)",
+          "jawaban": "Theta(n^2)"
+        },
+        {
+          "no": 2,
+          "teks": "T(n) = 2T(n/2) + n (Kasus 2 Merge Sort: n^(log_2 2) = n setara f(n))",
+          "jawaban": "Theta(n log n)"
+        },
+        {
+          "no": 3,
+          "teks": "T(n) = T(n/2) + 1 (Kasus 2 Binary Search: n^(log_2 1) = 1 setara f(n))",
+          "jawaban": "Theta(log n)"
+        },
+        {
+          "no": 4,
+          "teks": "T(n) = 8T(n/2) + n^3 (Kasus 2: n^(log_2 8) = n^3 setara f(n))",
+          "jawaban": "Theta(n^3 log n)"
+        },
+        {
+          "no": 5,
+          "teks": "T(n) = 2T(n/2) + 1 (Kasus 1: n^(log_2 2) = n mendominasi 1)",
+          "jawaban": "Theta(n)"
+        }
+      ],
+      "pembahasan": "Penerapan tiga kasus standar Teorema Master CLRS berdasarkan perbandingan n^(log_b a) vs f(n)."
+    },
+    {
+      "id": "AA-144",
+      "materi": 7,
+      "tipe": "menjodohkan",
+      "topik": "Karakteristik & Kasus Terburuk Sorting",
+      "pertanyaan": "Cocokkan setiap algoritme pengurutan dengan kondisi pemicu atau kompleksitas kasus terburuknya:",
+      "pilihan": [
+        "Theta(n^2) saat data terurut terbalik sempurna",
+        "Theta(n log n) deterministik di semua kasus namun butuh memori O(n)",
+        "Theta(n^2) saat pivot adalah elemen minimum/maksimum konsisten",
+        "Theta(n) best-case saat data sudah terurut menaik",
+        "Theta(n log n) in-place menggunakan struktur data heap"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Kasus terburuk Insertion Sort",
+          "jawaban": "Theta(n^2) saat data terurut terbalik sempurna"
+        },
+        {
+          "no": 2,
+          "teks": "Kasus terbaik Insertion Sort",
+          "jawaban": "Theta(n) best-case saat data sudah terurut menaik"
+        },
+        {
+          "no": 3,
+          "teks": "Kasus terburuk Quick Sort naif",
+          "jawaban": "Theta(n^2) saat pivot adalah elemen minimum/maksimum konsisten"
+        },
+        {
+          "no": 4,
+          "teks": "Karakteristik Merge Sort",
+          "jawaban": "Theta(n log n) deterministik di semua kasus namun butuh memori O(n)"
+        },
+        {
+          "no": 5,
+          "teks": "Karakteristik Heap Sort",
+          "jawaban": "Theta(n log n) in-place menggunakan struktur data heap"
+        }
+      ],
+      "pembahasan": "Memahami trade-off dan perilaku kasus terbaik, terburuk, serta kebutuhan ruang memori dari algoritme sorting klasik."
+    },
+    {
+      "id": "AA-145",
+      "materi": 1,
+      "tipe": "menjodohkan",
+      "topik": "Pemetaan 7 Soal Bocoran UTS ke Konsep Kunci",
+      "pertanyaan": "Cocokkan setiap tipe soal langganan UTS berikut dengan konsep matematis intinya:",
+      "pilihan": [
+        "Samakan T_A(n) = T_B(n) untuk mencari titik potong efisiensi",
+        "Uji limit rasio L'Hopital saat n menuju tak hingga",
+        "Tracing invarian dan jumlah langkah pergeseran sum(i-1) = n(n-1)/2",
+        "Evaluasi kondisi while bernilai n + 1 kali karena 1 kali saat FALSE",
+        "Hitung n^(log_b a) dan uji kesenjangan polinomial terhadap f(n)"
+      ],
+      "butir": [
+        {
+          "no": 1,
+          "teks": "Soal 1 (Ann): Menentukan Titik Potong Fungsi n0",
+          "jawaban": "Samakan T_A(n) = T_B(n) untuk mencari titik potong efisiensi"
+        },
+        {
+          "no": 2,
+          "teks": "Soal 2 (Ann): Komparasi Asimtotik T_A vs T_B",
+          "jawaban": "Uji limit rasio L'Hopital saat n menuju tak hingga"
+        },
+        {
+          "no": 3,
+          "teks": "Soal 3 (Ann): Potongan Kode Misteri & Isi Kosong",
+          "jawaban": "Tracing invarian dan jumlah langkah pergeseran sum(i-1) = n(n-1)/2"
+        },
+        {
+          "no": 4,
+          "teks": "Soal 4 (Ann): Analisis Biaya Satuan Waktu Loop",
+          "jawaban": "Evaluasi kondisi while bernilai n + 1 kali karena 1 kali saat FALSE"
+        },
+        {
+          "no": 5,
+          "teks": "Soal 5 (MUS): Pengisian Tabel Teorema Master",
+          "jawaban": "Hitung n^(log_b a) dan uji kesenjangan polinomial terhadap f(n)"
+        }
+      ],
+      "pembahasan": "Konsep-konsep inti yang menjadi pilar penilaian dosen Annisa dan dosen MUS pada UTS Analisis Algoritme."
+    }
+  ]
+}
