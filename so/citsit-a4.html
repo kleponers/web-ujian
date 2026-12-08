@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master Cheat Sheet 2 Halaman A4 - UTS Sistem Operasi (KOM1313 / KOM311 IPB)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="triggerKaTeX()"></script>
+  <script>
+    function triggerKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '\\[', right: '\\]', display: true}
+          ],
+          throwOnError: false
+        });
+      }
+    }
+    // STATE SKALA FONT PERSISTEN & ADAPTIF
+    let currentTarget = 'p2'; // Default fokus ke Halaman 2 (Soal Hitungan)
+    let scaleP1 = parseFloat(localStorage.getItem('so_scale_p1')) || 1.05;
+    let scaleP2 = parseFloat(localStorage.getItem('so_scale_p2')) || 1.15;
+    const baseP1 = 6.4; // px
+    const baseP2 = 6.0; // px
+
+    function applyScales(save = true) {
+      document.documentElement.style.setProperty('--scale-p1', scaleP1);
+      document.documentElement.style.setProperty('--scale-p2', scaleP2);
+      if (save) {
+        try {
+          localStorage.setItem('so_scale_p1', scaleP1);
+          localStorage.setItem('so_scale_p2', scaleP2);
+        } catch (e) {}
+      }
+      updateUIControls();
+      balancePageColumns('page-1');
+      balancePageColumns('page-2');
+      debouncedMeasure();
+    }
+
+    function setTargetPage(target) {
+      currentTarget = target;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      const activeBtn = document.getElementById('tab-' + target);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      if (target === 'p1') {
+        const p1 = document.getElementById('page-1');
+        if (p1) p1.scrollIntoView({ behavior: 'smooth' });
+      } else if (target === 'p2') {
+        const p2 = document.getElementById('page-2');
+        if (p2) p2.scrollIntoView({ behavior: 'smooth' });
+      }
+      updateUIControls();
+    }
+
+    function updateUIControls() {
+      let activeScale = 1.0;
+      let approxPx = 0;
+      if (currentTarget === 'p1') {
+        activeScale = scaleP1;
+        approxPx = (baseP1 * scaleP1).toFixed(2);
+      } else if (currentTarget === 'p2') {
+        activeScale = scaleP2;
+        approxPx = (baseP2 * scaleP2).toFixed(2);
+      } else {
+        activeScale = Math.round(((scaleP1 + scaleP2) / 2) * 100) / 100;
+        approxPx = ((baseP1 * scaleP1 + baseP2 * scaleP2) / 2).toFixed(2);
+      }
+
+      const pctVal = Math.round(activeScale * 100);
+      const slider = document.getElementById('scale-slider');
+      if (slider) slider.value = pctVal;
+      const pctBadge = document.getElementById('scale-pct');
+      if (pctBadge) pctBadge.innerText = pctVal + '%';
+      const pxBadge = document.getElementById('scale-px');
+      if (pxBadge) pxBadge.innerText = '(~' + approxPx + 'px)';
+    }
+
+    function onSliderChange(val) {
+      const factor = Math.round(val) / 100;
+      if (currentTarget === 'p1' || currentTarget === 'both') scaleP1 = factor;
+      if (currentTarget === 'p2' || currentTarget === 'both') scaleP2 = factor;
+      applyScales();
+    }
+
+    function stepScale(delta) {
+      if (currentTarget === 'p1' || currentTarget === 'both') {
+        scaleP1 = Math.min(1.55, Math.max(0.65, Math.round((scaleP1 + delta) * 100) / 100));
+      }
+      if (currentTarget === 'p2' || currentTarget === 'both') {
+        scaleP2 = Math.min(1.55, Math.max(0.65, Math.round((scaleP2 + delta) * 100) / 100));
+      }
+      applyScales();
+    }
+
+    function setScalePreset(val) {
+      if (currentTarget === 'p1' || currentTarget === 'both') scaleP1 = val;
+      if (currentTarget === 'p2' || currentTarget === 'both') scaleP2 = val;
+      applyScales();
+      showToast(`Skala ${currentTarget.toUpperCase()} diatur ke ${Math.round(val * 100)}%`);
+    }
+
+    function resetScales() {
+      scaleP1 = 1.00;
+      scaleP2 = 1.00;
+      applyScales();
+      showToast('↺ Skala berhasil di-reset ke default (Hal 1: 100%, Hal 2: 100%)');
+    }
+
+    // PENGUKURAN REAL-TIME KAPASITAS HALAMAN (A4 GAUGE)
+    function measurePage(pageId) {
+      const pageEl = document.getElementById(pageId);
+      const ruler = document.getElementById('metric-ruler-a4');
+      if (!pageEl || !ruler) return { pct: 0, overflow: false, span: 0, targetH: 0 };
+      
+      const header = pageEl.querySelector('.page-header');
+      const footer = pageEl.querySelector('.footer-bar');
+      const headerH = header ? header.getBoundingClientRect().height : 18;
+      const footerH = footer ? footer.getBoundingClientRect().height : 12;
+
+      const cols = Array.from(pageEl.querySelectorAll('.columns-3 > .col'));
+      const maxColH = cols.length > 0 ? Math.max(...cols.map(c => c.getBoundingClientRect().height)) : 0;
+
+      // Actual vertical content space used (header + tallest column + footer + padding & margin ~12px)
+      const contentSpan = headerH + maxColH + footerH + 12;
+      const targetH = ruler.offsetHeight;
+      const pct = Math.round((contentSpan / targetH) * 100);
+      return {
+        span: contentSpan,
+        targetH: targetH,
+        pct: pct,
+        overflow: contentSpan > targetH
+      };
+    }
+
+    function updateGauges() {
+      const m1 = measurePage('page-1');
+      const m2 = measurePage('page-2');
+
+      const g1 = document.getElementById('gauge-p1');
+      if (g1) {
+        g1.className = 'gauge-pill ' + (m1.overflow ? 'overflow' : (m1.pct >= 90 ? 'safe' : 'optimal'));
+        g1.innerHTML = `<span class="gauge-dot"></span><span>Hal 1: <strong>${m1.pct}%</strong> ${m1.overflow ? '⚠️ Tumpah!' : '✅ Pas'}</span>`;
+      }
+
+      const g2 = document.getElementById('gauge-p2');
+      if (g2) {
+        g2.className = 'gauge-pill ' + (m2.overflow ? 'overflow' : (m2.pct >= 90 ? 'safe' : 'optimal'));
+        g2.innerHTML = `<span class="gauge-dot"></span><span>Hal 2: <strong>${m2.pct}%</strong> ${m2.overflow ? '⚠️ Tumpah!' : '✅ Pas'}</span>`;
+      }
+    }
+
+    // DYNAMIC COLUMN BALANCER (Menjaga 3 Kolom Selalu Rata, Proporsional & Pas di Setiap Ukuran Font)
+    function balancePageColumns(pageId) {
+      const page = document.getElementById(pageId);
+      if (!page) return;
+      const cols = page.querySelectorAll('.columns-3 > .col');
+      if (cols.length !== 3) return;
+
+      const cards = Array.from(page.querySelectorAll('.card'));
+      const n = cards.length;
+      if (n < 3) return;
+
+      // Stable sort by data-card-id (1..14 for Page 1, 1..31 for Page 2)
+      cards.sort((a, b) => {
+        const idA = parseInt(a.getAttribute('data-card-id') || '0', 10);
+        const idB = parseInt(b.getAttribute('data-card-id') || '0', 10);
+        return idA - idB;
+      });
+
+      const heights = cards.map(c => {
+        const r = c.getBoundingClientRect();
+        return r.height > 0 ? r.height : (c.offsetHeight || 50);
+      });
+
+      // Strict per-column bounds to prevent awkward lopsided divisions:
+      // Page 1 (n=14): Col 1: 4-5, Col 2: 4-5, Col 3: 4-5
+      // Page 2 (n=31): Col 1: 9-12, Col 2: 9-12, Col 3: 9-12
+      const minCol = (n === 14) ? 4 : 9;
+      const maxCol = (n === 14) ? 5 : 12;
+
+      let bestScore = Infinity;
+      let bestSplit = null;
+
+      for (let i = minCol; i <= maxCol && i < n; i++) {
+        for (let j = i + minCol; j <= i + maxCol && j < n; j++) {
+          const c3 = n - j;
+          if (c3 < minCol || c3 > maxCol) continue;
+
+          let h1 = 0, h2 = 0, h3 = 0;
+          for (let k = 0; k < i; k++) h1 += heights[k];
+          for (let k = i; k < j; k++) h2 += heights[k];
+          for (let k = j; k < n; k++) h3 += heights[k];
+
+          const maxH = Math.max(h1, h2, h3);
+          const minH = Math.min(h1, h2, h3);
+          const diff = maxH - minH;
+          // Score prioritizes minimizing maximum column height to prevent A4 spill,
+          // with a secondary weighting on keeping all 3 columns level with each other.
+          const score = maxH + (diff * 0.5);
+
+          if (score < bestScore) {
+            bestScore = score;
+            bestSplit = [i, j];
+          }
+        }
+      }
+
+      if (!bestSplit) return;
+      const [split1, split2] = bestSplit;
+      const [col1, col2, col3] = cols;
+
+      // If already matching optimal split, skip DOM mutation to avoid layout thrashing
+      const curC1 = col1.querySelectorAll('.card').length;
+      const curC2 = col2.querySelectorAll('.card').length;
+      const curC3 = col3.querySelectorAll('.card').length;
+      if (curC1 === split1 && curC2 === (split2 - split1) && curC3 === (n - split2)) {
+        let inOrder = true;
+        const curCards = Array.from(page.querySelectorAll('.card'));
+        for (let k = 0; k < n; k++) {
+          if (curCards[k] !== cards[k]) { inOrder = false; break; }
+        }
+        if (inOrder) return;
+      }
+
+      const f1 = document.createDocumentFragment();
+      const f2 = document.createDocumentFragment();
+      const f3 = document.createDocumentFragment();
+
+      cards.forEach((card, idx) => {
+        if (idx < split1) f1.appendChild(card);
+        else if (idx < split2) f2.appendChild(card);
+        else f3.appendChild(card);
+      });
+
+      col1.appendChild(f1);
+      col2.appendChild(f2);
+      col3.appendChild(f3);
+    }
+
+    let measureTimeout;
+    function debouncedMeasure() {
+      clearTimeout(measureTimeout);
+      measureTimeout = setTimeout(() => {
+        balancePageColumns('page-1');
+        balancePageColumns('page-2');
+        updateGauges();
+      }, 40);
+    }
+
+    // AUTO-FIT ALGORITHM (OPTIMAL FULL PAGE FIT TANPA TUMPAH)
+    function autoFitCurrent() {
+      const ruler = document.getElementById('metric-ruler-a4');
+      if (!ruler) return;
+      const targetMax = ruler.offsetHeight * 0.965; // Target 96.5% kapasitas agar pas 1 lembar utuh
+
+      const runFit = (key) => {
+        const pageId = (key === 'p1') ? 'page-1' : 'page-2';
+        const pageEl = document.getElementById(pageId);
+        if (!pageEl) return (key === 'p1' ? scaleP1 : scaleP2);
+
+        let low = 0.70;
+        let high = 1.45;
+        let best = (key === 'p1' ? scaleP1 : scaleP2);
+
+        for (let iter = 0; iter < 14; iter++) {
+          const mid = Math.round(((low + high) / 2) * 100) / 100;
+          if (key === 'p1') {
+            scaleP1 = mid;
+            document.documentElement.style.setProperty('--scale-p1', scaleP1);
+            balancePageColumns('page-1');
+          } else {
+            scaleP2 = mid;
+            document.documentElement.style.setProperty('--scale-p2', scaleP2);
+            balancePageColumns('page-2');
+          }
+          const m = measurePage(pageId);
+
+          if (m.span <= targetMax) {
+            best = mid;
+            low = mid + 0.01;
+          } else {
+            high = mid - 0.01;
+          }
+        }
+        return best;
+      };
+
+      if (currentTarget === 'both') {
+        scaleP1 = runFit('p1');
+        scaleP2 = runFit('p2');
+        applyScales();
+        showToast(`🎯 Auto-Fit Kedua Halaman: Hal 1: ${Math.round(scaleP1*100)}%, Hal 2: ${Math.round(scaleP2*100)}%`);
+      } else if (currentTarget === 'p1') {
+        scaleP1 = runFit('p1');
+        applyScales();
+        const m1 = measurePage('page-1');
+        showToast(`🎯 Auto-Fit Hal 1 Berhasil: Skala ${Math.round(scaleP1*100)}% (${m1.pct}% terisi)`);
+      } else {
+        scaleP2 = runFit('p2');
+        applyScales();
+        const m2 = measurePage('page-2');
+        showToast(`🎯 Auto-Fit Hal 2 Berhasil: Skala ${Math.round(scaleP2*100)}% (${m2.pct}% terisi)`);
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      let t = document.getElementById('toast-msg');
+      if (!t) return;
+      t.innerText = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    // KEYBOARD SHORTCUTS
+    window.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+      if (e.key === '+' || e.key === '=' || e.key === ']') {
+        e.preventDefault();
+        stepScale(0.02);
+      } else if (e.key === '-' || e.key === '_' || e.key === '[') {
+        e.preventDefault();
+        stepScale(-0.02);
+      } else if (e.key === '1') {
+        setTargetPage('p1');
+      } else if (e.key === '2') {
+        setTargetPage('p2');
+      } else if (e.key.toLowerCase() === 'a') {
+        autoFitCurrent();
+      } else if (e.key.toLowerCase() === 'r') {
+        resetScales();
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      triggerKaTeX();
+      applyScales(false);
+      setTargetPage('p2');
+    });
+    window.addEventListener('load', () => {
+      triggerKaTeX();
+      applyScales(false);
+      setTimeout(() => {
+        balancePageColumns('page-1');
+        balancePageColumns('page-2');
+        updateGauges();
+      }, 300);
+    });
+    window.addEventListener('beforeprint', () => {
+      balancePageColumns('page-1');
+      balancePageColumns('page-2');
+      updateGauges();
+    });
+    window.addEventListener('resize', debouncedMeasure);
+    let checkKaTeX = setInterval(() => {
+      if (typeof renderMathInElement === 'function') {
+        triggerKaTeX();
+        setTimeout(() => {
+          balancePageColumns('page-1');
+          balancePageColumns('page-2');
+          updateGauges();
+        }, 250);
+        clearInterval(checkKaTeX);
+      }
+    }, 200);
+    setTimeout(() => clearInterval(checkKaTeX), 6000);
+  </script>
+  <style>
+    :root {
+      --scale-p1: 1.0;
+      --scale-p2: 1.0;
+      --p1-base: 6.2px;
+      --p2-base: 6.0px;
+    }
+    @page {
+      size: A4 portrait;
+      margin: 2mm 3mm;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #0f172a;
+      background: #94a3b8;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* TOP ACTION DASHBOARD */
+    .no-print-bar {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 6px 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .bar-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .bar-title-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-tag {
+      background: #0284c7;
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 3px;
+      letter-spacing: 0.3px;
+    }
+    .bar-gauges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .gauge-pill {
+      padding: 3px 9px;
+      border-radius: 12px;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+      user-select: none;
+    }
+    .gauge-pill:hover {
+      transform: translateY(-1px);
+    }
+    .gauge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .gauge-pill.safe {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+    .gauge-pill.optimal {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .gauge-pill.overflow {
+      background: rgba(239, 68, 68, 0.22);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.7);
+      animation: pulse-warn 1.5s infinite;
+    }
+    @keyframes pulse-warn {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.03); }
+    }
+
+    .bar-row-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      background: #1e293b;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+    }
+    .tab-group {
+      display: flex;
+      background: #0f172a;
+      border-radius: 5px;
+      padding: 2px;
+      border: 1px solid #475569;
+      gap: 2px;
+    }
+    .tab-btn {
+      background: transparent;
+      color: #94a3b8;
+      border: none;
+      padding: 4px 9px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover {
+      color: #f8fafc;
+      background: #334155;
+    }
+    .tab-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 1px 4px rgba(2, 132, 199, 0.4);
+    }
+
+    .scaler-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .step-btn {
+      background: #334155;
+      color: #fff;
+      border: 1px solid #475569;
+      width: 25px;
+      height: 25px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .step-btn:hover {
+      background: #0284c7;
+      border-color: #0284c7;
+    }
+    #scale-slider {
+      width: 90px;
+      cursor: pointer;
+      accent-color: #38bdf8;
+      height: 5px;
+    }
+    .scale-readout-box {
+      background: #0f172a;
+      border: 1px solid #475569;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      min-width: 90px;
+      justify-content: center;
+    }
+    .scale-px-label {
+      font-size: 9.5px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .btn-preset {
+      background: #334155;
+      color: #cbd5e1;
+      border: 1px solid #475569;
+      padding: 3px 7px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-preset:hover {
+      background: #475569;
+      color: #fff;
+    }
+
+    .btn-autofit {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #fff;
+      border: 1px solid #f59e0b;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+      box-shadow: 0 1px 4px rgba(217, 119, 6, 0.3);
+    }
+    .btn-autofit:hover {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      transform: translateY(-1px);
+    }
+    .btn-reset-ctrl {
+      background: #334155;
+      color: #94a3b8;
+      border: 1px solid #475569;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-reset-ctrl:hover {
+      background: #475569;
+      color: #fff;
+    }
+    .btn-print-main {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff;
+      border: 1px solid #38bdf8;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);
+    }
+    .btn-print-main:hover {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      transform: translateY(-1px);
+    }
+    .v-sep {
+      width: 1px;
+      height: 18px;
+      background: #475569;
+      margin: 0 3px;
+    }
+
+    /* Cutoff line on page */
+    .a4-cutoff-marker {
+      position: absolute;
+      top: 295mm;
+      left: 3mm;
+      right: 3mm;
+      border-top: 1.5px dashed rgba(239, 68, 68, 0.55);
+      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.5px;
+      color: #dc2626;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding-top: 1px;
+      z-index: 50;
+      transition: opacity 0.2s;
+    }
+    @media print {
+      .a4-cutoff-marker {
+        display: none !important;
+      }
+    }
+
+    /* Toast popup */
+    .toast-popup {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #38bdf8;
+      border: 1px solid #0284c7;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 9999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .toast-popup.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 6px auto;
+      background: #fff;
+      padding: 2mm 3mm;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.22);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    /* ========================================================= */
+    /* HALAMAN 1 (TEORI & FORMULA) - SISTEM TIPOGRAFI PROPORSIONAL */
+    /* ========================================================= */
+    #page-1 {
+      font-size: calc(var(--p1-base) * var(--scale-p1));
+      line-height: 1.12;
+    }
+    #page-1 .card {
+      border: 0.6px solid #cbd5e1;
+      border-radius: 2px;
+      padding: 0.25em 0.38em;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 0.12em;
+    }
+    #page-1 .col {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 0.22em;
+    }
+    #page-1 .card-title {
+      font-size: 1.15em;
+      font-weight: 800;
+      color: #0f172a;
+      padding-bottom: 0.1em;
+      border-bottom: 1px solid #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    #page-1 table.dense-table {
+      width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94em;
+      margin: 0.08em 0;
+      table-layout: auto;
+    }
+    #page-1 table.dense-table th, #page-1 table.dense-table td {
+      border: 0.4px solid #cbd5e1;
+      padding: 0.1em 0.25em;
+      text-align: left;
+    }
+    #page-1 .code-block {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      border: 0.4px solid #cbd5e1;
+      padding: 0.15em 0.3em;
+      border-radius: 1.5px;
+      line-height: 1.12;
+      white-space: pre;
+      color: #0f172a;
+    }
+    #page-1 code {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.92em;
+      background: #f1f5f9;
+      padding: 0.02em 0.2em;
+      border-radius: 1px;
+      border: 0.4px solid #cbd5e1;
+    }
+    #page-1 .formula-box {
+      background: #f8fafc;
+      border: 0.5px solid #cbd5e1;
+      border-left: 2px solid #0284c7;
+      padding: 0.12em 0.25em;
+      border-radius: 1.5px;
+      margin: 0.08em 0;
+      font-size: 0.95em;
+    }
+    #page-1 .formula-math {
+      text-align: center;
+      font-weight: 700;
+      margin: 0.04em 0;
+      font-size: 1.05em;
+    }
+    #page-1 ul.dense-ul, #page-1 ol.dense-ol {
+      padding-left: 1.15em;
+      display: flex;
+      flex-direction: column;
+      gap: 0.1em;
+    }
+    #page-1 li {
+      line-height: 1.12;
+    }
+
+    /* ========================================================= */
+    /* HALAMAN 2 (30 SOAL) - SISTEM TIPOGRAFI PROPORSIONAL EM     */
+    /* ========================================================= */
+    #page-2 {
+      font-size: calc(var(--p2-base) * var(--scale-p2));
+      line-height: 1.15;
+    }
+    #page-2 .card {
+      border: 0.6px solid #cbd5e1;
+      border-radius: 2px;
+      padding: 0.3em 0.42em;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 0.14em;
+    }
+    #page-2 .col {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 0.3em;
+    }
+    #page-2 .card-title {
+      font-size: 1.10em;
+      font-weight: 800;
+      color: #0f172a;
+      padding-bottom: 0.12em;
+      border-bottom: 1.1px solid #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    #page-2 table.dense-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92em;
+      margin: 0.1em 0;
+    }
+    #page-2 table.dense-table th, #page-2 table.dense-table td {
+      border: 0.4px solid #cbd5e1;
+      padding: 0.12em 0.25em;
+      text-align: left;
+    }
+    #page-2 .code-block {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      border: 0.4px solid #cbd5e1;
+      padding: 0.15em 0.3em;
+      border-radius: 1.5px;
+      line-height: 1.14;
+      white-space: pre;
+      color: #0f172a;
+    }
+    #page-2 code {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.92em;
+      background: #f1f5f9;
+      padding: 0.02em 0.2em;
+      border-radius: 1px;
+      border: 0.4px solid #cbd5e1;
+    }
+    #page-2 .formula-box {
+      background: #f8fafc;
+      border: 0.5px solid #cbd5e1;
+      border-left: 2px solid #0284c7;
+      padding: 0.12em 0.25em;
+      border-radius: 1.5px;
+      margin: 0.08em 0;
+      font-size: 0.94em;
+    }
+    #page-2 .formula-math {
+      text-align: center;
+      font-weight: 700;
+      margin: 0.04em 0;
+      font-size: 1.08em;
+    }
+    #page-2 ul.dense-ul, #page-2 ol.dense-ol {
+      padding-left: 1.2em;
+      display: flex;
+      flex-direction: column;
+      gap: 0.12em;
+    }
+    #page-2 li {
+      line-height: 1.14;
+    }
+    #page-2 .meta-desc {
+      font-size: 0.94em;
+      color: #334155;
+      line-height: 1.14;
+      margin: 0.04em 0;
+    }
+    #page-2 .soal-tanya {
+      background: #eff6ff;
+      border-left: 2px solid #0284c7;
+      padding: 0.08em 0.28em;
+      border-radius: 1.5px;
+      font-size: 0.93em;
+      color: #0369a1;
+      line-height: 1.13;
+      margin: 0.04em 0;
+      font-weight: 600;
+    }
+    #page-2 .soal-tanya strong {
+      color: #0284c7;
+      font-weight: 800;
+    }
+
+    /* Accents & Highlights */
+    .card-title.accent-amber { border-bottom-color: #d97706; }
+    .card-title.accent-emerald { border-bottom-color: #059669; }
+    .card-title.accent-purple { border-bottom-color: #7c3aed; }
+    .card-title.accent-rose { border-bottom-color: #e11d48; }
+
+    table.dense-table th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    table.dense-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .text-center { text-align: center !important; }
+    .text-bold { font-weight: 800; }
+    .text-danger { color: #dc2626; font-weight: 700; }
+    .text-success { color: #16a34a; font-weight: 700; }
+    .text-amber { color: #d97706; font-weight: 700; }
+
+    .formula-box.amber { border-left-color: #d97706; background: #fffbeb; }
+    .formula-box.emerald { border-left-color: #059669; background: #ecfdf5; }
+    .formula-box.rose { border-left-color: #e11d48; background: #fff1f2; }
+
+    .callout-jebakan {
+      background: #fef2f2;
+      border: 0.5px solid #fecaca;
+      border-left: 2px solid #dc2626;
+      padding: 0.12em 0.25em;
+      border-radius: 1.5px;
+      font-size: 0.94em;
+      color: #991b1b;
+      margin: 0.06em 0;
+      line-height: 1.12;
+    }
+    .callout-info {
+      background: #eff6ff;
+      border: 0.5px solid #bfdbfe;
+      border-left: 2px solid #0284c7;
+      padding: 0.12em 0.25em;
+      border-radius: 1.5px;
+      font-size: 0.94em;
+      color: #1e40af;
+      margin: 0.06em 0;
+      line-height: 1.12;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .no-print-bar {
+        display: none !important;
+      }
+      .a4-page {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .a4-page:last-child {
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+    }
+    
+    /* Header Bar */
+    .page-header {
+      background: #0f172a;
+      color: #fff;
+      padding: 1.6px 4px;
+      border-radius: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+      flex-shrink: 0;
+    }
+    .page-title {
+      font-size: 7.6px;
+      font-weight: 800;
+      letter-spacing: 0.15px;
+      text-transform: uppercase;
+    }
+    .page-badge {
+      background: #dc2626;
+      color: #fff;
+      font-size: 6.4px;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Column Layouts */
+    .columns-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.2px;
+      flex: 1;
+      align-items: start;
+    }
+    #page-1 .col, #page-2 .col {
+      min-width: 0;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .footer-bar {
+      margin-top: 1.2px;
+      border-top: 0.5px solid #cbd5e1;
+      padding-top: 0.6px;
+      font-size: 5.4px;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .katex {
+      font-size: 0.92em !important;
+    }
+    .katex-display {
+      margin: 0.15em 0 !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Metric Ruler Hidden Element for High-Precision A4 Measurement -->
+  <div id="metric-ruler-a4" style="height: 293mm; width: 204mm; position: fixed; top: -9999px; left: -9999px; pointer-events: none; visibility: hidden;"></div>
+  
+  <!-- Interactive Toast Notification -->
+  <div id="toast-msg" class="toast-popup"></div>
+
+  <!-- Top Action Dashboard -->
+  <div class="no-print-bar">
+    <!-- Row 1: Brand & Live Fill Gauges & Main Print CTA -->
+    <div class="bar-row-top">
+      <div class="bar-title-box">
+        <span class="badge-tag">KOM1313 IPB</span>
+        <strong style="font-size: 12px; letter-spacing: 0.2px;">MASTER CHEATSHEET A4 (2 HALAMAN BOLAK-BALIK)</strong>
+        <span style="font-size: 10.5px; color: #94a3b8; font-weight: 500;">&bull; 14 Teori Kuliah 1-8 + 31 Bank Soal Hitungan</span>
+      </div>
+
+      <div class="bar-gauges">
+        <span style="font-size: 10.5px; color: #cbd5e1; font-weight: 600;">Status Kapasitas:</span>
+        <div id="gauge-p1" class="gauge-pill optimal" onclick="setTargetPage('p1')" title="Klik untuk fokus dan lompat ke Halaman 1">
+          <span class="gauge-dot"></span>
+          <span>Hal 1: <strong>--%</strong></span>
+        </div>
+        <div id="gauge-p2" class="gauge-pill optimal" onclick="setTargetPage('p2')" title="Klik untuk fokus dan lompat ke Halaman 2">
+          <span class="gauge-dot"></span>
+          <span>Hal 2: <strong>--%</strong></span>
+        </div>
+      </div>
+
+      <div>
+        <button class="btn-print-main" onclick="window.print()" title="Cetak langsung bolak-balik 2 halaman A4 (Ctrl + P)">
+          🖨️ CETAK A4 (Ctrl + P)
+        </button>
+      </div>
+    </div>
+
+    <!-- Row 2: Target Tabs, Range Slider, Steppers, Presets, Auto-Fit, Reset -->
+    <div class="bar-row-controls">
+      <!-- Target Switcher Tabs -->
+      <div class="tab-group">
+        <button id="tab-p2" class="tab-btn active" onclick="setTargetPage('p2')" title="Pilih untuk mengatur ukuran font Halaman 2 (31 Soal)">
+          📝 Hal 2 (31 Soal)
+        </button>
+        <button id="tab-p1" class="tab-btn" onclick="setTargetPage('p1')" title="Pilih untuk mengatur ukuran font Halaman 1 (14 Teori)">
+          📄 Hal 1 (14 Teori)
+        </button>
+        <button id="tab-both" class="tab-btn" onclick="setTargetPage('both')" title="Pilih untuk mengatur kedua halaman sekaligus">
+          🔗 Kedua Halaman
+        </button>
+      </div>
+
+      <div class="v-sep"></div>
+
+      <!-- Live Scaler Slider & Steppers -->
+      <div class="scaler-ctrl">
+        <span style="font-size: 10.5px; color: #cbd5e1; font-weight: 600;">Skala:</span>
+        <button class="step-btn" onclick="stepScale(-0.02)" title="Perkecil Font (-2%)">−</button>
+        <input type="range" id="scale-slider" min="70" max="150" step="1" value="115" oninput="onSliderChange(this.value)" title="Geser untuk mengatur ukuran font secara live">
+        <button class="step-btn" onclick="stepScale(0.02)" title="Perbesar Font (+2%)">+</button>
+        
+        <div class="scale-readout-box">
+          <span id="scale-pct">115%</span>
+          <span id="scale-px" class="scale-px-label">(~8.28px)</span>
+        </div>
+      </div>
+
+      <div class="v-sep"></div>
+
+      <!-- Quick Presets -->
+      <div style="display: flex; gap: 3px; align-items: center;">
+        <span style="font-size: 10px; color: #94a3b8;">Preset:</span>
+        <button class="btn-preset" onclick="setScalePreset(1.00)">100%</button>
+        <button class="btn-preset" onclick="setScalePreset(1.10)">110%</button>
+        <button class="btn-preset" onclick="setScalePreset(1.15)">115%</button>
+        <button class="btn-preset" onclick="setScalePreset(1.22)">122%</button>
+      </div>
+
+      <div class="v-sep"></div>
+
+      <!-- Smart Auto-Fit & Reset -->
+      <div style="display: flex; gap: 4px; align-items: center;">
+        <button class="btn-autofit" onclick="autoFitCurrent()" title="Hitung dan atur skala font otomatis agar pas 1 lembar penuh tanpa tumpah">
+          🎯 Auto-Fit Halaman
+        </button>
+        <button class="btn-reset-ctrl" onclick="resetScales()" title="Kembalikan ukuran font ke default">
+          ↺ Reset
+        </button>
+      </div>
+
+      <!-- Shortcut Tip -->
+      <div style="margin-left: auto; font-size: 10px; color: #64748b;">
+        <span>⌨️ <code>[+]</code>/<code>[-]</code> Zoom &bull; <code>A</code> Auto-Fit &bull; <code>1</code>/<code>2</code> Hal</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- HALAMAN 1 (MUKA DEPAN) - 14 MATERI INTI & RUMUS MASTER (BAB 1–8) -->
+  <!-- =================================================================== -->
+  <div class="a4-page" id="page-1">
+    <div class="page-header">
+      <div class="page-title">UTS KOM1313 SISTEM OPERASI &bull; MASTER CHEATSHEET A4 (HALAMAN 1: 14 MATERI INTI & RUMUS MASTER)</div>
+      <div class="page-badge">HALAMAN 1 (DEPAN) &bull; 14 MATERI SUPER INTI (KULIAH 1–7)</div>
+    </div>
+
+    <div class="columns-3">
+      <!-- ==================== KOLOM 1 (KARTU 1 - 5) ==================== -->
+      <div class="col" id="p1-col-1">
+        <!-- 1. ATURAN UJIAN, KONVENSI & RUMUS EVALUASI CPU -->
+        <div class="card" data-card-id="1">
+          <div class="card-title accent-amber">📋 1. ATURAN UJIAN, KONVENSI & RUMUS CPU</div>
+          <ul class="dense-ul">
+            <li><strong>Aturan Ujian IPB:</strong> 1 Lembar A4 Tulis Tangan Tinta Basah (Muka Depan & Belakang). Waktu 100 Menit, 33 Soal (13 PG, 16 Isian/Cloze, 4 Menjodohkan). Kalkulator konvensional boleh; smartphone/tab dilarang (Sanksi: Nilai MK = <strong>E</strong>).</li>
+            <li><strong>Format Hitungan & Cloze:</strong> Nilai desimal WAJIB gunakan <strong>TITIK (`.`)</strong>, bukan koma! Contoh: <code>2.29</code>, <code>14.60</code>, <code>0.828</code>.</li>
+            <li><strong>Fungsi C Case-Sensitive:</strong> <code>pthread_create</code>, <code>pthread_join</code>, <code>pthread_exit</code>, <code>fork</code>, <code>execvp</code>, <code>wait</code>, <code>signal</code>.</li>
+            <li><strong>Konvensi Penjadwalan:</strong> Jika tiba serentak $t=0$, urutan awal ready queue adalah $P_1, P_2, P_3 \dots$. Jika sisa burst/deadline seri, proses yang <strong>sedang jalan tidak dipreempt</strong> (lanjut).</li>
+            <li><strong>Rumus Utama Evaluasi CPU:</strong>
+              <br>&bull; $\mathbf{\text{Turnaround Time (TAT)} = \text{CT} - \text{AT} = \text{WT} + \text{BT}}$
+              <br>&bull; $\mathbf{\text{Waiting Time (WT)} = \text{TAT} - \text{BT} = \text{CT} - \text{AT} - \text{BT}}$
+              <br>&bull; $\mathbf{\text{Response Time (RT)} = T_{\text{first start}} - \text{AT}}$
+              <br>&bull; <em>Shortcut $\text{AT}=0$:</em> $\mathbf{TAT = CT}$ dan $\mathbf{WT = CT - BT}$. $\text{AWT} = \frac{\sum WT_i}{n}$.
+              <br>&bull; <strong>Little's Law:</strong> $\mathbf{L = \lambda \times W} \iff \mathbf{W = \frac{L}{\lambda}}$ ($L$: rata-rata panjang antrean, $\lambda$: arrival rate, $W$: waiting time).</li>
+          </ul>
+        </div>
+
+        <!-- 2. PENGANTAR SISTEM OPERASI & PERAN GANDA -->
+        <div class="card" data-card-id="2">
+          <div class="card-title">💻 2. PENGANTAR & PERAN GANDA SO (BAB 1)</div>
+          <ul class="dense-ul">
+            <li><strong>4 Komponen Sistem Komputer:</strong> 1) <em>Hardware:</em> CPU, Memori, Controller I/O; 2) <em>Sistem Operasi:</em> Kontrol & koordinasi hardware; 3) <em>Program Aplikasi:</em> Compiler, DBMS, Browser; 4) <em>Pengguna:</em> Manusia/mesin lain.</li>
+            <li><strong>2 Fungsi Utama SO:</strong>
+              <br>&bull; <strong>Resource Allocator:</strong> Mengalokasikan CPU time, memori, ruang disk, dan device I/O secara adil dan efisien ke pengguna/proses yang bersaing.
+              <br>&bull; <strong>Control Program:</strong> Mengawasi eksekusi program user guna mencegah error dan penyalahgunaan sistem (*improper use*).</li>
+            <li><strong>Definisi Kernel:</strong> "Satu program yang berjalan sepanjang waktu di komputer (*running at all times*)". Selain itu adalah <em>system program</em> atau <em>application program</em>.</li>
+            <li><strong>Interrupt vs Trap vs DMA:</strong>
+              <br>&bull; <em>Interrupt:</em> Sinyal hardware <strong>asinkron</strong> via bus (mis. disk I/O, timer clock).
+              <br>&bull; <em>Trap/Exception:</em> Sinyal software <strong>sinkron</strong> (error bagi nol, akses memori ilegal, atau instruksi sengaja <code>syscall</code>).
+              <br>&bull; <em>Direct Memory Access (DMA):</em> Device controller transfer blok data berkecepatan tinggi langsung ke RAM tanpa intervensi CPU; hanya membangkitkan <strong>1 interupsi per blok data</strong> (bukan per byte!).</li>
+          </ul>
+        </div>
+
+        <!-- 3. DUAL-MODE, PROTEKSI HARDWARE & STORAGE -->
+        <div class="card" data-card-id="3">
+          <div class="card-title accent-rose">🛡️ 3. DUAL-MODE, PROTEKSI & STORAGE (BAB 1)</div>
+          <ul class="dense-ul">
+            <li><strong>Dual-Mode Operation (Mode Bit):</strong>
+              <br>&bull; <code>Mode 0</code> = <strong>Kernel Mode</strong> (Privileged/Supervisor/System): semua instruksi CPU & register hardware boleh dieksekusi tanpa batasan.
+              <br>&bull; <code>Mode 1</code> = <strong>User Mode</strong>: eksekusi instruksi dibatasi demi proteksi sistem.</li>
+            <li><strong>Privileged Instructions (Hanya Boleh di Mode 0):</strong>
+              <br>1) Mematikan/menghidupkan interupsi (*disable/enable interrupts*);
+              <br>2) Mengakses port register I/O fisik secara langsung;
+              <br>3) Mengubah timer hardware CPU;
+              <br>4) Memodifikasi page table MMU / Base-Limit Register;
+              <br>5) Mengubah Mode Bit CPU.
+              <br><span class="text-danger">&rarr; Eksekusi di User Mode memicu Trap/Exception &rarr; OS stop paksa proses!</span></li>
+            <li><strong>Proteksi Memori Hardware:</strong> Memakai <strong>Base Register</strong> (alamat fisik terkecil) dan <strong>Limit Register</strong> (rentang ukuran). Akses valid jika: $\mathbf{\text{Base} \le \text{Alamat} < \text{Base} + \text{Limit}}$.</li>
+            <li><strong>Timer Hardware:</strong> Interupsi berkala (*fixed interval*); mencegah program user memonopoli CPU (*infinite loop*). Counter didekremen setiap clock; jika $0 \to$ interrupt.</li>
+            <li><strong>Hirarki Storage (Cepat/Volatile &rarr; Lambat/Non-Volatile):</strong>
+              <br>Register ($<1\text{ ns}$) &rarr; Cache L1/L2/L3 ($1-10\text{ ns}$) &rarr; RAM ($100\text{ ns}$) &rarr; NVM/SSD ($10-100\ \mu\text{s}$) &rarr; HDD ($5-10\text{ ms}$).
+              <br>&bull; Volatile: Register, Cache, RAM. Non-volatile: SSD, HDD, Tape.</li>
+            <li><strong>Multiprogramming vs Multitasking:</strong>
+              <br>&bull; <em>Multiprogramming:</em> Muat banyak job di RAM agar CPU tidak idle saat job menunggu I/O. <strong>Tujuan: Max CPU Utilization.</strong>
+              <br>&bull; <em>Multitasking (Time-Sharing):</em> CPU switch sangat cepat antar-job via time slice/quantum. <strong>Tujuan: Min Response Time (Interaktif).</strong></li>
+          </ul>
+        </div>
+
+        <!-- 4. STRUKTUR OS, SYSTEM CALLS & KERNEL -->
+        <div class="card" data-card-id="4">
+          <div class="card-title accent-purple">⚙️ 4. STRUKTUR OS, SYSCALL & KERNEL (BAB 2)</div>
+          <ul class="dense-ul">
+            <li><strong>Layanan SO:</strong> Sisi User (UI, Execution, I/O, FS, IPC, Error Detection); Sisi Efisiensi (Resource Allocation, Accounting, Security).</li>
+            <li><strong>6 Kategori System Calls:</strong>
+              <br>&bull; <em>Process Control:</em> <code>fork</code>, <code>exec</code>, <code>wait</code>, <code>exit</code>. &bull; <em>File:</em> <code>open</code>, <code>read</code>, <code>write</code>, <code>close</code>.
+              <br>&bull; <em>Device:</em> <code>ioctl</code>, <code>read</code>. &bull; <em>Info:</em> <code>getpid</code>, <code>time</code>. &bull; <em>IPC:</em> <code>pipe</code>, <code>shmget</code>, <code>socket</code>. &bull; <em>Protection:</em> <code>chmod</code>, <code>chown</code>.</li>
+            <li><strong>Alur Kerja Syscall & Transisi Mode Bit:</strong>
+              <br>User panggil API (<code>read</code>) &rarr; trap hardware (<code>syscall</code>) &rarr; Mode bit <strong>1 &rarr; 0</strong> &rarr; cari index di Syscall Table &rarr; kernel eksekusi rutin &rarr; Mode bit kembali <strong>0 &rarr; 1</strong> &rarr; return hasil ke user.</li>
+            <li><strong>3 Metode Kirim Parameter:</strong> 1) Register CPU (cepat tapi terbatas), 2) Block/Table di RAM (alamat pointer dikirim via register - standar data banyak), 3) System Stack (push user, pop kernel).</li>
+            <li><strong>4 Arsitektur Kernel SO:</strong>
+              <br>&bull; <strong>Monolithic</strong> (Linux, DOS): Semua servis di 1 ruang kernel. Super cepat (tanpa IPC), tapi bug driver meruntuhkan seluruh sistem.
+              <br>&bull; <strong>Microkernel</strong> (Mach, QNX): Hanya IPC dasar, memori, & thread di kernel. Servis lain di user space. Sangat aman & modular, tapi lambat (overhead IPC).
+              <br>&bull; <strong>Layered:</strong> Berlapis 0 (HW) s.d. N (UI). Lapis $M$ hanya panggil $M-1$.
+              <br>&bull; <strong>LKM (Loadable Kernel Module):</strong> Inti monolitik modular; driver dimuat/dilepas runtime (<code>insmod</code>/<code>rmmod</code>) tanpa reboot OS.</li>
+            <li><strong>Mechanism vs Policy:</strong> <em>Mechanism</em> = bagaimana melakukan (alat, mis. timer kuantum); <em>Policy</em> = apa yang harus dilakukan (kebijakan, mis. kuantum 10 ms).</li>
+          </ul>
+        </div>
+
+        <!-- 5. KONSEP PROSES, PCB & SCHEDULER -->
+        <div class="card" data-card-id="5">
+          <div class="card-title">🔄 5. KONSEP PROSES, PCB & SCHEDULER (BAB 3)</div>
+          <div class="code-block" style="line-height: 1.08;">[0xFFFFFFFF] STACK : Var lokal, parameter fungsi, return addr (&darr; tumbuh ke BAWAH)
+             |     : Ruang Bebas (Free Memory Gap)
+[Alamat Bebas] HEAP  : Memori dinamis malloc()/new (&uarr; tumbuh ke ATAS)
+             BSS   : Var global & static tak bernilai awal (default 0)
+             DATA  : Var global & static bernilai awal eksplisit (non-zero)
+[0x00000000] TEXT  : Kode instruksi biner yang dieksekusi (Read-Only)</div>
+          <ul class="dense-ul" style="margin-top: 0.15em;">
+            <li><strong>Proses vs Program:</strong> Program = entitas pasif di disk; Proses = entitas aktif di memori dengan PC, stack, registers.</li>
+            <li><strong>PCB (Process Control Block):</strong> Simpan PID, State proses, Program Counter, CPU Registers, Info Scheduling (prioritas), Memory Limits, List File Terbuka.</li>
+            <li><strong>Context Switch:</strong> Simpan state proses lama ke PCB-nya dan load state baru dari PCB proses lain. Merupakan <strong>pure overhead</strong> (tak ada kerja produktif).</li>
+            <li><strong>5 State & Transisi Proses:</strong>
+              <br>New &rarr; (*admitted*) &rarr; Ready &rarr; (*dispatch*) &rarr; Running &rarr; (*exit*) &rarr; Terminated;
+              <br>Running &rarr; (*interrupt*) &rarr; Ready; Running &rarr; (*wait I/O*) &rarr; Waiting &rarr; (*I/O selesai*) &rarr; Ready.</li>
+            <li><strong>3 Jenis Scheduler:</strong>
+              <br>&bull; <em>Long-Term (Job Scheduler):</em> Memilih job dari disk ke RAM (mengontrol <em>degree of multiprogramming</em>).
+              <br>&bull; <em>Short-Term (CPU Scheduler):</em> Memilih proses di ready queue ke CPU (tiap ms).
+              <br>&bull; <em>Medium-Term Scheduler:</em> Menangani <strong>swapping</strong> proses antara RAM & disk.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ==================== KOLOM 2 (KARTU 6 - 9) ==================== -->
+      <div class="col" id="p1-col-2">
+        <!-- 6. OPERASI FORK(), ZOMBIE & ORPHAN -->
+        <div class="card" data-card-id="6">
+          <div class="card-title accent-rose">🌿 6. OPERASI FORK(), ZOMBIE & ORPHAN (BAB 3)</div>
+          <ul class="dense-ul">
+            <li><strong>Return Value `fork()`:</strong> Duplikasi proses anak identik:
+              <br>&bull; Di Proses Anak = <code>0</code>; Di Proses Induk = <code>PID anak</code> ($>0$); Gagal = <code>-1</code>.
+              <br>&bull; <em>Copy-on-Write (COW):</em> Frame memori dishare awal; halaman fisik diduplikasi hanya saat ada penulisan data. Perubahan di anak <strong>tidak mempengaruhi induk</strong>!
+              <br>&bull; $n$ kali <code>fork()</code> beruntun &rarr; Total Proses = $\mathbf{2^n}$; Total Anak = $\mathbf{2^n - 1}$.
+              <br>&bull; <code>fork() && fork()</code>: fork ke-2 hanya jalan jika fork ke-1 menghasilkan nilai non-nol (hanya dieksekusi di proses induk).
+              <br>&bull; <code>wait(NULL)</code>: Induk blocking tunggu anak selesai; membaca status exit dan membebaskan entri PCB anak dari tabel proses.</li>
+            <li><strong>Zombie vs Orphan:</strong>
+              <br>&bull; <strong>Zombie:</strong> Anak selesai (<code>exit</code>), tapi induk BELUM panggil <code>wait()</code>. Entri PCB anak tertahan di tabel proses (menghabiskan slot PID).
+              <br>&bull; <strong>Orphan:</strong> Induk mati lebih dulu sebelum panggil <code>wait()</code>. Anak yang ditinggalkan diadopsi oleh <strong>PID 1</strong> (<code>systemd</code>/<code>init</code>) yang rutin memanggil <code>wait()</code>.</li>
+            <li><strong>Arsitektur Browser Tab:</strong>
+              <br>&bull; <em>Chrome (Multiprocessing):</em> 1 tab = 1 proses. Crash terisolasi aman, tapi boros memori RAM.
+              <br>&bull; <em>Firefox Klasik (Multithreading):</em> 1 tab = 1 thread. Hemat RAM, switch cepat, tapi 1 tab crash meruntuhkan seluruh browser.</li>
+          </ul>
+        </div>
+
+        <!-- 7. IPC & SINYAL UNIX -->
+        <div class="card" data-card-id="7">
+          <div class="card-title accent-purple">💬 7. IPC PIPES & SINYAL UNIX (BAB 3)</div>
+          <ul class="dense-ul">
+            <li><strong>Shared Memory:</strong> Sangat cepat tanpa keterlibatan kernel berulang; sinkronisasi ditangani manual oleh programmer user di memory space.</li>
+            <li><strong>Message Passing:</strong> Kernel tangani pengiriman via <code>send()</code> dan <code>receive()</code>; cocok untuk sistem terdistribusi/jaringan.</li>
+            <li><strong>Ordinary Pipe (Anonymous):</strong> Unidireksional, wajib relasi parent-child, <code>fd[0]</code> = <strong>READ</strong>, <code>fd[1]</code> = <strong>WRITE</strong>. Child tutup <code>fd[1]</code> jika hanya membaca.</li>
+            <li><strong>Named Pipe (FIFO):</strong> Bidireksional, antar proses independen tanpa relasi keluarga, eksis di filesystem sebagai file khusus.</li>
+            <li><strong>Daftar Nomor Sinyal UNIX Penting:</strong>
+              <table class="dense-table text-center">
+                <tr><th>Sinyal</th><th>No</th><th>Aksi Default & Deskripsi</th></tr>
+                <tr><td><code>SIGINT</code></td><td>2</td><td>Terminasi via Ctrl+C dari keyboard terminal</td></tr>
+                <tr><td><code>SIGFPE</code></td><td>8</td><td>Floating-point error (pembagian dengan nol)</td></tr>
+                <tr><td><code>SIGKILL</code></td><td>9</td><td><strong class="text-danger">Paksa berhenti (tak bisa ditolak/ditangkap)</strong></td></tr>
+                <tr><td><code>SIGSEGV</code></td><td>11</td><td>Segmentation fault (akses pointer memori ilegal)</td></tr>
+                <tr><td><code>SIGALRM</code></td><td>14</td><td>Timer alarm clock dari kernel habis</td></tr>
+                <tr><td><code>SIGTERM</code></td><td>15</td><td>Permintaan terminasi wajar (bisa ditangkap/diabaikan)</td></tr>
+                <tr><td><code>SIGCHLD</code></td><td>17</td><td>Notifikasi ke induk bahwa status anak berubah/selesai</td></tr>
+              </table>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 8. THREAD, PTHREADS & HUKUM AMDAHL -->
+        <div class="card" data-card-id="8">
+          <div class="card-title accent-emerald">🧵 8. THREAD, PTHREADS & AMDAHL (BAB 4)</div>
+          <ul class="dense-ul">
+            <li><strong>Private Thread:</strong> TID, Program Counter (PC), Register CPU, Stack lokal.
+              <br><strong>Shared Antar-Thread:</strong> Code (Text), Data, Heap, File Terbuka, Sinyal.</li>
+            <li><strong>Model Multithreading:</strong> <em>Many-to-One</em> (1 blocking call blokir semua); <em>One-to-One</em> (paralel sejati multi-core, overhead OS kernel); <em>Many-to-Many</em> (fleksibel).</li>
+            <li><strong>Template POSIX Pthreads C (Wajib Dihafal):</strong>
+              <div class="code-block">#include &lt;pthread.h&gt;
+pthread_t tid;           // identifier thread
+pthread_attr_t attr;      // atribut thread
+pthread_attr_init(&attr); // set atribut default
+pthread_create(&tid, &attr, runner, (void*)param);
+pthread_join(tid, NULL);  // induk tunggu thread selesai
+pthread_exit(0);          // keluar dari thread runner</div>
+            </li>
+            <li><strong>Hukum Amdahl & Speedup:</strong>
+              <div class="formula-box emerald" style="margin: 0.1em 0;">
+                <div class="formula-math">$$\text{Speedup} \le \frac{1}{S + \frac{1 - S}{N}} \quad \xrightarrow{N \to \infty} \quad \text{Speedup}_{\text{maks}} = \frac{1}{S}$$</div>
+              </div>
+              <div class="meta-desc">($S$ = porsi serial desimal $0..1$, $N$ = jumlah core CPU).</div>
+              <table class="dense-table text-center" style="margin: 0.1em 0;">
+                <tr><th>$S$</th><th>$N=2$</th><th>$N=4$</th><th>$N=8$</th><th>$N\to\infty$</th></tr>
+                <tr><td><strong>10% (0.1)</strong></td><td>1.82x</td><td>3.08x</td><td>4.71x</td><td><strong class="text-danger">10.0x</strong></td></tr>
+                <tr><td><strong>20% (0.2)</strong></td><td>1.67x</td><td>2.50x</td><td>3.33x</td><td><strong class="text-danger">5.0x</strong></td></tr>
+                <tr><td><strong>25% (0.25)</strong></td><td>1.60x</td><td>2.29x</td><td>2.91x</td><td><strong class="text-danger">4.0x</strong></td></tr>
+                <tr><td><strong>50% (0.5)</strong></td><td>1.33x</td><td>1.60x</td><td>1.78x</td><td><strong class="text-danger">2.0x</strong></td></tr>
+              </table>
+              &bull; <em>Overhead Thread ($T$ beban, $n$ thread, $o$ overhead):</em> Multi-core paralel $\mathbf{\frac{T}{n} + o}$; Single-core serial $\mathbf{\frac{T}{n} + (n \times o)}$.
+            </li>
+          </ul>
+        </div>
+
+        <!-- 9. PENJADWALAN CPU KLASIK & PREDIKSI BURST -->
+        <div class="card" data-card-id="9">
+          <div class="card-title accent-amber">⏱️ 9. PENJADWALAN CPU KLASIK (BAB 5)</div>
+          <ul class="dense-ul">
+            <li><strong>Kriteria:</strong> Max CPU Util & Throughput; Min Turnaround, Waiting, & Response Time.</li>
+            <li><strong>Preemption:</strong> Nonpreemptive (Running&rarr;Waiting, Terminated); Preemptive (Running&rarr;Ready, Waiting&rarr;Ready).</li>
+          </ul>
+          <table class="dense-table">
+            <tr><th>Algoritme</th><th>Sifat</th><th>Kelemahan & Solusi</th></tr>
+            <tr><td><strong>FCFS</strong></td><td>Nonpreempt</td><td><span class="text-danger">Convoy Effect</span> (proses pendek antre di belakang proses CPU-bound raksasa). AWT tinggi.</td></tr>
+            <tr><td><strong>SJF</strong></td><td>Nonpreempt</td><td>Terbukti matematis <strong>AWT paling minimum</strong>. Kendala: burst masa depan sulit diprediksi pasti.</td></tr>
+            <tr><td><strong>SRTF</strong></td><td>Preempt SJF</td><td>Preempt jika proses baru datang dengan sisa burst lebih pendek. AWT optimal dinamis.</td></tr>
+            <tr><td><strong>Priority</strong></td><td>Preempt/Non</td><td>Rentan <span class="text-danger">Starvation</span> (prioritas rendah terabaikan). Solusi: <strong>Aging</strong> (naik bertahap).</td></tr>
+            <tr><td><strong>RR</strong></td><td>Preempt ($q$)</td><td>$q$ terlalu besar $\to$ FCFS; $q$ terlalu kecil $\to$ overhead context switch membengkak. Aturan: ~80% burst $\le q$.</td></tr>
+            <tr><td><strong>MLQ / MLFQ</strong></td><td>Banyak Queue</td><td>MLQ antrean statis terpisah; MLFQ dinamis (bisa naik/turun queue berdasarkan histori durasi burst).</td></tr>
+          </table>
+          <ul class="dense-ul" style="margin-top: 0.15em;">
+            <li><strong>Prediksi CPU Burst Eksponensial:</strong> $\mathbf{\tau_{n+1} = \alpha t_n + (1 - \alpha)\tau_n}$ ($\alpha = 0.5$ beri bobot seimbang antara riwayat aktual terkini $t_n$ dan prediksi lama $\tau_n$).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ==================== KOLOM 3 (KARTU 10 - 14) ==================== -->
+      <div class="col" id="p1-col-3">
+                        <!-- 10. REAL-TIME SCHEDULING (RM VS EDF) -->
+        <div class="card" data-card-id="10">
+          <div class="card-title accent-rose">⚡ 10. REAL-TIME SCHEDULING: RM VS EDF (BAB 5)</div>
+          <ul class="dense-ul">
+            <li><strong>Parameter:</strong> Periode $p$, Burst $t$, Deadline $d=p$. Default serentak $t=0$.</li>
+            <li><strong>Utilisasi:</strong> $\mathbf{U = \sum \frac{t_i}{p_i} \le 1.0}$ (Syarat mutlak kelayakan sistem).</li>
+            <li><strong>Rate-Monotonic (RM - Statis):</strong>
+              <br>&bull; Periode $p$ lebih pendek $\to$ prioritas lebih tinggi ($p_1 < p_2 \implies P_1 > P_2$).
+              <br>&bull; Batas Teoretis: $\mathbf{U \le m(2^{1/m} - 1)}$ ($m=1 \to 100\%$; $m=2 \to \mathbf{82.84\%}$; $m \to \infty \to \mathbf{69.31\%}$).
+              <br>&bull; <span class="text-danger"><strong>Aturan Ujian:</strong> Tiap kelipatan $p_1$, $P_1$ datang mempreempt $P_2$. Jika $P_2$ miss deadline, <strong>tetap jalankan sampai tuntas</strong>; catat waktu miss & selesai!</span>
+            </li>
+            <li><strong>Earliest-Deadline-First (EDF - Dinamis):</strong>
+              <br>&bull; Deadline absolut ($d$) terdekat diprioritaskan. Batas: $\mathbf{U \le 1.0\ (100\%)}$.
+              <br>&bull; <span class="text-success"><strong>Aturan Ujian:</strong> Jika $d$ seri, <strong>lanjutkan proses berjalan</strong>. Saat idle isi <code>___</code>. Buat tabel s.d. Hyperperiod = <strong>$\text{KPK}(p_1, p_2)$</strong>.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 11. SINKRONISASI, CRITICAL SECTION & PETERSON -->
+        <div class="card" data-card-id="11">
+          <div class="card-title">🔒 11. SINKRONISASI & CRITICAL SECTION (BAB 6)</div>
+          <ul class="dense-ul">
+            <li><strong>Race Condition:</strong> Hasil akhir bergantung urutan acak akses data bersama. Solusi: Mutual Exclusion.</li>
+            <li><strong>3 Syarat Mutlak Critical Section (CS):</strong>
+              <br>1. <strong>Mutual Exclusion:</strong> Maksimal 1 proses di CS pada satu waktu.
+              <br>2. <strong>Progress:</strong> Jika CS kosong, proses yang ingin masuk bebas memilih tanpa tunda tak hingga.
+              <br>3. <strong>Bounded Waiting:</strong> Ada batas antrean agar tidak terjadi <em>starvation</em>.</li>
+            <li><strong>Peterson's Solution (2 Proses):</strong>
+              <div class="code-block">boolean flag[2]; int turn;
+flag[i] = true; turn = j;
+while (flag[j] && turn == j); // busy wait
+/* CRITICAL SECTION */
+flag[i] = false; // exit section</div>
+              &bull; <em>Bukti:</em> ME terjamin (mustahil <code>turn==0 && turn==1</code> serentak); Progress via <code>turn</code>; Bounded Waiting maks 1 giliran.
+            </li>
+            <li><strong>Hardware Atomik & Mutex:</strong>
+              <br>&bull; <code>test_and_set(&lock)</code>: Kembalikan nilai lama, set lock = true.
+              <br>&bull; <code>compare_and_swap(&v, exp, new)</code>: Set $v = \text{new}$ jika $v == \text{exp}$.
+              <br>&bull; <strong>Spinlock:</strong> Busy-wait hemat di multi-core jika durasi CS sangat pendek.</li>
+          </ul>
+        </div>
+
+        <!-- 12. SEMAPHORE & MASALAH SINKRONISASI KLASIK -->
+        <div class="card" data-card-id="12">
+          <div class="card-title accent-emerald">🚦 12. SEMAPHORE & MASALAH KLASIK (BAB 7)</div>
+          <ul class="dense-ul">
+            <li><strong>Semaphore ($S$):</strong> Integer atomik:
+              <br>&bull; $\mathbf{wait(S)}$: $S--$; jika $S < 0 \to$ proses sleep (antre).
+              <br>&bull; $\mathbf{signal(S)}$: $S++$; jika $S \le 0 \to$ bangunkan 1 proses.
+              <br>&bull; <em>Arti Nilai:</em> $S \ge 0 \to$ sisa resource; $S < 0 \to$ ada $|S|$ proses terblokir antre.</li>
+            <li><strong>Bounded-Buffer ($N$ slot):</strong> <code>mutex=1, empty=N, full=0</code>.
+              <br>&bull; <em>Produsen:</em> <code>wait(empty); wait(mutex); ... signal(mutex); signal(full);</code>
+              <br>&bull; <em>Konsumen:</em> <code>wait(full); wait(mutex); ... signal(mutex); signal(empty);</code>
+              <br>&bull; <span class="text-danger">Jebakan: Tukar <code>wait(mutex)</code> sebelum <code>wait(empty)</code> &rarr; DEADLOCK saat buffer penuh!</span></li>
+            <li><strong>Readers-Writers:</strong> <code>rw_mutex=1, mutex=1, read_count=0</code>. Reader ke-1 lock <code>rw_mutex</code>, terakhir unlock. Writer eksklusif $\to$ rentan <strong>Starvation</strong> jika reader terus datang.</li>
+            <li><strong>Dining Philosophers:</strong> 5 filosof & 5 sumpit. Deadlock jika serentak ambil kiri. Solusi: maks 4 duduk, ambil 2 sumpit atomik, atau asimetris (ganjil ambil kiri dulu, genap kanan dulu).</li>
+          </ul>
+        </div>
+
+        <!-- 13. DEADLOCK COFFMAN & RESOURCE ALLOCATION GRAPH -->
+        <div class="card" data-card-id="13">
+          <div class="card-title accent-amber">🛑 13. DEADLOCK COFFMAN & GRAF RAG (BAB 8)</div>
+          <table class="dense-table">
+            <tr><th>4 Kondisi Coffman</th><th>Strategi Pencegahan (Deadlock Prevention)</th></tr>
+            <tr><td><strong>1. Mutual Exclusion</strong></td><td>Buat resource shareable (mis. file read-only).</td></tr>
+            <tr><td><strong>2. Hold and Wait</strong></td><td>Minta semua resource di awal / saat pegang 0.</td></tr>
+            <tr><td><strong>3. No Preemption</strong></td><td>Lepas paksa resource jika request baru tertunda.</td></tr>
+            <tr><td><strong>4. Circular Wait</strong></td><td>Penomoran linear strictly increasing $F(R)$.</td></tr>
+          </table>
+          <ul class="dense-ul" style="margin-top: 0.15em;">
+            <li><strong>Resource Allocation Graph (RAG):</strong>
+              <br>&bull; Simpul: Proses ($P_i$, lingkaran) & Resource ($R_j$, kotak instansi).
+              <br>&bull; Tepi: Request ($P_i \to R_j$) & Assignment ($R_j \to P_i$).
+              <br>&bull; <strong>3 Hukum Evaluasi Siklus RAG:</strong>
+              <br>&emsp;1) <strong>Tanpa siklus</strong> &rarr; <span class="text-success">PASTI AMAN (NO DEADLOCK)</span>.
+              <br>&emsp;2) <strong>Ada siklus + Single Instance</strong> &rarr; <span class="text-danger">PASTI DEADLOCK</span>.
+              <br>&emsp;3) <strong>Ada siklus + Multi Instance</strong> &rarr; <span class="text-amber">MUNGKIN DEADLOCK</span> (uji reduksi graf).</li>
+          </ul>
+        </div>
+
+        <!-- 14. ALGORITMA BANKER, SAFE STATE & JEBAKAN UJIAN -->
+        <div class="card" data-card-id="14">
+          <div class="card-title accent-purple">🏦 14. BANKER, SAFE STATE & JEBAKAN (BAB 8)</div>
+          <ol class="dense-ol">
+            <li><strong>Matriks Need:</strong> $\mathbf{Need}[i][j] = \mathbf{Max}[i][j] - \mathbf{Allocation}[i][j]$.</li>
+            <li><strong>Algoritma Safety:</strong> Inisialisasi $\text{Work} = \text{Available}$; $\text{Finish}[i] = \text{false}$.
+              <br>&bull; Cari $P_i$: $\mathbf{\text{Finish}[i] == \text{false} \land \text{Need}_i \le \text{Work}}$.
+              <br>&bull; Jika ketemu: $\mathbf{\text{Work} += \text{Allocation}_i}$, set $\text{Finish}[i] = \text{true}$, catat ke $\langle P \dots \rangle$.
+              <br>&bull; Semua $\text{Finish} == \text{true} \implies$ <span class="text-success"><strong>SAFE STATE</strong></span>; Macet $\implies$ <span class="text-danger"><strong>UNSAFE STATE</strong></span>.
+            </li>
+            <li><strong>Resource-Request ($P_i$ minta Req):</strong> Cek $\text{Req} \le \text{Need}$ dan $\text{Req} \le \text{Available}$. Alokasi semu $\to$ uji Safety. Safe: <strong>Setujui</strong>; Unsafe: <strong>Tolak & Rollback</strong>.</li>
+            <li><strong>Jebakan Penting Ujian:</strong>
+              <br>&bull; <em>Unsafe $\ne$ Deadlock:</em> Unsafe berpotensi deadlock, tapi belum tentu langsung deadlock.
+              <br>&bull; <em>Safe Sequence tidak unik:</em> Bisa $>1$ urutan jika $\ge 2$ proses sama-sama memenuhi syarat.
+              <br>&bull; <em>Priority Inversion:</em> Prioritas tinggi terhambat prioritas rendah. Solusi: <strong>Priority Inheritance Protocol</strong>.
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <span>KOM1313 Sistem Operasi &bull; Halaman 1 dari 2 (Muka Depan: 14 Modul Teori Inti & Rumus Lengkap)</span>
+      <span>FMIPA IPB University &bull; Departemen Ilmu Komputer &bull; 100% Sesuai Kisi-Kisi</span>
+    </div>
+    <div class="a4-cutoff-marker" title="Batas Fisik Kertas A4 (295mm)">
+      <span>✂️ BATAS MAKSIMAL KERTAS A4 (295mm)</span>
+      <span>JANGAN MELEWATI GARIS INI SAAT CETAK</span>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- HALAMAN 2 (MUKA BELAKANG) - 31 CONTOH SOAL HITUNGAN & CARA PENGERJAAN -->
+  <!-- =================================================================== -->
+  <div class="a4-page" id="page-2">
+    <div class="page-header">
+      <div class="page-title">UTS KOM1313 SISTEM OPERASI &bull; BANK 31 CONTOH SOAL HITUNGAN & CARA PENGERJAAN (HALAMAN 2 BELAKANG)</div>
+      <div class="page-badge">HALAMAN 2 (BELAKANG) &bull; 31 SOAL & SOLUSI LENGKAP</div>
+    </div>
+
+    <div class="columns-3">
+      <!-- ==================== KOLOM 1 (SOAL 1 - 10) ==================== -->
+      <div class="col" id="p2-col-1">
+        <!-- SOAL 1: FCFS vs SJF vs SRTF (ARRIVAL BEDA) -->
+        <div class="card" data-card-id="1">
+          <div class="card-title accent-amber">📝 SOAL 1: FCFS VS SJF VS SRTF (ARRIVAL BEDA)</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Gambarkan Gantt Chart & hitung Average Waiting Time (AWT) untuk FCFS, SJF Non-Preemptive, dan SRTF!</div>
+          <div class="meta-desc">
+            <strong>Data:</strong> $P_1(A=0, B=8)$, $P_2(A=1, B=4)$, $P_3(A=2, B=9)$, $P_4(A=3, B=5)$.
+          </div>
+          <ul class="dense-ul">
+            <li><strong>FCFS:</strong> $P_1[0-8] \to P_2[8-12] \to P_3[12-21] \to P_4[21-26]$.
+              <br>&bull; $\text{WT}: P_1=0; P_2=8-1=7; P_3=12-2=10; P_4=21-3=18$.
+              <br>&bull; $\mathbf{\text{AWT} = \frac{0 + 7 + 10 + 18}{4} = \frac{35}{4} = 8.75\text{ ms}}$.
+            </li>
+            <li><strong>SJF Non-Preemptive:</strong> $P_1[0-8] \to P_2[8-12] \to P_4[12-17] \to P_3[17-26]$.
+              <br>&bull; $\text{WT}: P_1=0; P_2=7; P_4=12-3=9; P_3=17-2=15$.
+              <br>&bull; $\mathbf{\text{AWT} = \frac{0 + 7 + 9 + 15}{4} = \frac{31}{4} = 7.75\text{ ms}}$.
+            </li>
+            <li><strong>SRTF (Preemptive SJF):</strong>
+              <br>&bull; $t=1$: $P_2(4) < \text{sisa } P_1(7) \implies P_1$ dipreempt!
+              <br>&bull; $P_2[1-5] \to P_4[5-10] \to P_1[10-17] \to P_3[17-26]$.
+              <br>&bull; $\text{WT}: P_1=9; P_2=0; P_4=2; P_3=15 \implies \mathbf{\text{AWT} = \frac{26}{4} = 6.50\text{ ms}}$.
+            </li>
+          </ul>
+        </div>
+
+        <!-- SOAL 2: ROUND ROBIN TRACKING QUEUE -->
+        <div class="card" data-card-id="2">
+          <div class="card-title accent-emerald">📝 SOAL 2: ROUND ROBIN (q=4) & QUEUE TRACKING</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Telusuri isi Ready Queue pada tiap pergantian kuantum waktu $q=4$, lalu hitung nilai AWT dan ATAT!</div>
+          <div class="meta-desc">
+            <strong>Data:</strong> $P_1(24), P_2(3), P_3(3)$ tiba di $t=0$. Antrean awal: $P_1, P_2, P_3$.
+          </div>
+          <ul class="dense-ul">
+            <li>$t=0: P_1[0,4]$ sisa 20 $\to$ antrean: $P_2, P_3, P_1$.</li>
+            <li>$t=4: P_2[4,7]$ selesai $\to$ antrean: $P_3, P_1$.</li>
+            <li>$t=7: P_3[7,10]$ selesai $\to$ antrean: $P_1$.</li>
+            <li>$t=10: P_1[10,30]$ selesai.</li>
+            <li>$\text{WT}: P_1=30-24=6; P_2=7-3=4; P_3=10-3=7$.
+              <br>&bull; $\mathbf{\text{AWT} = \frac{6+4+7}{3} = \frac{17}{3} \approx 5.67\text{ ms}}$; $\mathbf{\text{ATAT} = \frac{47}{3} \approx 15.67\text{ ms}}$.</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 3: PREDIKSI BURST EKSPONENSIAL -->
+        <div class="card" data-card-id="3">
+          <div class="card-title accent-purple">📝 SOAL 3: PREDIKSI BURST EKSPONENSIAL (&tau;)</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Hitung estimasi burst $\tau_1, \tau_2, \tau_3$ jika $\tau_0=10\text{ ms}, \alpha=0.5$, serta hitung $\tau_1$ jika $\alpha=0.8$!</div>
+          <div class="meta-desc">
+            $\mathbf{\tau_{n+1} = \alpha t_n + (1 - \alpha)\tau_n}$. Histori burst aktual: $t_0=6, t_1=4, t_2=12$.
+          </div>
+          <ul class="dense-ul">
+            <li>$\tau_1 = 0.5(6) + 0.5(10) = 3 + 5 = \mathbf{8.0\text{ ms}}$.</li>
+            <li>$\tau_2 = 0.5(4) + 0.5(8.0) = 2 + 4 = \mathbf{6.0\text{ ms}}$.</li>
+            <li>$\tau_3 = 0.5(12) + 0.5(6.0) = 6 + 3 = \mathbf{9.0\text{ ms}}$.</li>
+            <li>Jika $\alpha=0.8$: $\tau_1 = 0.8(6) + 0.2(10) = 4.8 + 2 = \mathbf{6.8\text{ ms}}$.</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 4: HUKUM AMDAHL & OVERHEAD THREAD -->
+        <div class="card" data-card-id="4">
+          <div class="card-title accent-rose">📝 SOAL 4: HUKUM AMDAHL & OVERHEAD THREAD</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> (a) Hitung speedup Amdahl porsi serial 25% pada 4 core & $\infty$ core. (b) Hitung waktu eksekusi paralel vs serial jika $W=120, n=4, o=5$!</div>
+          <ul class="dense-ul">
+            <li><strong>Amdahl:</strong> $S = 25\% = 0.25, N = 4$ core.
+              $$\text{Speedup} \le \frac{1}{0.25 + \frac{0.75}{4}} = \frac{1}{0.4375} \approx \mathbf{2.29\times} \quad (N \to \infty: \mathbf{4.0\times})$$
+            </li>
+            <li><strong>Overhead:</strong> Beban $W=120\text{ ms}, n=4$ thread, overhead $o=5\text{ ms}$.
+              <br>&bull; *Paralel:* $T = \frac{120}{4} + 5 = 30 + 5 = \mathbf{35\text{ ms}}$.
+              <br>&bull; *Serial:* $T = \frac{120}{4} + (4 \times 5) = 30 + 20 = \mathbf{50\text{ ms}}$.
+            </li>
+          </ul>
+        </div>
+
+        <!-- SOAL 5: LITTLE'S FORMULA -->
+        <div class="card" data-card-id="5">
+          <div class="card-title">📝 SOAL 5: LITTLE'S FORMULA (L = &lambda; &times; W)</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Gunakan Hukum Little $L = \lambda \times W$ untuk menghitung waktu tunggu $W$ dan kapasitas antrean $L$!</div>
+          <ul class="dense-ul">
+            <li>$\lambda = 7$ req/s, $L = 14$ req $\implies \mathbf{W = \frac{L}{\lambda} = \frac{14}{7} = 2.0\text{ detik}}$.</li>
+            <li>Jika $W = 0.5\text{ s}, \lambda = 20\text{ req/s} \implies \mathbf{L = 20 \times 0.5 = 10\text{ proses}}$.</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 6: PRIORITY SCHEDULING PREEMPTIVE -->
+        <div class="card" data-card-id="6">
+          <div class="card-title accent-amber">📝 SOAL 6: PREEMPTIVE PRIORITY SCHEDULING</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Gambarkan alur saat $P_1$ dipreempt proses berprioritas lebih tinggi, lalu hitung nilai AWT!</div>
+          <div class="meta-desc">
+            $P_1(A=0, B=10, Prio=3)$, $P_2(A=2, B=4, Prio=1)$, $P_3(A=4, B=2, Prio=2)$. Angka kecil = prioritas tinggi.
+          </div>
+          <ul class="dense-ul">
+            <li>$t=2: P_2$ preempt $P_1 \to P_2[2-6] \to P_3[6-8] \to P_1[8-16]$.</li>
+            <li>$\text{WT}: P_2 = 2-2 = 0; P_3 = 6-4 = 2; P_1 = (2-0) + (8-2) = 8$.</li>
+            <li>$\mathbf{\text{AWT} = \frac{8+0+2}{3} = \frac{10}{3} \approx 3.33\text{ ms}}$.</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 7: MULTILEVEL FEEDBACK QUEUE (MLFQ) -->
+        <div class="card" data-card-id="7">
+          <div class="card-title accent-purple">📝 SOAL 7: TRACING MLFQ (DEMOSI & AGING)</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Telusuri perpindahan level antrean proses CPU-bound (burst 30 ms) dan jelaskan cara mencegah starvation di $Q_2$!</div>
+          <div class="meta-desc">
+            Antrean: $Q_0(q=8) \to Q_1(q=16) \to Q_2(\text{FCFS})$. Proses $P_1$ butuh burst 30 ms.
+          </div>
+          <ul class="dense-ul">
+            <li>$P_1$ masuk $Q_0$: jalan 8 ms, belum selesai $\implies$ didemosi ke $Q_1$ (sisa 22 ms).</li>
+            <li>$P_1$ di $Q_1$: jalan 16 ms, belum selesai $\implies$ didemosi ke $Q_2$ (sisa 6 ms).</li>
+            <li>$P_1$ di $Q_2$: jalan 6 ms sampai selesai via FCFS.</li>
+            <li>*Starvation di $Q_2$:* Dicegah dengan **Aging** (pindahkan proses lama ke $Q_1/Q_0$).</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 8: RESPONSE TIME VS TAT VS WT -->
+        <div class="card" data-card-id="8">
+          <div class="card-title accent-emerald">📝 SOAL 8: RESPONSE TIME VS TAT VS WT</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Bandingkan Average Response Time (ART) antara Round Robin ($q=4$) dan FCFS untuk membuktikan keunggulan responsivitas!</div>
+          <div class="meta-desc">
+            $P_1(B=24), P_2(B=3), P_3(B=3)$ di $t=0$. RR ($q=4$) vs FCFS:
+          </div>
+          <ul class="dense-ul">
+            <li>*Response Time RR:* $P_1=0, P_2=4, P_3=7 \implies \mathbf{\text{ART} = 3.67\text{ ms}}$.</li>
+            <li>*Response Time FCFS:* $P_1=0, P_2=24, P_3=27 \implies \mathbf{\text{ART} = 17\text{ ms}}$.</li>
+            <li>*Kesimpulan:* RR unggul drastis pada interaktivitas responsivitas awal pengguna!</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 9: 5-STATE TRANSITION DARI SKENARIO KODE -->
+        <div class="card" data-card-id="9">
+          <div class="card-title accent-rose">📝 SOAL 9: TRACING TRANSISI 5 STATE PROSES</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Sebutkan urutan transisi status proses (5-State Model) mulai dari penciptaan oleh `fork()` hingga selesai!</div>
+          <ul class="dense-ul">
+            <li>1) `fork()` dipanggil induk $\implies$ Anak berstatus **New**.</li>
+            <li>2) OS admit anak ke pool memori $\implies$ **Ready**.</li>
+            <li>3) Scheduler dispatch anak $\implies$ **Running**.</li>
+            <li>4) Anak panggil `read(fd, ...)` blokir I/O $\implies$ **Waiting**.</li>
+            <li>5) Controller disk kirim interupsi I/O selesai $\implies$ **Ready**.</li>
+            <li>6) Anak lanjut eksekusi `exit(0)` $\implies$ **Terminated**.</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 10: TRACING READ/WRITE DI ORDINARY PIPE -->
+        <div class="card" data-card-id="10">
+          <div class="card-title">📝 SOAL 10: PERILAKU BLOCKING & EOF ORDINARY PIPE</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Apa respon operasi `read(fd[0])` jika pipa kosong saat write-end masih terbuka vs saat write-end telah di-`close()`?</div>
+          <ul class="dense-ul">
+            <li>Jika pipa kosong dan proses memanggil `read(fd[0])` $\implies$ proses **Blocking (Waiting)** hingga ada data yang ditulis.</li>
+            <li>Jika seluruh proses menutup ujung tulis `close(fd[1])`, lalu proses memanggil `read(fd[0])` $\implies$ `read()` langsung return **0 (EOF)** tanpa blocking.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ==================== KOLOM 2 (SOAL 11 - 20) ==================== -->
+      <div class="col" id="p2-col-2">
+        <!-- SOAL 11: REAL-TIME RATE-MONOTONIC LENGKAP -->
+        <div class="card" data-card-id="11">
+          <div class="card-title accent-rose">⚡ SOAL 11: PENJADWALAN RM (KASUS RESMI UTS)</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Hitung utilisasi $U$, tentukan prioritas RMS, serta cari waktu titik terjadinya *deadline miss* dan waktu selesai!</div>
+          <div class="meta-desc">
+            $P_1(p_1=50, t_1=25)$, $P_2(p_2=80, t_2=35)$. Keduanya tiba di $t=0$.
+          </div>
+          <ul class="dense-ul">
+            <li>$U = \frac{25}{50} + \frac{35}{80} = 0.5 + 0.4375 = \mathbf{0.9375 \approx 0.94}$. Batas $2(\sqrt{2}-1) \approx \mathbf{0.8284}$. $U > 82.8\% \implies$ **potensi deadline miss!**</li>
+            <li>Prioritas Statis: $p_1 < p_2 \implies \mathbf{P_1 > P_2}$.</li>
+            <li>$[0,25]: P_1$ selesai. $[25,50]: P_2$ jalan 25 ms (sisa 10 ms).</li>
+            <li>$t=50: P_1$ instansi 2 tiba $\implies \mathbf{P_2\text{ dipreempt!}}$</li>
+            <li>$[50,75]: P_1$ selesai. $[75,85]: P_2$ lanjut sisa 10 ms selesai di $t=85$.</li>
+            <li>Konvensi IPB: Deadline Miss = <strong class="text-danger">t = 80</strong>; Waktu Selesai = <strong class="text-success">t = 85</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 12: REAL-TIME EDF LENGKAP -->
+        <div class="card" data-card-id="12">
+          <div class="card-title accent-purple">⚡ SOAL 12: PENJADWALAN EDF (KASUS RESMI UTS)</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Mengapa taskset $P_1(50,25), P_2(80,35)$ lolos dijadwalkan dengan EDF tanpa miss? Tunjukkan alur eksekusinya!</div>
+          <div class="meta-desc">
+            $P_1(p_1=50, t_1=25)$, $P_2(p_2=80, t_2=35)$. Hyperperiod = $\mathbf{\text{KPK}(50,80) = 400}$.
+          </div>
+          <ul class="dense-ul">
+            <li>$U = 93.75\% \le 100\% \implies$ **dijamin sukses 100% tanpa miss!**</li>
+            <li>$t=0: d_1(50) < d_2(80) \implies P_1[0,25]$ selesai.</li>
+            <li>$[25,50]: P_2$ jalan 25 ms (sisa 10 ms).</li>
+            <li>$t=50: P_1$ tiba ($d_1=100$). $d_2(80) < d_1(100) \implies \mathbf{P_2\text{ lanjut!}}$</li>
+            <li>$[50,60]: P_2$ selesai di $t=60$ (Aman sebelum 80!). $[60,85]: P_1$ selesai di $t=85$.</li>
+            <li>Konvensi: Jika deadline seri (tie), proses yang jalan **TIDAK dipreempt**. Slot idle isi <code>___</code>.</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 13: TRACING KODE FORK LENGKAP -->
+        <div class="card" data-card-id="13">
+          <div class="card-title accent-emerald">🌿 SOAL 13: TRACING KODE FORK() LENGKAP</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Hitung jumlah proses pada pemanggilan `fork()` berantai, operator logika (`&&`, `||`), serta isolasi memori COW!</div>
+          <ul class="dense-ul">
+            <li>`fork(); fork(); fork();` $\implies 2^3 = \mathbf{8\text{ proses}}$, cetak 8 baris, $8-1 = \mathbf{7\text{ anak}}$.</li>
+            <li>`fork() && fork();` $\implies$ anak pertama dapat 0 (skip), induk dapat PID (lanjut) $\implies \mathbf{3\text{ proses}}$.</li>
+            <li>`fork() || fork();` $\implies$ induk dapat PID (skip), anak dapat 0 (lanjut) $\implies \mathbf{3\text{ proses}}$.</li>
+            <li>*COW:* Anak ubah `val += 15`, induk tunggu `wait(NULL)` lalu cetak `val` $\implies$ hasil tetap **10**!</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 14: ISIAN KODE PTHREADS -->
+        <div class="card" data-card-id="14">
+          <div class="card-title accent-amber">🧵 SOAL 14: ISIAN KODE PTHREADS POSIX</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Lengkapi urutan pemanggilan API POSIX Pthreads untuk membuat, menjalankan, dan menyinkronkan thread!</div>
+          <div class="code-block">pthread_t tid;           /* identifier */
+pthread_attr_t attr;      /* atribut */
+pthread_attr_init(&attr); /* init default */
+pthread_create(&tid, &attr, runner, (void*)param); /* create */
+pthread_join(tid, NULL);  /* wait thread */
+pthread_exit(0);          /* exit runner */</div>
+        </div>
+
+        <!-- SOAL 15: TRACING FORK DALAM LOOP BERSARANG -->
+        <div class="card" data-card-id="15">
+          <div class="card-title accent-purple">🌿 SOAL 15: FORK() DALAM LOOP BERSARANG</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Berapa kali string dicetak jika `printf` ditaruh di luar loop vs di dalam loop `for(int i=0; i<3; i++) fork();`?</div>
+          <div class="code-block">for (int i = 0; i &lt; 3; i++) { fork(); }</div>
+          <ul class="dense-ul">
+            <li>$i=0: 1 \to 2$ proses; $i=1: 2 \to 4$ proses; $i=2: 4 \to 8$ proses.</li>
+            <li>Jika ada `printf("X\n")` di akhir luar loop $\implies$ dicetak **8 kali**.</li>
+            <li>Jika `printf` di DALAM loop $\implies$ dicetak $2 + 4 + 8 = \mathbf{14\text{ kali}}$.</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 16: EFISIENSI & DIMINISHING RETURNS AMDAHL -->
+        <div class="card" data-card-id="16">
+          <div class="card-title accent-rose">📐 SOAL 16: EFISIENSI AMDAHL (S = 0.20)</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Tunjukkan fenomena *diminishing returns* dan hitung penurunan efisiensi prosesor multicore saat core ditambah!</div>
+          <table class="dense-table text-center">
+            <tr><th>Core ($N$)</th><th>1</th><th>2</th><th>4</th><th>8</th><th>16</th><th>$N \to \infty$</th></tr>
+            <tr><th>Speedup</th><td>1.0x</td><td>1.67x</td><td>2.50x</td><td>3.33x</td><td>4.00x</td><td><strong>5.0x</strong></td></tr>
+            <tr><th>Efisiensi ($S_p/N$)</th><td>100%</td><td>83.5%</td><td>62.5%</td><td>41.6%</td><td>25.0%</td><td>0%</td></tr>
+          </table>
+          <div class="meta-desc">Makin banyak core, efisiensi menurun (*diminishing returns*). Batas mutlak = $1/0.2 = \mathbf{5.0\times}$.</div>
+        </div>
+
+        <!-- SOAL 17: REAL-TIME 3 PROSES PERIODIK (RMS BOUND) -->
+        <div class="card" data-card-id="17">
+          <div class="card-title accent-emerald">⚡ SOAL 17: RMS 3 PROSES PERIODIK</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Ujilah apakah taskset 3 proses berikut dijamin pasti dapat dijadwalkan dengan RMS tanpa *deadline miss*!</div>
+          <div class="meta-desc">
+            $P_1(p_1=20, t_1=5), P_2(p_2=50, t_2=10), P_3(p_3=100, t_3=20)$.
+          </div>
+          <ul class="dense-ul">
+            <li>$U = \frac{5}{20} + \frac{10}{50} + \frac{20}{100} = 0.25 + 0.20 + 0.20 = \mathbf{0.65\text{ (65\%)}}$.</li>
+            <li>Batas RMS ($m=3$): $U_{\text{bound}} = 3(2^{1/3} - 1) \approx \mathbf{0.7798\text{ (77.98\%)}}$.</li>
+            <li>Karena $U = 0.65 \le 0.7798 \implies$ <strong class="text-success">DIJAMIN 100% SUKSES TANPA MISS!</strong></li>
+          </ul>
+        </div>
+
+        <!-- SOAL 18: RUMUS MINIMUM RESOURCE CEGAH DEADLOCK -->
+        <div class="card" data-card-id="18">
+          <div class="card-title accent-amber">🛑 SOAL 18: RUMUS MIN RESOURCE BEBAS DEADLOCK</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Berapa unit sumber daya minimum yang harus disediakan sistem agar 3 proses yang butuh 4 unit tidak deadlock?</div>
+          <div class="formula-box">
+            <div class="formula-math">$$\mathbf{R_{\min} = N \times (M - 1) + 1}$$</div>
+          </div>
+          <div class="meta-desc">
+            $N$ proses, masing-masing butuh maksimal $M$ resource.
+            <br>&bull; *Kasus:* 3 proses butuh 4 tape drives: $R_{\min} = 3 \times (4 - 1) + 1 = 3 \times 3 + 1 = \mathbf{10\text{ unit}}$.
+            <br>&bull; Jika hanya ada 9 drive $\implies$ skenario worst-case masing-masing pegang 3 drive $\implies$ deadlock!
+          </div>
+        </div>
+
+        <!-- SOAL 19: SOLUSI ASIMETRIS DINING PHILOSOPHERS -->
+        <div class="card" data-card-id="19">
+          <div class="card-title">🍽️ SOAL 19: SOLUSI ASIMETRIS FILOSOF</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Bagaimana strategi asimetris (filsuf ganjil vs genap) memecahkan kebuntuan *Circular Wait* pada Dining Philosophers?</div>
+          <ul class="dense-ul">
+            <li>Filosof ganjil ($i=1, 3$) ambil sumpit kiri `i` dulu, baru kanan `(i+1)%5`.</li>
+            <li>Filosof genap ($i=0, 2, 4$) ambil sumpit kanan `(i+1)%5` dulu, baru kiri `i`.</li>
+            <li>*Bukti:* Memecah kondisi **Circular Wait**; tidak mungkin terjadi rantai saling tunggu melingkar serentak!</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 20: SYNCHRONIZATION HARDWARE CAS -->
+        <div class="card" data-card-id="20">
+          <div class="card-title accent-purple">🔒 SOAL 20: KODE MUTEX COMPARE-AND-SWAP</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Tuliskan implementasi kode spinlock mutual exclusion menggunakan instruksi atomik hardware `compare_and_swap`!</div>
+          <div class="code-block">while (compare_and_swap(&lock, 0, 1) != 0);
+/* CRITICAL SECTION */
+lock = 0; /* release lock */</div>
+          <div class="meta-desc">Jika lock bernilai 0 (bebas), CAS set ke 1 secara atomik dan return 0 $\to$ loop while berhenti.</div>
+        </div>
+      </div>
+
+      <!-- ==================== KOLOM 3 (SOAL 21 - 31) ==================== -->
+      <div class="col" id="p2-col-3">
+        <!-- SOAL 21: TRACING SEMAPHORE INTEGER -->
+        <div class="card" data-card-id="21">
+          <div class="card-title accent-emerald">🚦 SOAL 21: TRACING NILAI SEMAPHORE (S)</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Telusuri nilai counter semaphore $S$ (awal $S=2$) setelah 4 kali `wait(S)` dan 1 kali `signal(S)`, serta hitung proses terblokir!</div>
+          <table class="dense-table text-center">
+            <tr><th>No</th><th>Aksi</th><th>Nilai $S$</th><th>Status Proses</th></tr>
+            <tr><td>0</td><td>Init</td><td><strong>2</strong></td><td>2 resource bebas</td></tr>
+            <tr><td>1-2</td><td>$P_1, P_2$ wait</td><td><strong>0</strong></td><td>Keduanya masuk CS</td></tr>
+            <tr><td>3-4</td><td>$P_3, P_4$ wait</td><td><strong>-2</strong></td><td>Keduanya terblokir (2 antre)</td></tr>
+            <tr><td>5</td><td>$P_1$ signal</td><td><strong>-1</strong></td><td>$P_3$ bangun (1 antre: $P_4$)</td></tr>
+          </table>
+          <div class="meta-desc">Nilai akhir = <strong class="text-danger">-1</strong>. Proses terblokir = $|-1| = \mathbf{1\text{ proses}}$.</div>
+        </div>
+
+        <!-- SOAL 22: ALGORITMA BANKER LENGKAP -->
+        <div class="card" data-card-id="22">
+          <div class="card-title accent-purple">🏦 SOAL 22: BANKER LENGKAP (5 PROSES)</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Buktikan apakah sistem berada dalam Safe State dan tentukan urutan eksekusi prosesnya (*Safe Sequence*)!</div>
+          <div class="meta-desc">
+            $\text{Avail} = [3, 3, 2]$. Need: $P_0[7,4,3], P_1\mathbf{[1,2,2]}, P_2[6,0,0], P_3\mathbf{[0,1,1]}, P_4[4,3,1]$.
+          </div>
+          <ul class="dense-ul">
+            <li>$P_1$ lolos: $\text{Work} = [3,3,2] + [2,0,0] = \mathbf{[5, 3, 2]}$.</li>
+            <li>$P_3$ lolos: $\text{Work} = [5,3,2] + [2,1,1] = \mathbf{[7, 4, 3]}$.</li>
+            <li>$P_4$ lolos: $\text{Work} = [7,4,3] + [0,0,2] = \mathbf{[7, 4, 5]}$.</li>
+            <li>$P_0$ lolos: $\text{Work} = [7,4,5] + [0,1,0] = \mathbf{[7, 5, 5]}$.</li>
+            <li>$P_2$ lolos: $\text{Work} = [7,5,5] + [3,0,2] = \mathbf{[10, 5, 7]}$.</li>
+            <li>$\mathbf{\text{Safe Sequence: } \langle P_1, P_3, P_4, P_0, P_2 \rangle}$. Sistem <strong class="text-success">SAFE</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 23: RESOURCE REQUEST BANKER -->
+        <div class="card" data-card-id="23">
+          <div class="card-title accent-rose">🏦 SOAL 23: PERMINTAAN BARU BANKER</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Jika proses $P_1$ meminta tambahan $\text{Req}_1 = [1, 0, 2]$, apakah permintaan dapat langsung dikabulkan saat itu juga?</div>
+          <div class="meta-desc">
+            Cek $\text{Req}_1 \le \text{Need}_1 [1,2,2]$ (Benar) dan $\le \text{Avail} [3,3,2]$ (Benar).
+          </div>
+          <ul class="dense-ul">
+            <li>Alokasi semu: $\text{Avail}'=[2,3,0], \text{Alloc}_1'=[3,0,2], \text{Need}_1'=[0,2,0]$.</li>
+            <li>Safety check: $P_1$ Need $[0,2,0] \le [2,3,0] \implies$ tetap safe sequence.</li>
+            <li>Keputusan: <strong class="text-success">DISETUJUI SEGERA</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 24: ANALISIS RAG (SINGLE VS MULTI) -->
+        <div class="card" data-card-id="24">
+          <div class="card-title accent-amber">🛑 SOAL 24: ANALISIS GRAF RAG</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Apakah keberadaan sebuah siklus (*cycle*) pada graf RAG selalu memastikan terjadinya deadlock? Jelaskan!</div>
+          <ul class="dense-ul">
+            <li>*Single-Instance:* Ada siklus $\implies \mathbf{PASTI\ DEADLOCK}$.</li>
+            <li>*Multi-Instance:* Ada siklus tapi ada instance bebas di luar siklus yang bisa selesai $\implies \mathbf{TIDAK\ DEADLOCK}$.</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 25: JEBAKAN BOUNDED BUFFER & SINYAL -->
+        <div class="card" data-card-id="25">
+          <div class="card-title">🎯 SOAL 25: BOUNDED BUFFER & SINYAL UNIX</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Apa akibat fatal menukar urutan `wait(mutex)` sebelum `wait(empty)`? Serta sebutkan nomor sinyal SIGKILL & SIGTERM!</div>
+          <ul class="dense-ul">
+            <li>Tukar `wait(mutex)` sebelum `wait(empty)` saat buffer penuh $\implies$ produsen pegang mutex sambil tidur $\implies \mathbf{DEADLOCK!}$</li>
+            <li>Sinyal penting: `2=SIGINT`, `8=SIGFPE`, `9=SIGKILL` (uncatchable), `11=SIGSEGV`, `15=SIGTERM`, `17=SIGCHLD`.</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 26: PEMBUKTIAN 3 SYARAT CRITICAL SECTION PETERSON -->
+        <div class="card" data-card-id="26">
+          <div class="card-title accent-purple">🔒 SOAL 26: 3 SYARAT SOLUSI PETERSON</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Tunjukkan pembuktian bahwa Solusi Peterson memenuhi 3 syarat: Mutual Exclusion, Progress, & Bounded Waiting!</div>
+          <ul class="dense-ul">
+            <li>1. *Mutual Exclusion:* Keduanya masuk CS jika `flag[0]==flag[1]==true` dan `turn==0 && turn==1` (Mustahil!).</li>
+            <li>2. *Progress:* `turn` hanya bisa bernilai 0 atau 1 $\implies$ salah satu pasti lolos masuk CS tanpa tertunda permanen.</li>
+            <li>3. *Bounded Waiting:* Proses $i$ hanya menunggu paling lama 1 kali masuknya proses $j$.</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 27: READERS-WRITERS STARVATION -->
+        <div class="card" data-card-id="27">
+          <div class="card-title accent-emerald">📚 SOAL 27: READERS-WRITERS STARVATION</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Mengapa proses Writer dapat mengalami kelaparan (*starvation*) pada masalah Readers-Writers varian Reader-Preference?</div>
+          <ul class="dense-ul">
+            <li>Pada Reader-Preference: pembaca baru bisa langsung masuk CS jika ada pembaca lain yang sedang membaca (`read_count > 0`).</li>
+            <li>*Akibat:* Jika pembaca terus berdatangan tanpa henti, proses Penulis (*Writer*) mengalami <strong class="text-danger">Starvation</strong> (tertunda selamanya).</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 28: SAFE SEQUENCE TIDAK UNIK -->
+        <div class="card" data-card-id="28">
+          <div class="card-title accent-amber">🏦 SOAL 28: KEUNIKAN SAFE SEQUENCE BANKER</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Apakah Safe Sequence pada Algoritma Banker selalu bersifat tunggal/unik? Berikan alasan & contohnya!</div>
+          <ul class="dense-ul">
+            <li>Apakah Safe Sequence pada Algoritma Banker selalu unik?</li>
+            <li><strong>Jawab: TIDAK UNIK.</strong> Jika pada suatu langkah ada $\ge 2$ proses yang memenuhi $\text{Need} \le \text{Work}$ (misal $P_1$ dan $P_3$), keduanya bisa dipilih bergantian $\implies \langle P_1, P_3 \dots \rangle$ atau $\langle P_3, P_1 \dots \rangle$.</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 29: UNSAFE STATE VS DEADLOCK -->
+        <div class="card" data-card-id="29">
+          <div class="card-title accent-rose">⚠️ SOAL 29: UNSAFE STATE VS DEADLOCK</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Apakah kondisi *Unsafe State* selalu identik dengan *Deadlock*? Jelaskan hubungan himpunan keduanya!</div>
+          <ul class="dense-ul">
+            <li>*Apakah Unsafe State = Deadlock?* <strong>BUKAN!</strong></li>
+            <li>Unsafe state adalah kondisi sistem di mana tidak ada jaminan seluruh proses bisa selesai jika semua meminta resource maksimumnya. Sistem unsafe *bisa* mengarah ke deadlock, tapi belum tentu deadlock saat itu juga.</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 30: REDUKSI GRAF ALOKASI SUMBER DAYA -->
+        <div class="card" data-card-id="30">
+          <div class="card-title">🔍 SOAL 30: ALGORITMA REDUKSI GRAF RAG</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Tuliskan 3 langkah algoritma reduksi graf RAG untuk menentukan apakah sistem berada dalam kondisi deadlock!</div>
+          <ul class="dense-ul">
+            <li>1. Cari simpul $P_i$ yang request-nya bisa dipenuhi oleh resource bebas.</li>
+            <li>2. Hapus simpul $P_i$ dan lepaskan seluruh resource yang dialokasikan ke $P_i$.</li>
+            <li>3. Ulangi sampai tuntas. Jika seluruh graf tereduksi bersih $\implies$ <strong class="text-success">TIDAK DEADLOCK</strong>. Jika ada simpul tersisa $\implies$ <strong class="text-danger">DEADLOCK</strong> pada proses tersisa.</li>
+          </ul>
+        </div>
+
+        <!-- SOAL 31: KOMPARASI FCFS VS SJF VS RR (q=2, AT=0) -->
+        <div class="card" data-card-id="31">
+          <div class="card-title accent-amber">📊 SOAL 31: KOMPARASI FCFS VS SJF VS RR (q=2, AT=0)</div>
+          <div class="soal-tanya"><strong>❓ Soal:</strong> Bandingkan FCFS, SJF Non-Preemptive, dan RR ($q=2$) untuk data berikut (semua $\text{AT}=0$). Buat Gantt chart, hitung AWT, & tentukan AWT terkecil!</div>
+          <div class="meta-desc">
+            <strong>Data:</strong> $P_1(BT=4), P_2(BT=6), P_3(BT=3), P_4(BT=5)$ semua $\text{AT}=0 \implies \mathbf{TAT = CT}$ dan $\mathbf{WT = CT - BT}$.
+          </div>
+          <ul class="dense-ul">
+            <li><strong>1. FCFS:</strong> $P_1[0-4] \to P_2[4-10] \to P_3[10-13] \to P_4[13-18]$.
+              <br>&bull; $\text{WT}: P_1=0; P_2=4; P_3=10; P_4=13$.
+              <br>&bull; $\mathbf{\text{AWT} = \frac{0 + 4 + 10 + 13}{4} = \frac{27}{4} = 6.75}$.
+            </li>
+            <li><strong>2. SJF Non-Preemptive:</strong> Urutan burst: $P_3(3) \to P_1(4) \to P_4(5) \to P_2(6)$.
+              <br>&bull; Gantt: $P_3[0-3] \to P_1[3-7] \to P_4[7-12] \to P_2[12-18]$.
+              <br>&bull; $\text{WT}: P_3=0; P_1=3; P_4=7; P_2=12 \implies \mathbf{\text{AWT} = \frac{3+12+0+7}{4} = \frac{22}{4} = 5.50}$.
+            </li>
+            <li><strong>3. RR ($q=2$):</strong>
+              <br>&bull; Gantt: $P_1[0-2] \to P_2[2-4] \to P_3[4-6] \to P_4[6-8] \to P_1[8-10] \to P_2[10-12] \to P_3[12-13] \to P_4[13-15] \to P_2[15-17] \to P_4[17-18]$.
+              <br>&bull; $\text{CT}: P_1=10; P_3=13; P_2=17; P_4=18$.
+              <br>&bull; $\text{WT}: P_1=10-4=6; P_2=17-6=11; P_3=13-3=10; P_4=18-5=13$.
+              <br>&bull; $\mathbf{\text{AWT} = \frac{6 + 11 + 10 + 13}{4} = \frac{40}{4} = 10.0}$.
+            </li>
+            <li><strong>Tabel Hasil & Kesimpulan:</strong>
+              <table class="dense-table text-center" style="margin: 0.05em 0;">
+                <tr><th>Algoritma</th><th>Urutan Gantt</th><th>Average WT</th><th>Ranking</th></tr>
+                <tr><td><strong>SJF (Non-Preempt)</strong></td><td>$P_3 \to P_1 \to P_4 \to P_2$</td><td><strong class="text-success">5.50</strong></td><td><strong class="text-success">Terkecil (Optimal)</strong></td></tr>
+                <tr><td><strong>FCFS</strong></td><td>$P_1 \to P_2 \to P_3 \to P_4$</td><td><strong>6.75</strong></td><td>Menengah</td></tr>
+                <tr><td><strong>RR ($q=2$)</strong></td><td>10 potongan kuantum</td><td><strong class="text-danger">10.00</strong></td><td>Terbesar (Overhead)</td></tr>
+              </table>
+              &bull; <em>Rumus Cepat ($\text{AT}=0$):</em> $\text{TAT} = \text{CT}$, $\text{WT} = \text{CT} - \text{BT}$, $\text{RT} = T_{\text{first start}} - \text{AT}$, $\text{AWT} = \frac{\sum WT_i}{n}$.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <span>KOM1313 Sistem Operasi &bull; Halaman 2 dari 2 (Muka Belakang: Bank 31 Contoh Soal Hitungan & Cara Kerja)</span>
+      <span>FMIPA IPB University &bull; Departemen Ilmu Komputer &bull; 100% Sesuai Kisi-Kisi</span>
+    </div>
+    <div class="a4-cutoff-marker" title="Batas Fisik Kertas A4 (295mm)">
+      <span>✂️ BATAS MAKSIMAL KERTAS A4 (295mm)</span>
+      <span>JANGAN MELEWATI GARIS INI SAAT CETAK</span>
+    </div>
+  </div>
+
+</body>
+</html>
