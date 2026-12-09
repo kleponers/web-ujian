@@ -309,7 +309,13 @@ window.UAS_DATA_STORE.si = {
             "Karena ERP menggantikan semua keputusan manajemen"
           ],
           "answer": 1,
-          "explain": "Ciri utama ERP (Ch. 9) adalah suite modul terintegrasi yang menggunakan satu common central database sehingga data real-time lintas fungsi."
+          "explain": "Menurut Laudon Ch. 9, Enterprise Systems (ERP) adalah kumpulan modul perangkat lunak terintegrasi yang memakai satu database pusat bersama (common central database). Saat transaksi dicatat di modul penjualan, datanya langsung tersedia secara real-time bagi modul akuntansi, produksi, dan SDM tanpa perlu input ulang.",
+          "optionExplain": [
+            "Salah: pengiriman salinan file secara manual tiap hari justru mencerminkan sistem fungsional yang terpisah (silo), bukan ERP yang terintegrasi real-time.",
+            "Benar: satu common central database membuat seluruh modul ERP berbagi data yang sama secara langsung lintas departemen.",
+            "Salah: ERP dijalankan pada arsitektur server/cloud perusahaan yang diakses banyak pengguna sekaligus, bukan hanya satu komputer tunggal.",
+            "Salah: ERP mengotomatisasi dan mengintegrasikan proses bisnis, tetapi keputusan manajerial strategis tetap diambil oleh manusia."
+          ]
         },
         {
           "id": 2,
@@ -324,7 +330,13 @@ window.UAS_DATA_STORE.si = {
             "Dynamic pricing"
           ],
           "answer": 0,
-          "explain": "Disintermediation (Ch. 10) adalah penghapusan lapisan perantara dalam rantai distribusi sehingga produsen menjual langsung ke konsumen."
+          "explain": "Disintermediation (Laudon Ch. 10) adalah penghapusan lapisan perantara seperti distributor, grosir, atau agen tradisional dalam saluran distribusi. Dengan e-commerce, produsen dapat menjual langsung ke konsumen akhir sehingga rantai distribusi lebih pendek dan harga jual bisa lebih rendah.",
+          "optionExplain": [
+            "Benar: disintermediation secara spesifik berarti menghilangkan organisasi atau lapisan perantara dalam rantai distribusi.",
+            "Salah: price discrimination adalah strategi menjual barang yang sama kepada kelompok pembeli berbeda dengan harga berbeda.",
+            "Salah: information asymmetry adalah kondisi saat satu pihak dalam transaksi memiliki informasi lebih banyak daripada pihak lain.",
+            "Salah: dynamic pricing adalah penyesuaian harga barang secara real-time berdasarkan permintaan pasar atau karakteristik pelanggan."
+          ]
         },
         {
           "id": 3,
@@ -339,7 +351,13 @@ window.UAS_DATA_STORE.si = {
             "Milestone chart"
           ],
           "answer": 1,
-          "explain": "Critical path (Ch. 14 / Valacich Ch. 3) adalah jalur terpanjang dengan slack = 0; keterlambatan pada aktivitas di jalur ini menunda seluruh proyek."
+          "explain": "Dalam PERT/CPM (Laudon Ch. 14 / Valacich Ch. 3), critical path adalah jalur rangkaian aktivitas terpanjang dari awal hingga akhir proyek yang menentukan waktu terpendek penyelesaian proyek. Semua aktivitas di jalur ini memiliki slack time = 0, sehingga keterlambatan sekecil apa pun akan menunda jadwal selesai seluruh proyek.",
+          "optionExplain": [
+            "Salah: baseline bukan istilah jalur aktivitas terpanjang; baseline project plan adalah rencana acuan awal proyek untuk memantau progres.",
+            "Benar: critical path adalah jalur terpanjang pada network diagram yang menentukan durasi minimum proyek dan memiliki slack = 0.",
+            "Salah: scope creep adalah meluasnya ruang lingkup proyek secara tidak terkendali di luar rencana awal, bukan jalur penjadwalan.",
+            "Salah: milestone chart hanya menampilkan titik-titik pencapaian penting, bukan jalur ketergantungan aktivitas terpanjang."
+          ]
         },
         {
           "id": 4,
@@ -354,7 +372,13 @@ window.UAS_DATA_STORE.si = {
             "Dibangun dari nol tanpa proses bisnis bawaan"
           ],
           "answer": 1,
-          "explain": "ERP adalah suite modul software terintegrasi dengan satu database pusat bersama sehingga data dari satu proses langsung tersedia untuk proses lain."
+          "explain": "Ciri pembeda utama ERP dibandingkan sistem fungsional tradisional (silo) adalah integrasi lintas fungsi bisnis melalui satu common central database (Laudon Ch. 9). Dengan begitu, informasi dari proses penjualan, produksi, keuangan, dan SDM selalu konsisten dan mutakhir di seluruh organisasi.",
+          "optionExplain": [
+            "Salah: database terpisah per departemen justru merupakan ciri sistem fungsional terfragmentasi yang menyebabkan duplikasi dan inkonsistensi data.",
+            "Benar: ERP menyatukan berbagai modul fungsional di atas satu common central database agar data langsung tersedia lintas proses.",
+            "Salah: sistem yang berfokus mengelola hubungan dengan pelanggan eksternal adalah CRM, bukan keseluruhan fungsi ERP.",
+            "Salah: software ERP justru dibangun dari ribuan proses bisnis bawaan (predefined best practices), bukan ditulis dari nol."
+          ]
         },
         {
           "id": 5,
@@ -369,7 +393,13 @@ window.UAS_DATA_STORE.si = {
             "Pull-based cascade"
           ],
           "answer": 2,
-          "explain": "Bullwhip effect terjadi akibat distorsi informasi permintaan sepanjang rantai pasok, yang dapat ditekan dengan berbagi data permintaan real-time via SCM."
+          "explain": "Bullwhip effect (Laudon Ch. 9) terjadi ketika informasi permintaan produk semakin terdistorsi dan membesar saat bergerak ke hulu dari pengecer ke distributor, produsen, hingga pemasok bahan baku. Dampaknya adalah penumpukan inventori berlebih, biaya penyimpanan tinggi, atau justru kehabisan stok.",
+          "optionExplain": [
+            "Salah: Just-in-Time (JIT) adalah strategi pengiriman komponen tepat saat dibutuhkan produksi untuk menekan stok, bukan distorsi permintaan.",
+            "Salah: safety stock adalah stok cadangan yang disimpan sebagai penyangga (buffer) untuk mengantisipasi ketidakpastian, bukan nama fenomena distorsi permintaan.",
+            "Benar: bullwhip effect menggambarkan fluktuasi informasi permintaan yang makin membesar di sepanjang rantai pasok.",
+            "Salah: pull-based model justru solusi berbasis pesanan aktual untuk meredam bullwhip effect, bukan penyebab distorsinya."
+          ]
         },
         {
           "id": 6,
@@ -384,7 +414,13 @@ window.UAS_DATA_STORE.si = {
             "Safety-stock model"
           ],
           "answer": 1,
-          "explain": "Pull-based model (demand-driven) dipicu oleh pesanan nyata pelanggan, berbeda dari Push-based model (build-to-stock) yang berbasis ramalan/tebakan."
+          "explain": "Pada pull-based model atau demand-driven model (Laudon Ch. 9), pesanan aktual dari pelanggan langsung memicu aktivitas produksi dan pengiriman di seluruh rantai pasok secara serentak (concurrent) melalui Internet. Model ini mengurangi penumpukan stok dibandingkan model berbasis ramalan.",
+          "optionExplain": [
+            "Salah: push-based model (build-to-stock) menjadwalkan produksi berdasarkan ramalan atau tebakan permintaan, bukan pesanan aktual pelanggan.",
+            "Benar: pull-based model (demand-driven) menjadikan pesanan nyata pelanggan sebagai pemicu langsung produksi dan pengiriman.",
+            "Salah: sequential supply model adalah alur berurutan tradisional yang umum pada model push, bukan respons serentak berbasis Web.",
+            "Salah: safety-stock bukan nama model rantai pasok, melainkan persediaan penyangga untuk menutup kekakuan rantai pasok."
+          ]
         },
         {
           "id": 7,
@@ -399,7 +435,13 @@ window.UAS_DATA_STORE.si = {
             "Partner Relationship Management (PRM)"
           ],
           "answer": 1,
-          "explain": "Analytical CRM memanfaatkan data warehouse (OLAP, data mining) untuk menganalisis data pelanggan dan menghitung CLTV. Operational CRM fokus pada aplikasi customer-facing."
+          "explain": "Laudon Ch. 9 membagi CRM menjadi dua: Operational CRM untuk interaksi langsung dengan pelanggan (customer-facing), dan Analytical CRM yang memakai data warehouse, OLAP, serta data mining untuk menganalisis perilaku pelanggan, segmentasi, dan menghitung Customer Lifetime Value (CLTV).",
+          "optionExplain": [
+            "Salah: Operational CRM berfokus pada aplikasi customer-facing seperti SFA, call center, dan marketing automation, bukan analitik data warehouse.",
+            "Benar: Analytical CRM mengolah data pelanggan di data warehouse dengan OLAP dan data mining untuk menghitung CLTV serta memprediksi churn.",
+            "Salah: Supply Chain Execution System mengelola aliran fisik barang di gudang dan pusat distribusi, bukan analisis nilai pelanggan.",
+            "Salah: PRM (Partner Relationship Management) mengelola kolaborasi dengan mitra atau distributor, bukan analisis CLTV penumpang."
+          ]
         },
         {
           "id": 8,
@@ -414,7 +456,13 @@ window.UAS_DATA_STORE.si = {
             "Menu cost reduction"
           ],
           "answer": 2,
-          "explain": "Disintermediation adalah penghapusan organisasi/lapisan perantara dalam saluran distribusi sehingga menekan harga ke konsumen."
+          "explain": "Disintermediation (Laudon Ch. 10) adalah proses menghilangkan lapisan perantara dalam saluran distribusi sehingga produsen dapat bertransaksi langsung dengan konsumen akhir. Dampaknya, biaya distribusi berkurang dan harga produk bagi konsumen bisa menjadi lebih kompetitif.",
+          "optionExplain": [
+            "Salah: price discrimination adalah penetapan harga berbeda untuk produk yang sama kepada segmen pembeli yang berbeda.",
+            "Salah: information asymmetry adalah ketimpangan informasi antara penjual dan pembeli, yang justru berkurang di pasar digital.",
+            "Benar: disintermediation adalah penghilangan peran perantara (distributor atau toko ritel) agar produsen menjual langsung ke konsumen.",
+            "Salah: menu cost reduction adalah penurunan biaya penjual saat mengubah harga produk, bukan penghapusan perantara."
+          ]
         },
         {
           "id": 9,
@@ -429,7 +477,13 @@ window.UAS_DATA_STORE.si = {
             "Harga produk digital selalu seragam dan tidak dapat bervariasi"
           ],
           "answer": 1,
-          "explain": "Pada digital goods, biaya memproduksi unit pertama mendominasi hampir seluruh biaya, biaya pengiriman lewat Internet sangat rendah (~0), sedangkan biaya pemasaran tetap."
+          "explain": "Menurut Laudon Ch. 10, digital goods (seperti e-book, musik digital, film streaming, dan perangkat lunak) memiliki struktur biaya khas: hampir seluruh biaya habis untuk memproduksi unit pertama, sementara biaya menggandakan dan mendistribusikan unit berikutnya lewat Internet mendekati nol, dan biaya pemasaran tetap sama seperti produk fisik.",
+          "optionExplain": [
+            "Salah: pernyataan ini terbalik; pada digital goods biaya produksi unit pertama justru sangat tinggi, sedangkan biaya distribusi per unit tambahan hampir nol.",
+            "Benar: biaya produksi unit pertama mendominasi total biaya, sedangkan biaya marjinal distribusi digital unit berikutnya mendekati nol.",
+            "Salah: biaya pemasaran untuk mempromosikan produk digital tetap signifikan dan tidak turun menjadi nol.",
+            "Salah: harga produk digital justru sangat bervariasi dan fleksibel (misalnya model langganan, freemium, atau dynamic pricing)."
+          ]
         },
         {
           "id": 10,
@@ -444,7 +498,13 @@ window.UAS_DATA_STORE.si = {
             "Portal"
           ],
           "answer": 2,
-          "explain": "Market creator membangun lingkungan digital tempat pembeli dan penjual dapat bertemu, menampilkan produk, dan menetapkan harga."
+          "explain": "Dalam 7 model bisnis e-commerce (Laudon Ch. 10), Market Creator membangun lingkungan digital tempat pembeli dan penjual dapat bertemu, menampilkan produk, mencari penawaran, dan menetapkan harga. Contoh klasiknya adalah eBay, Priceline, dan Uber.",
+          "optionExplain": [
+            "Salah: E-tailer adalah toko ritel online yang menjual produk langsung kepada konsumen (seperti Amazon retail atau Walmart.com), bukan sekadar mempertemukan penjual dan pembeli.",
+            "Salah: Content provider menghasilkan pendapatan dengan menyediakan konten digital seperti berita, musik, atau video (misalnya WSJ atau Spotify).",
+            "Benar: Market creator menyediakan platform digital yang mempertemukan pembeli dan penjual untuk bertransaksi, seperti eBay dan Uber.",
+            "Salah: Portal menyediakan titik masuk awal ke Web berisi pencarian, berita, dan layanan terintegrasi (seperti Yahoo atau MSN)."
+          ]
         },
         {
           "id": 11,
@@ -459,7 +519,13 @@ window.UAS_DATA_STORE.si = {
             "Social shopping site"
           ],
           "answer": 1,
-          "explain": "Exchanges adalah Net marketplace pihak ketiga independen yang menghubungkan ribuan pemasok dan pembeli untuk spot purchasing."
+          "explain": "Dalam B2B e-commerce (Laudon Ch. 10), Exchanges adalah Net marketplace milik pihak ketiga independen yang menghubungkan ribuan pemasok dan pembeli secara khusus untuk spot purchasing (pembelian cepat atau mendadak sesuai harga pasar saat itu).",
+          "optionExplain": [
+            "Salah: Private industrial network dimiliki oleh satu perusahaan besar untuk berkoordinasi jangka panjang dengan pemasok tetapnya, bukan pihak ketiga independen.",
+            "Benar: Exchanges adalah pasar digital pihak ketiga independen yang memfasilitasi pembelian spot (spot purchasing) antar banyak pembeli dan penjual.",
+            "Salah: EDI adalah standar pertukaran dokumen transaksi komputer-ke-komputer (seperti PO dan invoice), bukan marketplace pihak ketiga.",
+            "Salah: Social shopping site adalah fitur social e-commerce di ranah konsumen (B2C), bukan platform B2B untuk spot purchasing."
+          ]
         },
         {
           "id": 12,
@@ -474,7 +540,13 @@ window.UAS_DATA_STORE.si = {
             "Behavioral targeting"
           ],
           "answer": 1,
-          "explain": "Geo-advertising memberi tahu toko/promo terdekat; Geosocial memberi tahu lokasi teman; Geo-information memberi tahu informasi properti/tempat yang dilewati."
+          "explain": "Laudon Ch. 10 membagi layanan berbasis lokasi (location-based services) pada m-commerce menjadi tiga: Geo-advertising (notifikasi toko atau promo terdekat), Geosocial (mengetahui lokasi teman), dan Geo-information (info objek atau properti di sekitar lokasi yang dilewati).",
+          "optionExplain": [
+            "Salah: Geosocial services memberi tahu pengguna di mana lokasi teman-temannya berada, bukan promo toko terdekat.",
+            "Benar: Geo-advertising mengirimkan iklan, diskon, atau pemberitahuan toko dan restoran yang dekat dengan lokasi GPS pengguna.",
+            "Salah: Geo-information services memberikan informasi tentang tempat yang dilewati, misalnya harga rumah yang sedang dijual atau info wisata.",
+            "Salah: Behavioral targeting melacak riwayat penelusuran dan klik pengguna di berbagai situs web untuk menayangkan iklan, bukan khusus berbasis GPS."
+          ]
         },
         {
           "id": 13,
@@ -489,7 +561,13 @@ window.UAS_DATA_STORE.si = {
             "Enterprise taxonomy"
           ],
           "answer": 2,
-          "explain": "Tacit knowledge berada di pikiran manusia dan belum terdokumentasi, sedangkan Explicit knowledge sudah terdokumentasi (laporan, SOP, manual)."
+          "explain": "Laudon Ch. 11 membedakan dua bentuk pengetahuan: tacit knowledge adalah pengetahuan yang tersimpan di dalam pikiran karyawan berupa pengalaman, intuisi, dan keahlian yang belum terdokumentasi; sedangkan explicit knowledge adalah pengetahuan yang sudah terdokumentasi secara formal seperti laporan, SOP, atau manual.",
+          "optionExplain": [
+            "Salah: Explicit knowledge adalah pengetahuan yang sudah tertulis dan terdokumentasi rapi dalam manual, dokumen, atau database.",
+            "Salah: Structured knowledge merujuk pada pengetahuan terstruktur dalam dokumen formal atau laporan, bukan intuisi tak terdokumentasi di pikiran.",
+            "Benar: Tacit knowledge adalah pengetahuan informal yang berada di pikiran karyawan dan belum terdokumentasi.",
+            "Salah: Enterprise taxonomy adalah skema klasifikasi untuk mengorganisasi dokumen dalam ECM, bukan jenis pengetahuan di pikiran manusia."
+          ]
         },
         {
           "id": 14,
@@ -504,7 +582,13 @@ window.UAS_DATA_STORE.si = {
             "Agent-based modeling"
           ],
           "answer": 1,
-          "explain": "Backward chaining dimulai dari hipotesis lalu mencari fakta pendukung di knowledge base. Forward chaining dimulai dari fakta/data menuju kesimpulan."
+          "explain": "Inference engine pada Expert System (Laudon Ch. 11) memiliki dua strategi penelusuran aturan IF-THEN di knowledge base: Backward chaining dimulai dari sebuah hipotesis lalu mundur mencari fakta pendukungnya, sedangkan Forward chaining dimulai dari data/fakta yang dimasukkan pengguna lalu maju menuju kesimpulan.",
+          "optionExplain": [
+            "Salah: Forward chaining bekerja dari fakta atau data awal yang dimasukkan pengguna lalu menyusuri aturan hingga mencapai kesimpulan.",
+            "Benar: Backward chaining memulai dari sebuah hipotesis (misalnya dugaan diagnosis), lalu menelusuri aturan ke belakang untuk memverifikasi fakta pendukungnya.",
+            "Salah: Unsupervised learning adalah metode Machine Learning untuk menemukan pola pada data tanpa label, bukan mekanisme Expert System.",
+            "Salah: Agent-based modeling adalah simulasi perilaku sistem kompleks memakai banyak intelligent agents, bukan strategi penelusuran aturan IF-THEN."
+          ]
         },
         {
           "id": 15,
@@ -519,7 +603,13 @@ window.UAS_DATA_STORE.si = {
             "Expert systems"
           ],
           "answer": 2,
-          "explain": "Genetic algorithms meniru proses evolusi (pewarisan, mutasi, seleksi) untuk mengevaluasi ribuan kandidat solusi secara cepat pada masalah optimasi."
+          "explain": "Genetic algorithms (Laudon Ch. 11) adalah teknik AI yang meniru mekanisme evolusi biologis (inheritance, mutation, dan selection) untuk mengevaluasi ribuan kandidat solusi secara cepat dan menemukan solusi optimal pada masalah dengan banyak variabel, seperti penjadwalan, optimasi biaya, atau desain mesin jet.",
+          "optionExplain": [
+            "Salah: Neural networks meniru jaringan saraf untuk mengenali pola kompleks dalam data besar melalui pelatihan berulang, bukan evolusi mutasi dan seleksi.",
+            "Salah: Natural language processing (NLP) berfokus pada pemahaman dan pemrosesan bahasa manusia, bukan optimasi evolusioner.",
+            "Benar: Genetic algorithms memakai prinsip inheritance, mutation, dan selection untuk mencari solusi optimal dari ribuan kombinasi variabel.",
+            "Salah: Expert systems mengandalkan aturan IF-THEN tetap yang disusun pakar manusia, bukan evolusi kandidat solusi."
+          ]
         },
         {
           "id": 16,
@@ -534,7 +624,13 @@ window.UAS_DATA_STORE.si = {
             "Transaction Processing Systems (TPS)"
           ],
           "answer": 1,
-          "explain": "Knowledge Work Systems (KWS) adalah sistem khusus bagi knowledge workers (insinyur, arsitek, ilmuwan) untuk menciptakan pengetahuan dan desain baru."
+          "explain": "Laudon Ch. 11 mengelompokkan Knowledge Management Systems menjadi tiga tipe: Enterprise-Wide KMS (seperti ECM dan LMS), Knowledge Work Systems (KWS), dan Intelligent Techniques (AI). KWS seperti CAD, 3D printing, dan VR dirancang khusus bagi knowledge workers (insinyur, arsitek, ilmuwan) untuk menciptakan pengetahuan dan desain baru.",
+          "optionExplain": [
+            "Salah: ECM (Enterprise Content Management) berfungsi menyimpan, mengklasifikasi, dan mengelola dokumen organisasi, bukan alat desain rekayasa.",
+            "Benar: KWS (Knowledge Work Systems) menyediakan workstation dan aplikasi khusus seperti CAD, 3D printing, dan VR untuk penciptaan pengetahuan baru.",
+            "Salah: LMS (Learning Management Systems) mengelola pelatihan dan pembelajaran karyawan, bukan perancangan produk teknik.",
+            "Salah: TPS (Transaction Processing Systems) mencatat transaksi operasional rutin harian seperti penjualan atau penggajian, bukan pekerjaan desain."
+          ]
         },
         {
           "id": 17,
@@ -549,7 +645,13 @@ window.UAS_DATA_STORE.si = {
             "Choice -> Intelligence -> Design -> Implementation"
           ],
           "answer": 2,
-          "explain": "4 tahap pengambilan keputusan: 1) Intelligence (identifikasi masalah), 2) Design (rancang alternatif), 3) Choice (pilih solusi), 4) Implementation (jalankan & pantau)."
+          "explain": "Herbert Simon (Laudon Ch. 12) merumuskan 4 tahap proses pengambilan keputusan secara berurutan: (1) Intelligence untuk menemukan dan memahami masalah, (2) Design untuk merancang berbagai alternatif solusi, (3) Choice untuk memilih alternatif terbaik, dan (4) Implementation untuk melaksanakan solusi serta memantau hasilnya.",
+          "optionExplain": [
+            "Salah: Design tidak bisa dilakukan sebelum Intelligence karena alternatif solusi baru dapat dirancang setelah masalah diidentifikasi.",
+            "Salah: Choice tidak bisa mendahului Design karena kita harus memiliki alternatif solusi terlebih dahulu sebelum memilihnya.",
+            "Benar: urutan baku menurut Herbert Simon adalah Intelligence -> Design -> Choice -> Implementation.",
+            "Salah: Choice adalah tahap ketiga setelah masalah dipahami (Intelligence) dan alternatif dirancang (Design), bukan tahap pertama."
+          ]
         },
         {
           "id": 18,
@@ -564,7 +666,13 @@ window.UAS_DATA_STORE.si = {
             "Classical roles"
           ],
           "answer": 1,
-          "explain": "Informational roles mencakup Nerve center, Disseminator, dan Spokesperson. Interpersonal = Figurehead/Leader/Liaison; Decisional = Entrepreneur/Disturbance handler/Resource allocator/Negotiator."
+          "explain": "Henry Mintzberg (Laudon Ch. 12) membagi 10 peran manajerial ke dalam 3 kelompok: Interpersonal (Figurehead, Leader, Liaison), Informational (Nerve center/Monitor, Disseminator, Spokesperson), dan Decisional (Entrepreneur, Disturbance handler, Resource allocator, Negotiator).",
+          "optionExplain": [
+            "Salah: Interpersonal roles terdiri atas Figurehead, Leader, dan Liaison yang berkaitan dengan hubungan antarmanusia.",
+            "Benar: Informational roles mencakup Nerve center (memantau informasi), Disseminator (menyebarkan info internal), dan Spokesperson (juru bicara eksternal).",
+            "Salah: Decisional roles terdiri atas Entrepreneur, Disturbance handler, Resource allocator, dan Negotiator.",
+            "Salah: Classical roles bukan kategori Mintzberg; model klasik manajemen berbicara tentang 5 fungsi (planning, organizing, coordinating, deciding, controlling)."
+          ]
         },
         {
           "id": 19,
@@ -579,7 +687,13 @@ window.UAS_DATA_STORE.si = {
             "Backward sensitivity"
           ],
           "answer": 1,
-          "explain": "Balanced scorecard mengukur hasil pada 4 dimensi (Financial, Business Process, Customer, Learning & Growth) menggunakan KPI."
+          "explain": "Balanced Scorecard pada Executive Support Systems (Laudon Ch. 12) melengkapi ukuran keuangan tradisional dengan tiga dimensi lain, sehingga total ada 4 dimensi: Financial, Business Process, Customer, serta Learning and Growth. Masing-masing dimensi diukur memakai Key Performance Indicators (KPI).",
+          "optionExplain": [
+            "Salah: Sensitivity analysis adalah teknik DSS untuk melihat dampak perubahan satu variabel input terhadap output, bukan kerangka 4 dimensi kinerja.",
+            "Benar: Balanced Scorecard menilai kinerja perusahaan dari 4 dimensi (Financial, Business Process, Customer, Learning & Growth) menggunakan KPI.",
+            "Salah: Process mining menganalisis log aktivitas sistem untuk memetakan dan memperbaiki proses bisnis aktual, bukan kerangka KPI 4 dimensi.",
+            "Salah: Backward sensitivity (goal-seeking) mencari nilai input untuk mencapai target output tertentu pada DSS."
+          ]
         },
         {
           "id": 20,
@@ -594,7 +708,13 @@ window.UAS_DATA_STORE.si = {
             "Paradigm shifts"
           ],
           "answer": 3,
-          "explain": "Urutan dari risiko & reward terendah ke tertinggi: Automation -> Rationalization -> Business Process Redesign -> Paradigm Shifts."
+          "explain": "Laudon Ch. 12/13 memetakan 4 tingkat perubahan organisasi berbasis TI dari risiko dan imbalan terendah ke tertinggi: Automation -> Rationalization of procedures -> Business Process Redesign (BPR) -> Paradigm Shifts. Paradigm shifts mengubah sifat dasar bisnis dan model bisnis perusahaan secara menyeluruh sehingga risiko kegagalan dan potensi imbalannya paling tinggi.",
+          "optionExplain": [
+            "Salah: Automation hanya mengotomatisasi tugas manual yang sudah ada, sehingga risiko dan imbalannya paling rendah.",
+            "Salah: Rationalization of procedures sekadar merampingkan SOP dan menghilangkan bottleneck (seperti TQM/Six Sigma), risikonya di tingkat kedua.",
+            "Salah: Business process redesign merancang ulang alur kerja secara radikal, tetapi belum sampai mengubah sifat dasar bisnis seperti paradigm shifts.",
+            "Benar: Paradigm shifts menata ulang model bisnis dan definisi bisnis perusahaan secara total sehingga memiliki risiko sekaligus imbalan tertinggi."
+          ]
         },
         {
           "id": 21,
@@ -609,7 +729,13 @@ window.UAS_DATA_STORE.si = {
             "Phased approach"
           ],
           "answer": 1,
-          "explain": "Parallel strategy menjalankan sistem lama dan baru bersamaan — paling aman, tetapi paling mahal karena butuh sumber daya ganda."
+          "explain": "Dalam 4 strategi konversi sistem (Laudon Ch. 13), Parallel strategy menjalankan sistem lama dan sistem baru secara bersamaan sampai semua pihak yakin sistem baru berjalan tanpa masalah. Ini merupakan strategi paling aman karena ada cadangan langsung, tetapi paling mahal akibat beban operasional ganda.",
+          "optionExplain": [
+            "Salah: Direct cutover langsung mematikan sistem lama dan menggantinya total dengan sistem baru pada tanggal tertentu; ini justru paling berisiko.",
+            "Benar: Parallel strategy mengoperasikan sistem lama dan baru secara paralel hingga sistem baru terbukti stabil dan akurat.",
+            "Salah: Pilot study hanya menerapkan sistem baru di satu unit atau cabang terbatas terlebih dahulu, bukan menjalankan keduanya bersamaan di seluruh organisasi.",
+            "Salah: Phased approach menerapkan sistem baru secara bertahap per modul atau per unit organisasi dari waktu ke waktu."
+          ]
         },
         {
           "id": 22,
@@ -624,7 +750,13 @@ window.UAS_DATA_STORE.si = {
             "OOD tidak mendukung penggunaan ulang kode (reusability)"
           ],
           "answer": 1,
-          "explain": "Structured bersifat process-oriented dan memisahkan data dari proses (DFD, Structure Chart), sedangkan OOD menggabungkan data + proses dalam Object (reusable via Class & Inheritance)."
+          "explain": "Laudon Ch. 13 menjelaskan perbedaan inti metodologi pengembangan: Structured Methodologies bersifat process-oriented dan memisahkan data dari proses (memakai DFD, ERD, Structure Chart), sedangkan Object-Oriented Development (OOD) memakai Object sebagai unit dasar yang menggabungkan data sekaligus proses, serta mendukung Class, Inheritance, dan reusability.",
+          "optionExplain": [
+            "Salah: pernyataan ini terbalik; justru OOD yang menggabungkan data dan proses, sedangkan Structured yang memisahkannya.",
+            "Benar: OOD menyatukan data dan proses di dalam satu Object, sedangkan Structured memodelkan data dan proses secara terpisah.",
+            "Salah: pernyataan ini juga terbalik; Class dan Inheritance adalah konsep OOD, sedangkan DFD adalah alat utama Structured Methodologies.",
+            "Salah: salah satu keunggulan utama OOD justru tingginya reusability kode melalui konsep Class dan Inheritance."
+          ]
         },
         {
           "id": 23,
@@ -639,7 +771,13 @@ window.UAS_DATA_STORE.si = {
             "Low benefit, high risk"
           ],
           "answer": 3,
-          "explain": "Proyek dengan manfaat rendah dan risiko tinggi (low benefit, high risk) harus dihindari sepenuhnya."
+          "explain": "Portfolio Analysis (Laudon Ch. 14) memetakan kandidat proyek SI ke dalam 4 kuadran berdasarkan tingkat risiko (Risk) dan potensi manfaat (Benefit). Proyek di kuadran Low Benefit + High Risk tidak memberikan nilai sepadan dengan bahayanya sehingga harus dihindari sepenuhnya.",
+          "optionExplain": [
+            "Salah: High benefit, high risk tidak langsung ditolak; proyek ini tetap bisa dikaji secara hati-hati dengan manajemen risiko ketat karena imbalannya besar.",
+            "Salah: High benefit, low risk justru merupakan kuadran terbaik yang harus diidentifikasi dan diprioritaskan untuk segera dikembangkan.",
+            "Salah: Low benefit, low risk tergolong proyek rutin yang masih boleh dikerjakan bila sumber daya tersedia, tidak harus dihindari total.",
+            "Benar: Low benefit, high risk memberikan manfaat kecil dengan bahaya kegagalan besar sehingga wajib dihindari."
+          ]
         },
         {
           "id": 24,
@@ -654,7 +792,13 @@ window.UAS_DATA_STORE.si = {
             "Project charter"
           ],
           "answer": 1,
-          "explain": "PERT / Network diagram menggambarkan keterkaitan dan ketergantungan antar tugas serta critical path. Gantt chart menampilkan durasi dan jadwal tiap tugas sebagai batang horizontal."
+          "explain": "PERT chart atau Network diagram (Laudon Ch. 14 / Valacich Ch. 3) secara grafis memetakan urutan, keterkaitan, dan ketergantungan (dependencies) antar tugas proyek sehingga manajer proyek dapat menghitung critical path dan slack time.",
+          "optionExplain": [
+            "Salah: Gantt chart menampilkan jadwal, tanggal mulai/selesai, dan durasi tiap tugas sebagai batang horizontal, tetapi tidak sejelas network diagram dalam menunjukkan ketergantungan kompleks dan critical path.",
+            "Benar: Network diagram / PERT chart secara eksplisit memodelkan urutan dan ketergantungan antar aktivitas untuk menentukan critical path.",
+            "Salah: Scoring model digunakan pada tahap seleksi proyek untuk memberi bobot pada beberapa kriteria evaluasi, bukan penjadwalan ketergantungan tugas.",
+            "Salah: Project charter adalah dokumen ringkas persetujuan inisiasi proyek, bukan diagram jaringan penjadwalan."
+          ]
         },
         {
           "id": 25,
@@ -669,7 +813,13 @@ window.UAS_DATA_STORE.si = {
             "Networked"
           ],
           "answer": 2,
-          "explain": "Pasangan dominan Ch. 15: Domestic Exporter -> Centralized; Multinational -> Decentralized; Franchiser -> Duplicated; Transnational -> Networked."
+          "explain": "Laudon Ch. 15 memasangkan 4 strategi bisnis global dengan konfigurasi sistem informasi dominannya: Domestic Exporter -> Centralized, Multinational -> Decentralized, Franchiser -> Duplicated, dan Transnational -> Networked. Pada Franchiser, sistem dikembangkan di kantor pusat lalu diduplikasi untuk dijalankan unit-unit di luar negeri.",
+          "optionExplain": [
+            "Salah: Centralized adalah konfigurasi dominan untuk strategi Domestic Exporter, di mana seluruh pengembangan dan operasi berpusat di negara asal.",
+            "Salah: Decentralized adalah konfigurasi dominan untuk strategi Multinational, di mana tiap cabang asing merancang sistemnya sendiri.",
+            "Benar: Franchiser memakai konfigurasi Duplicated — sistem dibuat di kantor pusat lalu direplikasi ke unit-unit waralaba di berbagai negara.",
+            "Salah: Networked adalah konfigurasi dominan untuk strategi Transnational yang mengoordinasikan pengembangan dan operasi secara global lintas unit."
+          ]
         },
         {
           "id": 26,
@@ -678,7 +828,11 @@ window.UAS_DATA_STORE.si = {
           "points": 2,
           "q": "Tacit knowledge adalah pengetahuan yang sudah terdokumentasi rapi dalam manual, buku panduan, atau database formal.",
           "answer": false,
-          "explain": "Salah. Yang terdokumentasi formal adalah explicit knowledge; tacit knowledge bersifat informal dan berada di dalam pikiran/pengalaman karyawan (Ch. 11)."
+          "explain": "Pernyataan ini salah. Menurut Laudon Ch. 11, pengetahuan yang sudah terdokumentasi rapi dalam manual, SOP, atau database formal adalah Explicit knowledge. Sebaliknya, Tacit knowledge adalah pengetahuan informal yang berada di pikiran karyawan berupa pengalaman, intuisi, dan keahlian yang belum terdokumentasi.",
+          "optionExplain": {
+            "true": "Keliru: definisi pada soal menggambarkan pengetahuan yang sudah terdokumentasi formal, yang sebenarnya merupakan definisi explicit knowledge, bukan tacit knowledge.",
+            "false": "Tepat: tacit knowledge bersifat informal dan tersimpan di pikiran/pengalaman manusia, sedangkan pengetahuan terdokumentasi di manual atau database adalah explicit knowledge."
+          }
         },
         {
           "id": 27,
@@ -687,7 +841,11 @@ window.UAS_DATA_STORE.si = {
           "points": 2,
           "q": "Churn rate adalah metrik CRM yang mengukur persentase pelanggan baru yang berhasil diakuisisi dalam satu kuartal.",
           "answer": false,
-          "explain": "Salah. Churn rate adalah jumlah/persentase pelanggan yang BERHENTI menggunakan atau membeli produk/jasa perusahaan."
+          "explain": "Pernyataan ini salah. Dalam CRM (Laudon Ch. 9), Churn rate mengukur jumlah atau persentase pelanggan yang BERHENTI menggunakan atau membeli produk/jasa perusahaan dalam periode tertentu, bukan pelanggan baru yang diakuisisi. Churn rate tinggi menjadi tanda peringatan kegagalan retensi.",
+          "optionExplain": {
+            "true": "Keliru: persentase pelanggan baru yang diakuisisi adalah customer acquisition rate, bukan churn rate.",
+            "false": "Tepat: churn rate justru mengukur persentase pelanggan yang pergi atau berhenti membeli dari perusahaan."
+          }
         },
         {
           "id": 28,
@@ -696,7 +854,11 @@ window.UAS_DATA_STORE.si = {
           "points": 2,
           "q": "Pasar digital (digital markets) cenderung meningkatkan information asymmetry karena penjual lebih mudah menyembunyikan harga.",
           "answer": false,
-          "explain": "Salah. Digital markets justru MENGURANGI information asymmetry serta meningkatkan transparansi harga dan biaya."
+          "explain": "Pernyataan ini salah. Menurut Laudon Ch. 10, pasar digital (digital markets) justru MENGURANGI information asymmetry karena konsumen dapat dengan mudah membandingkan harga, spesifikasi, dan ulasan berbagai penjual secara transparan lewat Internet.",
+          "optionExplain": {
+            "true": "Keliru: pasar digital tidak menyembunyikan harga; justru transparansi harga dan biaya meningkat tajam dibanding pasar tradisional.",
+            "false": "Tepat: digital markets menekan information asymmetry sehingga pembeli dan penjual memiliki akses informasi yang jauh lebih setara."
+          }
         },
         {
           "id": 29,
@@ -705,7 +867,11 @@ window.UAS_DATA_STORE.si = {
           "points": 2,
           "q": "Sekitar 80% konten bisnis di dalam sebuah organisasi berbentuk semiterstruktur atau tidak terstruktur (mis. email, memo, video).",
           "answer": true,
-          "explain": "Benar. Mayoritas (80%) konten bisnis perusahaan tidak terstruktur atau semiterstruktur."
+          "explain": "Pernyataan ini benar. Laudon Ch. 11 mencatat bahwa sekitar 80% konten bisnis di dalam perusahaan berbentuk semiterstruktur atau tidak terstruktur — seperti email, memo, presentasi, laporan teks, audio, dan video — sehingga perusahaan membutuhkan Enterprise Content Management (ECM).",
+          "optionExplain": {
+            "true": "Tepat: mayoritas (sekitar 80%) informasi bisnis memang tidak berada dalam tabel database terstruktur, melainkan dalam format semiterstruktur/tidak terstruktur.",
+            "false": "Keliru: data terstruktur di database relasional hanya mencakup sebagian kecil (~20%) dari total konten bisnis perusahaan."
+          }
         },
         {
           "id": 30,
@@ -714,7 +880,11 @@ window.UAS_DATA_STORE.si = {
           "points": 2,
           "q": "Business Intelligence (BI) mengacu pada alat dan teknik analisis seperti OLAP dan data mining, sedangkan Business Analytics (BA) mengacu pada infrastruktur penyimpanan seperti data warehouse.",
           "answer": false,
-          "explain": "Salah (terbalik). BI = infrastruktur mengumpulkan & menyimpan data (DB, data warehouse, data mart); BA = alat & teknik analisis datanya (OLAP, statistik, data mining)."
+          "explain": "Pernyataan ini salah karena definisinya tertukar. Menurut Laudon Ch. 12, Business Intelligence (BI) adalah infrastruktur untuk mengumpulkan, menyimpan, dan mengintegrasikan data (database, data warehouse, data mart), sedangkan Business Analytics (BA) adalah alat dan teknik untuk menganalisis data tersebut (OLAP, statistik, data mining).",
+          "optionExplain": {
+            "true": "Keliru: soal menukar definisi BI dan BA; BI bukan sekadar alat analitik, dan BA bukan infrastruktur penyimpanan data.",
+            "false": "Tepat: BI merujuk pada infrastruktur pengumpulan dan penyimpanan data, sedangkan BA merujuk pada alat dan teknik analisis datanya."
+          }
         },
         {
           "id": 31,
@@ -723,7 +893,11 @@ window.UAS_DATA_STORE.si = {
           "points": 2,
           "q": "Manajer senior (senior managers) paling banyak menghadapi keputusan bertipe unstructured yang membutuhkan penilaian dan wawasan.",
           "answer": true,
-          "explain": "Benar. Senior managers = unstructured; Middle managers = semistructured; Operational managers = structured."
+          "explain": "Pernyataan ini benar. Laudon Ch. 12 memetakan tipe keputusan ke level manajemen: Senior managers menghadapi keputusan unstructured (butuh judgment dan insight), Middle managers menghadapi keputusan semistructured, dan Operational managers/staf menangani keputusan structured yang rutin.",
+          "optionExplain": {
+            "true": "Tepat: masalah strategis jangka panjang di level senior tidak memiliki prosedur baku sehingga bersifat unstructured dan memerlukan penilaian serta wawasan.",
+            "false": "Keliru: keputusan rutin/terstruktur ditangani manajer operasional, sedangkan manajer senior memang paling dominan menghadapi keputusan unstructured."
+          }
         },
         {
           "id": 32,
@@ -732,7 +906,11 @@ window.UAS_DATA_STORE.si = {
           "points": 2,
           "q": "Kesalahan pada tahap analisis kebutuhan informasi (faulty requirements analysis) merupakan penyebab utama kegagalan sistem dan membengkaknya biaya pengembangan.",
           "answer": true,
-          "explain": "Benar. Makin lambat kesalahan kebutuhan ditemukan dalam SDLC, makin mahal biaya perbaikannya."
+          "explain": "Pernyataan ini benar. Dalam Laudon Ch. 13, kesalahan pada tahap Systems Analysis — khususnya faulty requirements analysis (salah mendefinisikan kebutuhan informasi) — adalah penyebab nomor satu kegagalan proyek sistem dan pembengkakan biaya, karena makin telat kesalahan ditemukan makin mahal perbaikannya.",
+          "optionExplain": {
+            "true": "Tepat: jika kebutuhan informasi sejak awal salah dirumuskan, seluruh desain dan pemrograman berikutnya akan meleset dari kebutuhan bisnis.",
+            "false": "Keliru: kegagalan sistem lebih sering berakar dari kesalahan analisis kebutuhan daripada sekadar bug teknis pemrograman."
+          }
         },
         {
           "id": 33,
@@ -741,7 +919,11 @@ window.UAS_DATA_STORE.si = {
           "points": 2,
           "q": "Prototyping sangat ideal digunakan untuk membangun sistem berskala sangat besar dengan jutaan data tanpa perlu pengujian dan dokumentasi lanjutan.",
           "answer": false,
-          "explain": "Salah. Kelemahan prototyping justru bisa melewatkan langkah dokumentasi/pengujian penuh dan tidak selalu mampu menampung volume data atau jumlah user yang sangat besar."
+          "explain": "Pernyataan ini salah. Menurut Laudon Ch. 13, Prototyping cocok untuk sistem kecil/menengah atau antarmuka yang kebutuhannya belum jelas, tetapi memiliki kelemahan besar: sering melewatkan pengujian dan dokumentasi yang memadai serta kurang mampu menangani volume data atau jumlah pengguna berskala sangat besar.",
+          "optionExplain": {
+            "true": "Keliru: prototyping bukan metode ideal untuk sistem raksasa dengan jutaan data tanpa pengujian dan dokumentasi formal.",
+            "false": "Tepat: mengabaikan pengujian dan dokumentasi pada prototyping justru kelemahan utamanya, apalagi untuk sistem berskala sangat besar."
+          }
         },
         {
           "id": 34,
@@ -750,7 +932,11 @@ window.UAS_DATA_STORE.si = {
           "points": 2,
           "q": "Counterimplementation adalah strategi yang disengaja oleh pengguna untuk menghambat atau menggagalkan implementasi sistem informasi baru.",
           "answer": true,
-          "explain": "Benar. Contohnya meliputi peningkatan tingkat kesalahan secara sengaja, sabotase, gangguan kerja, dan turnover."
+          "explain": "Pernyataan ini benar. Dalam Laudon Ch. 14, Counterimplementation adalah strategi yang disengaja oleh pengguna atau kelompok tertentu untuk menggagalkan implementasi sistem informasi baru, misalnya dengan memicu tingkat error tinggi, sabotase, gangguan kerja, atau meningkatkan turnover karyawan.",
+          "optionExplain": {
+            "true": "Tepat: counterimplementation memang merupakan bentuk resistensi aktif dan disengaja untuk menghambat atau menggagalkan sistem baru.",
+            "false": "Keliru: istilah ini bukan tentang upaya mendukung implementasi, melainkan perlawanan terencana dari pihak yang merasa dirugikan sistem baru."
+          }
         },
         {
           "id": 35,
@@ -759,7 +945,11 @@ window.UAS_DATA_STORE.si = {
           "points": 2,
           "q": "Untuk mengurangi agency cost dan biaya koordinasi di perusahaan global, strategi terbaik adalah membagikan sebanyak mungkin aplikasi lokal agar semua sistem menjadi sistem global terpusat.",
           "answer": false,
-          "explain": "Salah. Strategi yang bijak adalah hanya membagikan sedikit CORE SYSTEMS yang benar-benar vital secara global, sementara sistem periferal dibiarkan lokal."
+          "explain": "Pernyataan ini salah. Menurut Laudon Ch. 15, memaksakan semua aplikasi lokal menjadi sistem global justru menaikkan agency cost, biaya koordinasi, dan resistensi lokal. Strategi terbaik adalah hanya menstandardisasi sedikit Core Systems yang benar-benar vital secara global, sementara sistem periferal dibiarkan dikelola lokal.",
+          "optionExplain": {
+            "true": "Keliru: menyeragamkan seluruh aplikasi lokal menjadi sistem global terpusat justru memperbesar biaya koordinasi dan memicu penolakan unit lokal.",
+            "false": "Tepat: perusahaan global seharusnya menjaga jumlah core systems tetap minimal agar biaya koordinasi terkendali, dan membiarkan sistem periferal tetap lokal."
+          }
         },
         {
           "id": 36,
@@ -774,7 +964,11 @@ window.UAS_DATA_STORE.si = {
             "franchising"
           ],
           "displayAnswer": "Franchiser",
-          "explain": "Strategi Franchiser (Ch. 15) merancang produk/sistem di negara asal lalu mereplikasinya ke unit-unit di berbagai negara."
+          "explain": "Strategi bisnis global Franchiser (Laudon Ch. 15) merancang produk, proses, dan sistem inti di negara asal lalu mereplikasinya ke unit-unit luar negeri dengan konfigurasi SI Duplicated. Contoh klasiknya adalah jaringan waralaba makanan cepat saji seperti McDonald's.",
+          "wrongTraps": [
+            "Menjawab \"Duplicated\": Duplicated adalah nama konfigurasi sistem informasinya, bukan nama strategi bisnis globalnya (strateginya adalah Franchiser).",
+            "Menjawab \"Multinational\": pada strategi Multinational tiap unit asing justru merancang sistemnya sendiri (Decentralized), bukan menduplikasi sistem dari kantor pusat."
+          ]
         },
         {
           "id": 37,
@@ -786,7 +980,11 @@ window.UAS_DATA_STORE.si = {
             "safety stock"
           ],
           "displayAnswer": "Safety stock",
-          "explain": "Safety stock berfungsi sebagai penyangga (buffer) terhadap ketidakpastian atau kekakuan rantai pasok."
+          "explain": "Safety stock (Laudon Ch. 9) adalah persediaan cadangan (buffer) yang sengaja disimpan perusahaan untuk menutup ketidakpastian permintaan atau kurangnya fleksibilitas dalam rantai pasok. Sistem SCM modern membantu menekan kebutuhan safety stock yang mahal.",
+          "wrongTraps": [
+            "Menjawab \"Just-in-time (JIT)\": JIT adalah strategi menekan stok hingga minimal agar komponen tiba tepat saat produksi, kebalikan dari menyimpan stok cadangan.",
+            "Menjawab \"Bullwhip effect\": Bullwhip effect adalah fenomena distorsi informasi permintaan yang sering memicu perusahaan menimbun safety stock terlalu besar, bukan nama stok cadangannya."
+          ]
         },
         {
           "id": 38,
@@ -799,7 +997,11 @@ window.UAS_DATA_STORE.si = {
             "Electronic Data Interchange"
           ],
           "displayAnswer": "EDI (Electronic Data Interchange)",
-          "explain": "EDI (Electronic Data Interchange) adalah pertukaran komputer-ke-komputer untuk dokumen transaksi bisnis standar."
+          "explain": "EDI atau Electronic Data Interchange (Laudon Ch. 10) adalah pertukaran komputer-ke-komputer antar dua organisasi untuk dokumen transaksi standar seperti purchase order, faktur (invoice), dan daftar pengiriman barang menggunakan format standar industri.",
+          "wrongTraps": [
+            "Menjawab \"ERP\": ERP adalah sistem terintegrasi internal perusahaan, bukan standar pertukaran dokumen antarperusahaan B2B.",
+            "Menjawab \"SCM\": SCM adalah sistem pengelolaan keseluruhan rantai pasok, bukan singkatan 3 huruf khusus pertukaran dokumen transaksi standar komputer-ke-komputer."
+          ]
         },
         {
           "id": 39,
@@ -814,7 +1016,11 @@ window.UAS_DATA_STORE.si = {
             "Community of Practice"
           ],
           "displayAnswer": "Communities of Practice (COPs)",
-          "explain": "Communities of Practice (COPs) memfasilitasi pembelajaran informal, newsletter online, dan berbagi pengalaman antarpegawai."
+          "explain": "Communities of Practice atau COPs (Laudon Ch. 11) adalah jaringan sosial informal para profesional dan karyawan di dalam maupun lintas organisasi yang memiliki minat/keahlian serupa untuk berbagi praktik terbaik, dokumen, dan mempercepat kurva belajar karyawan baru.",
+          "wrongTraps": [
+            "Menjawab \"CKO (Chief Knowledge Officer)\": CKO adalah jabatan eksekutif puncak yang memimpin program KM, bukan jaringan sosial informal karyawan.",
+            "Menjawab \"LMS (Learning Management System)\": LMS adalah perangkat lunak formal untuk manajemen pelatihan/kursus, bukan komunitas informal antarprofesional."
+          ]
         },
         {
           "id": 40,
@@ -829,7 +1035,11 @@ window.UAS_DATA_STORE.si = {
             "what if analysis"
           ],
           "displayAnswer": "What-if",
-          "explain": "What-if analysis menguji dampak perubahan asumsi/variabel input terhadap hasil akhir."
+          "explain": "What-if analysis pada Decision-Support Systems (Laudon Ch. 12) memungkinkan manajer mengubah satu atau lebih variabel input (misalnya menaikkan harga 10% atau menambah biaya promosi) untuk melihat dampaknya secara langsung terhadap hasil output seperti laba bersih.",
+          "wrongTraps": [
+            "Menjawab \"Backward sensitivity\" atau \"Goal-seeking\": teknik ini kebalikan dari what-if, yaitu menetapkan target output terlebih dahulu lalu menghitung input yang diperlukan.",
+            "Menjawab \"Drill down\": drill down adalah fitur BI untuk menelusuri data ringkasan menuju rincian yang lebih detail, bukan simulasi perubahan asumsi input."
+          ]
         },
         {
           "id": 41,
@@ -842,7 +1052,11 @@ window.UAS_DATA_STORE.si = {
             "Request for Proposal"
           ],
           "displayAnswer": "RFP (Request for Proposal)",
-          "explain": "RFP (Request for Proposal) digunakan untuk membandingkan dan mengevaluasi vendor paket software secara objektif."
+          "explain": "RFP atau Request for Proposal (Laudon Ch. 13) adalah dokumen daftar pertanyaan terperinci yang dikirimkan organisasi kepada para vendor perangkat lunak atau penyedia cloud untuk mengevaluasi dan membandingkan paket software secara objektif sebelum pembelian.",
+          "wrongTraps": [
+            "Menjawab \"SLA (Service Level Agreement)\": SLA adalah kontrak formal tingkat layanan antara perusahaan dan penyedia jasa setelah vendor dipilih, bukan dokumen evaluasi tender.",
+            "Menjawab \"DFD\" atau \"ERD\": keduanya adalah diagram pemodelan pada structured analysis, bukan dokumen evaluasi vendor software."
+          ]
         },
         {
           "id": 42,
@@ -855,7 +1069,11 @@ window.UAS_DATA_STORE.si = {
             "unit testing"
           ],
           "displayAnswer": "Unit",
-          "explain": "Urutan pengujian: Unit testing (per modul) -> System testing (keseluruhan sistem) -> Acceptance testing (kesiapan produksi oleh user)."
+          "explain": "Dalam 3 tahap pengujian SDLC (Laudon Ch. 13), Unit testing (atau program testing) adalah tahap pertama yang menguji setiap modul atau program secara terpisah untuk memastikan logika tiap komponen berjalan benar sebelum digabung pada System testing dan Acceptance testing.",
+          "wrongTraps": [
+            "Menjawab \"System testing\": System testing adalah tahap kedua yang menguji keseluruhan sistem informasi secara terpadu, bukan tiap modul secara terpisah.",
+            "Menjawab \"Acceptance testing\": Acceptance testing adalah tahap terakhir untuk memastikan sistem siap digunakan oleh pengguna akhir di lingkungan produksi."
+          ]
         },
         {
           "id": 43,
@@ -868,7 +1086,11 @@ window.UAS_DATA_STORE.si = {
             "slack"
           ],
           "displayAnswer": "Slack time",
-          "explain": "Slack time adalah kelonggaran waktu tunda suatu aktivitas non-kritis tanpa memengaruhi jadwal akhir proyek (aktivitas di critical path memiliki slack time = 0)."
+          "explain": "Slack time (Valacich Ch. 3 / Kuliah 14) adalah jumlah waktu maksimal suatu aktivitas non-kritis dapat ditunda tanpa menunda tanggal penyelesaian keseluruhan proyek. Aktivitas yang berada di critical path selalu memiliki slack time sama dengan nol.",
+          "wrongTraps": [
+            "Menjawab \"Critical path\": Critical path adalah rangkaian aktivitas terpanjang dengan slack = 0, bukan nama kelonggaran waktu tundanya.",
+            "Menjawab \"Lead time\": Lead time adalah total waktu tunggu sejak pemesanan hingga barang/hasil diterima, bukan kelonggaran tunda aktivitas di jadwal proyek."
+          ]
         },
         {
           "id": 44,
@@ -880,7 +1102,11 @@ window.UAS_DATA_STORE.si = {
             "cooptation"
           ],
           "displayAnswer": "Cooptation",
-          "explain": "Cooptation merangkul oposisi agar ikut merancang perubahan sehingga mereka merasa memiliki dan mendukung sistem global."
+          "explain": "Cooptation (Laudon Ch. 15) adalah strategi manajemen perubahan pada sistem global yang mengatasi resistensi unit lokal dengan cara melibatkan pihak penentang ke dalam proses desain dan implementasi sistem tanpa melepas kendali arah perubahan.",
+          "wrongTraps": [
+            "Menjawab \"Counterimplementation\": Counterimplementation justru tindakan sabotase/perlawanan dari pengguna untuk menggagalkan sistem, kebalikan dari cooptation.",
+            "Menjawab \"Change agent\": Change agent adalah peran analis sistem sebagai pendorong perubahan, bukan nama strategi merangkul pihak penentang."
+          ]
         },
         {
           "id": 45,
@@ -893,7 +1119,11 @@ window.UAS_DATA_STORE.si = {
             "software localization"
           ],
           "displayAnswer": "Localization (Software localization)",
-          "explain": "Software localization mengubah bahasa dan antarmuka pengguna (UI) software agar sesuai dengan pasar/negara setempat."
+          "explain": "Software localization (Laudon Ch. 15) adalah proses mengonversi perangkat lunak agar dapat beroperasi dalam bahasa kedua serta menyesuaikan antarmuka pengguna (UI), format tanggal, mata uang, dan konvensi budaya dengan negara setempat.",
+          "wrongTraps": [
+            "Menjawab \"Standardization\": Standardization justru menyeragamkan data dan antarmuka secara global, bukan menyesuaikannya ke bahasa dan budaya lokal.",
+            "Menjawab \"Customization\": Customization lebih umum merujuk pada penyesuaian fitur bisnis software (seperti lewat configuration tables di ERP), sedangkan konversi bahasa/budaya lintas negara disebut localization."
+          ]
         }
       ]
     },
@@ -916,7 +1146,13 @@ window.UAS_DATA_STORE.si = {
             "Implementation"
           ],
           "answer": 2,
-          "explain": "Urutan 4 tahap Simon (Ch. 12): Intelligence (identifikasi masalah) -> Design (rancang alternatif) -> Choice (pilih alternatif) -> Implementation."
+          "explain": "Dalam 4 tahap pengambilan keputusan Herbert Simon (Laudon Ch. 12), tahap Choice adalah tahap ketiga ketika pengambil keputusan memilih satu alternatif solusi terbaik dari berbagai opsi yang telah dirancang pada tahap Design.",
+          "optionExplain": [
+            "Salah: Intelligence adalah tahap pertama untuk menemukan, mengidentifikasi, dan memahami masalah yang terjadi di organisasi.",
+            "Salah: Design adalah tahap kedua untuk merancang dan mengembangkan berbagai kemungkinan alternatif solusi.",
+            "Benar: Choice adalah tahap ketiga di mana pengambil keputusan memilih satu alternatif terbaik dari opsi yang tersedia.",
+            "Salah: Implementation adalah tahap keempat untuk menerapkan solusi terpilih serta memantau seberapa baik hasilnya."
+          ]
         },
         {
           "id": 2,
@@ -931,7 +1167,13 @@ window.UAS_DATA_STORE.si = {
             "Phased approach"
           ],
           "answer": 1,
-          "explain": "Parallel strategy (Ch. 13) menjalankan sistem lama dan baru secara bersamaan — paling aman meski biaya operasional gandanya lebih tinggi."
+          "explain": "Parallel strategy (Laudon Ch. 13) menjalankan sistem lama dan sistem baru secara berdampingan selama periode tertentu sampai sistem baru terbukti andal. Meski membutuhkan biaya dan tenaga operasional ganda, strategi ini paling aman dari risiko gangguan bisnis.",
+          "optionExplain": [
+            "Salah: Direct cutover langsung menghentikan sistem lama dan beralih penuh ke sistem baru dalam satu waktu sehingga paling berisiko.",
+            "Benar: Parallel strategy mengoperasikan sistem lama dan baru bersamaan hingga sistem baru terbukti bekerja dengan benar.",
+            "Salah: Pilot study menguji sistem baru hanya di satu area atau cabang terbatas terlebih dahulu sebelum diperluas.",
+            "Salah: Phased approach mengganti sistem lama secara bertahap per modul atau per bagian organisasi."
+          ]
         },
         {
           "id": 3,
@@ -946,7 +1188,13 @@ window.UAS_DATA_STORE.si = {
             "IBM Watson Explorer"
           ],
           "answer": 1,
-          "explain": "Avon menerapkan JDA Manufacturing & Intelligent Fulfillment untuk mengendalikan rantai pasok, inventori, dan estimasi kebutuhan masa depan."
+          "explain": "Pada studi kasus Avon di Laudon Ch. 9 (Kuliah 8), Avon menghadapi masalah permintaan produk yang sangat fluktuatif, rantai pasok global yang kompleks, dan proses manual. Avon mengatasinya dengan menerapkan sistem SCM JDA Manufacturing & Intelligent Fulfillment.",
+          "optionExplain": [
+            "Salah: Salesforce Social CRM adalah platform CRM/media sosial, bukan solusi rantai pasok yang diterapkan pada kasus Avon di slide Kuliah 8.",
+            "Benar: Avon mengimplementasikan JDA Manufacturing & Intelligent Fulfillment untuk merencanakan inventori, produksi, dan estimasi permintaan global.",
+            "Salah: Google DoubleClick adalah platform periklanan digital/programmatic advertising (Ch. 10), bukan sistem SCM.",
+            "Salah: IBM Watson Explorer digunakan pada kasus Akershus University Hospital di Ch. 11 untuk analisis medis dan CT scan, bukan kasus Avon."
+          ]
         },
         {
           "id": 4,
@@ -961,7 +1209,13 @@ window.UAS_DATA_STORE.si = {
             "Menonaktifkan modul keuangan dan SDM"
           ],
           "answer": 1,
-          "explain": "Enterprise software berisi ribuan best practices; perusahaan memilih fungsi yang dibutuhkan, memetakan proses, dan memakai configuration tables."
+          "explain": "Menurut Laudon Ch. 9, software ERP dibangun dari ribuan predefined business processes (best practices). Cara implementasi yang benar adalah memilih fungsi yang dibutuhkan, memetakan proses bisnis perusahaan ke proses bawaan software, dan memakai configuration tables untuk kustomisasi ringan — bukan menulis ulang kode sumber ERP.",
+          "optionExplain": [
+            "Salah: menulis ulang kode sumber ERP sangat mahal, berisiko tinggi, menghancurkan best practices bawaan, dan mempersulit pembaruan (upgrade) sistem.",
+            "Benar: memetakan proses bisnis ke proses ERP dan menyesuaikan lewat configuration tables menjaga keunggulan integrasi dan best practices software.",
+            "Salah: membuat database terpisah per divisi justru menghilangkan inti utama ERP yaitu satu common central database.",
+            "Salah: menonaktifkan modul inti seperti keuangan dan SDM merusak integrasi lintas fungsi yang menjadi tujuan penerapan ERP."
+          ]
         },
         {
           "id": 5,
@@ -976,7 +1230,13 @@ window.UAS_DATA_STORE.si = {
             "SCM Execution"
           ],
           "answer": 1,
-          "explain": "ERM fokus pada pengelolaan kinerja, target, kompensasi, dan pelatihan karyawan; PRM fokus pada mitra/distributor."
+          "explain": "Selain tiga modul inti CRM (SFA, Customer Service, Marketing), Laudon Ch. 9 membahas dua modul pelengkap: PRM (Partner Relationship Management) untuk mitra/distributor dan ERM (Employee Relationship Management) untuk pengelolaan target, penilaian kinerja, kompensasi berbasis kinerja, dan pelatihan karyawan.",
+          "optionExplain": [
+            "Salah: PRM (Partner Relationship Management) ditujukan untuk mengintegrasikan data dan kolaborasi dengan mitra bisnis atau distributor eksternal.",
+            "Benar: ERM (Employee Relationship Management) khusus mengelola penetapan target, evaluasi kinerja, kompensasi, dan pelatihan karyawan.",
+            "Salah: SFA (Sales Force Automation) membantu tenaga penjualan melacak prospek, kontak pelanggan, dan penawaran harga (sales quote).",
+            "Salah: SCM Execution mengelola aliran fisik barang di gudang dan pengiriman, bukan pengelolaan kinerja karyawan."
+          ]
         },
         {
           "id": 6,
@@ -991,7 +1251,13 @@ window.UAS_DATA_STORE.si = {
             "Universal standards"
           ],
           "answer": 2,
-          "explain": "Information density meningkatkan jumlah dan kualitas informasi bagi semua peserta pasar -> transparansi harga/biaya meningkat dan memicu price discrimination."
+          "explain": "Dari 8 fitur unik teknologi e-commerce (Laudon Ch. 10), Information density berarti jumlah dan kualitas informasi yang tersedia bagi semua peserta pasar meningkat drastis. Dampaknya adalah price transparency, cost transparency, dan kemampuan penjual menerapkan price discrimination.",
+          "optionExplain": [
+            "Salah: Ubiquity berarti teknologi e-commerce tersedia di mana saja dan kapan saja (marketspace virtual), menekan biaya transaksi dan energi kognitif.",
+            "Salah: Richness mengacu pada kemampuan menyampaikan pesan kompleks memakai gabungan video, audio, dan teks sekaligus.",
+            "Benar: Information density menurunkan biaya pemrosesan informasi sehingga meningkatkan transparansi harga/biaya sekaligus memungkinkan price discrimination.",
+            "Salah: Universal standards berarti standar teknis Internet yang seragam secara global sehingga menekan biaya masuk pasar dan biaya pencarian."
+          ]
         },
         {
           "id": 7,
@@ -1006,7 +1272,13 @@ window.UAS_DATA_STORE.si = {
             "Agency costs"
           ],
           "answer": 1,
-          "explain": "Menu costs adalah biaya penjual untuk mengubah harga; di pasar digital menu costs sangat rendah sehingga memungkinkan dynamic pricing."
+          "explain": "Menu costs (Laudon Ch. 10) adalah biaya yang harus ditanggung penjual untuk mengubah harga produk, seperti mencetak ulang katalog, brosur, atau mengganti label harga di rak. Di pasar digital, menu costs turun mendekati nol sehingga penjual mudah melakukan dynamic pricing.",
+          "optionExplain": [
+            "Salah: Switching costs adalah biaya atau hambatan yang ditanggung pelanggan/perusahaan saat berpindah dari satu vendor atau sistem ke vendor lain.",
+            "Benar: Menu costs adalah biaya mengubah harga yang di pasar digital menjadi sangat murah karena cukup memperbarui database situs web.",
+            "Salah: Search costs adalah waktu dan usaha yang dikeluarkan pembeli untuk mencari informasi produk dan membandingkan harga.",
+            "Salah: Agency costs adalah biaya pengelolaan dan pengawasan karyawan atau unit organisasi agar bertindak sesuai kepentingan pemilik."
+          ]
         },
         {
           "id": 8,
@@ -1021,7 +1293,13 @@ window.UAS_DATA_STORE.si = {
             "Affiliate network"
           ],
           "answer": 0,
-          "explain": "Private industrial network (private exchange) dimiliki oleh satu perusahaan besar untuk berkoordinasi dengan pemasok dan mitranya secara aman."
+          "explain": "Private industrial network atau private exchange (Laudon Ch. 10) adalah jaringan B2B berbasis web yang aman dan dimiliki oleh satu perusahaan besar untuk menghubungkan dirinya dengan pemasok tetap, distributor, dan mitra logistik strategis.",
+          "optionExplain": [
+            "Benar: Private industrial network dimiliki oleh satu perusahaan besar khusus untuk berkolaborasi erat dengan pemasok dan mitra tetapnya.",
+            "Salah: Independent exchange dimiliki pihak ketiga independen yang mempertemukan banyak pembeli dan penjual untuk spot purchasing.",
+            "Salah: C2C marketplace adalah platform jual-beli antar konsumen individu (seperti eBay atau Tokopedia C2C), bukan jaringan B2B manufaktur.",
+            "Salah: Affiliate network adalah model pendapatan pemasaran berbasis komisi rujukan tautan, bukan portal kolaborasi rantai pasok B2B."
+          ]
         },
         {
           "id": 9,
@@ -1036,7 +1314,13 @@ window.UAS_DATA_STORE.si = {
             "Gantt chart"
           ],
           "answer": 1,
-          "explain": "Dalam ECM, masalah kuncinya adalah mengembangkan taxonomy (skema klasifikasi yang tepat) untuk menandai dan mengorganisasi konten."
+          "explain": "Dalam Enterprise Content Management (Laudon Ch. 11), tantangan terbesar agar jutaan dokumen semiterstruktur dan tidak terstruktur mudah dicari kembali adalah merancang taxonomy, yaitu skema klasifikasi dan penandaan (tagging) yang tepat dan konsisten.",
+          "optionExplain": [
+            "Salah: Neural network adalah teknik AI untuk pengenalan pola pada data besar, bukan skema klasifikasi dokumen ECM.",
+            "Benar: Taxonomy adalah skema klasifikasi terstruktur yang wajib disusun agar karyawan dapat menandai, menyimpan, dan menemukan dokumen ECM dengan cepat.",
+            "Salah: Backward chaining adalah strategi penelusuran aturan pada Expert System, bukan teknik pengorganisasian konten ECM.",
+            "Salah: Gantt chart adalah alat penjadwalan proyek pada manajemen proyek SI (Ch. 14), tidak terkait dengan klasifikasi dokumen ECM."
+          ]
         },
         {
           "id": 10,
@@ -1051,7 +1335,13 @@ window.UAS_DATA_STORE.si = {
             "Knowledge work systems"
           ],
           "answer": 1,
-          "explain": "Intelligent agents bekerja tanpa intervensi langsung untuk tugas berulang/terprediksi (filter junk email, cari tiket termurah, chatbot, agent-based modeling P&G)."
+          "explain": "Intelligent agents (Laudon Ch. 11) adalah program perangkat lunak yang bekerja di latar belakang secara otonom tanpa intervensi manusia langsung untuk menjalankan tugas berulang atau terprediksi, seperti menyaring spam, mencari tiket pesawat termurah, hingga agent-based modeling rantai pasok pada kasus Procter & Gamble (P&G).",
+          "optionExplain": [
+            "Salah: Expert systems mengandalkan aturan IF-THEN untuk memberi rekomendasi keputusan di domain sempit, bukan program latar belakang otonom untuk simulasi agen.",
+            "Benar: Intelligent agents bekerja otonom di latar belakang untuk tugas berulang (filter spam, pencari harga, chatbot, dan simulasi rantai pasok P&G).",
+            "Salah: Computer vision berfokus pada pemrosesan citra/piksel dan pengenalan objek visual seperti pada mobil otonom.",
+            "Salah: Knowledge work systems adalah perangkat desain seperti CAD dan VR untuk membantu insinyur menciptakan pengetahuan baru."
+          ]
         },
         {
           "id": 11,
@@ -1066,7 +1356,13 @@ window.UAS_DATA_STORE.si = {
             "PERT & COCOMO"
           ],
           "answer": 1,
-          "explain": "Akershus University Hospital melatih Watson Explorer (Machine Learning) dan sistem analisis CT scan untuk membantu keputusan perawatan pasien."
+          "explain": "Pada studi kasus Akershus University Hospital di Laudon Ch. 11 (Kuliah 10), rumah sakit tersebut memanfaatkan Machine Learning melalui IBM Watson Explorer serta sistem analisis CT scan untuk mengolah data klinis tidak terstruktur dalam jumlah besar guna mendukung diagnosis dan perawatan pasien.",
+          "optionExplain": [
+            "Salah: Genetic algorithm untuk optimasi variabel dan CAD untuk desain teknik, bukan teknologi yang dipakai pada kasus Akershus University Hospital.",
+            "Benar: Akershus University Hospital melatih Machine Learning (IBM Watson Explorer) untuk menganalisis data medis tak terstruktur dan gambar CT scan.",
+            "Salah: EDI dan Private Exchange adalah teknologi B2B e-commerce (Ch. 10), bukan sistem analitik klinis rumah sakit.",
+            "Salah: PERT dan COCOMO adalah alat penjadwalan dan estimasi biaya proyek SI (Ch. 14), tidak berkaitan dengan analisis CT scan."
+          ]
         },
         {
           "id": 12,
@@ -1081,7 +1377,13 @@ window.UAS_DATA_STORE.si = {
             "Cultural particularism"
           ],
           "answer": 1,
-          "explain": "Management filters adalah perhatian selektif dan bias kognitif manajer yang menolak informasi yang tidak sesuai prakonsepsi mereka."
+          "explain": "Laudon Ch. 12 menyebut 3 alasan utama investasi TI tidak selalu menghasilkan keputusan lebih baik: (1) Information quality yang buruk, (2) Management filters (perhatian selektif dan bias manajer yang menolak informasi bertentangan dengan keyakinan awal), serta (3) Organizational inertia and politics.",
+          "optionExplain": [
+            "Salah: Organizational inertia adalah kecenderungan birokrasi dan kekuatan politik organisasi mempertahankan cara kerja lama, bukan bias kognitif individu manajer.",
+            "Benar: Management filters adalah penyaringan selektif dan bias manajer yang membuat mereka mengabaikan data yang tidak sesuai prakonsepsinya.",
+            "Salah: Information asymmetry adalah ketimpangan informasi antara dua pihak dalam transaksi pasar (Ch. 10), bukan bias kognitif manajer.",
+            "Salah: Cultural particularism adalah hambatan global akibat penolakan terhadap pengaruh budaya asing (Ch. 15)."
+          ]
         },
         {
           "id": 13,
@@ -1096,7 +1398,13 @@ window.UAS_DATA_STORE.si = {
             "CRM"
           ],
           "answer": 1,
-          "explain": "GIS (Geographic Information Systems) adalah alat utama Location Analytics yang memetakan data terkait lokasi ke peta geografis."
+          "explain": "GIS atau Geographic Information Systems (Laudon Ch. 12) adalah alat utama Location Analytics yang memvisualisasikan dan mengaitkan data bisnis atau layanan publik dengan peta geografis, misalnya untuk memilih lokasi cabang baru atau menghitung waktu tanggap darurat bencana.",
+          "optionExplain": [
+            "Salah: GDSS (Group Decision-Support Systems) adalah sistem kolaborasi interaktif untuk membantu rapat pengambilan keputusan kelompok yang tak terstruktur.",
+            "Benar: GIS memetakan data yang memiliki atribut lokasi ke peta geografis untuk analisis spasial dan tanggap bencana.",
+            "Salah: TPS (Transaction Processing Systems) mencatat transaksi operasional harian seperti penjualan atau absensi, bukan pemetaan spasial.",
+            "Salah: CRM (Customer Relationship Management) mengelola interaksi dan data pelanggan, bukan khusus analisis peta geografis."
+          ]
         },
         {
           "id": 14,
@@ -1111,7 +1419,13 @@ window.UAS_DATA_STORE.si = {
             "Process mining"
           ],
           "answer": 1,
-          "explain": "Backward sensitivity analysis (goal-seeking) menentukan target output dulu lalu mencari nilai variabel input yang diperlukan."
+          "explain": "Backward sensitivity analysis atau goal-seeking pada DSS (Laudon Ch. 12) bekerja terbalik dari what-if analysis: manajer menetapkan target output terlebih dahulu (misalnya laba Rp500 juta), lalu sistem menghitung berapa nilai variabel input (misalnya volume penjualan) yang dibutuhkan untuk mencapainya.",
+          "optionExplain": [
+            "Salah: Drill down adalah kapabilitas BI untuk melihat rincian data yang lebih detail dari angka ringkasan, bukan pencarian nilai input.",
+            "Benar: Backward sensitivity analysis menetapkan target hasil lebih dulu lalu menghitung mundur nilai input yang diperlukan.",
+            "Salah: Production reporting adalah laporan rutin berkala yang sudah ditetapkan formatnya dalam BI, bukan simulasi target.",
+            "Salah: Process mining menganalisis log kejadian untuk menemukan hambatan pada proses bisnis aktual."
+          ]
         },
         {
           "id": 15,
@@ -1126,7 +1440,13 @@ window.UAS_DATA_STORE.si = {
             "Direct cutover"
           ],
           "answer": 1,
-          "explain": "DevOps membangun prinsip Agile sebagai strategi organisasi dengan mengotomatisasi dan menjembatani jarak antara Development dan Operations (CI/CD, IaC)."
+          "explain": "DevOps (Laudon Ch. 13) memperluas prinsip Agile menjadi praktik organisasi dengan menjembatani tim pengembangan (Development) dan tim operasional (Operations) melalui kolaborasi erat, otomatisasi pengujian/rilis (CI/CD), serta Infrastructure-as-Code (IaC).",
+          "optionExplain": [
+            "Salah: Waterfall adalah pendekatan pengembangan tradisional yang berurutan dan kaku antar tahap, tanpa otomatisasi CI/CD.",
+            "Benar: DevOps menyatukan tim Dev dan Ops dengan otomatisasi CI/CD dan Infrastructure-as-Code agar rilis perangkat lunak lebih cepat dan andal.",
+            "Salah: Structured analysis adalah metodologi pemodelan sistem tradisional berbasis DFD dan kamus data, bukan praktik kolaborasi Dev dan Ops.",
+            "Salah: Direct cutover adalah strategi konversi sistem lama ke baru secara langsung, bukan praktik kolaborasi pengembangan dan operasional."
+          ]
         },
         {
           "id": 16,
@@ -1141,7 +1461,13 @@ window.UAS_DATA_STORE.si = {
             "Phased approach"
           ],
           "answer": 2,
-          "explain": "Pilot study memperkenalkan sistem baru pada satu area terbatas (mis. satu departemen atau satu cabang) terlebih dahulu."
+          "explain": "Dalam 4 strategi konversi sistem (Laudon Ch. 13), Pilot study memperkenalkan sistem baru pada satu area terbatas terlebih dahulu — misalnya satu departemen atau satu cabang — untuk diuji dalam kondisi nyata sebelum diluncurkan ke seluruh organisasi.",
+          "optionExplain": [
+            "Salah: Direct cutover mengganti sistem lama dengan sistem baru secara serentak di seluruh organisasi pada satu tanggal.",
+            "Salah: Parallel strategy menjalankan sistem lama dan sistem baru bersamaan di seluruh ruang lingkup hingga sistem baru terbukti stabil.",
+            "Benar: Pilot study menguji coba sistem baru di satu cabang atau unit terbatas dulu sebelum diterapkan lebih luas.",
+            "Salah: Phased approach meluncurkan sistem baru secara bertahap per modul fungsi atau per tahapan waktu secara bergelombang, bukan uji coba khusus satu cabang percontohan."
+          ]
         },
         {
           "id": 17,
@@ -1156,7 +1482,13 @@ window.UAS_DATA_STORE.si = {
             "Scoring model"
           ],
           "answer": 1,
-          "explain": "ROPM memberi manajemen fleksibilitas (hak, bukan kewajiban) untuk menunda, memperluas, atau membatalkan investasi TI setelah uji coba tahap awal."
+          "explain": "Real Options Pricing Models atau ROPM (Laudon Ch. 14) meminjam konsep opsi keuangan untuk menilai proyek TI yang berisiko tinggi dan pendapatannya belum pasti. ROPM memberi manajemen fleksibilitas (hak, bukan kewajiban) untuk memulai dengan proyek pilot bertahap sebelum memutuskan memperluas atau menghentikan investasi.",
+          "optionExplain": [
+            "Salah: Payback method hanya menghitung berapa lama waktu yang dibutuhkan hingga arus kas masuk menutup biaya awal, tanpa memperhitungkan fleksibilitas investasi bertahap.",
+            "Benar: ROPM memodelkan nilai fleksibilitas manajerial untuk menguji proyek secara bertahap/pilot ketika ketidakpastian pendapatan tinggi.",
+            "Salah: COCOMO (Constructive Cost Model) adalah model estimasi biaya dan usaha pengembangan software, bukan model penilaian opsi investasi finansial.",
+            "Salah: Scoring model memberi skor berbobot pada kriteria kualitatif dan kuantitatif saat memilih proyek, bukan model opsi keuangan."
+          ]
         },
         {
           "id": 18,
@@ -1171,7 +1503,13 @@ window.UAS_DATA_STORE.si = {
             "Counterimplementation"
           ],
           "answer": 0,
-          "explain": "Sociotechnical design memastikan aspek manusia/organisasi dan aspek teknis sama-sama terpenuhi secara optimal."
+          "explain": "Sociotechnical design (Laudon Ch. 14) mengatasi kegagalan implementasi dengan menyusun seperangkat solusi desain teknis dan solusi desain sosial secara terpisah, kemudian memilih rancangan akhir yang paling baik menyeimbangkan kebutuhan teknologi sekaligus kepuasan kerja dan struktur sosial pengguna.",
+          "optionExplain": [
+            "Benar: Sociotechnical design memadukan rancangan teknis dan rancangan sosial untuk menghasilkan sistem yang efektif sekaligus diterima manusia.",
+            "Salah: Internal integration adalah alat manajemen proyek untuk mengatasi kompleksitas teknis tim internal (seperti rapat rutin dan pemimpin berpengalaman).",
+            "Salah: Big bang implementation merujuk pada peluncuran sistem secara serentak sekaligus, bukan penyelarasan desain sosial dan teknis.",
+            "Salah: Counterimplementation adalah perlawanan disengaja oleh pengguna untuk menggagalkan sistem baru."
+          ]
         },
         {
           "id": 19,
@@ -1186,7 +1524,13 @@ window.UAS_DATA_STORE.si = {
             "Economies of scale"
           ],
           "answer": 1,
-          "explain": "Transborder data flow adalah perpindahan informasi melintasi batas internasional yang sering dibatasi oleh undang-undang privasi dan regulasi komersial."
+          "explain": "Transborder data flow (Laudon Ch. 15) adalah pergerakan informasi melintasi batas internasional dalam berbagai bentuk. Banyak negara menerapkan hukum privasi dan regulasi komersial yang membatasi data pribadi atau data komersial keluar dari wilayah negaranya, sehingga menjadi hambatan besar bagi sistem informasi global.",
+          "optionExplain": [
+            "Salah: Cultural particularism adalah hambatan sosial-budaya berupa penolakan terhadap konsep atau produk asing karena nasionalisme, bahasa, atau agama.",
+            "Benar: Transborder data flow merujuk pada perpindahan data lintas batas negara yang kerap dibatasi oleh regulasi privasi dan hukum lokal.",
+            "Salah: Software localization adalah proses menerjemahkan dan menyesuaikan antarmuka software ke bahasa/budaya lokal, bukan hambatan hukum perpindahan data.",
+            "Salah: Economies of scale adalah penghematan biaya per unit karena produksi massal global — ini merupakan pendorong (driver), bukan hambatan."
+          ]
         },
         {
           "id": 20,
@@ -1201,7 +1545,13 @@ window.UAS_DATA_STORE.si = {
             "Networked"
           ],
           "answer": 1,
-          "explain": "Multinational secara dominan memakai konfigurasi Decentralized (tiap unit asing merancang sistem dan solusinya sendiri)."
+          "explain": "Strategi bisnis global Multinational (Laudon Ch. 15) memusatkan manajemen keuangan dan kontrol di negara asal, tetapi mendesentralisasikan produksi, penjualan, dan pemasaran ke unit-unit di tiap negara. Oleh karena itu, konfigurasi sistem informasi dominannya adalah Decentralized (tiap unit asing merancang sistemnya sendiri).",
+          "optionExplain": [
+            "Salah: Centralized adalah konfigurasi dominan untuk strategi Domestic Exporter, bukan Multinational.",
+            "Benar: Multinational memberi otonomi besar pada unit asing sehingga konfigurasi SI dominannya adalah Decentralized.",
+            "Salah: Duplicated adalah konfigurasi dominan untuk strategi Franchiser yang mereplikasi sistem dari kantor pusat.",
+            "Salah: Networked adalah konfigurasi dominan untuk strategi Transnational yang terkoordinasi global tanpa satu pusat dominan."
+          ]
         },
         {
           "id": 21,
@@ -1210,7 +1560,11 @@ window.UAS_DATA_STORE.si = {
           "points": 2,
           "q": "Supply Chain Planning Systems bertugas mengelola aliran fisik produk melalui gudang dan pusat distribusi.",
           "answer": false,
-          "explain": "Salah. Mengelola aliran fisik produk di gudang & pusat distribusi adalah tugas Supply Chain EXECUTION Systems; Planning untuk demand planning & optimasi."
+          "explain": "Pernyataan ini salah. Laudon Ch. 9 membedakan dua kategori software SCM: Supply Chain Planning Systems untuk memodelkan rantai pasok, meramalkan permintaan (demand planning), dan mengoptimalkan sourcing/inventori; sedangkan Supply Chain Execution Systems yang mengelola aliran fisik produk melalui gudang dan pusat distribusi.",
+          "optionExplain": {
+            "true": "Keliru: pengelolaan aliran fisik barang di gudang dan pusat distribusi adalah fungsi Supply Chain Execution Systems, bukan Planning Systems.",
+            "false": "Tepat: Supply Chain Planning Systems berfokus pada perencanaan permintaan dan optimasi, sementara aliran fisik produk dikelola oleh Supply Chain Execution Systems."
+          }
         },
         {
           "id": 22,
@@ -1219,7 +1573,11 @@ window.UAS_DATA_STORE.si = {
           "points": 2,
           "q": "Long tail marketing memanfaatkan biaya distribusi dan jangkauan internet yang murah untuk menjual produk ceruk (niche) yang kurang laku di toko fisik.",
           "answer": true,
-          "explain": "Benar. Internet memungkinkan perusahaan menjangkau audiens besar secara murah untuk produk-produk niche."
+          "explain": "Pernyataan ini benar. Long tail marketing (Laudon Ch. 10) memanfaatkan biaya penyimpanan digital dan jangkauan Internet yang murah sehingga perusahaan tetap untung menjual produk-produk ceruk (niche) yang permintaannya kecil jika hanya dijual di toko fisik.",
+          "optionExplain": {
+            "true": "Tepat: Internet memungkinkan penjual menjangkau audiens global berbiaya rendah untuk memasarkan produk niche yang tidak ekonomis dipajang di toko fisik.",
+            "false": "Keliru: justru kemampuan menjual banyak produk ceruk secara kumulatif dengan biaya distribusi rendah inilah inti dari long tail marketing."
+          }
         },
         {
           "id": 23,
@@ -1228,7 +1586,11 @@ window.UAS_DATA_STORE.si = {
           "points": 2,
           "q": "Dalam Machine Learning, Unsupervised Learning melatih sistem menggunakan dataset yang sudah diberi label jawaban benar oleh pakar manusia.",
           "answer": false,
-          "explain": "Salah. Melatih dengan data berlabel (output diketahui) adalah SUPERVISED learning; Unsupervised learning mencari pola sendiri tanpa label."
+          "explain": "Pernyataan ini salah. Dalam Machine Learning (Laudon Ch. 11), melatih sistem menggunakan dataset yang sudah diberi label jawaban benar oleh manusia disebut Supervised Learning. Sebaliknya, Unsupervised Learning memberikan data tanpa label agar algoritma menemukan pola atau pengelompokan sendiri.",
+          "optionExplain": {
+            "true": "Keliru: dataset yang sudah diberi label jawaban benar adalah ciri Supervised Learning, bukan Unsupervised Learning.",
+            "false": "Tepat: Unsupervised Learning bekerja tanpa label jawaban untuk mencari pola tersembunyi secara mandiri, sedangkan pelatihan dengan data berlabel adalah Supervised Learning."
+          }
         },
         {
           "id": 24,
@@ -1237,7 +1599,11 @@ window.UAS_DATA_STORE.si = {
           "points": 2,
           "q": "High-velocity automated decision making memungkinkan algoritma komputer mengeksekusi keputusan yang sangat terstruktur dalam hitungan milidetik tanpa campur tangan manusia.",
           "answer": true,
-          "explain": "Benar. Contohnya program high-speed trading (30 ms), yang tetap memerlukan safeguards/pengaman agar tidak menimbulkan kerugian besar."
+          "explain": "Pernyataan ini benar. High-velocity automated decision making (Laudon Ch. 12) memungkinkan algoritma komputer mengeksekusi keputusan yang sangat terstruktur dalam hitungan milidetik tanpa campur tangan manusia (misalnya program high-speed trading 30 ms), meski tetap membutuhkan pengaman (safeguards) agar kesalahan algoritma tidak memicu kerugian masif.",
+          "optionExplain": {
+            "true": "Tepat: keputusan terstruktur berkecepatan tinggi kini banyak dijalankan otomatis oleh algoritma dalam hitungan milidetik, seperti pada perdagangan saham otomatis.",
+            "false": "Keliru: teknologi high-velocity automated decision making memang dirancang untuk mengeksekusi keputusan terstruktur secara otomatis tanpa intervensi manusia langsung."
+          }
         },
         {
           "id": 25,
@@ -1246,7 +1612,11 @@ window.UAS_DATA_STORE.si = {
           "points": 2,
           "q": "Joint Application Design (JAD) digunakan untuk mempercepat pengumpulan kebutuhan informasi dan penyusunan desain awal secara kolaboratif bersama pengguna.",
           "answer": true,
-          "explain": "Benar. JAD mempertemukan pengguna akhir dan spesialis SI dalam sesi intensif untuk mempercepat requirements & desain awal."
+          "explain": "Pernyataan ini benar. Joint Application Design atau JAD (Laudon Ch. 13) mempertemukan pengguna akhir dan spesialis sistem informasi dalam sesi interaktif bersama untuk mempercepat pengumpulan kebutuhan informasi dan penyusunan desain awal sistem.",
+          "optionExplain": {
+            "true": "Tepat: JAD memang dirancang untuk mempercepat tahap requirements analysis dan desain awal melalui kolaborasi intensif antara user dan tim SI.",
+            "false": "Keliru: JAD tidak dilakukan secara terpisah oleh programmer saja, melainkan kolaborasi aktif dengan pengguna akhir untuk mempercepat perumusan kebutuhan."
+          }
         },
         {
           "id": 26,
@@ -1255,7 +1625,11 @@ window.UAS_DATA_STORE.si = {
           "points": 2,
           "q": "Pada proyek offshore outsourcing, biaya kontrak awal selalu mencerminkan total biaya sebenarnya tanpa ada hidden costs.",
           "answer": false,
-          "explain": "Salah. Offshore outsourcing memiliki berbagai hidden costs seperti biaya seleksi vendor, transisi, perbedaan budaya, dan pengelolaan kontrak."
+          "explain": "Pernyataan ini salah. Laudon Ch. 13 menegaskan bahwa proyek offshore outsourcing sering mengandung berbagai hidden costs di luar nilai kontrak awal, seperti biaya seleksi vendor, biaya transisi dan transfer pengetahuan, perbedaan budaya dan zona waktu, serta biaya pengelolaan kontrak yang berkelanjutan.",
+          "optionExplain": {
+            "true": "Keliru: harga kontrak awal offshore outsourcing hampir tidak pernah mencerminkan total biaya sebenarnya karena banyak biaya tersembunyi.",
+            "false": "Tepat: perusahaan harus memperhitungkan hidden costs (seleksi vendor, transisi, perbedaan budaya, dan pengawasan kontrak) saat mengevaluasi offshore outsourcing."
+          }
         },
         {
           "id": 27,
@@ -1264,7 +1638,11 @@ window.UAS_DATA_STORE.si = {
           "points": 2,
           "q": "Semakin terstruktur dan jelas kebutuhan suatu proyek SI (high project structure), semakin RENDAH tingkat risikonya.",
           "answer": true,
-          "explain": "Benar. Kebutuhan yang jelas dan stabil menurunkan risiko kegagalan proyek."
+          "explain": "Pernyataan ini benar. Dalam 3 dimensi risiko proyek (Laudon Ch. 14) — Project size, Project structure, dan Experience with technology — semakin jelas, stabil, dan terstruktur kebutuhan proyek (high project structure), semakin kecil kemungkinan salah desain sehingga risiko proyek semakin rendah.",
+          "optionExplain": {
+            "true": "Tepat: kebutuhan yang terstruktur dan jelas mengurangi ketidakpastian ruang lingkup sehingga menekan tingkat risiko kegagalan proyek.",
+            "false": "Keliru: justru proyek dengan struktur rendah (kebutuhan kabur dan sering berubah) yang memiliki risiko kegagalan tinggi."
+          }
         },
         {
           "id": 28,
@@ -1273,7 +1651,11 @@ window.UAS_DATA_STORE.si = {
           "points": 2,
           "q": "Strategi global Transnational menggunakan konfigurasi sistem Networked di mana pengembangan dan operasi dilakukan secara terkoordinasi lintas semua unit global.",
           "answer": true,
-          "explain": "Benar. Transnational tidak berpusat pada satu negara asal tunggal dan memakai konfigurasi Networked."
+          "explain": "Pernyataan ini benar. Pada strategi global Transnational (Laudon Ch. 15), perusahaan tidak terikat pada satu negara asal tunggal melainkan mengoptimalkan sumber daya secara global, sehingga memakai konfigurasi SI Networked di mana pengembangan dan operasi dilakukan secara terkoordinasi lintas semua unit global.",
+          "optionExplain": {
+            "true": "Tepat: pasangan resmi di Laudon Ch. 15 untuk strategi Transnational memang konfigurasi Networked yang terkoordinasi secara global.",
+            "false": "Keliru: Transnational tidak memakai Centralized, Decentralized, maupun Duplicated sebagai konfigurasi utamanya, melainkan Networked."
+          }
         },
         {
           "id": 29,
@@ -1286,7 +1668,11 @@ window.UAS_DATA_STORE.si = {
             "cross selling"
           ],
           "displayAnswer": "Cross-selling",
-          "explain": "Cross-selling memasarkan produk komplementer kepada pelanggan yang sudah ada."
+          "explain": "Cross-selling pada modul Marketing CRM (Laudon Ch. 9) adalah strategi memasarkan produk pelengkap (komplementer) kepada pelanggan yang sudah membeli produk utama — misalnya menawarkan asuransi perjalanan kepada pembeli tiket pesawat.",
+          "wrongTraps": [
+            "Menjawab \"Up-selling\": Up-selling menawarkan versi produk yang lebih mahal atau lebih tinggi tingkatannya (upgrade), bukan produk pelengkap yang berbeda.",
+            "Menjawab \"Bundling\": Bundling menjual beberapa produk sekaligus dalam satu paket harga sejak awal, bukan khusus menawarkan produk tambahan ke pelanggan eksisting."
+          ]
         },
         {
           "id": 30,
@@ -1298,7 +1684,11 @@ window.UAS_DATA_STORE.si = {
             "knowledge base"
           ],
           "displayAnswer": "Knowledge base",
-          "explain": "Knowledge base menyimpan aturan pakar, sedangkan Inference engine adalah strategi penelusurannya (forward/backward chaining)."
+          "explain": "Knowledge base pada Expert System (Laudon Ch. 11) adalah komponen yang menyimpan pengetahuan pakar dalam bentuk ratusan hingga ribuan aturan IF-THEN (rule base). Aturan ini kemudian ditelusuri oleh Inference engine.",
+          "wrongTraps": [
+            "Menjawab \"Inference engine\": Inference engine adalah mekanisme penelusuran aturan (forward/backward chaining), bukan tempat penyimpanan aturan IF-THEN-nya.",
+            "Menjawab \"Data warehouse\": Data warehouse menyimpan data historis perusahaan untuk analitik BI/BA, bukan kumpulan aturan pakar IF-THEN."
+          ]
         },
         {
           "id": 31,
@@ -1311,7 +1701,11 @@ window.UAS_DATA_STORE.si = {
             "drill-down"
           ],
           "displayAnswer": "Drill down",
-          "explain": "Drill down memungkinkan manajer menelusuri angka ringkasan hingga ke level transaksi atau wilayah lebih rinci."
+          "explain": "Drill down adalah salah satu dari 6 kapabilitas analitik Business Intelligence (Laudon Ch. 12) yang memungkinkan manajer berpindah dari tampilan data ringkasan tingkat tinggi menuju rincian data yang lebih detail, misalnya dari total penjualan nasional ke level provinsi hingga per cabang.",
+          "wrongTraps": [
+            "Menjawab \"Ad hoc query\": Ad hoc query adalah kemampuan pengguna membuat kueri laporan kustom secara mendadak sesuai kebutuhan spesifik, bukan menelusuri ringkasan ke detail.",
+            "Menjawab \"Data mining\": Data mining adalah teknik mencari pola atau korelasi tersembunyi pada data besar, bukan navigasi hierarki dari ringkasan ke detail."
+          ]
         },
         {
           "id": 32,
@@ -1324,7 +1718,11 @@ window.UAS_DATA_STORE.si = {
             "responsive web design"
           ],
           "displayAnswer": "Responsive",
-          "explain": "Responsive web design menyesuaikan tampilan halaman secara otomatis mengikuti perangkat pengguna."
+          "explain": "Responsive web design (Laudon Ch. 13) adalah teknik perancangan situs web yang membuat tata letak, gambar, dan navigasi otomatis menyesuaikan ukuran layar dan resolusi perangkat pengguna (ponsel, tablet, maupun laptop) tanpa perlu membuat situs terpisah.",
+          "wrongTraps": [
+            "Menjawab \"Native app\": Native app adalah aplikasi khusus yang dibangun untuk sistem operasi tertentu (iOS/Android), bukan teknik desain tata letak web adaptif.",
+            "Menjawab \"Mobile web app\": Mobile web app merujuk pada aplikasi berbasis browser untuk perangkat seluler secara umum, bukan istilah khusus teknik tata letak otomatis lintas ukuran layar."
+          ]
         },
         {
           "id": 33,
@@ -1336,7 +1734,11 @@ window.UAS_DATA_STORE.si = {
             "project charter"
           ],
           "displayAnswer": "Project Charter",
-          "explain": "Project Charter (Valacich Ch. 3) adalah dokumen resmi inisiasi proyek yang disepakati stakeholder."
+          "explain": "Project Charter (Valacich Ch. 3 / Kuliah 14) adalah dokumen ringkas resmi yang disiapkan untuk klien pada fase Project Initiation. Dokumen ini memuat judul, tujuan, ruang lingkup tingkat tinggi, daftar stakeholder utama, jadwal awal, serta tanda tangan persetujuan.",
+          "wrongTraps": [
+            "Menjawab \"Project Workbook\": Project Workbook adalah repositori online atau folder terpusat yang menyimpan seluruh dokumen proyek sepanjang siklus hidupnya, bukan dokumen persetujuan ringkas untuk klien.",
+            "Menjawab \"Baseline Project Plan (BPP)\": BPP adalah dokumen rencana teknis yang jauh lebih rinci dan disusun pada fase Project Planning, bukan ringkasan persetujuan awal di fase Initiation."
+          ]
         },
         {
           "id": 34,
@@ -1349,7 +1751,11 @@ window.UAS_DATA_STORE.si = {
             "Constructive Cost Model"
           ],
           "displayAnswer": "COCOMO (Constructive Cost Model)",
-          "explain": "COCOMO (Constructive Cost Model) mengestimasi biaya dan usaha pengembangan perangkat lunak."
+          "explain": "COCOMO atau Constructive Cost Model (Kuliah 14 / Valacich) adalah model estimasi biaya dan usaha pengembangan perangkat lunak secara algoritmik berdasarkan data historis proyek serta karakteristik ukuran dan kompleksitas proyek.",
+          "wrongTraps": [
+            "Menjawab \"PERT\": PERT adalah teknik penjadwalan jaringan berbasis tiga estimasi waktu (optimistic, pessimistic, realistic), bukan model estimasi biaya software.",
+            "Menjawab \"ROPM\": ROPM (Real Options Pricing Models) digunakan untuk menilai investasi TI bertahap pada proyek berisiko tinggi, bukan model estimasi biaya pemrograman."
+          ]
         },
         {
           "id": 35,
@@ -1361,7 +1767,11 @@ window.UAS_DATA_STORE.si = {
             "centralized"
           ],
           "displayAnswer": "Centralized",
-          "explain": "Domestic Exporter mengembangkan dan mengoperasikan sistem sepenuhnya secara terpusat (Centralized) di negara asal."
+          "explain": "Menurut tabel pasangan strategi global di Laudon Ch. 15, perusahaan dengan strategi Domestic Exporter memusatkan produksi, keuangan, dan pengembangan di negara asal sambil mengekspor produk ke luar negeri, sehingga konfigurasi SI dominannya adalah Centralized.",
+          "wrongTraps": [
+            "Menjawab \"Duplicated\": Duplicated adalah konfigurasi dominan untuk strategi Franchiser, bukan Domestic Exporter.",
+            "Menjawab \"Decentralized\": Decentralized adalah konfigurasi dominan untuk strategi Multinational di mana tiap unit asing membangun sistem sendiri."
+          ]
         }
       ]
     }

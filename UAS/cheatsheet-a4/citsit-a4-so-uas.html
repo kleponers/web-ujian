@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheat Sheet A4 (2 Halaman) — UAS Sistem Operasi Kuliah (KOM1313)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="triggerKaTeX()"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    :root {
+      --scale-p1: 1.00;
+      --scale-p2: 1.00;
+      --base-p1: 9.1px;
+      --base-p2: 10.6px;
+      --ink: #111827;
+      --ink-soft: #374151;
+      --muted: #6b7280;
+      --rule: #d1d5db;
+      --rule-strong: #1f2937;
+      --tint: #f8fafc;
+      --tint-head: #f1f5f9;
+      --accent: #1e3a8a;
+    }
+    body {
+      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #e2e8f0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* CONTROL BAR (HIDDEN ON PRINT) */
+    .control-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: #111827;
+      color: #f3f4f6;
+      padding: 7px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      border-bottom: 1px solid #374151;
+    }
+    .cb-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cb-title {
+      font-weight: 700;
+      font-size: 12px;
+      color: #f9fafb;
+    }
+    .tab-btn, .cb-btn {
+      background: #1f2937;
+      color: #e5e7eb;
+      border: 1px solid #374151;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #f9fafb; border-color: #f9fafb; color: #111827; }
+    .cb-btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .gauge-pill {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: #064e3b;
+      color: #d1fae5;
+      border: 1px solid #059669;
+    }
+    .gauge-pill.warn { background: #78350f; color: #fef3c7; border-color: #d97706; }
+    .gauge-pill.overflow { background: #7f1d1d; color: #fee2e2; border-color: #dc2626; }
+
+    /* TRUE PHYSICAL A4 SHEET (210mm x 297mm) */
+    #metric-ruler-a4 {
+      position: fixed;
+      top: 0;
+      left: -9999px;
+      width: 210mm;
+      height: 297mm;
+      pointer-events: none;
+    }
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      max-height: 297mm;
+      margin: 12px auto;
+      background: #ffffff;
+      padding: 5mm 5.5mm 4mm;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    #page-1 { font-size: calc(var(--base-p1) * var(--scale-p1)); line-height: 1.24; }
+    #page-2 { font-size: calc(var(--base-p2) * var(--scale-p2)); line-height: 1.24; }
+
+    .soal-q code, code { overflow-wrap: anywhere; }
+
+    @media print {
+      body { background: #fff; }
+      .control-bar, .a4-cutoff-marker { display: none !important; }
+      .a4-page {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        break-after: page;
+        display: flex !important;
+      }
+      .a4-page:last-of-type { page-break-after: auto; break-after: auto; }
+    }
+
+    /* CLEAN ACADEMIC MASTHEAD */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.5px solid var(--rule-strong);
+      padding-bottom: 2.5px;
+      margin-bottom: 4.5px;
+      flex-shrink: 0;
+    }
+    .ph-title {
+      font-size: 1.22em;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .ph-meta {
+      font-size: 0.88em;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* 3-COLUMN GRID */
+    .cols-3 {
+      display: flex;
+      gap: 2.6mm;
+      flex: 1 1 auto;
+      align-items: flex-start;
+      min-height: 0;
+    }
+    .col {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5px;
+    }
+
+    /* SECTION BLOCKS */
+    .card {
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 0.5px solid var(--rule);
+      padding: 2.5px 1px 3.5px;
+      background: #ffffff;
+    }
+    .card-title {
+      font-size: 1.04em;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2.5px;
+      letter-spacing: -0.01em;
+    }
+    .card-title.note-head {
+      color: var(--ink);
+    }
+
+    .dense-ul {
+      padding-left: 10px;
+      margin: 0;
+    }
+    .dense-ul li {
+      margin-bottom: 1.8px;
+      color: var(--ink);
+    }
+    .dense-ul li:last-child { margin-bottom: 0; }
+
+    /* CALLOUTS */
+    .formula-box {
+      background: var(--tint);
+      border-left: 2px solid var(--accent);
+      border-top: 0.5px solid var(--rule);
+      border-right: 0.5px solid var(--rule);
+      border-bottom: 0.5px solid var(--rule);
+      padding: 2.5px 4.5px;
+      margin: 2.5px 0;
+    }
+    .soal-q {
+      background: var(--tint);
+      border-left: 2px solid var(--rule-strong);
+      padding: 2.5px 4.5px;
+      margin-bottom: 2.5px;
+      color: var(--ink);
+      font-size: 0.96em;
+    }
+    .note-box {
+      background: var(--tint);
+      border: 0.5px solid var(--rule);
+      padding: 3px 5px;
+    }
+    .note-list {
+      padding-left: 11px;
+      margin: 0;
+    }
+    .note-list li {
+      margin-bottom: 1.4px;
+      color: var(--ink-soft);
+    }
+
+    /* BOOKTABS-STYLE TABLES */
+    table.mini-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2.5px 0;
+      font-size: 0.93em;
+    }
+    table.mini-tbl th {
+      background: var(--tint-head);
+      color: var(--ink);
+      font-weight: 700;
+      text-align: left;
+      padding: 2px 3.5px;
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 0.75px solid var(--rule-strong);
+    }
+    table.mini-tbl td {
+      padding: 1.8px 3.5px;
+      border-bottom: 0.5px solid #e5e7eb;
+      vertical-align: top;
+      color: var(--ink);
+    }
+    table.mini-tbl tr:last-child td {
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    code {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.92em;
+      background: #f1f5f9;
+      padding: 0 2px;
+      border-radius: 2px;
+      color: #0f172a;
+    }
+
+    .katex { font-size: 1.01em !important; }
+    .katex-display { margin: 2px 0 !important; }
+
+    .page-footer {
+      border-top: 0.75px solid var(--rule);
+      padding-top: 2px;
+      margin-top: 3px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82em;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .a4-cutoff-marker {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(185, 28, 28, 0.92);
+      color: #fff;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      z-index: 50;
+    }
+    .a4-page.is-overflow .a4-cutoff-marker { display: block; }
+    .a4-page.is-overflow { outline: 2px solid #dc2626; }
+  </style>
+</head>
+<body>
+  <div id="metric-ruler-a4"></div>
+
+  <div class="control-bar">
+    <div class="cb-group">
+      <span class="cb-title">UAS SO Kuliah (KOM1313) · Silberschatz Bab 9–18</span>
+      <button type="button" class="tab-btn active" id="btn-view-all" onclick="setView('all')">Semua (2 Hal)</button>
+      <button type="button" class="tab-btn" id="btn-view-p1" onclick="setView('p1')">Halaman 1</button>
+      <button type="button" class="tab-btn" id="btn-view-p2" onclick="setView('p2')">Halaman 2</button>
+    </div>
+    <div class="cb-group">
+      <span>Hal 1:</span>
+      <button type="button" class="cb-btn" onclick="adjScale(1, -0.04)">A-</button>
+      <span id="lbl-s1" style="min-width:34px;text-align:center;font-weight:700;">100%</span>
+      <button type="button" class="cb-btn" onclick="adjScale(1, 0.04)">A+</button>
+      <span style="margin-left:6px;">Hal 2:</span>
+      <button type="button" class="cb-btn" onclick="adjScale(2, -0.04)">A-</button>
+      <span id="lbl-s2" style="min-width:34px;text-align:center;font-weight:700;">100%</span>
+      <button type="button" class="cb-btn" onclick="adjScale(2, 0.04)">A+</button>
+      <button type="button" class="cb-btn" onclick="resetScale()">Reset</button>
+    </div>
+    <div class="cb-group">
+      <span id="gauge-p1" class="gauge-pill">Hal 1: ...</span>
+      <span id="gauge-p2" class="gauge-pill">Hal 2: ...</span>
+      <button type="button" class="cb-btn primary" onclick="window.print()">Cetak / PDF A4</button>
+    </div>
+  </div>
+
+  <!-- HALAMAN 1 (DEPAN) -->
+  <section class="a4-page" id="page-1">
+    <header class="page-header">
+      <div class="ph-title">UAS Sistem Operasi (KOM1313) — Ringkasan Cepat & Rumus (Bab 9–18)</div>
+      <div class="ph-meta">Halaman 1/2 · A4 (210&times;297 mm)</div>
+    </header>
+    <div class="cols-3" id="grid-p1">
+      <div class="col">
+<div class="card" data-card-id="1">
+  <div class="card-title">1. Memori Utama &amp; Bagi Ruang (Bab 9)</div>
+  <ul class="dense-ul">
+    <li><strong>Biar proses nggak saling timpa:</strong> pakai <strong>Base</strong> (alamat awal) dan <strong>Limit</strong> (ukuran). Alamat aman kalau $\text{Base} \le \text{addr} < \text{Base} + \text{Limit}$.</li>
+    <li><strong>Kapan alamat ditentukan (Binding):</strong> <em>Compile</em> (alamat mati, pindah harus compile ulang), <em>Load</em> (ditentukan saat masuk RAM), <em>Execution</em> (saat jalan pakai MMU, bisa pindah-pindah).</li>
+    <li><strong>MMU:</strong> hardware pengubah alamat dari CPU (logis) jadi alamat asli di RAM (fisik) lewat relocation register.</li>
+    <li><strong>Dynamic Loading vs Linking:</strong> Loading = fungsi baru dimuat pas dipanggil. Linking = library (<code>.dll</code>/<code>.so</code>) baru disambungkan pas program jalan.</li>
+    <li><strong>Cara masukin proses ke lubang RAM:</strong> <strong>First-Fit</strong> (lubang pertama yg muat), <strong>Best-Fit</strong> (lubang terkecil yg muat), <strong>Worst-Fit</strong> (lubang paling besar).</li>
+    <li><strong>Fragmentasi:</strong> <em>External</em> = total ruang cukup tapi kepotong-potong (aturan 50%: $\frac{1}{3}$ RAM kebuang; obatnya <strong>Compaction</strong>). <em>Internal</em> = ruang sisa di dalam jatah blok yg udah dikasih.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="2">
+  <div class="card-title">2. Paging, TLB &amp; Page Table (Bab 9)</div>
+  <ul class="dense-ul">
+    <li><strong>Ide Paging:</strong> RAM dipotong jadi <strong>frame</strong>, proses dipotong jadi <strong>page</strong> (ukuran sama $= 2^n$). Alamat $m$-bit dipecah jadi $(p, d)$: $p = m-n$ bit (nomor page) dan $d = n$ bit (offset). Nggak ada external frag, cuma sisa rata-rata $\frac{1}{2}$ page di page terakhir.</li>
+    <li><strong>TLB &amp; ASID:</strong> TLB itu cache cepat buat nyimpan isi Page Table biar nggak bolak-balik RAM. ASID (tanda PID) bikin TLB nggak perlu dihapus tiap ganti proses.</li>
+  </ul>
+  <div class="formula-box">
+    <strong>Waktu Akses Rata-rata / EAT</strong> (hit TLB $\alpha$, RAM $m$, TLB $t$):
+    $$\text{EAT} = \alpha(t + m) + (1 - \alpha)(t + 2m)$$
+    <div style="text-align:center;">Kalau $t \approx 0$ (diabaikan): $\text{EAT} = \alpha m + (1-\alpha)(2m)$</div>
+  </div>
+  <ul class="dense-ul">
+    <li><strong>Bentuk Page Table:</strong> <em>Hierarchical</em> (bertingkat, biar tabel nggak kegedean), <em>Hashed</em> (buat alamat 64-bit), <em>Inverted</em> (cuma 1 baris per frame RAM; hemat RAM tapi nyarinya agak lambat dan susah share memory).</li>
+    <li><strong>Swapping:</strong> mindahin proses ke disk sementara. HP (iOS/Android) nggak pakai swap disk, tapi kompres memori atau matiin app.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="3">
+  <div class="card-title">3. Virtual Memory &amp; Demand Paging (Bab 10)</div>
+  <ul class="dense-ul">
+    <li><strong>Demand Paging:</strong> page baru dimuat ke RAM pas beneran dipakai. Bit <code>v</code> = ada di RAM, <code>i</code> = belum di RAM (di disk) atau alamat salah.</li>
+    <li><strong>Kalau kena Page Fault:</strong> (1) trap ke OS, (2) cek valid di PCB, (3) cari frame kosong, (4) ambil page dari disk, (5) ubah bit jadi <code>v</code>, (6) ulang instruksi.</li>
+  </ul>
+  <div class="formula-box">
+    <strong>EAT Demand Paging</strong> (peluang page fault $p$, $0 \le p \le 1$):
+    $$\text{EAT} = (1 - p)\cdot ma + p \cdot \text{page\_fault\_time}$$
+  </div>
+  <ul class="dense-ul">
+    <li><strong>Copy-on-Write (COW):</strong> habis <code>fork()</code>, parent &amp; child pakai page yang sama dulu; baru diduplikat pas salah satu nulis.</li>
+    <li><strong>Dirty (Modify) Bit:</strong> kalau <code>1</code> (pernah diubah), sebelum dibuang wajib disimpan balik ke disk (2x akses disk). Kalau <code>0</code>, langsung timpa.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="4">
+  <div class="card-title">4. Ganti Page / Page Replacement (Bab 10)</div>
+  <table class="mini-tbl">
+    <thead><tr><th>Algoritma</th><th>Siapa yg Dibuang &amp; Catatan</th></tr></thead>
+    <tbody>
+      <tr><td><strong>FIFO</strong></td><td>Yang paling duluan masuk RAM. Bisa kena <strong>Belady's Anomaly</strong> (nambah frame malah nambah fault).</td></tr>
+      <tr><td><strong>Optimal</strong></td><td>Yang paling lama nggak bakal dipakai lagi ke depan. Fault paling sedikit, bebas Belady.</td></tr>
+      <tr><td><strong>LRU</strong></td><td>Yang paling lama nggak dipakai di belakang. Pakai Counter/Stack, bebas Belady.</td></tr>
+      <tr><td><strong>Clock / 2nd</strong></td><td>FIFO + bit <code>ref</code>. Kalau <code>ref=1</code>, kasih nyawa kedua (ubah jadi 0) &amp; geser; kalau 0, buang.</td></tr>
+      <tr><td><strong>Enhanced 2nd</strong></td><td>Lihat <code>(ref, mod)</code>. Urutan buang: <code>(0,0)</code> dulu, lalu <code>(0,1)</code>, <code>(1,0)</code>, terakhir <code>(1,1)</code>.</td></tr>
+      <tr><td><strong>LFU / MFU</strong></td><td>Hitung seberapa sering dipakai. Jarang dipakai karena mahal &amp; lambat adaptasi.</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+      <div class="col">
+<div class="card" data-card-id="5">
+  <div class="card-title">5. Jatah Frame, Thrashing &amp; Kernel (Bab 10)</div>
+  <ul class="dense-ul">
+    <li><strong>Bagi Frame:</strong> <em>Equal</em> (rata $m/n$) atau <em>Proportional</em> (sesuai ukuran $s_i/S \times m$). <em>Global</em> = boleh ambil frame proses lain (throughput gede); <em>Local</em> = cuma boleh ganti frame sendiri (lebih stabil).</li>
+    <li><strong>Thrashing:</strong> CPU sibuk bolak-balik swap page terus sampai nggak sempat kerja; utilisasi CPU anjlok.</li>
+    <li><strong>Working-Set ($\Delta$):</strong> $WSS_i$ = jumlah page beda yg dipakai dalam $\Delta$ langkah terakhir. Total butuh $D = \sum WSS_i$. Kalau $D > m$ (frame kurang), terjadi thrashing $\to$ suspend proses.</li>
+    <li><strong>Page-Fault Frequency (PFF):</strong> fault terlalu sering $\to$ tambah frame; jarang fault $\to$ kurangi frame.</li>
+    <li><strong>Memori Kernel:</strong> <em>Buddy System</em> (pecah jadi pangkat $2^k$, gampang digabung lagi, ada sisa dalam blok) vs <em>Slab</em> (siapkan cetakan objek kernel, nggak ada sisa).</li>
+    <li><strong>Akses Array C:</strong> disimpan per baris (<em>row-major</em>). Loop baris di luar jauh lebih sedikit page fault daripada kolom di luar.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="6">
+  <div class="card-title">6. HDD, SSD &amp; Disk Scheduling (Bab 11)</div>
+  <ul class="dense-ul">
+    <li><strong>HDD:</strong> piringan berputar (platter, track, sector, cylinder). Waktu cari data $= \text{Seek Time} + \text{Rotational Latency}$ (rata-rata $\frac{1}{2}$ putaran $= \frac{30}{\text{RPM}}$ detik).</li>
+    <li><strong>SSD / Flash:</strong> baca/tulis per <em>page</em>, tapi hapus harus per <em>block</em> (nggak bisa langsung timpa). FTL petakan alamat logis ke fisik; Garbage Collection bikin Write Amplification; ada Wear Leveling &amp; TRIM.</li>
+  </ul>
+  <table class="mini-tbl">
+    <thead><tr><th>Algoritma</th><th>Cara Head Bergerak</th></tr></thead>
+    <tbody>
+      <tr><td><strong>FCFS</strong></td><td>Ikut urutan antrean. Adil tapi head bolak-balik jauh.</td></tr>
+      <tr><td><strong>SSTF</strong></td><td>Pilih yang paling dekat dari posisi sekarang. Yang jauh bisa kelamaan nunggu (starvation).</td></tr>
+      <tr><td><strong>SCAN</strong></td><td>Jalan satu arah sampai mentok ujung (0/199), lalu balik arah.</td></tr>
+      <tr><td><strong>C-SCAN</strong></td><td>Jalan satu arah sampai ujung, lalu loncat balik ke awal tanpa melayani.</td></tr>
+      <tr><td><strong>LOOK / C-LOOK</strong></td><td>Sama kayak SCAN/C-SCAN, tapi balik di request terakhir (nggak sampai mentok ujung).</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card" data-card-id="7">
+  <div class="card-title">7. Penyimpanan &amp; RAID (Bab 11)</div>
+  <ul class="dense-ul">
+    <li><strong>Cara sambung:</strong> Host-Attached (SATA/NVMe langsung), NAS (share file lewat LAN: NFS/SMB), SAN (level blok lewat Fibre Channel/iSCSI).</li>
+  </ul>
+  <table class="mini-tbl">
+    <thead><tr><th>RAID</th><th>Cara Kerja</th><th>Min</th><th>Kapasitas</th><th>Tahan Rusak</th></tr></thead>
+    <tbody>
+      <tr><td><strong>0</strong></td><td>Striping (sebar)</td><td>2</td><td>$N$ (100%)</td><td>0 disk (1 rusak, bubar)</td></tr>
+      <tr><td><strong>1</strong></td><td>Mirroring (kembar)</td><td>2</td><td>$N/2$ (50%)</td><td>1 tiap pasang</td></tr>
+      <tr><td><strong>4</strong></td><td>Parity di 1 disk</td><td>3</td><td>$N - 1$</td><td>1 disk (disk parity sibuk)</td></tr>
+      <tr><td><strong>5</strong></td><td>Parity disebar</td><td>3</td><td>$N - 1$</td><td>1 disk</td></tr>
+      <tr><td><strong>6</strong></td><td>2 Parity (P+Q)</td><td>4</td><td>$N - 2$</td><td>2 disk sekaligus</td></tr>
+      <tr><td><strong>1+0</strong></td><td>Mirror dulu, baru stripe</td><td>4</td><td>$N/2$ (50%)</td><td>Lebih aman dr 0+1</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card" data-card-id="8">
+  <div class="card-title">8. File System — Tampilan User (Bab 13)</div>
+  <ul class="dense-ul">
+    <li><strong>Open-File Table:</strong> <em>Per-process</em> (posisi kursor file &amp; hak akses tiap proses) dan <em>System-wide</em> (berapa proses yg buka &amp; lokasi di disk).</li>
+    <li><strong>File Locking:</strong> Shared (boleh baca bareng) vs Exclusive (tulis sendiri). Mandatory (dipaksa OS, Windows) vs Advisory (kesadaran program, UNIX).</li>
+    <li><strong>Cara Baca:</strong> Sequential (urut), Direct/Relative (langsung lompat blok ke-$n$), Indexed (pakai indeks).</li>
+    <li><strong>Bentuk Folder:</strong> Single-level, Two-level, Tree (path absolut/relatif), Acyclic-Graph (share pakai hard/symlink, hati-hati link putus), General Graph (boleh muter/siklus, butuh GC).</li>
+    <li><strong>Hak Akses:</strong> ACL (daftar user/grup bebas, detail) vs UNIX 9-bit <code>rwx</code> (owner/group/other).</li>
+  </ul>
+</div>
+</div>
+      <div class="col">
+<div class="card" data-card-id="9">
+  <div class="card-title">9. File System — Di Dalam Disk (Bab 14)</div>
+  <ul class="dense-ul">
+    <li><strong>Isi Disk:</strong> Boot Control Block, Superblock (info partisi), Directory, FCB/Inode (info tiap file). VFS bikin OS bisa baca banyak jenis FS.</li>
+    <li><strong>Cara Simpan Blok File:</strong> <em>Contiguous</em> (berurutan, cepat tapi susah nambah ukuran; solusi: Extents); <em>Linked + FAT</em> (nyambung pakai pointer, nggak ada ext frag, lambat akses acak; FAT kumpulin pointer di awal disk); <em>Indexed / UNIX Inode</em> (12 Direct + 1 Single + 1 Double + 1 Triple Indirect).</li>
+  </ul>
+  <div class="formula-box">
+    <strong>Ukuran Maks File Inode</strong> ($P = \text{BlockSize}/\text{PointerSize}$):
+    $$\text{MaxSize} = (12 + P + P^2 + P^3) \times \text{BlockSize}$$
+  </div>
+  <ul class="dense-ul">
+    <li><strong>Catat Blok Kosong:</strong> Bitmap (1 bit/blok, gampang cari yg berurutan), Linked List, Grouping, Counting.</li>
+    <li><strong>Recovery:</strong> Unified Buffer Cache biar nggak double cache. <code>fsck</code> (cek pelan) vs Journaling FS (catat rencana ke log dulu biar pas mati lampu cepat pulih).</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="10">
+  <div class="card-title">10. Keamanan / Security (Bab 16)</div>
+  <ul class="dense-ul">
+    <li><strong>Target:</strong> Confidentiality (rahasia), Integrity (asli/nggak diubah), Availability (selalu bisa dipakai), Authentication, Non-repudiation (nggak bisa menyangkal).</li>
+    <li><strong>Ancaman Program:</strong> Trojan (nyamar jadi app baik), Trap Door (pintu belakang), Logic Bomb (meledak di waktu tertentu), Buffer Overflow (timpa return address), Virus (numpang file) vs Worm (nyebar sendiri lewat jaringan), Ransomware.</li>
+    <li><strong>Ancaman Jaringan:</strong> Sniffing (nguping), Spoofing (nyamar), MitM (nyegat di tengah), Replay (ulang paket lama), DoS/DDoS, Port Scan.</li>
+    <li><strong>Kriptografi:</strong> <em>Simetris</em> (AES/DES, 1 kunci sama, cepat) vs <em>Asimetris</em> (RSA, kunci publik &amp; privat). Hash/MAC cek keutuhan; Digital Signature (kunci hash pakai private key pengirim); PKI/CA, TLS.</li>
+    <li><strong>Login &amp; Pertahanan:</strong> Password disimpan sbg <strong>hash + salt</strong> (biar kebal rainbow table), OTP, MFA. Firewall (DMZ), IDS (deteksi) vs IPS (langsung blokir).</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="11">
+  <div class="card-title">11. Proteksi &amp; Access Matrix (Bab 17)</div>
+  <ul class="dense-ul">
+    <li><strong>Prinsip:</strong> Least Privilege (kasih hak seminim mungkin), Need-to-Know, pisahkan <em>Policy</em> (aturan apa) vs <em>Mechanism</em> (cara jalaninnya).</li>
+    <li><strong>Ring &amp; Domain:</strong> Ring 0 (kernel) s.d. Ring 3 (user). Di UNIX pakai <code>setuid</code>/<code>setgid</code> buat pinjam hak sementara.</li>
+    <li><strong>Access Matrix:</strong> Baris = Domain (siapa), Kolom = Objek (apa). Isi = hak (<code>r,w,x</code>, <code>switch</code>, <code>copy(*)</code>, <code>owner</code>, <code>control</code>).</li>
+  </ul>
+  <table class="mini-tbl">
+    <thead><tr><th>Cara Simpan</th><th>Disimpan di Mana</th><th>Cabut Hak (Revoke)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Global Table</strong></td><td>Daftar $(D, O, \text{rights})$</td><td>Tabel kegedean, jarang</td></tr>
+      <tr><td><strong>ACL (Kolom)</strong></td><td>Nempel di Objek</td><td>Gampang (tinggal hapus)</td></tr>
+      <tr><td><strong>Capability (Baris)</strong></td><td>Nempel di Domain</td><td>Susah (udah kesebar)</td></tr>
+      <tr><td><strong>Lock-Key</strong></td><td>Gabungan ACL + Cap</td><td>Ganti kunci di objek</td></tr>
+    </tbody>
+  </table>
+  <ul class="dense-ul">
+    <li><strong>Model:</strong> DAC (pemilik bebas atur), MAC (aturan wajib dr sistem, mis. SELinux), RBAC (sesuai jabatan/role).</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="12">
+  <div class="card-title">12. Virtual Machine &amp; Container (Bab 18)</div>
+  <ul class="dense-ul">
+    <li><strong>Susunan:</strong> Hardware $\to$ Hypervisor (VMM) $\to$ Guest OS. Enaknya: isolasi aman, bisa snapshot, clone, live migration.</li>
+    <li><strong>Masalah x86:</strong> Syarat Popek-Goldberg = semua instruksi sensitif harus privileged. x86 lama melanggar (mis. <code>popf</code>) $\to$ VMware akalin pakai <strong>Binary Translation</strong>. CPU baru udah support hardware (<strong>Intel VT-x / AMD-V</strong>) + Nested Page Tables (EPT).</li>
+    <li><strong>Tipe Hypervisor:</strong> Type 0 (di firmware: IBM LPAR), Type 1 (langsung di hardware: ESXi, Xen, Hyper-V, KVM), Type 2 (numpang OS biasa: VirtualBox, VMware Workstation).</li>
+    <li><strong>Paravirt vs Container:</strong> Paravirt (Xen) ubah guest OS biar panggil <em>hypercall</em>. Container (Docker) nggak bawa OS penuh, cuma nebeng 1 kernel host (pakai namespace + cgroups).</li>
+    <li><strong>RAM &amp; Pindah VM:</strong> Cegah double-paging pakai Ballooning &amp; Page De-duplication. Live Migration: salin RAM dulu pas VM masih jalan $\to$ kirim ulang yg berubah $\to$ stop sebentar $\to$ kirim state CPU $\to$ lanjut di host baru.</li>
+  </ul>
+</div>
+</div>
+    </div>
+    <footer class="page-footer">
+      <span>KOM1313 Sistem Operasi · Ilmu Komputer IPB · Silberschatz 10e (Bab 9–18)</span>
+      <span>Halaman 1</span>
+    </footer>
+    <div class="a4-cutoff-marker">Konten melebihi batas A4 (297 mm). Kecilkan font Hal 1 (A-).</div>
+  </section>
+
+  <!-- HALAMAN 2 (BELAKANG) -->
+  <section class="a4-page" id="page-2">
+    <header class="page-header">
+      <div class="ph-title">UAS Sistem Operasi (KOM1313) — Cara Hitung Cepat & Contoh Soal</div>
+      <div class="ph-meta">Halaman 2/2 · A4 (210&times;297 mm)</div>
+    </header>
+    <div class="cols-3" id="grid-p2">
+      <div class="col">
+<div class="card" data-card-id="1">
+  <div class="card-title">Cara 1. First-Fit, Best-Fit, Worst-Fit (Bab 9)</div>
+  <div class="soal-q">Lubang: 100K, 500K, 200K, 300K, 600K. Proses masuk urut: 212K, 417K, 112K, 426K.</div>
+  <ul class="dense-ul">
+    <li><strong>First-Fit (ambil pertama yg muat):</strong> 212K$\to$500K (sisa 288K); 417K$\to$600K (sisa 183K); 112K$\to$288K (sisa 176K); 426K nggak muat (tunggu).</li>
+    <li><strong>Best-Fit (ambil paling pas/kecil):</strong> 212K$\to$300K (sisa 88K); 417K$\to$500K (sisa 83K); 112K$\to$200K (sisa 88K); 426K$\to$600K (sisa 174K). Semua masuk.</li>
+    <li><strong>Worst-Fit (ambil paling gede):</strong> 212K$\to$600K (sisa 388K); 417K$\to$500K (sisa 83K); 112K$\to$388K (sisa 276K); 426K tunggu.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="2">
+  <div class="card-title">Cara 2. Ubah Alamat Paging (Bab 9)</div>
+  <div class="soal-q">Ukuran page = 4 KB (4096), alamat logis = 10.000. Di Page Table: Page 2 $\to$ Frame 5. Cari alamat fisik.</div>
+  <ul class="dense-ul">
+    <li><strong>Cari nomor page ($p$):</strong> bagi bulat $\lfloor 10000 / 4096 \rfloor = \mathbf{2}$.</li>
+    <li><strong>Cari offset ($d$):</strong> sisa bagi $10000 \bmod 4096 = \mathbf{1808}$.</li>
+    <li><strong>Cek tabel:</strong> Page 2 ada di Frame $f = 5$.</li>
+    <li><strong>Alamat fisik:</strong> $(f \times 4096) + d = (5 \times 4096) + 1808 = \mathbf{22.288}$.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="3">
+  <div class="card-title">Cara 3. Hitung EAT Paging + TLB (Bab 9)</div>
+  <div class="soal-q">RAM $m = 100\text{ ns}$, TLB $t = 20\text{ ns}$. Hitung EAT kalau hit ratio $\alpha = 80\%$ dan $\alpha = 98\%$.</div>
+  <ul class="dense-ul">
+    <li><strong>Inti:</strong> kalau hit ($\alpha$) cuma 1x RAM ($t+m$); kalau miss ($1-\alpha$) jadi 2x RAM ($t+2m$).</li>
+    <li>$\alpha = 0.80$: $0.80(120) + 0.20(220) = 96 + 44 = \mathbf{140\text{ ns}}$ (lebih lambat 40%).</li>
+    <li>$\alpha = 0.98$: $0.98(120) + 0.02(220) = 117.6 + 4.4 = \mathbf{122\text{ ns}}$.</li>
+    <li>Kalau $t$ nggak disebut: $0.8(100) + 0.2(200) = \mathbf{120\text{ ns}}$.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="4">
+  <div class="card-title">Cara 4. Hitung EAT Demand Paging (Bab 10)</div>
+  <div class="soal-q">$ma = 200\text{ ns}$, waktu page fault $= 8\text{ ms} = 8.000.000\text{ ns}$. Jika $p = 0.001$, berapa EAT dan batas $p$ biar lambat $< 10\%$?</div>
+  <ul class="dense-ul">
+    <li><strong>Samakan satuan dulu ke ns!</strong> ($1\text{ ms} = 10^6\text{ ns}$).</li>
+    <li>$p = 0.001$: $(0.999)(200) + (0.001)(8.000.000) \approx \mathbf{8.200\text{ ns}}$ (40x lebih lambat).</li>
+    <li><strong>Biar lambat $< 10\%$ ($\text{EAT} < 220$):</strong> $200 + 7.999.800p < 220 \implies p < \frac{20}{7.999.800} \approx \mathbf{2.5 \times 10^{-6}}$ (maks 1 fault tiap 400.000 akses).</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="5">
+  <div class="card-title">Cara 5. Tracing Page Replacement (Bab 10)</div>
+  <div class="soal-q">Urutan: <code>7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1</code> (20 akses), 3 frame. Bandingkan FIFO, OPT, LRU.</div>
+  <ul class="dense-ul">
+    <li><strong>FIFO (15 fault):</strong> buang yg paling tua masuk. <code>7,0,1</code> (3 fault), 2 ganti 7, 3 ganti 0, 0 ganti 1, 4 ganti 2, 2 ganti 3, 3 ganti 0, 0 ganti 4, 1 ganti 2, 2 ganti 3, 7 ganti 0, 0 ganti 1, 1 ganti 2 = <strong>15 fault</strong>.</li>
+    <li><strong>OPT (9 fault):</strong> intip ke kanan, buang yg munculnya paling jauh. Pas 2 masuk, di kanan <code>7</code> paling jauh $\to$ ganti 7. Total = <strong>9 fault</strong>.</li>
+    <li><strong>LRU (12 fault):</strong> intip ke kiri, buang yg terakhir dipakainya paling lama. Pas 2 masuk ganti 7; pas 3 masuk, 0 baru dipakai $\to$ ganti 1. Total = <strong>12 fault</strong>.</li>
+  </ul>
+</div>
+</div>
+      <div class="col">
+<div class="card" data-card-id="6">
+  <div class="card-title">Cara 6. Belady's Anomaly pada FIFO (Bab 10)</div>
+  <div class="soal-q">Urutan: <code>1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5</code>. Bandingkan FIFO 3 frame vs 4 frame.</div>
+  <ul class="dense-ul">
+    <li><strong>3 Frame:</strong> hit di <code>1,2</code> dan <code>5</code> akhir $\to$ <strong>9 fault</strong>.</li>
+    <li><strong>4 Frame:</strong> hit cuma di <code>1,2</code> tengah $\to$ <strong>10 fault</strong>.</li>
+    <li>Nambah frame malah makin banyak fault. Cuma kejadian di FIFO (OPT &amp; LRU aman).</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="7">
+  <div class="card-title">Cara 7. Buddy System &amp; Row-Major (Bab 10)</div>
+  <ul class="dense-ul">
+    <li><strong>Buddy System:</strong> RAM 256 KB, minta 21 KB $\to$ bulatkan ke pangkat 2 di atasnya = <strong>32 KB</strong>. Belah terus: $256 \to (128,128) \to (64,64) \to \mathbf{(32,32)}$. Sisa dalam blok $= 32 - 21 = 11\text{ KB}$. Pas selesai, gabung lagi sama kembarannya.</li>
+    <li><strong>Row-Major:</strong> <code>int A[128][128]</code>, 1 page = 128 int (1 baris), cuma 1 frame:
+      <br>• Loop kolom di luar (<code>for j.. for i..</code>): tiap akses beda baris $\to$ <strong>16.384 fault</strong>.
+      <br>• Loop baris di luar (<code>for i.. for j..</code>): 1 baris cuma 1 fault $\to$ <strong>128 fault</strong>.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="8">
+  <div class="card-title">Cara 8. Disk Scheduling (Bab 11)</div>
+  <div class="soal-q">Silinder 0–199, head di <strong>53</strong> (arah ke 0 utk SCAN/LOOK). Antrean: <code>98, 183, 37, 122, 14, 124, 65, 67</code>.</div>
+  <table class="mini-tbl">
+    <thead><tr><th>Algoritma</th><th>Urutan Jalan Head</th><th>Total</th></tr></thead>
+    <tbody>
+      <tr><td><strong>FCFS</strong></td><td>53$\to$98$\to$183$\to$37$\to$122$\to$14$\to$124$\to$65$\to$67</td><td><strong>640</strong></td></tr>
+      <tr><td><strong>SSTF</strong></td><td>53$\to$65$\to$67$\to$37$\to$14$\to$98$\to$122$\to$124$\to$183</td><td><strong>236</strong></td></tr>
+      <tr><td><strong>SCAN ($\to$0)</strong></td><td>53$\to$37$\to$14$\to$<strong>0</strong>$\to$65$\to$67$\to$98$\to$122$\to$124$\to$183</td><td><strong>236</strong></td></tr>
+      <tr><td><strong>C-SCAN ($\to$199)</strong></td><td>53$\to$65$\to$...$\to$183$\to$<strong>199$\to$0</strong>$\to$14$\to$37</td><td><strong>382</strong> (183*)</td></tr>
+      <tr><td><strong>LOOK ($\to$0)</strong></td><td>53$\to$37$\to$14$\to$65$\to$67$\to$98$\to$122$\to$124$\to$183</td><td><strong>208</strong></td></tr>
+      <tr><td><strong>C-LOOK ($\to$199)</strong></td><td>53$\to$65$\to$...$\to$183$\to$14$\to$37</td><td><strong>322</strong> (153*)</td></tr>
+    </tbody>
+  </table>
+  <div style="font-size:0.86em; color:var(--muted);">*Angka dalam kurung: kalau lompatan balik 199$\to$0 (199) / 183$\to$14 (169) nggak dihitung.</div>
+</div>
+
+<div class="card" data-card-id="9">
+  <div class="card-title">Cara 9. Hitung Kapasitas RAID (Bab 11)</div>
+  <div class="soal-q">Ada <strong>4 disk @ 1 TB</strong>. Bandingkan kapasitas pakai &amp; ketahanan rusak:</div>
+  <ul class="dense-ul">
+    <li><strong>RAID 0:</strong> $4 \times 1 = \mathbf{4\text{ TB}}$, 1 disk rusak = semua data hilang.</li>
+    <li><strong>RAID 1 / RAID 10:</strong> $4/2 = \mathbf{2\text{ TB}}$, aman 1 disk per pasangan.</li>
+    <li><strong>RAID 5:</strong> $(4 - 1) \times 1 = \mathbf{3\text{ TB}}$, aman 1 disk rusak (parity disebar).</li>
+    <li><strong>RAID 6:</strong> $(4 - 2) \times 1 = \mathbf{2\text{ TB}}$, aman 2 disk rusak barengan.</li>
+  </ul>
+</div>
+</div>
+      <div class="col">
+<div class="card" data-card-id="10">
+  <div class="card-title">Cara 10. Ukuran Maks File Inode (Bab 14)</div>
+  <div class="soal-q">Block = 4 KB (4096 B), pointer = 4 B. Inode: 12 direct, 1 single, 1 double, 1 triple indirect.</div>
+  <ul class="dense-ul">
+    <li><strong>Step 1 — Pointer per blok:</strong> $P = 4096 / 4 = \mathbf{1024} = 2^{10}$.</li>
+    <li>Direct: $12 \times 4\text{ KB} = 48\text{ KB}$.</li>
+    <li>Single Indirect: $2^{10} \times 4\text{ KB} = 4\text{ MB}$.</li>
+    <li>Double Indirect: $(2^{10})^2 \times 4\text{ KB} = 4\text{ GB}$.</li>
+    <li>Triple Indirect: $(2^{10})^3 \times 4\text{ KB} = 4\text{ TB}$.</li>
+    <li><strong>Total:</strong> $48\text{ KB} + 4\text{ MB} + 4\text{ GB} + 4\text{ TB} \approx \mathbf{4.004\text{ TB}}$.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="11">
+  <div class="card-title">Cara 11. Ukuran Free-Space Bitmap (Bab 14)</div>
+  <div class="soal-q">Disk 1 TB ($2^{40}$ B), block 4 KB ($2^{12}$ B). Berapa ukuran bitmap?</div>
+  <ul class="dense-ul">
+    <li>Jumlah blok $= 2^{40}/2^{12} = 2^{28}$ blok.</li>
+    <li>Tiap blok butuh 1 bit $\to$ $2^{28}\text{ bit} / 8 = 2^{25}\text{ byte} = \mathbf{32\text{ MB}}$ (0.003% disk).</li>
+    <li>Nomor blok kosong pertama $= (\text{word\_0\_ke-}n \times \text{bit\_per\_word}) + \text{posisi\_bit\_1}$.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="12">
+  <div class="card-title">Cara 12. Baca Access Matrix (Bab 17)</div>
+  <table class="mini-tbl">
+    <thead><tr><th>Domain \ Objek</th><th>F1</th><th>F2</th><th>Printer</th></tr></thead>
+    <tbody>
+      <tr><td><strong>D1</strong></td><td>read</td><td>—</td><td>print</td></tr>
+      <tr><td><strong>D2</strong></td><td>read, write</td><td>execute</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <ul class="dense-ul">
+    <li><strong>ACL (baca per kolom):</strong> F1: $\langle D1, r\rangle, \langle D2, rw\rangle$; F2: $\langle D2, x\rangle$; Printer: $\langle D1, \text{print}\rangle$.</li>
+    <li><strong>Capability (baca per baris):</strong> D1: $\langle F1, r\rangle, \langle \text{Printer}, \text{print}\rangle$; D2: $\langle F1, rw\rangle, \langle F2, x\rangle$.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="13">
+  <div class="card-title">Cara 13. Bedakan Kasus Security &amp; VM (Bab 16 &amp; 18)</div>
+  <ul class="dense-ul">
+    <li><strong>RSA Enkripsi vs Tanda Tangan:</strong> Enkripsi pesan = kunci pakai <em>Public Key penerima</em> (cuma dia yg bisa buka). Tanda tangan digital = kunci hash pakai <em>Private Key pengirim</em> (semua orang bisa cek pakai Public Key pengirim).</li>
+    <li><strong>VM vs Container:</strong> Butuh OS beda (mis. Windows di atas Linux) $\to$ <strong>VM</strong>. Cuma butuh jalanin banyak app Linux di 1 host Linux $\to$ <strong>Container</strong> (nebeng kernel).</li>
+    <li><strong>Ballooning vs Live Migration:</strong> Host kehabisan RAM $\to$ Ballooning &amp; Page De-duplication. Pindah VM tanpa mati buat maintenance $\to$ Live Migration (syarat: shared storage + jaringan + CPU cocok).</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="14">
+  <div class="card-title note-head">Ingat Cepat Pas Ujian</div>
+  <div class="note-box">
+    <ol class="note-list">
+      <li>Paging hilangin external frag, tapi masih ada internal frag (di page terakhir).</li>
+      <li>Belady's Anomaly cuma ada di FIFO (OPT dan LRU nggak kena).</li>
+      <li>SCAN mentok sampai 0/199; LOOK balik di request terakhir.</li>
+      <li>SSD baca/tulis per page, tapi hapus wajib per block.</li>
+      <li>RAID 1+0 lebih tahan rusak daripada RAID 0+1.</li>
+      <li>Acyclic-Graph nggak boleh muter/siklus; General Graph butuh GC.</li>
+      <li>ACL = kolom (objek); Capability = baris (domain).</li>
+      <li>Password disimpan sebagai hash + salt, bukan plaintext/enkripsi.</li>
+      <li>Container berbagi kernel host; VM bawa OS penuh sendiri.</li>
+      <li><code>popf</code> di x86 sensitif tapi non-privileged $\to$ Binary Translation / VT-x.</li>
+    </ol>
+  </div>
+</div>
+</div>
+    </div>
+    <footer class="page-footer">
+      <span>KOM1313 Sistem Operasi · Langkah Kerja & Contoh Hitungan</span>
+      <span>Halaman 2</span>
+    </footer>
+    <div class="a4-cutoff-marker">Konten melebihi batas A4 (297 mm). Kecilkan font Hal 2 (A-).</div>
+  </section>
+
+  <script>
+    let s1 = 1.00;
+    let s2 = 1.00;
+    const initialCards = { p1: [], p2: [] };
+
+    function captureInitialOrder() {
+      ['p1', 'p2'].forEach(k => {
+        const grid = document.getElementById('grid-' + k);
+        const cards = Array.from(grid.querySelectorAll('.card'));
+        cards.sort((a, b) => Number(a.dataset.cardId) - Number(b.dataset.cardId));
+        initialCards[k] = cards;
+      });
+    }
+
+    function balanceGrid(pageKey) {
+      const grid = document.getElementById('grid-' + pageKey);
+      if (!grid) return;
+      const cols = Array.from(grid.querySelectorAll('.col'));
+      const cards = initialCards[pageKey];
+      if (!cards || cards.length === 0) return;
+
+      const heights = cards.map(c => c.getBoundingClientRect().height || 80);
+
+      let bestSplit = [Math.ceil(cards.length / 3), Math.ceil((2 * cards.length) / 3)];
+      let bestMax = Infinity;
+
+      for (let i = 1; i < cards.length - 1; i++) {
+        for (let j = i + 1; j < cards.length; j++) {
+          const h1 = heights.slice(0, i).reduce((a, b) => a + b, 0);
+          const h2 = heights.slice(i, j).reduce((a, b) => a + b, 0);
+          const h3 = heights.slice(j).reduce((a, b) => a + b, 0);
+          const mx = Math.max(h1, h2, h3);
+          const spread = mx - Math.min(h1, h2, h3);
+          const score = mx + spread * 0.15;
+          if (score < bestMax) {
+            bestMax = score;
+            bestSplit = [i, j];
+          }
+        }
+      }
+
+      cols.forEach(c => (c.innerHTML = ''));
+      cards.slice(0, bestSplit[0]).forEach(c => cols[0].appendChild(c));
+      cards.slice(bestSplit[0], bestSplit[1]).forEach(c => cols[1].appendChild(c));
+      cards.slice(bestSplit[1]).forEach(c => cols[2].appendChild(c));
+    }
+
+    function measurePage(pageNum) {
+      const page = document.getElementById('page-' + pageNum);
+      const grid = document.getElementById('grid-p' + pageNum);
+      const gauge = document.getElementById('gauge-p' + pageNum);
+      if (!page || !grid || !gauge) return;
+
+      const rulerH = document.getElementById('metric-ruler-a4').getBoundingClientRect().height || 1122.5;
+      const headerH = page.querySelector('.page-header').getBoundingClientRect().height;
+      const footerH = page.querySelector('.page-footer').getBoundingClientRect().height;
+      const style = window.getComputedStyle(page);
+      const padV = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      const availH = rulerH - padV - headerH - footerH - 12;
+
+      const cols = Array.from(grid.querySelectorAll('.col'));
+      const maxColH = Math.max(...cols.map(c => c.scrollHeight));
+      const pct = Math.round((maxColH / availH) * 100);
+
+      gauge.classList.remove('warn', 'overflow');
+      page.classList.remove('is-overflow');
+      if (pct > 100) {
+        gauge.textContent = `Hal ${pageNum}: ${pct}% Lebih`;
+        gauge.classList.add('overflow');
+        page.classList.add('is-overflow');
+      } else if (pct >= 96) {
+        gauge.textContent = `Hal ${pageNum}: ${pct}% Penuh`;
+        gauge.classList.add('warn');
+      } else {
+        gauge.textContent = `Hal ${pageNum}: ${pct}% Pas A4`;
+      }
+    }
+
+    function updateLayout() {
+      document.documentElement.style.setProperty('--scale-p1', s1.toFixed(2));
+      document.documentElement.style.setProperty('--scale-p2', s2.toFixed(2));
+      document.getElementById('lbl-s1').textContent = Math.round(s1 * 100) + '%';
+      document.getElementById('lbl-s2').textContent = Math.round(s2 * 100) + '%';
+      requestAnimationFrame(() => {
+        balanceGrid('p1');
+        balanceGrid('p2');
+        requestAnimationFrame(() => {
+          measurePage(1);
+          measurePage(2);
+        });
+      });
+    }
+
+    function adjScale(pageNum, delta) {
+      if (pageNum === 1) s1 = Math.max(0.72, Math.min(1.36, s1 + delta));
+      else s2 = Math.max(0.72, Math.min(1.36, s2 + delta));
+      updateLayout();
+    }
+
+    function resetScale() {
+      s1 = 1.00;
+      s2 = 1.00;
+      updateLayout();
+    }
+
+    function setView(mode) {
+      const p1 = document.getElementById('page-1');
+      const p2 = document.getElementById('page-2');
+      p1.style.display = (mode === 'all' || mode === 'p1') ? 'flex' : 'none';
+      p2.style.display = (mode === 'all' || mode === 'p2') ? 'flex' : 'none';
+      ['all', 'p1', 'p2'].forEach(m => {
+        document.getElementById('btn-view-' + m).classList.toggle('active', m === mode);
+      });
+    }
+
+    function triggerKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      captureInitialOrder();
+      updateLayout();
+    }
+
+    window.addEventListener('load', () => {
+      if (initialCards.p1.length === 0) {
+        captureInitialOrder();
+        updateLayout();
+      }
+    });
+  </script>
+</body>
+</html>

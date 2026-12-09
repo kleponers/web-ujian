@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheat Sheet A4 (2 Halaman) — UAS KDJK (KOM1314)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="triggerKaTeX()"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    :root {
+      --scale-p1: 1.00;
+      --scale-p2: 1.00;
+      --base-p1: 10.0px;
+      --base-p2: 12.2px;
+      --ink: #111827;
+      --ink-soft: #374151;
+      --muted: #6b7280;
+      --rule: #d1d5db;
+      --rule-strong: #1f2937;
+      --tint: #f8fafc;
+      --tint-head: #f1f5f9;
+      --accent: #1e3a8a;
+    }
+    body {
+      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #e2e8f0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* CONTROL BAR (HIDDEN ON PRINT) */
+    .control-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: #111827;
+      color: #f3f4f6;
+      padding: 7px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      border-bottom: 1px solid #374151;
+    }
+    .cb-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cb-title {
+      font-weight: 700;
+      font-size: 12px;
+      color: #f9fafb;
+    }
+    .tab-btn, .cb-btn {
+      background: #1f2937;
+      color: #e5e7eb;
+      border: 1px solid #374151;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #f9fafb; border-color: #f9fafb; color: #111827; }
+    .cb-btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .gauge-pill {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: #064e3b;
+      color: #d1fae5;
+      border: 1px solid #059669;
+    }
+    .gauge-pill.warn { background: #78350f; color: #fef3c7; border-color: #d97706; }
+    .gauge-pill.overflow { background: #7f1d1d; color: #fee2e2; border-color: #dc2626; }
+
+    /* TRUE PHYSICAL A4 SHEET (210mm x 297mm) */
+    #metric-ruler-a4 {
+      position: fixed;
+      top: 0;
+      left: -9999px;
+      width: 210mm;
+      height: 297mm;
+      pointer-events: none;
+    }
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      max-height: 297mm;
+      margin: 12px auto;
+      background: #ffffff;
+      padding: 5mm 5.5mm 4mm;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    #page-1 { font-size: calc(var(--base-p1) * var(--scale-p1)); line-height: 1.24; }
+    #page-2 { font-size: calc(var(--base-p2) * var(--scale-p2)); line-height: 1.24; }
+
+    .soal-q code, code { overflow-wrap: anywhere; }
+
+    @media print {
+      body { background: #fff; }
+      .control-bar, .a4-cutoff-marker { display: none !important; }
+      .a4-page {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        break-after: page;
+        display: flex !important;
+      }
+      .a4-page:last-of-type { page-break-after: auto; break-after: auto; }
+    }
+
+    /* CLEAN ACADEMIC MASTHEAD */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.5px solid var(--rule-strong);
+      padding-bottom: 2.5px;
+      margin-bottom: 4.5px;
+      flex-shrink: 0;
+    }
+    .ph-title {
+      font-size: 1.22em;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .ph-meta {
+      font-size: 0.88em;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* 3-COLUMN GRID */
+    .cols-3 {
+      display: flex;
+      gap: 2.6mm;
+      flex: 1 1 auto;
+      align-items: flex-start;
+      min-height: 0;
+    }
+    .col {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5px;
+    }
+
+    /* SECTION BLOCKS */
+    .card {
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 0.5px solid var(--rule);
+      padding: 2.5px 1px 3.5px;
+      background: #ffffff;
+    }
+    .card-title {
+      font-size: 1.04em;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2.5px;
+      letter-spacing: -0.01em;
+    }
+    .card-title.note-head {
+      color: var(--ink);
+    }
+
+    .dense-ul {
+      padding-left: 10px;
+      margin: 0;
+    }
+    .dense-ul li {
+      margin-bottom: 1.8px;
+      color: var(--ink);
+    }
+    .dense-ul li:last-child { margin-bottom: 0; }
+
+    /* CALLOUTS */
+    .formula-box {
+      background: var(--tint);
+      border-left: 2px solid var(--accent);
+      border-top: 0.5px solid var(--rule);
+      border-right: 0.5px solid var(--rule);
+      border-bottom: 0.5px solid var(--rule);
+      padding: 2.5px 4.5px;
+      margin: 2.5px 0;
+    }
+    .soal-q {
+      background: var(--tint);
+      border-left: 2px solid var(--rule-strong);
+      padding: 2.5px 4.5px;
+      margin-bottom: 2.5px;
+      color: var(--ink);
+      font-size: 0.96em;
+    }
+    .note-box {
+      background: var(--tint);
+      border: 0.5px solid var(--rule);
+      padding: 3px 5px;
+    }
+    .note-list {
+      padding-left: 11px;
+      margin: 0;
+    }
+    .note-list li {
+      margin-bottom: 1.4px;
+      color: var(--ink-soft);
+    }
+
+    /* BOOKTABS-STYLE TABLES */
+    table.mini-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2.5px 0;
+      font-size: 0.93em;
+    }
+    table.mini-tbl th {
+      background: var(--tint-head);
+      color: var(--ink);
+      font-weight: 700;
+      text-align: left;
+      padding: 2px 3.5px;
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 0.75px solid var(--rule-strong);
+    }
+    table.mini-tbl td {
+      padding: 1.8px 3.5px;
+      border-bottom: 0.5px solid #e5e7eb;
+      vertical-align: top;
+      color: var(--ink);
+    }
+    table.mini-tbl tr:last-child td {
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    code {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.92em;
+      background: #f1f5f9;
+      padding: 0 2px;
+      border-radius: 2px;
+      color: #0f172a;
+    }
+
+    .katex { font-size: 1.01em !important; }
+    .katex-display { margin: 2px 0 !important; }
+
+    .page-footer {
+      border-top: 0.75px solid var(--rule);
+      padding-top: 2px;
+      margin-top: 3px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82em;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .a4-cutoff-marker {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(185, 28, 28, 0.92);
+      color: #fff;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      z-index: 50;
+    }
+    .a4-page.is-overflow .a4-cutoff-marker { display: block; }
+    .a4-page.is-overflow { outline: 2px solid #dc2626; }
+  </style>
+</head>
+<body>
+  <div id="metric-ruler-a4"></div>
+
+  <div class="control-bar">
+    <div class="cb-group">
+      <span class="cb-title">UAS KDJK (KOM1314) · Pertemuan 9–15 + Leon-Garcia</span>
+      <button type="button" class="tab-btn active" id="btn-view-all" onclick="setView('all')">Semua (2 Hal)</button>
+      <button type="button" class="tab-btn" id="btn-view-p1" onclick="setView('p1')">Halaman 1</button>
+      <button type="button" class="tab-btn" id="btn-view-p2" onclick="setView('p2')">Halaman 2</button>
+    </div>
+    <div class="cb-group">
+      <span>Hal 1:</span>
+      <button type="button" class="cb-btn" onclick="adjScale(1, -0.04)">A-</button>
+      <span id="lbl-s1" style="min-width:34px;text-align:center;font-weight:700;">100%</span>
+      <button type="button" class="cb-btn" onclick="adjScale(1, 0.04)">A+</button>
+      <span style="margin-left:6px;">Hal 2:</span>
+      <button type="button" class="cb-btn" onclick="adjScale(2, -0.04)">A-</button>
+      <span id="lbl-s2" style="min-width:34px;text-align:center;font-weight:700;">100%</span>
+      <button type="button" class="cb-btn" onclick="adjScale(2, 0.04)">A+</button>
+      <button type="button" class="cb-btn" onclick="resetScale()">Reset</button>
+    </div>
+    <div class="cb-group">
+      <span id="gauge-p1" class="gauge-pill">Hal 1: ...</span>
+      <span id="gauge-p2" class="gauge-pill">Hal 2: ...</span>
+      <button type="button" class="cb-btn primary" onclick="window.print()">Cetak / PDF A4</button>
+    </div>
+  </div>
+
+  <!-- HALAMAN 1 (DEPAN) -->
+  <section class="a4-page" id="page-1">
+    <header class="page-header">
+      <div class="ph-title">UAS KDJK (KOM1314) — Ringkasan Cepat, Tabel & Rumus (P9–P15)</div>
+      <div class="ph-meta">Halaman 1/2 · A4 (210&times;297 mm)</div>
+    </header>
+    <div class="cols-3" id="grid-p1">
+      <div class="col">
+<div class="card" data-card-id="1">
+  <div class="card-title">1. Packet-Switching &amp; Routing (P9)</div>
+  <table class="mini-tbl">
+    <thead><tr><th>Beda</th><th>Datagram (IP)</th><th>Virtual Circuit (ATM/MPLS)</th></tr></thead>
+    <tbody>
+      <tr><td>Koneksi</td><td>Langsung kirim (tanpa setup)</td><td>Bikin jalur dulu (call setup)</td></tr>
+      <tr><td>Header</td><td>Pakai alamat tujuan lengkap</td><td>Pakai label pendek (VCI/Label)</td></tr>
+      <tr><td>Urutan</td><td>Rute bisa beda, bisa nyasar urut</td><td>Lewat jalur tetap, selalu urut</td></tr>
+    </tbody>
+  </table>
+  <ul class="dense-ul">
+    <li><strong>Forwarding vs Routing:</strong> Forwarding = aksi router dorong paket ke port keluar sesuai tabel. Routing = algoritma buat nyusun isi tabelnya.</li>
+    <li><strong>Autonomous System (AS):</strong> jaringan besar dgn 1 admin (ASN IPB = 17553). IGP (di dalam AS: RIP, OSPF) vs EGP (antar AS: BGP4, ikut aturan/policy).</li>
+    <li><strong>Bellman-Ford (Distance Vector, RIP):</strong> tiap router tukeran jarak sama tetangga: $D_i = \min_j(d_{ij} + D_j)$. Kelemahan: <em>count-to-infinity</em>.</li>
+    <li><strong>Dijkstra (Link State, OSPF):</strong> tahu peta jaringan utuh; pilih node terdekat lalu update tetangganya $D_j = \min(D_j, D_i + c_{ij})$.</li>
+    <li><strong>Antrean &amp; RED:</strong> FIFO, Priority, WFQ (adil sesuai bobot), DRR. <strong>RED</strong> sengaja buang sedikit paket sebelum penuh biar TCP nggak barengan turunin speed (<em>global synchronization</em>).</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="2">
+  <div class="card-title">2. Header IPv4, Fragmentasi &amp; Kelas IP (P10)</div>
+  <ul class="dense-ul">
+    <li><strong>Header IPv4:</strong> min 20 byte (maks 60 B kalau ada options). Field penting: Version(4), IHL ($\times 4$ B), Total Length, ID/Flags/<strong>Fragment Offset ($\times 8$ B)</strong>, TTL, Protocol (1=ICMP, 6=TCP, 17=UDP), Checksum.</li>
+    <li><strong>Fragmentasi IPv4:</strong> kalau paket lebih gede dari MTU, router pecah paket; bit MF=1 kecuali potongan terakhir. <strong>Baru disatuin lagi di host tujuan</strong> (router tengah nggak nyatuin). IPv6 nggak ada fragmentasi di router.</li>
+  </ul>
+  <table class="mini-tbl">
+    <thead><tr><th>Kelas</th><th>Bit Awal</th><th>Oktet 1</th><th>Default</th><th>Skala</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A</strong></td><td><code>0</code></td><td>0–127</td><td><code>/8</code></td><td>Sangat besar</td></tr>
+      <tr><td><strong>B</strong></td><td><code>10</code></td><td>128–191</td><td><code>/16</code></td><td>Menengah</td></tr>
+      <tr><td><strong>C</strong></td><td><code>110</code></td><td>192–223</td><td><code>/24</code></td><td>Kecil (254 host)</td></tr>
+      <tr><td><strong>D</strong></td><td><code>1110</code></td><td>224–239</td><td>—</td><td>Multicast</td></tr>
+      <tr><td><strong>E</strong></td><td><code>1111</code></td><td>240–255</td><td>—</td><td>Eksperimen</td></tr>
+    </tbody>
+  </table>
+  <ul class="dense-ul">
+    <li><strong>Private IP (lokal, nggak ke internet):</strong> <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code> (<code>172.16</code>–<code>31</code>), <code>192.168.0.0/16</code>. Loopback: <code>127.0.0.0/8</code>.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="3">
+  <div class="card-title">3. CIDR, VLSM &amp; Tabel Cepat Prefix (P11)</div>
+  <div class="formula-box">
+    $\text{NetID} = \text{IP} \land \text{Mask}$ &nbsp;|&nbsp; $\text{Total IP} = 2^{32-n}$ &nbsp;|&nbsp; $\text{Host Pakai} = 2^{32-n} - 2$
+  </div>
+  <table class="mini-tbl">
+    <thead><tr><th>Prefix</th><th>Subnet Mask</th><th>Total</th><th>Usable</th><th>Pecahan (/24)</th></tr></thead>
+    <tbody>
+      <tr><td><code>/24</code></td><td>255.255.255.<strong>0</strong></td><td>256</td><td>254</td><td>1 blok utuh</td></tr>
+      <tr><td><code>/25</code></td><td>255.255.255.<strong>128</strong></td><td>128</td><td>126</td><td>2 subnet</td></tr>
+      <tr><td><code>/26</code></td><td>255.255.255.<strong>192</strong></td><td>64</td><td>62</td><td>4 subnet</td></tr>
+      <tr><td><code>/27</code></td><td>255.255.255.<strong>224</strong></td><td>32</td><td>30</td><td>8 subnet</td></tr>
+      <tr><td><code>/28</code></td><td>255.255.255.<strong>240</strong></td><td>16</td><td>14</td><td>16 subnet</td></tr>
+      <tr><td><code>/29</code></td><td>255.255.255.<strong>248</strong></td><td>8</td><td>6</td><td>32 subnet</td></tr>
+      <tr><td><code>/30</code></td><td>255.255.255.<strong>252</strong></td><td>4</td><td>2</td><td>Link router-router</td></tr>
+    </tbody>
+  </table>
+  <ul class="dense-ul">
+    <li><strong>VLSM:</strong> selalu bagi mulai dari divisi yg butuh host paling banyak dulu.</li>
+    <li><strong>Supernetting:</strong> gabung $2^k$ blok berurutan $\to$ angka prefix dikurangi $k$.</li>
+    <li><strong>Longest Prefix Match:</strong> kalau ada beberapa rute yg cocok, router pilih yg angka <code>/n</code>-nya paling besar.</li>
+  </ul>
+</div>
+</div>
+      <div class="col">
+<div class="card" data-card-id="4">
+  <div class="card-title">4. IPv6 &amp; Beda TCP vs UDP (P11)</div>
+  <ul class="dense-ul">
+    <li><strong>IPv6 (128-bit):</strong> 8 blok hex dipisah <code>:</code>. Header tetap 40 B, standar LAN <code>/64</code>. Cara singkat: (1) buang angka 0 di depan tiap blok; (2) ganti deretan blok 0 terpanjang pakai <code>::</code> (cuma boleh 1 kali).</li>
+    <li><strong>TCP (Proto 6):</strong> bikin koneksi dulu, terjamin sampai &amp; urut, header 20 B. 6 Flags: <code>URG, ACK, PSH, RST, SYN, FIN</code>. Buka koneksi: 3-Way Handshake (SYN $\to$ SYN-ACK $\to$ ACK); tutup: 4-Way Close (TIME_WAIT = 2 MSL). Ada flow control (<code>rwnd</code>) &amp; congestion control (<code>cwnd</code>: Slow Start, AIMD).</li>
+    <li><strong>UDP (Proto 17):</strong> langsung kirim, header 8 B, nggak ada kirim ulang kalau hilang (dipakai DNS, DHCP, VoIP, live streaming).</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="5">
+  <div class="card-title">5. DHCP, NAT, Mobile IP &amp; Port Penting (P12)</div>
+  <ul class="dense-ul">
+    <li><strong>DHCP (UDP 67/68):</strong> bagi IP otomatis (punya batas waktu/lease). 4 tahap <strong>D-O-R-A</strong>: Discover (broadcast) $\to$ Offer $\to$ Request $\to$ Acknowledge (+ NAK).</li>
+    <li><strong>NAT &amp; PAT:</strong> ubah IP Private $\leftrightarrow$ Public. <strong>PAT</strong> (Overload NAT) bedain tiap PC pakai nomor port biar puluhan PC bisa nebeng 1 IP Public.</li>
+    <li><strong>Mobile IP:</strong> biar HP/laptop nggak putus koneksi pas pindah jaringan; pakai Home Agent (HA), Foreign Agent (FA), dan Care-of Address (CoA) buat tunnel.</li>
+  </ul>
+  <table class="mini-tbl">
+    <thead><tr><th>Protokol</th><th>Port</th><th>Transport</th><th>Kegunaan</th></tr></thead>
+    <tbody>
+      <tr><td><strong>DNS</strong></td><td>53</td><td>UDP/TCP</td><td>Ubah nama domain $\leftrightarrow$ IP</td></tr>
+      <tr><td><strong>HTTP / HTTPS</strong></td><td>80 / 443</td><td>TCP</td><td>Buka web / Web aman TLS</td></tr>
+      <tr><td><strong>FTP / TFTP</strong></td><td>20,21 / 69</td><td>TCP / UDP</td><td>Transfer file (21 kontrol, 20 data)</td></tr>
+      <tr><td><strong>SMTP</strong></td><td>25</td><td>TCP</td><td>Kirim email</td></tr>
+      <tr><td><strong>POP3 / IMAP</strong></td><td>110 / 143</td><td>TCP</td><td>Ambil / sinkron email</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card" data-card-id="6">
+  <div class="card-title">6. ATM, MPLS, RSVP, VPN &amp; RIPv2 (P13)</div>
+  <ul class="dense-ul">
+    <li><strong>ATM:</strong> ukuran sel selalu tetap 53 byte (5 B header + 48 B isi, efisiensi 90.57%). AAL1 (CBR), AAL2 (VBR), AAL3/4, AAL5 (SEAL utk data IP).</li>
+    <li><strong>Overlay vs Peer:</strong> Overlay = IP jalan di atas ATM (CLIP, LANE, NHRP, MPOA; 2 sistem kontrol terpisah). Peer = 1 sistem kontrol gabung.</li>
+    <li><strong>MPLS (Layer 2.5):</strong> forward cepat cukup lihat label pendek (nggak perlu cek IP panjang). LER (pinggir: pasang/copot label), LSR (tengah: tukar label), LSP (jalur), FEC, LDP/RSVP-TE.</li>
+    <li><strong>RSVP:</strong> pesan jalur QoS pakai PATH (dari pengirim) &amp; RESV (dari penerima). Sifatnya <strong>receiver-initiated</strong> &amp; <strong>soft state</strong> (harus di-refresh berkala).</li>
+    <li><strong>VPN &amp; RIPv2:</strong> VPN = terowongan terenkripsi di internet. RIPv2 = Distance Vector yg dukung CIDR/VLSM, maks <strong>15 hop</strong> (16 = unreachable).</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="7">
+  <div class="card-title">7. Keamanan Jaringan, RSA &amp; OSPF (P14)</div>
+  <ul class="dense-ul">
+    <li><strong>Ancaman &amp; X.800:</strong> Pasif (cuma nguping: sniffing, traffic analysis) vs Aktif (ngubah/ganggu: spoofing, MitM, replay, DoS/DDoS, ARP/DNS/DHCP spoofing). Layanan: CIA, Auth, Non-repudiation, Access Control.</li>
+    <li><strong>Simetris vs Asimetris:</strong> Simetris (DES 56b, 3DES, AES 128/192/256b, CBC), 1 kunci, cepat. Asimetris (RSA: $C = P^e \bmod n$, $P = C^d \bmod n$; DH, ECC), 2 kunci.</li>
+    <li><strong>Hash, Signature, PKI &amp; Kerberos:</strong> SHA-2/HMAC (cek keutuhan); Digital Signature (enkripsi hash pakai private key); CA (penerbit sertifikat); Kerberos (login pakai KDC &amp; tiket).</li>
+    <li><strong>IPSec (L3):</strong> <strong>AH</strong> (cuma auth+integritas, tanpa enkripsi) vs <strong>ESP</strong> (ada enkripsi + auth); Transport vs Tunnel Mode. SSL/TLS di atas TCP. Firewall, IDS (deteksi) vs IPS (blokir).</li>
+    <li><strong>OSPF (Link-State IGP):</strong> pakai Dijkstra, metrik = cost ($\propto 1/\text{BW}$), nggak kena batas 15 hop, dibagi per Area (Area 0 = backbone). Urutan: Hello $\to$ DBD $\to$ LSR/LSU/LSAck (4 tipe LSA).</li>
+  </ul>
+</div>
+</div>
+      <div class="col">
+<div class="card" data-card-id="8">
+  <div class="card-title">8. Traffic Shaping &amp; QoS (P15)</div>
+  <ul class="dense-ul">
+    <li><strong>Leaky Bucket:</strong> keluarin paket dengan kecepatan tetap (halusin lonjakan); kalau ember penuh, paket dibuang.</li>
+    <li><strong>Token Bucket:</strong> token masuk selaju $r$, tampung maks $b$ $\to$ boleh kirim ngebut (burst) sebesar $b$. Lama burst maks di kecepatan puncak $M$: $S = \frac{b}{M - r}$.</li>
+    <li><strong>Istilah Kinerja:</strong> Bandwidth (kapasitas maks), Throughput (kecepatan asli yg lewat), Delay (prop + trans + queue + proc), Jitter (beda-beda delay), RTT, Packet Loss.</li>
+    <li><strong>IntServ vs DiffServ:</strong> IntServ pesan jatah per-flow pakai RSVP (Guaranteed &amp; Controlled Load), ribet di jaringan gede. DiffServ cukup kelompokin per-class pakai <strong>DSCP 6-bit</strong> (EF, AF, DE) di router pinggir, gampang dipakai di jaringan besar.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="9">
+  <div class="card-title">9. Rumus Antrian M/M/1 &amp; Little's Law (P15)</div>
+  <div class="formula-box">
+    Paket datang $\lambda$ (pkt/s), dilayani $\mu$ (pkt/s). Biar nggak macet: $\rho = \frac{\lambda}{\mu} < 1$
+    $$N = \frac{\rho}{1 - \rho} \quad|\quad N_q = \frac{\rho^2}{1 - \rho}$$
+    $$T = \frac{1}{\mu - \lambda} \quad|\quad W = \frac{\rho}{\mu - \lambda}$$
+    <strong>Little's Law:</strong> $N = \lambda \cdot T$, &nbsp;$N_q = \lambda \cdot W$, &nbsp;$T = W + \frac{1}{\mu}$
+  </div>
+  <ul class="dense-ul">
+    <li>$N$ = rata-rata paket di sistem; $N_q$ = yg lagi ngantre; $T$ = total waktu di sistem; $W$ = waktu nunggu antre; peluang ada $k$ paket: $P_k = (1-\rho)\rho^k$.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="10">
+  <div class="card-title">10. Manajemen Jaringan: SNMP &amp; FCAPS (P15)</div>
+  <ul class="dense-ul">
+    <li><strong>SNMP (UDP 161 / 162 Trap):</strong> Manager pantau Agent (GetRequest, GetNext, Set, Response, Trap). Trap (162) = agent lapor sendiri kalau ada masalah.</li>
+    <li><strong>MIB, SMI &amp; OID:</strong> MIB = database info perangkat; SMI/ASN.1 = aturan nulisnya; OID = alamat pohon (ujung <code>.0</code> buat nilai tunggal, mis. <code>sysDescr.0</code>).</li>
+    <li><strong>FCAPS:</strong> Fault (gangguan), Configuration (setting), Accounting (kuota/tagihan), Performance (kecepatan), Security (keamanan).</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="11">
+  <div class="card-title">11. Suplemen Leon-Garcia: Multimedia</div>
+  <ul class="dense-ul">
+    <li><strong>Kompresi Lossless (utuh):</strong> Huffman (simbol sering dikasih kode pendek), RLE (ringkas data berulang), Lempel-Ziv (pakai kamus).</li>
+    <li><strong>Kompresi Lossy (buang yg nggak kerasa):</strong> Audio PCM/MP3; Gambar JPEG (DCT $8\times 8$ + kuantisasi); Video MPEG: I-frame (gambar utuh), P-frame (beda dr sebelumnya), B-frame (lihat depan-belakang, paling kecil).</li>
+    <li><strong>Protokol VoIP/Stream:</strong> RTP/RTCP (kirim suara/video + laporan kualitas lewat UDP), SIP &amp; H.323 (buat bikin/tutup panggilan).</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="12">
+  <div class="card-title note-head">Ingat Cepat Pas Ujian</div>
+  <div class="note-box">
+    <ol class="note-list">
+      <li>Fragment Offset IPv4 itu dikali 8 byte, bukan 1 byte.</li>
+      <li>VLSM wajib mulai dari kebutuhan host paling besar dulu.</li>
+      <li>Singkat IPv6: tanda <code>::</code> cuma boleh dipakai sekali.</li>
+      <li>IPSec AH nggak enkripsi isi paket; yang enkripsi itu ESP.</li>
+      <li>RSVP itu receiver-initiated (penerima yg pesan) &amp; soft state.</li>
+      <li>RIP maks 15 hop (Bellman-Ford); OSPF pakai cost $\propto 1/\text{BW}$ (Dijkstra).</li>
+      <li>BGP itu Path-Vector antar AS (ikut policy, bukan rute terpendek).</li>
+      <li>M/M/1 wajib $\rho = \lambda/\mu < 1$ dan satuan $\lambda, \mu$ harus sama.</li>
+      <li>IntServ = per-flow (RSVP); DiffServ = per-class (DSCP).</li>
+      <li>FTP pakai 2 port TCP (21 kontrol, 20 data); DHCP urutannya DORA.</li>
+    </ol>
+  </div>
+</div>
+</div>
+    </div>
+    <footer class="page-footer">
+      <span>KOM1314 KDJK · Ilmu Komputer IPB · Pertemuan 9–15 & Leon-Garcia 2nd Ed</span>
+      <span>Halaman 1</span>
+    </footer>
+    <div class="a4-cutoff-marker">Konten melebihi batas A4 (297 mm). Kecilkan font Hal 1 (A-).</div>
+  </section>
+
+  <!-- HALAMAN 2 (BELAKANG) -->
+  <section class="a4-page" id="page-2">
+    <header class="page-header">
+      <div class="ph-title">UAS KDJK (KOM1314) — Cara Hitung Cepat, Subnetting & Antrian</div>
+      <div class="ph-meta">Halaman 2/2 · A4 (210&times;297 mm)</div>
+    </header>
+    <div class="cols-3" id="grid-p2">
+      <div class="col">
+<div class="card" data-card-id="1">
+  <div class="card-title">Cara 1. Tracing Dijkstra — Graf A–F (P9)</div>
+  <div class="soal-q">Mulai dari <strong>A</strong>: A–B(2), A–D(1), B–C(3), B–D(2), D–E(1), C–E(1), C–F(5), E–F(2). Cari jalur terpendek.</div>
+  <table class="mini-tbl">
+    <thead><tr><th>Step</th><th>Sudah $N'$</th><th>D(B)</th><th>D(C)</th><th>D(D)</th><th>D(E)</th><th>D(F)</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>{A}</td><td>2,A</td><td>$\infty$</td><td><strong>1,A</strong></td><td>$\infty$</td><td>$\infty$</td></tr>
+      <tr><td>1</td><td>{A,D}</td><td><strong>2,A</strong></td><td>$\infty$</td><td>1,A</td><td><strong>2,D</strong></td><td>$\infty$</td></tr>
+      <tr><td>2</td><td>{A,D,E}</td><td><strong>2,A</strong></td><td>3,E</td><td>1,A</td><td>2,D</td><td>4,E</td></tr>
+      <tr><td>3</td><td>{A,D,E,B}</td><td>2,A</td><td><strong>3,E</strong></td><td>1,A</td><td>2,D</td><td>4,E</td></tr>
+      <tr><td>4</td><td>{A,D,E,B,C}</td><td>2,A</td><td>3,E</td><td>1,A</td><td>2,D</td><td><strong>4,E</strong></td></tr>
+    </tbody>
+  </table>
+  <div style="font-size:0.93em;">Tiap baris pilih yg terkecil lalu update tetangganya. Hasil: A$\to$F = <strong>4</strong> (<code>A-D-E-F</code>); A$\to$C = <strong>3</strong> (<code>A-D-E-C</code>).</div>
+</div>
+
+<div class="card" data-card-id="2">
+  <div class="card-title">Cara 2. Pecah Paket / Fragmentasi IPv4 (P10)</div>
+  <div class="soal-q">Paket <strong>4000 B</strong> (header 20 B + data 3980 B) lewat <strong>MTU = 1500 B</strong>. Pecah fragmennya.</div>
+  <ul class="dense-ul">
+    <li><strong>Data maks per fragmen:</strong> $1500 - 20 = 1480\text{ B}$ (cek habis dibagi 8: $1480/8 = 185$, pas).</li>
+    <li><strong>Frag 1:</strong> Data 1480 B (Total 1500 B), MF=1 (masih ada lanjutannya), Offset = <strong>0</strong>.</li>
+    <li><strong>Frag 2:</strong> Data 1480 B (Total 1500 B), MF=1, Offset = $1480/8 = \mathbf{185}$.</li>
+    <li><strong>Frag 3:</strong> Sisa $3980 - 2960 = 1020\text{ B}$ (Total 1040 B), MF=0 (terakhir), Offset = $2960/8 = \mathbf{370}$.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="3">
+  <div class="card-title">Cara 3. Cari NetID, Broadcast &amp; Host (P11)</div>
+  <div class="soal-q">Host <code>192.168.10.77/26</code>. Cari Mask, NetID, Broadcast, dan rentang host.</div>
+  <ul class="dense-ul">
+    <li><strong>Ukuran blok:</strong> $2^{32-26} = 2^6 = \mathbf{64}$ (kelipatan: 0, 64, 128, 192). Mask = <code>255.255.255.192</code>.</li>
+    <li><strong>NetID:</strong> angka 77 masuk blok 64–127 $\to$ awal blok <code>192.168.10.64/26</code>.</li>
+    <li><strong>Broadcast:</strong> ujung blok = <code>192.168.10.127</code>.</li>
+    <li><strong>Host Usable (62):</strong> antara NetID &amp; BC = <code>.65</code> s.d. <code>.126</code>.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="4">
+  <div class="card-title">Cara 4. Bagi Subnet VLSM (P11)</div>
+  <div class="soal-q">Blok <code>192.168.1.0/24</code> dibagi: A=100 host, B=50 host, C=20 host, D=2 host (link).</div>
+  <ul class="dense-ul">
+    <li><strong>Urutkan dari yg terbesar dulu:</strong> A(100), B(50), C(20), D(2).</li>
+    <li><strong>A (100 host $\to$ butuh 128 = $2^7$, <code>/25</code>):</strong> <code>.0/25</code> (host <code>.1–.126</code>, bc <code>.127</code>).</li>
+    <li><strong>B (50 host $\to$ butuh 64 = $2^6$, <code>/26</code>):</strong> lanjut <code>.128/26</code> (host <code>.129–.190</code>, bc <code>.191</code>).</li>
+    <li><strong>C (20 host $\to$ butuh 32 = $2^5$, <code>/27</code>):</strong> lanjut <code>.192/27</code> (host <code>.193–.222</code>, bc <code>.223</code>).</li>
+    <li><strong>D (2 host $\to$ butuh 4 = $2^2$, <code>/30</code>):</strong> lanjut <code>.224/30</code> (host <code>.225–.226</code>, bc <code>.227</code>).</li>
+  </ul>
+</div>
+</div>
+      <div class="col">
+<div class="card" data-card-id="5">
+  <div class="card-title">Cara 5. Gabung Rute / Supernetting (P11)</div>
+  <div class="soal-q">Gabungkan <code>200.1.0.0/24</code>, <code>200.1.1.0/24</code>, <code>200.1.2.0/24</code>, <code>200.1.3.0/24</code> jadi 1 rute.</div>
+  <ul class="dense-ul">
+    <li>Ubah oktet yg beda (oktet 3) ke biner: <code>0=00000000</code>, <code>1=00000001</code>, <code>2=00000010</code>, <code>3=00000011</code>.</li>
+    <li>Hitung bit depan yg sama: 16 bit awal + 6 bit sama (<code>000000</code>) = <strong><code>/22</code></strong>.</li>
+    <li><strong>Hasil:</strong> <code>200.1.0.0/22</code> (mask <code>255.255.252.0</code>, total 1024 IP).</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="6">
+  <div class="card-title">Cara 6. Longest Prefix Match (P11)</div>
+  <div class="soal-q">Rute: (1) <code>140.24.7.0/24 → IF0</code>, (2) <code>140.24.7.128/25 → IF1</code>, (3) <code>140.24.7.192/26 → IF2</code>. Tujuan: <code>140.24.7.200</code>.</div>
+  <ul class="dense-ul">
+    <li>Cek mana saja yg memuat <code>.200</code>: (1) 0–255 masuk, (2) 128–255 masuk, (3) 192–255 masuk.</li>
+    <li>Pilih angka <code>/n</code> yg paling besar (<code>/26 > /25 > /24</code>) $\to$ kirim ke <strong>IF2</strong>.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="7">
+  <div class="card-title">Cara 7. Singkat &amp; Balikin IPv6 (P11)</div>
+  <div class="soal-q">Singkat alamat <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code>.</div>
+  <ul class="dense-ul">
+    <li><strong>Step 1 (buang 0 di depan tiap blok):</strong> <code>2001:db8:0:0:0:ff00:42:8329</code>.</li>
+    <li><strong>Step 2 (ganti deretan 0 terpanjang pakai <code>::</code>):</strong> <code>2001:db8::ff00:42:8329</code>.</li>
+    <li><strong>Cara balikin:</strong> hitung blok yg kelihatan (ada 5), berarti <code>::</code> isinya $8 - 5 = 3$ blok <code>0000</code>.</li>
+    <li><strong>Salah:</strong> <code>2001::db8::1</code> (tanda <code>::</code> dobel bikin bingung jumlah nolnya).</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="8">
+  <div class="card-title">Cara 8. Hitung Enkripsi &amp; Dekripsi RSA (P14)</div>
+  <div class="soal-q">Prima $p=3, q=11$, publik $e=3$. Cari $n, \phi(n), d$, lalu enkripsi $P=5$ dan buka lagi.</div>
+  <ul class="dense-ul">
+    <li>$n = p \cdot q = 3 \times 11 = \mathbf{33}$; $\phi(n) = (p-1)(q-1) = 2 \times 10 = \mathbf{20}$.</li>
+    <li><strong>Cari $d$:</strong> cari angka $d$ biar $e \cdot d$ dibagi $\phi(n)$ sisanya 1 $\to$ $3 \times 7 = 21$, $21 \bmod 20 = 1 \implies \mathbf{d = 7}$.</li>
+    <li><strong>Enkripsi ($P=5$):</strong> $C = P^e \bmod n = 5^3 \bmod 33 = 125 \bmod 33 = \mathbf{26}$.</li>
+    <li><strong>Dekripsi ($C=26$):</strong> $P = C^d \bmod n = 26^7 \bmod 33 = \mathbf{5}$ (balik lagi).</li>
+  </ul>
+</div>
+</div>
+      <div class="col">
+<div class="card" data-card-id="9">
+  <div class="card-title">Cara 9. Lama Burst Token Bucket (P15)</div>
+  <div class="soal-q">Bucket $b = 250\text{ KB}$, isi token $r = 2\text{ MB/s}$, speed puncak $M = 25\text{ MB/s}$. Cari lama burst $S$.</div>
+  <ul class="dense-ul">
+    <li><strong>Samakan satuan dulu ke MB:</strong> $b = 0.25\text{ MB}$.</li>
+    <li>Langsung pakai rumus $S = \frac{b}{M - r}$ (dari $b + rS = MS$).</li>
+    <li>$S = \frac{0.25}{25 - 2} = \frac{0.25}{23} \approx \mathbf{0.01087\text{ s} = 10.87\text{ ms}}$.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="10">
+  <div class="card-title">Cara 10. Hitung Antrian M/M/1 (P15)</div>
+  <div class="soal-q">Datang $\lambda = 80\text{ pkt/s}$, dilayani $\mu = 100\text{ pkt/s}$. Hitung $\rho, N, N_q, T, W$.</div>
+  <ul class="dense-ul">
+    <li><strong>Sibuknya ($\rho$):</strong> $\rho = \frac{\lambda}{\mu} = \frac{80}{100} = \mathbf{0.8}$ (karena $< 1$, aman stabil).</li>
+    <li><strong>Paket di sistem ($N$):</strong> $\frac{\rho}{1-\rho} = \frac{0.8}{0.2} = \mathbf{4\text{ paket}}$.</li>
+    <li><strong>Paket yg ngantre ($N_q$):</strong> $\frac{\rho^2}{1-\rho} = \frac{0.64}{0.2} = \mathbf{3.2\text{ paket}}$.</li>
+    <li><strong>Total waktu di sistem ($T$):</strong> $\frac{1}{\mu - \lambda} = \frac{1}{100 - 80} = \mathbf{0.05\text{ s} = 50\text{ ms}}$.</li>
+    <li><strong>Waktu tunggu antre ($W$):</strong> $T - \frac{1}{\mu} = 50 - 10 = \mathbf{40\text{ ms}}$ (cek: $N_q = 80 \times 0.04 = 3.2$).</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="11">
+  <div class="card-title">Cara 11. Sel ATM &amp; Cost OSPF (P13 &amp; P14)</div>
+  <ul class="dense-ul">
+    <li><strong>ATM:</strong> 1 sel = 53 B (48 B isi + 5 B header), efisiensi $\eta = \frac{48}{53} = \mathbf{90.57\%}$. Kirim IP 1500 B + 8 B trailer AAL5 = 1508 B $\to$ butuh $\lceil 1508/48 \rceil = \mathbf{32\text{ sel}}$ ($32 \times 53 = 1696\text{ B}$).</li>
+    <li><strong>Cost OSPF:</strong> $\text{Cost} = \frac{10^8\text{ bps}}{\text{BW link}}$. Link 100 Mbps $\to$ Cost <strong>1</strong>; Link 10 Mbps $\to$ Cost <strong>10</strong>; Serial 1.544 Mbps $\to$ Cost <strong>64</strong>.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="12">
+  <div class="card-title">Cara 12. Kalau Soal Cerita Begini, Jawabannya...</div>
+  <ul class="dense-ul">
+    <li>50 PC kantor mau internetan pakai 1 IP publik $\to$ <strong>PAT (Overload NAT)</strong>.</li>
+    <li>ISP mau gabung 8 blok <code>/24</code> biar tabel pendek $\to$ <strong>Supernetting (<code>/21</code>)</strong>.</li>
+    <li>Enkripsi + auth Layer 3 antar kantor cabang $\to$ <strong>IPSec ESP Tunnel Mode</strong>.</li>
+    <li>QoS buat jaringan gede tanpa catat tiap flow $\to$ <strong>DiffServ (DSCP)</strong>.</li>
+    <li>Router lapor otomatis ke NMS pas link mati $\to$ <strong>SNMP Trap (UDP 162)</strong>.</li>
+    <li>Cegah TCP turunin kecepatan barengan pas macet $\to$ <strong>RED</strong>.</li>
+  </ul>
+</div>
+</div>
+    </div>
+    <footer class="page-footer">
+      <span>KOM1314 KDJK · Langkah Kerja & Contoh Hitungan</span>
+      <span>Halaman 2</span>
+    </footer>
+    <div class="a4-cutoff-marker">Konten melebihi batas A4 (297 mm). Kecilkan font Hal 2 (A-).</div>
+  </section>
+
+  <script>
+    let s1 = 1.00;
+    let s2 = 1.00;
+    const initialCards = { p1: [], p2: [] };
+
+    function captureInitialOrder() {
+      ['p1', 'p2'].forEach(k => {
+        const grid = document.getElementById('grid-' + k);
+        const cards = Array.from(grid.querySelectorAll('.card'));
+        cards.sort((a, b) => Number(a.dataset.cardId) - Number(b.dataset.cardId));
+        initialCards[k] = cards;
+      });
+    }
+
+    function balanceGrid(pageKey) {
+      const grid = document.getElementById('grid-' + pageKey);
+      if (!grid) return;
+      const cols = Array.from(grid.querySelectorAll('.col'));
+      const cards = initialCards[pageKey];
+      if (!cards || cards.length === 0) return;
+
+      const heights = cards.map(c => c.getBoundingClientRect().height || 80);
+
+      let bestSplit = [Math.ceil(cards.length / 3), Math.ceil((2 * cards.length) / 3)];
+      let bestMax = Infinity;
+
+      for (let i = 1; i < cards.length - 1; i++) {
+        for (let j = i + 1; j < cards.length; j++) {
+          const h1 = heights.slice(0, i).reduce((a, b) => a + b, 0);
+          const h2 = heights.slice(i, j).reduce((a, b) => a + b, 0);
+          const h3 = heights.slice(j).reduce((a, b) => a + b, 0);
+          const mx = Math.max(h1, h2, h3);
+          const spread = mx - Math.min(h1, h2, h3);
+          const score = mx + spread * 0.15;
+          if (score < bestMax) {
+            bestMax = score;
+            bestSplit = [i, j];
+          }
+        }
+      }
+
+      cols.forEach(c => (c.innerHTML = ''));
+      cards.slice(0, bestSplit[0]).forEach(c => cols[0].appendChild(c));
+      cards.slice(bestSplit[0], bestSplit[1]).forEach(c => cols[1].appendChild(c));
+      cards.slice(bestSplit[1]).forEach(c => cols[2].appendChild(c));
+    }
+
+    function measurePage(pageNum) {
+      const page = document.getElementById('page-' + pageNum);
+      const grid = document.getElementById('grid-p' + pageNum);
+      const gauge = document.getElementById('gauge-p' + pageNum);
+      if (!page || !grid || !gauge) return;
+
+      const rulerH = document.getElementById('metric-ruler-a4').getBoundingClientRect().height || 1122.5;
+      const headerH = page.querySelector('.page-header').getBoundingClientRect().height;
+      const footerH = page.querySelector('.page-footer').getBoundingClientRect().height;
+      const style = window.getComputedStyle(page);
+      const padV = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      const availH = rulerH - padV - headerH - footerH - 12;
+
+      const cols = Array.from(grid.querySelectorAll('.col'));
+      const maxColH = Math.max(...cols.map(c => c.scrollHeight));
+      const pct = Math.round((maxColH / availH) * 100);
+
+      gauge.classList.remove('warn', 'overflow');
+      page.classList.remove('is-overflow');
+      if (pct > 100) {
+        gauge.textContent = `Hal ${pageNum}: ${pct}% Lebih`;
+        gauge.classList.add('overflow');
+        page.classList.add('is-overflow');
+      } else if (pct >= 96) {
+        gauge.textContent = `Hal ${pageNum}: ${pct}% Penuh`;
+        gauge.classList.add('warn');
+      } else {
+        gauge.textContent = `Hal ${pageNum}: ${pct}% Pas A4`;
+      }
+    }
+
+    function updateLayout() {
+      document.documentElement.style.setProperty('--scale-p1', s1.toFixed(2));
+      document.documentElement.style.setProperty('--scale-p2', s2.toFixed(2));
+      document.getElementById('lbl-s1').textContent = Math.round(s1 * 100) + '%';
+      document.getElementById('lbl-s2').textContent = Math.round(s2 * 100) + '%';
+      requestAnimationFrame(() => {
+        balanceGrid('p1');
+        balanceGrid('p2');
+        requestAnimationFrame(() => {
+          measurePage(1);
+          measurePage(2);
+        });
+      });
+    }
+
+    function adjScale(pageNum, delta) {
+      if (pageNum === 1) s1 = Math.max(0.72, Math.min(1.36, s1 + delta));
+      else s2 = Math.max(0.72, Math.min(1.36, s2 + delta));
+      updateLayout();
+    }
+
+    function resetScale() {
+      s1 = 1.00;
+      s2 = 1.00;
+      updateLayout();
+    }
+
+    function setView(mode) {
+      const p1 = document.getElementById('page-1');
+      const p2 = document.getElementById('page-2');
+      p1.style.display = (mode === 'all' || mode === 'p1') ? 'flex' : 'none';
+      p2.style.display = (mode === 'all' || mode === 'p2') ? 'flex' : 'none';
+      ['all', 'p1', 'p2'].forEach(m => {
+        document.getElementById('btn-view-' + m).classList.toggle('active', m === mode);
+      });
+    }
+
+    function triggerKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      captureInitialOrder();
+      updateLayout();
+    }
+
+    window.addEventListener('load', () => {
+      if (initialCards.p1.length === 0) {
+        captureInitialOrder();
+        updateLayout();
+      }
+    });
+  </script>
+</body>
+</html>

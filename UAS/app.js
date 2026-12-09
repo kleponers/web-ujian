@@ -208,9 +208,12 @@
           </div>
           <div class="course-foot">
             <span style="font-size:0.8rem; color:var(--text-2); font-weight:600;">${esc(pkgSummary)}${bestCourse !== null ? ` · Best ${bestCourse}/100` : ''}</span>
-            <button type="button" class="btn btn-sm ${isReady ? 'btn-primary' : 'btn-ghost'}" onclick="uasOpenCourse('${c.id}')">
-              ${isReady ? 'Buka' : 'Detail'}
-            </button>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
+              ${c.a4CheatsheetUrl ? `<button type="button" class="btn btn-sm btn-ghost" onclick="uasOpenCourse('${c.id}', 'a4')" title="Buka Cheat Sheet A4 2 Halaman">A4</button>` : ''}
+              <button type="button" class="btn btn-sm ${isReady ? 'btn-primary' : 'btn-ghost'}" onclick="uasOpenCourse('${c.id}')">
+                ${isReady ? 'Buka' : 'Detail'}
+              </button>
+            </div>
           </div>
         </div>
       `;
@@ -278,6 +281,8 @@
       else bodyHtml = renderCourseLobby(course, data);
     } else if (state.subtab === 'cs') {
       bodyHtml = renderCheatSheet(course, data);
+    } else if (state.subtab === 'a4' && course.a4CheatsheetUrl) {
+      bodyHtml = renderA4Cheatsheet(course);
     } else {
       bodyHtml = renderDrills(course, data);
     }
@@ -292,6 +297,7 @@
         <div class="seg-tabs" role="tablist">
           <button type="button" class="seg-tab ${state.subtab === 'sim' ? 'active' : ''}" onclick="uasSwitchSubtab('sim')">Simulasi Soal</button>
           <button type="button" class="seg-tab ${state.subtab === 'cs' ? 'active' : ''}" onclick="uasSwitchSubtab('cs')">Cheat Sheet</button>
+          ${course.a4CheatsheetUrl ? `<button type="button" class="seg-tab ${state.subtab === 'a4' ? 'active' : ''}" onclick="uasSwitchSubtab('a4')">Cheat Sheet A4</button>` : ''}
           <button type="button" class="seg-tab ${state.subtab === 'drill' ? 'active' : ''}" onclick="uasSwitchSubtab('drill')">Drill &amp; Latihan</button>
         </div>
       </div>
@@ -351,6 +357,17 @@
     `;
   }
 
+  function shuffleArray(arr) {
+    const out = arr.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = out[i];
+      out[i] = out[j];
+      out[j] = tmp;
+    }
+    return out;
+  }
+
   // --- EXAM ACTIONS ---
   window.uasStartExam = function (pkgId, mode) {
     const course = (window.UAS_COURSES || []).find(c => c.id === state.courseId);
@@ -359,17 +376,22 @@
     const pkg = (data.packages || []).find(p => p.id === pkgId);
     if (!pkg) return;
 
+    const shuffledPkg = {
+      ...pkg,
+      questions: shuffleArray(pkg.questions || [])
+    };
+
     clearExamTimer();
     state.lastReview = null;
     state.exam = {
       courseId: course.id,
-      pkg,
+      pkg: shuffledPkg,
       mode,
       idx: 0,
       answers: {},
       flagged: {},
       checked: {},
-      timeLeft: pkg.durationSec,
+      timeLeft: shuffledPkg.durationSec,
       timerId: null,
       startedAt: Date.now()
     };
@@ -392,13 +414,97 @@
     render();
   };
 
+  function renderOptionBreakdown(q, userAns) {
+    if (q.type === 'pg' && Array.isArray(q.optionExplain) && q.optionExplain.length > 0) {
+      const letters = ['A', 'B', 'C', 'D'];
+      const rows = q.options.map((opt, i) => {
+        const isRight = i === q.answer;
+        const isPicked = userAns !== undefined && userAns !== null && Number(userAns) === i;
+        const badgeCls = isRight ? 'opt-exp-badge ok' : (isPicked ? 'opt-exp-badge picked-bad' : 'opt-exp-badge bad');
+        const badgeTxt = isRight ? 'Benar' : (isPicked ? 'Pilihanmu · Salah' : 'Salah');
+        const reason = q.optionExplain[i] || '';
+        return `
+          <div class="opt-exp-row ${isRight ? 'is-right' : (isPicked ? 'is-picked-bad' : '')}">
+            <div class="opt-exp-head">
+              <span class="opt-exp-letter">${letters[i]}</span>
+              <span class="${badgeCls}">${badgeTxt}</span>
+              <span class="opt-exp-text">${fmtCode(opt)}</span>
+            </div>
+            ${reason ? `<div class="opt-exp-reason">${fmtCode(reason)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+      return `
+        <div class="opt-exp-wrap">
+          <div class="opt-exp-title">Kenapa yang Benar &amp; Kenapa Opsi Lain Salah</div>
+          ${rows}
+        </div>
+      `;
+    }
+    if (q.type === 'bs' && q.optionExplain && (q.optionExplain.true || q.optionExplain.false)) {
+      const opts = [
+        { val: true, lbl: 'Benar', reason: q.optionExplain.true },
+        { val: false, lbl: 'Salah', reason: q.optionExplain.false }
+      ];
+      const rows = opts.map(o => {
+        const isRight = o.val === q.answer;
+        const isPicked = userAns === o.val;
+        const badgeCls = isRight ? 'opt-exp-badge ok' : (isPicked ? 'opt-exp-badge picked-bad' : 'opt-exp-badge bad');
+        const badgeTxt = isRight ? 'Tepat' : (isPicked ? 'Pilihanmu · Keliru' : 'Keliru');
+        return `
+          <div class="opt-exp-row ${isRight ? 'is-right' : (isPicked ? 'is-picked-bad' : '')}">
+            <div class="opt-exp-head">
+              <span class="opt-exp-letter">${o.val ? 'B' : 'S'}</span>
+              <span class="${badgeCls}">${badgeTxt}</span>
+              <span class="opt-exp-text">${o.lbl}</span>
+            </div>
+            ${o.reason ? `<div class="opt-exp-reason">${fmtCode(o.reason)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+      return `
+        <div class="opt-exp-wrap">
+          <div class="opt-exp-title">Kenapa Benar / Salah</div>
+          ${rows}
+        </div>
+      `;
+    }
+    if ((q.type === 'isian' || q.type === 'output') && Array.isArray(q.wrongTraps) && q.wrongTraps.length > 0) {
+      const items = q.wrongTraps.map(t => `<li>${fmtCode(t)}</li>`).join('');
+      return `
+        <div class="opt-exp-wrap">
+          <div class="opt-exp-title">Kesalahan Umum &amp; Kenapa Jawaban Lain Salah</div>
+          <ul class="opt-exp-traps">${items}</ul>
+        </div>
+      `;
+    }
+    return '';
+  }
+
+  function renderExplainBlock(q, grade, curAns) {
+    const keyDisplay = q.type === 'pg' ? ['A', 'B', 'C', 'D'][q.answer] + '. ' + q.options[q.answer]
+      : q.type === 'bs' ? (q.answer ? 'Benar' : 'Salah')
+      : q.displayAnswer;
+    return `
+      <div class="explain-box ${grade.isCorrect ? 'ok' : 'bad'}">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong>${grade.isCorrect ? 'Benar' : 'Kurang Tepat'}</strong>
+          <span style="font-size:0.82rem; font-weight:700;">Poin ${grade.earned}/${q.points}</span>
+        </div>
+        <div style="margin-top:6px;"><strong>Kunci:</strong> <code>${esc(keyDisplay).replace(/\n/g, ' / ')}</code></div>
+        <div style="margin-top:6px; line-height:1.55;"><strong>Penjelasan:</strong> ${fmtCode(q.explain)}</div>
+        ${renderOptionBreakdown(q, curAns)}
+      </div>
+    `;
+  }
+
   function renderExamRunner() {
     const { pkg, mode, idx, answers, flagged, checked, timeLeft } = state.exam;
     const q = pkg.questions[idx];
     const total = pkg.questions.length;
     const answeredCount = Object.keys(answers).filter(k => answers[k] !== '' && answers[k] !== undefined).length;
     const pct = Math.round(((idx + 1) / total) * 100);
-    const isChecked = mode === 'practice' && Boolean(checked[q.id]);
+    const isChecked = Boolean(checked[q.id]);
     const curAns = answers[q.id];
     const grade = isChecked ? gradeQuestion(q, curAns) : null;
 
@@ -435,9 +541,9 @@
       }).join('') + '</div>';
     } else if (q.type === 'isian') {
       inputHtml = `<input type="text" class="text-input" value="${esc(curAns || '')}"
-        placeholder="Ketik perintah Linux di sini..."
+        placeholder="Ketik jawaban di sini lalu klik Cek Jawaban / tekan Enter..."
         oninput="uasInputText(${q.id}, this.value)"
-        onkeydown="if(event.key==='Enter' && '${mode}'==='practice') uasCheckCurrent()" />`;
+        onkeydown="if(event.key==='Enter') uasCheckCurrent()" />`;
     } else {
       inputHtml = `<textarea rows="3" class="text-area"
         placeholder="Ketik keluaran / jawaban singkat di sini..."
@@ -446,23 +552,14 @@
 
     let explainHtml = '';
     if (isChecked) {
-      const keyDisplay = q.type === 'pg' ? ['A', 'B', 'C', 'D'][q.answer] + '. ' + q.options[q.answer]
-        : q.type === 'bs' ? (q.answer ? 'Benar' : 'Salah')
-        : q.displayAnswer;
-      explainHtml = `
-        <div class="explain-box ${grade.isCorrect ? 'ok' : 'bad'}">
-          <div><strong>${grade.isCorrect ? 'Benar' : 'Kurang Tepat'}</strong> &middot; Poin ${grade.earned}/${q.points}</div>
-          <div style="margin-top:4px;"><strong>Kunci:</strong> <code>${esc(keyDisplay).replace(/\n/g, ' / ')}</code></div>
-          <div style="margin-top:4px;">${fmtCode(q.explain)}</div>
-        </div>
-      `;
+      explainHtml = renderExplainBlock(q, grade, curAns);
     }
 
     const navBtns = pkg.questions.map((item, i) => {
       let cls = 'nav-num';
       if (i === idx) cls += ' current';
       else if (flagged[item.id]) cls += ' flagged';
-      else if (mode === 'practice' && checked[item.id]) {
+      else if (checked[item.id]) {
         const g = gradeQuestion(item, answers[item.id]);
         cls += g.isCorrect ? ' rev-ok' : ' rev-bad';
       } else if (answers[item.id] !== undefined && String(answers[item.id]).trim() !== '') {
@@ -493,7 +590,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:22px; flex-wrap:wrap; gap:10px;">
             <button type="button" class="btn btn-ghost btn-sm" ${idx === 0 ? 'disabled' : ''} onclick="uasJumpTo(${idx - 1})">&larr; Sebelumnya</button>
             <div class="btn-row">
-              ${mode === 'practice' ? `<button type="button" class="btn btn-ghost btn-sm" onclick="uasCheckCurrent()">Cek Jawaban</button>` : ''}
+              ${(q.type === 'isian' || q.type === 'output' || !isChecked) ? `<button type="button" class="btn btn-ghost btn-sm" onclick="uasCheckCurrent()">Cek Jawaban</button>` : ''}
               ${idx < total - 1
                 ? `<button type="button" class="btn btn-primary btn-sm" onclick="uasJumpTo(${idx + 1})">Berikutnya &rarr;</button>`
                 : `<button type="button" class="btn btn-primary btn-sm" onclick="uasFinishExam(false)">Kumpulkan</button>`
@@ -528,13 +625,13 @@
   window.uasSelectOption = function (qId, optIdx) {
     if (!state.exam) return;
     state.exam.answers[qId] = optIdx;
-    if (state.exam.mode === 'practice') state.exam.checked[qId] = true;
+    state.exam.checked[qId] = true;
     render();
   };
   window.uasSelectBS = function (qId, val) {
     if (!state.exam) return;
     state.exam.answers[qId] = val;
-    if (state.exam.mode === 'practice') state.exam.checked[qId] = true;
+    state.exam.checked[qId] = true;
     render();
   };
   window.uasInputText = function (qId, val) {
@@ -572,11 +669,11 @@
     const { pkg, answers, startedAt, mode, courseId } = state.exam;
     let totalScore = 0;
     let correctCount = 0;
-    const details = pkg.questions.map(q => {
+    const details = pkg.questions.map((q, idx) => {
       const g = gradeQuestion(q, answers[q.id]);
       totalScore += g.earned;
       if (g.isCorrect) correctCount++;
-      return { q, userAns: answers[q.id], ...g };
+      return { q, orderNo: idx + 1, userAns: answers[q.id], ...g };
     });
 
     const elapsedSec = Math.round((Date.now() - startedAt) / 1000);
@@ -624,14 +721,15 @@
       return `
         <div class="review-item ${d.isCorrect ? 'ok' : 'bad'}">
           <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; font-size:0.86rem;">
-            <strong>Soal #${q.id} &middot; Bab ${esc(q.bab)}</strong>
+            <strong>Soal #${d.orderNo || q.id} &middot; Bab ${esc(q.bab)}</strong>
             <span style="font-weight:700; color:${d.isCorrect ? 'var(--success-text)' : 'var(--danger-text)'};">${d.isCorrect ? 'Benar' : 'Salah'} (${d.earned}/${q.points})</span>
           </div>
           <div class="q-text" style="font-size:0.96rem; margin-bottom:8px;">${fmtCode(q.q)}</div>
           ${q.code ? `<pre class="code-block" style="margin-bottom:8px;">${esc(q.code)}</pre>` : ''}
           <div style="font-size:0.86rem; margin-bottom:4px;"><strong>Jawabanmu:</strong> <code>${esc(userStr).replace(/\n/g, ' / ')}</code></div>
           <div style="font-size:0.86rem; margin-bottom:6px;"><strong>Kunci:</strong> <code>${esc(keyStr).replace(/\n/g, ' / ')}</code></div>
-          <div style="font-size:0.86rem; color:var(--text-2);">${fmtCode(q.explain)}</div>
+          <div style="font-size:0.86rem; color:var(--text-2); line-height:1.55;"><strong>Penjelasan:</strong> ${fmtCode(q.explain)}</div>
+          ${renderOptionBreakdown(q, d.userAns)}
         </div>
       `;
     }).join('') || '<div class="card">Tidak ada soal pada filter ini.</div>';
@@ -741,6 +839,33 @@
           ${checklistHtml}
         </div>
       ` : ''}
+    `;
+  }
+
+  // --- A4 CHEAT SHEET EMBED ---
+  window.uasPrintA4Frame = function () {
+    const frame = document.getElementById('uas-a4-iframe');
+    if (frame && frame.contentWindow) {
+      frame.contentWindow.focus();
+      frame.contentWindow.print();
+    }
+  };
+
+  function renderA4Cheatsheet(course) {
+    return `
+      <div class="a4-embed-bar">
+        <div>
+          <strong>Cheat Sheet A4 (2 Halaman Bolak-Balik · 210&times;297 mm)</strong>
+          <div style="font-size:0.82rem; color:var(--muted); margin-top:2px;">Ukuran fisik A4 asli lengkap dengan rumus KaTeX, pengatur font A&minus;/A+, dan A4 Capacity Gauge.</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="uasPrintA4Frame()">Cetak / Save PDF A4</button>
+          <a href="${esc(course.a4CheatsheetUrl)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="text-decoration:none;">Buka Tab Penuh &nearr;</a>
+        </div>
+      </div>
+      <div class="a4-embed-wrap">
+        <iframe id="uas-a4-iframe" class="a4-embed-frame" src="${esc(course.a4CheatsheetUrl)}" title="Cheat Sheet A4 ${esc(course.name)}"></iframe>
+      </div>
     `;
   }
 

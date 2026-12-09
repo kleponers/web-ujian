@@ -1,123 +1,1235 @@
 window.UAS_DATA_STORE = window.UAS_DATA_STORE || {};
 window.UAS_DATA_STORE.so_kuliah = {
-  packages: [],
-  drills: [],
-  simulations: [],
-  cheatsheet: [
+  "packages": [
     {
-      bab: '09',
-      file: 'Pekan 8 · Silberschatz Bab 9',
-      title: 'Bab 9 — Main Memory',
-      badge: 'Address Binding, Paging, TLB',
-      items: [
-        { cmd: 'Base & Limit Register', desc: 'Proteksi ruang alamat proses: akses legal jika Base <= alamat < Base + Limit (dicek hardware tiap akses).' },
-        { cmd: 'Address Binding', desc: 'Compile time (absolute code), Load time (relocatable code), Execution time (butuh MMU — paling fleksibel).' },
-        { cmd: 'Logical vs Physical & MMU', desc: 'CPU hasilkan logical/virtual address; MMU memetakan ke physical address saat runtime (relocation register).' },
-        { cmd: 'Contiguous Allocation', desc: 'First-Fit (cepat), Best-Fit (sisa lubang terkecil), Worst-Fit (lubang terbesar). External fragmentation (50-percent rule) diatasi Compaction.' },
-        { cmd: 'Paging (p, d, f)', desc: 'Alamat logis = (page p, offset d) -> Page Table -> (frame f, offset d). Bebas external fragmentation, tapi ada internal fragmentation (rata-rata 1/2 page).' },
-        { cmd: 'TLB, ASID & Rumus EAT', desc: 'TLB = cache hardware Page Table. ASID = tag PID agar TLB tidak perlu di-flush saat context switch. EAT = alpha*(ma) + (1-alpha)*(2*ma) [jika TLB access paralel/diabaikan] atau alpha*(t+m) + (1-alpha)*(t+2m).' },
-        { cmd: 'Struktur Page Table', desc: 'Hierarchical (multi-level, hemat memori utk alamat 64-bit), Hashed (clustered utk sparse address), Inverted Page Table (1 entri per frame fisik, hemat RAM tapi butuh hash/search).' },
-        { cmd: 'Swapping', desc: 'Standard swapping memindah proses ke backing store; mobile (iOS/Android) tidak pakai swap disk melainkan memory compression / reclaim.' }
-      ],
-      trap: 'Jebakan: Paging menghilangkan EXTERNAL fragmentation, bukan internal fragmentation. Jangan lupa tambah waktu akses memori 2x (page table + data) saat TLB miss.'
+      "id": "so-kuliah-p1",
+      "title": "Paket 1: Memori Utama, Virtual Memory & Mass-Storage",
+      "subtitle": "Bab 9, 10, 11 (Silberschatz 10e) • 17 PG + 5 B/S + 3 Isian • 40 Menit",
+      "durationSec": 2400,
+      "questions": [
+        {
+          "id": 1,
+          "type": "pg",
+          "bab": "09",
+          "points": 4,
+          "q": "Sebuah proses memiliki `base register = 300040` dan `limit register = 120900`. Rentang alamat fisik legal yang boleh diakses proses tersebut di user mode adalah ...",
+          "options": [
+            "300040 sampai 420939 (inklusif)",
+            "300040 sampai 420940 (inklusif)",
+            "120900 sampai 300040 (inklusif)",
+            "0 sampai 120900 (inklusif)"
+          ],
+          "answer": 0,
+          "explain": "Proteksi memori menggunakan aturan `base <= alamat < base + limit`. Karena `300040 + 120900 = 420940` dan batas atas bersifat eksklusif (`<`), alamat fisik legal tertinggi adalah `420939`.",
+          "optionExplain": [
+            "Benar: rentang legal memenuhi `300040 <= alamat < 420940`, yaitu `300040` hingga `420939` inklusif (total tepat 120.900 byte).",
+            "Salah: alamat `420940` sudah sama dengan `base + limit`, sehingga melanggar syarat `< base + limit` dan memicu trap addressing error.",
+            "Salah: `limit register` menyatakan ukuran/rentang ruang alamat, bukan alamat awal memori.",
+            "Salah: rentang `0` sampai `limit - 1` adalah alamat logis, bukan alamat fisik setelah ditambah `base register`."
+          ]
+        },
+        {
+          "id": 2,
+          "type": "pg",
+          "bab": "09",
+          "points": 4,
+          "q": "Manakah skema *address binding* yang memungkinkan proses dipindahkan dari satu segmen memori fisik ke segmen lain saat sedang dieksekusi, serta wajib didukung oleh perangkat keras MMU?",
+          "options": [
+            "Compile-time binding",
+            "Load-time binding",
+            "Execution-time (run-time) binding",
+            "Static linking binding"
+          ],
+          "answer": 2,
+          "explain": "Pada *execution-time binding*, pemetaan alamat logis ke alamat fisik ditunda hingga instruksi dijalankan. Karena alamat bisa berubah saat runtime, wajib ada perangkat keras MMU (Memory-Management Unit) untuk melakukan translasi secara dinamis.",
+          "optionExplain": [
+            "Salah: compile-time binding menghasilkan *absolute code* yang lokasinya tetap; jika alamat berubah, program harus dikompilasi ulang.",
+            "Salah: load-time binding menghasilkan *relocatable code* yang alamat fisiknya ditetapkan saat program dimuat, tetapi tidak bisa dipindah saat sedang berjalan.",
+            "Benar: execution-time binding menunda pemetaan alamat hingga saat eksekusi memakai MMU, sehingga proses dapat direlokasi secara dinamis.",
+            "Salah: static linking menggabungkan library ke dalam berkas executable sebelum dijalankan, bukan skema relokasi alamat saat runtime."
+          ]
+        },
+        {
+          "id": 3,
+          "type": "pg",
+          "bab": "09",
+          "points": 4,
+          "q": "Perbedaan mendasar antara *Dynamic Loading* dan *Dynamic Linking (Shared Libraries)* terkait peran sistem operasi adalah ...",
+          "options": [
+            "Dynamic Loading membutuhkan dukungan khusus OS, sedangkan Dynamic Linking sepenuhnya dikerjakan programmer",
+            "Dynamic Linking membutuhkan dukungan OS agar banyak proses dapat berbagi satu salinan kode library di memori secara aman, sedangkan Dynamic Loading tidak memerlukan dukungan khusus OS",
+            "Keduanya tidak membutuhkan dukungan OS karena cukup ditangani oleh compiler saat kompilasi",
+            "Dynamic Loading hanya bisa berjalan di sistem operasi mobile, sedangkan Dynamic Linking hanya di desktop"
+          ],
+          "answer": 1,
+          "explain": "Dynamic Loading memuat rutin dari disk saat dipanggil dan dapat dirancang melalui pustaka program tanpa bantuan khusus OS. Sebaliknya, Dynamic Linking memungkinkan banyak proses berbagi satu salinan library (misalnya `libc`) di RAM, dan hanya OS yang berwenang mengizinkan proses mengakses ruang memori bersama yang terproteksi.",
+          "optionExplain": [
+            "Salah: terbalik; Dynamic Loading tidak butuh dukungan khusus OS, sedangkan Dynamic Linking membutuhkannya.",
+            "Benar: Dynamic Linking memerlukan otoritas OS untuk berbagi halaman kode library antarproses yang ruang memorinya saling terproteksi.",
+            "Salah: compiler tidak dapat menembus proteksi ruang alamat antarproses saat runtime tanpa bantuan OS.",
+            "Salah: kedua mekanisme ini umum digunakan pada sistem operasi desktop, server, maupun mobile."
+          ]
+        },
+        {
+          "id": 4,
+          "type": "pg",
+          "bab": "09",
+          "points": 4,
+          "q": "Pernyataan yang paling tepat mengenai mekanisme **Paging** dibandingkan **Contiguous Memory Allocation** adalah ...",
+          "options": [
+            "Paging menghilangkan internal fragmentation, tetapi tetap menyisakan external fragmentation",
+            "Paging tidak dapat digunakan bersama proteksi memori read-only atau execute-only",
+            "Paging mewajibkan compaction berkala agar frame kosong selalu bersebelahan secara fisik",
+            "Paging menghilangkan external fragmentation sepenuhnya, tetapi masih menyisakan internal fragmentation rata-rata setengah page per proses"
+          ],
+          "answer": 3,
+          "explain": "Karena ruang alamat fisik proses pada paging boleh tersebar (non-kontigu) di frame mana saja, *external fragmentation* hilang sepenuhnya. Namun, karena memori dialokasikan dalam kelipatan ukuran page tetap, page terakhir proses rata-rata menyisakan `1/2 page` yang tidak terpakai (*internal fragmentation*).",
+          "optionExplain": [
+            "Salah: kebalikannya; paging menghilangkan *external fragmentation*, bukan *internal fragmentation*.",
+            "Salah: paging mendukung proteksi sangat baik melalui *protection bits* (read-only, read-write, execute-only) di tiap entri page table.",
+            "Salah: compaction hanya dibutuhkan pada contiguous allocation untuk menyatukan lubang kosong yang terpisah, bukan pada paging.",
+            "Benar: setiap frame kosong dapat langsung dipakai (nol external fragmentation), sementara sisa ruang di page terakhir rata-rata setengah page (internal fragmentation)."
+          ]
+        },
+        {
+          "id": 5,
+          "type": "pg",
+          "bab": "09",
+          "points": 4,
+          "q": "Apa fungsi utama **ASID (Address-Space Identifier)** yang disimpan pada setiap entri TLB (Translation Look-Aside Buffer)?",
+          "options": [
+            "Mengidentifikasi proses pemilik entri TLB sehingga TLB dapat menyimpan terjemahan beberapa proses sekaligus tanpa harus di-flush tiap context switch",
+            "Menyimpan ukuran halaman fisik agar MMU bisa mengubah ukuran frame secara dinamis",
+            "Menggantikan fungsi Page Table di RAM agar seluruh pemetaan cukup disimpan di dalam CPU",
+            "Mencatat apakah suatu halaman telah dimodifikasi (dirty) sebelum ditulis kembali ke disk"
+          ],
+          "answer": 0,
+          "explain": "ASID menandai identitas ruang alamat proses pada tiap entri TLB. Saat translasi berlangsung, MMU mencocokkan nomor page sekaligus ASID proses aktif; jika TLB mendukung ASID, OS tidak perlu mengosongkan (*flush*) seluruh TLB setiap kali terjadi *context switch*.",
+          "optionExplain": [
+            "Benar: ASID memberi isolasi antarproses di dalam TLB sehingga entri milik beberapa proses dapat koeksistensi tanpa perlu flush tiap pergantian proses.",
+            "Salah: ukuran page/frame diatur oleh arsitektur MMU dan page table, bukan fungsi ASID.",
+            "Salah: TLB ukurannya kecil (32 hingga 1.024 entri) dan hanya bertindak sebagai cache, bukan pengganti seluruh page table.",
+            "Salah: pencatatan modifikasi halaman dilakukan oleh *modify bit (dirty bit)* pada page table, bukan ASID."
+          ]
+        },
+        {
+          "id": 6,
+          "type": "pg",
+          "bab": "09",
+          "points": 4,
+          "q": "Kelemahan utama **Inverted Page Table (IPT)** yang hanya menyediakan satu entri untuk setiap frame memori fisik adalah ...",
+          "options": [
+            "Membutuhkan ruang RAM jauh lebih besar daripada page table linear per proses pada sistem 64-bit",
+            "Menyebabkan external fragmentation pada frame memori fisik",
+            "Sulit mengimplementasikan shared memory karena satu frame fisik hanya dipetakan ke satu pasangan `<pid, page>` dalam satu waktu",
+            "Tidak dapat digunakan bersama TLB untuk mempercepat translasi alamat"
+          ],
+          "answer": 2,
+          "explain": "Inverted Page Table menghemat RAM secara drastis karena jumlah entrinya proporsional terhadap jumlah frame fisik, bukan ukuran ruang virtual tiap proses. Namun, karena setiap frame fisik hanya memiliki tepat satu entri `<pid, virtual-page>`, dua alamat virtual dari proses berbeda tidak mudah dipetakan ke frame fisik yang sama (*shared memory*).",
+          "optionExplain": [
+            "Salah: justru keunggulan utama IPT adalah menghemat RAM secara drastis dibanding page table konvensional per proses.",
+            "Salah: IPT tetap berbasis paging sehingga bebas dari external fragmentation.",
+            "Benar: pemetaan 1-ke-1 antara frame fisik dan satu entri `<pid, page>` membuat implementasi shared memory menjadi sulit.",
+            "Salah: IPT justru sangat mengandalkan TLB dan hash table untuk mempercepat pencarian alamat."
+          ]
+        },
+        {
+          "id": 7,
+          "type": "pg",
+          "bab": "10",
+          "points": 4,
+          "q": "Pada sistem **Demand Paging**, ketika CPU mengakses halaman yang bit *valid-invalid*-nya bernilai `i` (*invalid*), langkah pertama yang dilakukan OS setelah menerima trap *page fault* adalah ...",
+          "options": [
+            "Langsung menghentikan (terminate) proses karena akses tersebut pasti ilegal",
+            "Menghapus entri halaman tersebut dari TLB lalu me-restart komputer",
+            "Langsung menulis seluruh halaman proses ke swap space untuk mengosongkan RAM",
+            "Memeriksa tabel internal proses (di PCB) untuk memastikan apakah referensi halaman tersebut ilegal atau legal namun masih berada di backing store"
+          ],
+          "answer": 3,
+          "explain": "Pada demand paging, bit `i` memiliki dua arti: referensi alamat ilegal atau alamat legal yang halamannya belum dimuat ke RAM (masih di disk). Oleh karena itu, OS harus memeriksa tabel internal di PCB terlebih dahulu sebelum memutuskan apakah proses dihentikan atau dilakukan *page-in*.",
+          "optionExplain": [
+            "Salah: menghentikan proses langsung hanya berlaku pada paging non-demand (Bab 9); di demand paging, halaman dengan bit `i` bisa saja legal dan sedang di disk.",
+            "Salah: halaman dengan bit `i` tidak ada di TLB, dan page fault adalah kejadian normal yang ditangani tanpa me-restart sistem.",
+            "Salah: OS hanya mencari satu free frame (atau memilih satu victim frame jika RAM penuh), bukan men-swap seluruh proses.",
+            "Benar: OS mengecek tabel internal di PCB untuk membedakan akses ilegal (terminate) dengan akses legal ke halaman di backing store (lakukan page-in)."
+          ]
+        },
+        {
+          "id": 8,
+          "type": "pg",
+          "bab": "10",
+          "points": 4,
+          "q": "Bagaimana mekanisme **Copy-on-Write (COW)** mempercepat pembuatan proses baru melalui system call `fork()`?",
+          "options": [
+            "Menyalin seluruh halaman memori parent ke ruang memori child secara langsung sebelum child berjalan",
+            "Membiarkan parent dan child berbagi halaman fisik yang sama terlebih dahulu, lalu baru membuat salinan halaman jika salah satu proses melakukan operasi tulis (write)",
+            "Menangguhkan proses child sampai parent selesai dieksekusi seluruhnya",
+            "Menghapus seluruh halaman kode read-only milik parent agar child memakai disk secara langsung"
+          ],
+          "answer": 1,
+          "explain": "Dengan Copy-on-Write, `fork()` tidak langsung menyalin seluruh memori parent. Parent dan child berbagi halaman fisik yang ditandai COW; salinan fisik baru dibuat hanya ketika salah satu proses mencoba memodifikasi halaman tersebut. Ini sangat efisien karena child sering langsung memanggil `exec()`.",
+          "optionExplain": [
+            "Salah: menyalin seluruh memori di awal adalah cara `fork()` tradisional tanpa COW yang lambat dan boros memori.",
+            "Benar: berbagi halaman secara read-only/COW hingga terjadi operasi tulis menghemat waktu pembuatan proses dan kapasitas RAM.",
+            "Salah: penangguhan (bahkan pada parent, bukan child) terjadi pada `vfork()`, bukan mekanisme Copy-on-Write.",
+            "Salah: halaman kode yang bersifat read-only selalu dapat dibagi bersama tanpa perlu dihapus atau disalin."
+          ]
+        },
+        {
+          "id": 9,
+          "type": "pg",
+          "bab": "10",
+          "points": 4,
+          "q": "Untuk *reference string* standar Silberschatz `7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1` dengan **3 frame**, urutan jumlah *page fault* dari yang paling sedikit hingga paling banyak untuk algoritma **OPT, LRU, dan FIFO** adalah ...",
+          "options": [
+            "OPT (9) < LRU (12) < FIFO (15)",
+            "FIFO (9) < LRU (12) < OPT (15)",
+            "LRU (9) < OPT (12) < FIFO (15)",
+            "OPT (12) < FIFO (15) < LRU (18)"
+          ],
+          "answer": 0,
+          "explain": "Pada reference string klasik 20 referensi dengan 3 frame tersebut, algoritma Optimal (OPT) menghasilkan batas minimum teoretis yaitu **9 page faults**, LRU menghasilkan **12 page faults**, dan FIFO menghasilkan **15 page faults**.",
+          "optionExplain": [
+            "Benar: OPT = 9 fault (terbaik teoretis), LRU = 12 fault (aproksimasi baik terhadap OPT), dan FIFO = 15 fault.",
+            "Salah: angkanya terbalik; FIFO justru yang terburuk (15 fault) dan OPT yang terbaik (9 fault).",
+            "Salah: tidak ada algoritma yang dapat mengalahkan jumlah page fault algoritma Optimal (OPT).",
+            "Salah: angka page fault untuk OPT adalah 9, LRU 12, dan FIFO 15."
+          ]
+        },
+        {
+          "id": 10,
+          "type": "pg",
+          "bab": "10",
+          "points": 4,
+          "q": "Pada **Enhanced Second-Chance Algorithm** yang menggunakan pasangan bit `(reference bit, modify bit)`, kelas halaman manakah yang menjadi prioritas **pertama (terbaik)** untuk dipilih sebagai *victim frame*?",
+          "options": [
+            "`(1, 1)` — baru digunakan dan sudah dimodifikasi",
+            "`(1, 0)` — baru digunakan dan belum dimodifikasi",
+            "`(0, 1)` — tidak baru digunakan dan sudah dimodifikasi",
+            "`(0, 0)` — tidak baru digunakan dan belum dimodifikasi (clean)"
+          ],
+          "answer": 3,
+          "explain": "Enhanced Second-Chance meminimalkan biaya I/O dengan memprioritaskan halaman yang tidak baru dipakai (`ref = 0`) dan bersih (`mod = 0`). Halaman `(0, 0)` bisa langsung ditimpa tanpa perlu ditulis balik ke disk (*write-out*). Urutan prioritas korban: `(0,0) -> (0,1) -> (1,0) -> (1,1)`.",
+          "optionExplain": [
+            "Salah: `(1, 1)` adalah kelas terburuk untuk diganti karena kemungkinan besar segera dipakai lagi dan wajib ditulis ke disk dulu.",
+            "Salah: `(1, 0)` masih berstatus baru dipakai (`ref = 1`), sehingga kemungkinan besar segera diakses kembali.",
+            "Salah: `(0, 1)` merupakan prioritas kedua karena masih memerlukan operasi I/O write-out ke disk sebelum dapat ditimpa.",
+            "Benar: `(0, 0)` tidak baru dipakai dan clean, sehingga dapat diganti langsung tanpa overhead write-out ke disk."
+          ]
+        },
+        {
+          "id": 11,
+          "type": "pg",
+          "bab": "10",
+          "points": 4,
+          "q": "Dalam **Working-Set Model** untuk mencegah *thrashing*, jika `D = sum(WSS_i)` menyatakan total kebutuhan frame seluruh proses aktif dan `m` adalah jumlah frame fisik yang tersedia, apa yang terjadi apabila `D > m`?",
+          "options": [
+            "CPU utilization mencapai 100 persen karena seluruh proses berada di RAM",
+            "OS otomatis menaikkan degree of multiprogramming dengan memasukkan proses baru ke memori",
+            "Thrashing akan terjadi sehingga OS harus men-suspend (swap out) satu atau lebih proses agar total kebutuhan frame kembali kurang dari atau sama dengan m",
+            "Algoritma FIFO otomatis berubah menjadi algoritma Optimal (OPT)"
+          ],
+          "answer": 2,
+          "explain": "Kondisi `D > m` berarti total working set semua proses aktif melebihi kapasitas frame fisik RAM. Akibatnya proses saling merebut frame dan sibuk melakukan paging (*thrashing*). Solusinya adalah men-suspend atau men-swap out sebagian proses untuk membebaskan frame bagi proses yang tersisa.",
+          "optionExplain": [
+            "Salah: saat `D > m`, CPU utilization justru anjlok drastis karena proses terus mengantre di perangkat paging.",
+            "Salah: menaikkan degree of multiprogramming saat `D > m` justru memperparah thrashing.",
+            "Benar: ketika total permintaan frame melampaui `m`, thrashing terjadi dan OS mencegahnya dengan men-suspend proses sampai `D <= m`.",
+            "Salah: kondisi `D > m` adalah masalah kekurangan alokasi frame, bukan perubahan algoritma page replacement."
+          ]
+        },
+        {
+          "id": 12,
+          "type": "pg",
+          "bab": "10",
+          "points": 4,
+          "q": "Mengapa **Slab Allocator** untuk alokasi memori kernel lebih unggul daripada **Buddy System** dalam hal fragmentasi dan kecepatan alokasi objek kernel berukuran kecil?",
+          "options": [
+            "Slab Allocator membulatkan setiap permintaan memori ke pangkat dua terdekat sehingga coalescing lebih cepat",
+            "Slab Allocator membuat cache khusus berisi objek kernel siap pakai sesuai ukuran persis tiap tipe struktur data sehingga bebas fragmentasi dan alokasi sangat cepat",
+            "Slab Allocator menyimpan seluruh objek kernel di swap space disk agar RAM user lebih lega",
+            "Slab Allocator tidak memerlukan halaman fisik yang kontigu sama sekali"
+          ],
+          "answer": 1,
+          "explain": "Slab Allocator menyediakan satu cache khusus untuk setiap tipe struktur data kernel (seperti `task_struct`, *semaphore*, *file object*) yang sudah di-preallocate tepat sesuai ukurannya. Hasilnya tidak ada memori terbuang (bebas fragmentasi) dan permintaan alokasi terpenuhi sangat cepat.",
+          "optionExplain": [
+            "Salah: pembulatan ke pangkat dua dan coalescing cepat adalah ciri khas Buddy System, yang justru menimbulkan internal fragmentation tinggi.",
+            "Benar: objek kernel sudah di-preallocate sesuai ukuran eksak di dalam slab cache sehingga menghilangkan fragmentasi dan mempercepat alokasi.",
+            "Salah: memori kernel pada umumnya tidak di-page out ke swap space disk.",
+            "Salah: setiap slab sendiri terdiri dari satu atau lebih halaman fisik yang kontigu."
+          ]
+        },
+        {
+          "id": 13,
+          "type": "pg",
+          "bab": "11",
+          "points": 4,
+          "q": "Pada Hard Disk Drive (HDD), **Positioning Time** (waktu akses acak untuk mencapai sektor target sebelum transfer data dimulai) merupakan penjumlahan dari ...",
+          "options": [
+            "Seek time + Rotational latency",
+            "Seek time + Transfer time",
+            "Rotational latency + Transfer time",
+            "Garbage collection time + Wear leveling time"
+          ],
+          "answer": 0,
+          "explain": "Untuk memposisikan read-write head tepat di atas sektor yang dituju, HDD memerlukan dua tahapan mekanis: **Seek Time** (menggerakkan disk arm ke silinder tujuan) ditambah **Rotational Latency** (menunggu platter berputar hingga sektor target berada di bawah head).",
+          "optionExplain": [
+            "Benar: Positioning Time = Seek Time + Rotational Latency.",
+            "Salah: transfer time adalah waktu pengiriman byte data setelah head berada di posisi sektor target, bukan bagian positioning time.",
+            "Salah: rumus ini melupakan Seek Time yang justru sering mendominasi waktu akses HDD.",
+            "Salah: garbage collection dan wear leveling adalah mekanisme internal pada SSD/NAND Flash, bukan HDD."
+          ]
+        },
+        {
+          "id": 14,
+          "type": "pg",
+          "bab": "11",
+          "points": 4,
+          "q": "Pada perangkat **SSD berbasis NAND Flash**, operasi baca/tulis dilakukan per *page* tetapi penghapusan (*erase*) wajib dilakukan per *block*. Mekanisme yang memungkinkan file system memberi tahu controller SSD blok mana yang datanya sudah dihapus sehingga Garbage Collection lebih efisien adalah ...",
+          "options": [
+            "Sector Slipping",
+            "Constant Angular Velocity (CAV)",
+            "TRIM (atau Unallocate pada NVMe)",
+            "Elevator Scheduling (SCAN)"
+          ],
+          "answer": 2,
+          "explain": "Perintah **TRIM** (ATA) atau **Unallocate** (NVMe) memberi tahu FTL/controller SSD ketika file dihapus oleh OS. Dengan begitu, controller dapat langsung menandai page lama sebagai *invalid* dan melakukan *garbage collection* lebih awal tanpa memindahkan data sampah, sehingga mengurangi *write amplification* dan memperpanjang umur SSD.",
+          "optionExplain": [
+            "Salah: Sector Slipping adalah teknik pemulihan bad sector pada HDD dengan menggeser pemetaan sektor.",
+            "Salah: CAV adalah mode kecepatan putar konstan pada piringan mekanis HDD.",
+            "Benar: TRIM menginformasikan blok tidak terpakai dari file system ke controller SSD agar erase/GC lebih efisien.",
+            "Salah: SCAN adalah algoritma penjadwalan gerak arm pada HDD; SSD tidak memiliki arm mekanis."
+          ]
+        },
+        {
+          "id": 15,
+          "type": "pg",
+          "bab": "11",
+          "points": 4,
+          "q": "Perbedaan utama antara algoritma disk scheduling **SCAN** dan **LOOK** adalah ...",
+          "options": [
+            "SCAN melayani antrean berdasarkan urutan kedatangan (FCFS), sedangkan LOOK berdasarkan jarak terdekat",
+            "SCAN hanya cocok untuk SSD/NVMe, sedangkan LOOK hanya cocok untuk magnetic tape",
+            "SCAN hanya bergerak satu arah lalu melompat ke ujung awal tanpa melayani di jalan balik, sedangkan LOOK melayani dua arah",
+            "SCAN menggerakkan head sampai menyentuh ujung fisik disk (`0` atau `199`) sebelum berbalik arah, sedangkan LOOK langsung berbalik pada request terjauh pada arah gerak saat itu"
+          ],
+          "answer": 3,
+          "explain": "SCAN (elevator algorithm) selalu menggerakkan head hingga ujung fisik disk sebelum membalik arah meskipun tidak ada request di ujung tersebut. LOOK adalah optimasi praktis dari SCAN: head melihat ke depan dan langsung berbalik arah begitu request terjauh pada arah tersebut selesai dilayani.",
+          "optionExplain": [
+            "Salah: urutan kedatangan adalah FCFS dan jarak terdekat adalah SSTF, bukan SCAN vs LOOK.",
+            "Salah: SCAN dan LOOK dirancang untuk mengurangi gerak mekanis arm pada HDD, bukan untuk SSD atau tape.",
+            "Salah: deskripsi satu arah lalu lompat kembali adalah ciri C-SCAN, bukan SCAN biasa.",
+            "Benar: SCAN menyentuh ujung disk (`0` atau `199`), sedangkan LOOK berbalik di request terakhir tanpa membuang pergerakan ke ujung kosong."
+          ]
+        },
+        {
+          "id": 16,
+          "type": "pg",
+          "bab": "11",
+          "points": 4,
+          "q": "Perbedaan utama antara **NAS (Network-Attached Storage)** dan **SAN (Storage-Area Network)** adalah ...",
+          "options": [
+            "NAS menyediakan akses level blok melalui jaringan khusus Fibre Channel, sedangkan SAN menyediakan akses level file melalui LAN standar",
+            "NAS diakses melalui jaringan LAN standar (misalnya via NFS atau CIFS/SMB) sehingga berbagi bandwidth dengan trafik data utama, sedangkan SAN menggunakan jaringan privat khusus yang terpisah untuk akses storage berkinerja tinggi",
+            "NAS hanya dapat diakses oleh satu host lokal via kabel SATA, sedangkan SAN hanya melalui Internet publik",
+            "SAN tidak mendukung alokasi kapasitas dinamis antarserver, sedangkan NAS mendukungnya secara otomatis"
+          ],
+          "answer": 1,
+          "explain": "NAS terhubung ke LAN perusahaan dan diakses klien menggunakan protokol file-level seperti NFS atau SMB/CIFS (berbagi bandwidth dengan trafik jaringan klien). SAN menggunakan jaringan privat khusus (seperti Fibre Channel atau InfiniBand) yang menghubungkan server dan storage array secara langsung pada level blok sehingga latensi rendah dan sangat fleksibel.",
+          "optionExplain": [
+            "Salah: terbalik; SAN memakai jaringan privat level blok, sedangkan NAS memakai LAN standar umumnya pada level file.",
+            "Benar: NAS berbagi infrastruktur LAN dengan trafik klien, sementara SAN memisahkan trafik storage pada jaringan privat khusus.",
+            "Salah: koneksi lokal satu host via SATA/NVMe adalah *Host-Attached Storage*, dan akses via Internet API adalah *Cloud Storage*.",
+            "Salah: keunggulan utama SAN justru kemudahan alokasi kapasitas penyimpanan secara dinamis ke berbagai server."
+          ]
+        },
+        {
+          "id": 17,
+          "type": "pg",
+          "bab": "11",
+          "points": 4,
+          "q": "Mengapa **RAID 1+0 (RAID 10)** dianggap lebih andal dibandingkan **RAID 0+1** pada jumlah disk yang sama (minimal 4 disk)?",
+          "options": [
+            "RAID 1+0 memiliki kapasitas efektif 100 persen (N disk), sedangkan RAID 0+1 hanya 50 persen",
+            "RAID 1+0 menggunakan dual parity P+Q sehingga tahan 2 disk rusak pada pasangan mirror yang sama",
+            "Pada RAID 1+0 (stripe of mirrors), kegagalan satu disk hanya menonaktifkan disk tersebut dan pasangan mirror-nya tetap berjalan; pada RAID 0+1 (mirror of stripes), satu disk gagal membuat seluruh stripe tempat disk itu berada menjadi tidak dapat diakses",
+            "RAID 1+0 tidak memerlukan striping sehingga proses baca dan tulis jauh lebih lambat"
+          ],
+          "answer": 2,
+          "explain": "Pada RAID 0+1, disk di-stripe dulu baru di-mirror; jika 1 disk rusak, seluruh stripe-nya mati sehingga sistem tinggal bergantung pada 1 stripe tersisa (rentan jika disk mana saja di stripe lain ikut rusak). Pada RAID 1+0, disk di-mirror berpasangan dulu baru di-stripe; jika 1 disk rusak, hanya 1 disk itu yang mati dan disk lain pada pasangan mirror berbeda tetap aman.",
+          "optionExplain": [
+            "Salah: baik RAID 1+0 maupun RAID 0+1 sama-sama memiliki kapasitas efektif 50 persen (`N / 2`).",
+            "Salah: dual parity P+Q adalah karakteristik RAID 6, bukan RAID 1+0.",
+            "Benar: struktur *stripe of mirrors* pada RAID 1+0 melokalisasi dampak kerusakan 1 disk hanya pada pasangannya, tidak menjatuhkan satu stripe penuh.",
+            "Salah: RAID 1+0 tetap menerapkan striping di atas pasangan mirror sehingga performa baca/tulisnya tinggi."
+          ]
+        },
+        {
+          "id": 18,
+          "type": "bs",
+          "bab": "09",
+          "points": 4,
+          "q": "Pada sistem yang menggunakan Demand Paging dan TLB, sebuah akses memori dapat mengalami **TLB hit** sekaligus **page fault** pada saat yang bersamaan.",
+          "answer": false,
+          "explain": "TLB hanya menyimpan cache terjemahan `(page number, frame number)` untuk halaman yang berstatus **valid dan sedang berada di RAM**. Oleh karena itu, jika terjadi *TLB hit*, halaman tersebut pasti sudah ada di memori fisik sehingga *page fault* mustahil terjadi. Kombinasi yang mungkin hanyalah TLB hit tanpa fault, TLB miss tanpa fault, atau TLB miss dengan page fault.",
+          "optionExplain": {
+            "true": "Salah: entri untuk halaman yang masih berada di disk (invalid) tidak pernah dimasukkan ke dalam TLB.",
+            "false": "Benar: TLB hit menjamin halaman target sudah berada di frame fisik RAM, sehingga tidak mungkin memicu page fault."
+          }
+        },
+        {
+          "id": 19,
+          "type": "bs",
+          "bab": "10",
+          "points": 4,
+          "q": "Algoritma *page replacement* **LRU (Least Recently Used)** dan **Optimal (OPT)** termasuk dalam kategori *stack algorithms*, sehingga keduanya dijamin bebas dari **Belady's Anomaly**.",
+          "answer": true,
+          "explain": "Pada *stack algorithm*, himpunan halaman yang berada di memori untuk alokasi `n` frame selalu merupakan subset dari himpunan halaman untuk alokasi `n + 1` frame. Sifat inklusi ini menjamin penambahan frame tidak pernah meningkatkan jumlah page fault. Baik OPT maupun LRU memenuhi sifat ini, berbeda dengan FIFO.",
+          "optionExplain": {
+            "true": "Benar: OPT dan LRU adalah stack algorithms yang selalu memenuhi properti inklusi sehingga bebas Belady's Anomaly.",
+            "false": "Salah: yang mengalami Belady's Anomaly adalah algoritma non-stack seperti FIFO, bukan OPT atau LRU."
+          }
+        },
+        {
+          "id": 20,
+          "type": "bs",
+          "bab": "10",
+          "points": 4,
+          "q": "Pada array 2 dimensi `int data[128][128]` di bahasa C (penyimpanan *row-major*) dengan ukuran page 128 words dan jumlah frame tersedia kurang dari 128, melakukan iterasi **kolom di loop luar** (`for j` di luar, `for i` di dalam) akan menghasilkan *page fault* jauh lebih sedikit dibanding iterasi baris di loop luar.",
+          "answer": false,
+          "explain": "Bahasa C menyimpan array secara *row-major*, artinya satu baris penuh (`data[i][0..127]`) berada dalam 1 page yang sama. Jika kolom ditaruh di loop luar, setiap iterasi melompat ke baris/page berbeda sehingga memicu `128 x 128 = 16.384 page faults`. Sebaliknya, iterasi baris di loop luar menyelesaikan 1 page penuh sebelum pindah sehingga hanya memicu `128 page faults`.",
+          "optionExplain": {
+            "true": "Salah: iterasi kolom di luar justru menghancurkan locality of reference pada penyimpanan row-major dan memicu 16.384 page faults.",
+            "false": "Benar: karena penyimpanan row-major, iterasi baris di loop luar (`for i` di luar, `for j` di dalam) jauh lebih hemat page fault (128 vs 16.384)."
+          }
+        },
+        {
+          "id": 21,
+          "type": "bs",
+          "bab": "11",
+          "points": 4,
+          "q": "Algoritma disk scheduling **SSTF (Shortest Seek Time First)** selalu bebas dari masalah *starvation* karena setiap permintaan pasti mendapatkan giliran secara adil.",
+          "answer": false,
+          "explain": "SSTF selalu memilih request dengan jarak seek terdekat dari posisi head saat ini (mirip SJF pada penjadwalan CPU). Jika permintaan baru terus berdatangan di sekitar silinder tengah, permintaan yang berada di silinder ujung (`0` atau `199`) bisa tertunda tanpa batas waktu (*starvation*).",
+          "optionExplain": {
+            "true": "Salah: algoritma yang dijamin bebas starvation adalah FCFS, SCAN, C-SCAN, LOOK, dan C-LOOK, bukan SSTF.",
+            "false": "Benar: SSTF memihak request dekat posisi head saat ini sehingga request di silinder jauh rentan mengalami starvation."
+          }
+        },
+        {
+          "id": 22,
+          "type": "bs",
+          "bab": "11",
+          "points": 4,
+          "q": "Konfigurasi **RAID 5** (block striping dengan *distributed parity*) membutuhkan minimal **3 disk**, menyediakan kapasitas efektif sebesar `N - 1` disk, dan mampu mentoleransi kegagalan hingga **1 disk**.",
+          "answer": true,
+          "explain": "RAID 5 menyebarkan blok parity secara merata ke seluruh `N` disk (minimal 3 disk) sehingga menghilangkan *bottleneck* parity disk tunggal yang ada pada RAID 4. Total ruang parity setara 1 disk (kapasitas efektif `N - 1`) dan dapat memulihkan data jika maksimal 1 disk rusak.",
+          "optionExplain": {
+            "true": "Benar: RAID 5 butuh minimal 3 disk, kapasitas efektif `N - 1`, dan tahan 1 kegagalan disk.",
+            "false": "Salah: angka minimal 4 disk dan toleransi 2 kegagalan disk adalah ciri RAID 6, sedangkan pernyataan di atas tepat untuk RAID 5."
+          }
+        },
+        {
+          "id": 23,
+          "type": "isian",
+          "bab": "09",
+          "points": 4,
+          "q": "Diketahui sistem paging dengan waktu akses memori utama `ma = 50 ns`, waktu pencarian TLB `e = 2 ns`, dan TLB hit ratio `alpha = 80%` (0.8). Hitunglah **Effective Access Time (EAT)** sistem tersebut dalam satuan `ns` (tuliskan angkanya saja atau dengan satuan `ns`).",
+          "accepted": [
+            "62",
+            "62 ns",
+            "62ns",
+            "62.0",
+            "62.0 ns",
+            "62,0",
+            "62,0 ns"
+          ],
+          "displayAnswer": "62 ns",
+          "explain": "Gunakan rumus umum EAT dengan waktu lookup TLB: `EAT = alpha * (e + ma) + (1 - alpha) * (e + 2 * ma)`. Substitusi nilai: `EAT = 0.8 * (2 + 50) + 0.2 * (2 + 100) = 0.8 * 52 + 0.2 * 102 = 41.6 + 20.4 = 62 ns`.",
+          "wrongTraps": [
+            "Lupa mengalikan `ma` dengan 2 saat TLB miss (`0.8 * 52 + 0.2 * 52 = 52 ns`): pada TLB miss, CPU wajib mengakses RAM 2 kali (1 kali baca page table + 1 kali baca data aktual).",
+            "Mengabaikan waktu lookup TLB `e = 2 ns` (`0.8 * 50 + 0.2 * 100 = 60 ns`): jika soal mencantumkan waktu pencarian TLB secara eksplisit, `e` harus ditambahkan baik saat hit maupun miss."
+          ]
+        },
+        {
+          "id": 24,
+          "type": "isian",
+          "bab": "10",
+          "points": 4,
+          "q": "Pada contoh klasik **Belady's Anomaly** dengan *reference string* `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5` menggunakan algoritma **FIFO** dan alokasi **4 frame**, berapakah total **page fault** yang terjadi? (Tuliskan angkanya saja).",
+          "accepted": [
+            "10",
+            "10 page fault",
+            "10 page faults",
+            "10 fault"
+          ],
+          "displayAnswer": "10",
+          "explain": "Telusuri FIFO 4 frame: `1` (F1:[1]), `2` (F2:[1,2]), `3` (F3:[1,2,3]), `4` (F4:[1,2,3,4]), `1` (hit), `2` (hit), `5` ganti `1` (F5:[5,2,3,4]), `1` ganti `2` (F6:[5,1,3,4]), `2` ganti `3` (F7:[5,1,2,4]), `3` ganti `4` (F8:[5,1,2,3]), `4` ganti `5` (F9:[4,1,2,3]), `5` ganti `1` (F10:[4,5,2,3]). Total = **10 page faults** (lebih banyak dibanding 3 frame yang hanya 9 page faults).",
+          "wrongTraps": [
+            "Menjawab `9`: angka 9 adalah jumlah page fault untuk **3 frame**, bukan 4 frame. Justru kenaikan dari 9 (3 frame) menjadi 10 (4 frame) itulah inti dari Belady's Anomaly.",
+            "Mengganti halaman berdasarkan waktu akses terakhir (seperti LRU): FIFO selalu mengganti halaman yang paling dulu masuk ke frame, tidak peduli halaman tersebut baru saja di-hit."
+          ]
+        },
+        {
+          "id": 25,
+          "type": "isian",
+          "bab": "11",
+          "points": 4,
+          "q": "Sebuah HDD memiliki silinder `0` sampai `199`. Antrean request adalah `98, 183, 37, 122, 14, 124, 65, 67` dengan posisi awal head di `53` dan arah gerak awal menuju silinder `0`. Hitunglah total pergerakan head (dalam silinder) menggunakan algoritma **LOOK**.",
+          "accepted": [
+            "208",
+            "208 silinder",
+            "208 cyl",
+            "208 cylinders"
+          ],
+          "displayAnswer": "208 silinder",
+          "explain": "Pada LOOK dengan arah awal menuju `0`, head melayani request mengecil hingga request terkecil (`14`) lalu langsung berbalik tanpa menyentuh `0`: `53 -> 37 -> 14 -> 65 -> 67 -> 98 -> 122 -> 124 -> 183`. Total pergerakan = `(53 - 14) + (183 - 14) = 39 + 169 = 208 silinder`.",
+          "wrongTraps": [
+            "Menjawab `236`: angka 236 adalah hasil algoritma **SCAN** (head menyentuh silinder `0`, sehingga `(53 - 0) + (183 - 0) = 236`) atau SSTF. Pada LOOK, head berhenti di request terjauh `14`.",
+            "Menjawab `322` atau `382`: angka tersebut milik **C-LOOK** (322) dan **C-SCAN** (382) yang bergerak satu arah menuju `199` lalu melompat balik ke bawah."
+          ]
+        }
+      ]
     },
     {
-      bab: '10',
-      file: 'Pekan 9 · Silberschatz Bab 10',
-      title: 'Bab 10 — Virtual Memory',
-      badge: 'Demand Paging, Replacement, Thrashing',
-      items: [
-        { cmd: 'Demand Paging & Page Fault', desc: 'Halaman dimuat hanya saat dibutuhkan (valid-invalid bit). 6 langkah Page Fault: trap ke OS -> cek legalitas -> cari free frame -> baca disk -> update page table (valid) -> restart instruksi.' },
-        { cmd: 'EAT Demand Paging', desc: 'EAT = (1 - p) * ma + p * page_fault_time. Karena page_fault_time (~8 ms) jauh lebih besar dari ma (~200 ns), p harus sangat kecil (< 10^-6).' },
-        { cmd: 'Copy-on-Write (COW)', desc: 'fork() berbagi halaman antara parent & child; salinan fisik dibuat hanya jika salah satu menulis ke halaman tersebut.' },
-        { cmd: 'Page Replacement (Ref: 7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1)', desc: '3 frame: FIFO = 15 fault (rentan Belady Anomaly: 4 frame bisa lebih banyak fault dari 3 frame!), OPT = 9 fault (terbaik teoretis), LRU = 12 fault (implementasi Counter atau Stack — bebas Belady).' },
-        { cmd: 'LRU Approximation & Counting', desc: 'Additional-Reference-Bits, Second-Chance / Clock (ref bit = 1 -> beri kesempatan kedua & set 0), Enhanced Second-Chance (ref, mod): prioritas ganti (0,0) -> (0,1) -> (1,0) -> (1,1). LFU & MFU.' },
-        { cmd: 'Frame Allocation & Thrashing', desc: 'Equal vs Proportional; Global vs Local replacement. Thrashing = CPU sibuk paging terus (utilisasi jatuh). Solusi: Working-Set Model (delta, total D > m -> suspend proses) & Page-Fault Frequency (PFF).' },
-        { cmd: 'Kernel Memory Allocation', desc: 'Buddy System (blok pangkat 2, coalescing cepat, internal frag) & Slab Allocator (cache objek kernel siap pakai, bebas fragmentasi, alokasi cepat).' },
-        { cmd: 'Program Structure (Row-Major)', desc: 'Array C disimpan row-major; loop kolom-di-luar pada matriks 128x128 bisa picu 16.384 page faults vs hanya 128 page faults jika baris-di-luar.' }
-      ],
-      trap: 'Jebakan: Hanya FIFO yang mengalami Belady Anomaly; OPT dan LRU adalah stack algorithms sehingga bebas Belady Anomaly. Modify/dirty bit = 1 berarti korban harus ditulis balik ke disk dulu.'
-    },
-    {
-      bab: '11',
-      file: 'Pekan 10 · Silberschatz Bab 11',
-      title: 'Bab 11 — Mass-Storage Structure',
-      badge: 'HDD, SSD/NVM, Disk Scheduling, RAID',
-      items: [
-        { cmd: 'Struktur HDD', desc: 'Platter, track, sector, cylinder. Positioning time = Seek time (gerak arm ke silinder) + Rotational latency (tunggu sektor berputar, rata-rata 1/2 putaran).' },
-        { cmd: 'NVM / SSD (NAND Flash)', desc: 'Baca/tulis per page, HAPUS per block (no-overwrite). FTL memetakan LBA ke fisik, Garbage Collection (picu Write Amplification), Wear Leveling, Over-Provisioning, TRIM.' },
-        { cmd: 'Disk Scheduling (Queue: 98,183,37,122,14,124,65,67; head=53)', desc: 'FCFS = 640 cyl; SSTF = 236 (rentan starvation); SCAN (elevator, ke 0 dulu) = 236; C-SCAN (1 arah ke 199->0) = 382 (atau 183 tanpa return); LOOK = 208; C-LOOK = 322 (atau 153).' },
-        { cmd: 'Error & Storage Attachment', desc: 'ECC deteksi & koreksi bit error; Sector sparing (ganti bad sector) vs slipping. Host-Attached, NAS (file-level via LAN), SAN (block-level jaringan khusus), Cloud Storage.' },
-        { cmd: 'RAID Levels (0, 1, 4, 5, 6, 0+1, 1+0)', desc: 'RAID 0 (striping, cepat, nol redundansi), RAID 1 (mirroring, 50% kapasitas), RAID 4 (dedicated parity), RAID 5 (distributed parity, min 3 disk, tahan 1 gagal), RAID 6 (P+Q dual parity, tahan 2 gagal), RAID 1+0 lebih tahan banting dibanding 0+1.' }
-      ],
-      trap: 'Jebakan: SCAN menyentuh ujung disk (0 atau 199), sedangkan LOOK berbalik di request terakhir! Pada RAID 1+0 (stripe of mirrors), gagal 1 disk tiap mirror masih aman; di RAID 0+1 satu disk gagal langsung menjatuhkan 1 stripe penuh.'
-    },
-    {
-      bab: '13',
-      file: 'Pekan 11 · Silberschatz Bab 13',
-      title: 'Bab 13 — File-System Interface',
-      badge: 'File, Directory, Access, Protection',
-      items: [
-        { cmd: 'File & Open-File Table', desc: '2 tabel: Per-process open-file table (pointer posisi saat ini, hak akses) & System-wide open-file table (open count, lokasi disk). File locking: shared (reader) vs exclusive (writer); mandatory (Windows) vs advisory (UNIX).' },
-        { cmd: 'Access Methods', desc: 'Sequential (baca berurutan), Direct/Relative (lompat ke blok ke-n langsung), Indexed (pakai indeks/ISAM untuk file besar).' },
-        { cmd: '5 Struktur Direktori', desc: 'Single-level (bentrok nama), Two-level (per user), Tree-structured (hierarki path absolut/relatif), Acyclic-Graph (sharing via hard/symlink, hati-hati dangling pointer), General Graph (boleh siklus -> butuh garbage collection).' },
-        { cmd: 'Protection (ACL vs UNIX rwx)', desc: 'ACL = daftar rinci per user/grup (fleksibel tapi panjang). UNIX = 9 bit rwx untuk Owner, Group, Universe/Other (ringkas).' },
-        { cmd: 'Memory-Mapped Files', desc: 'Memetakan blok file langsung ke ruang alamat virtual proses -> akses file semudah akses array memori.' }
-      ],
-      trap: 'Jebakan: Acyclic-Graph tidak mengizinkan siklus; jika ada siklus (General Graph), reference counting gagal menghapus sampah sehingga butuh garbage collection.'
-    },
-    {
-      bab: '14',
-      file: 'Pekan 12 · Silberschatz Bab 14',
-      title: 'Bab 14 — File-System Implementation',
-      badge: 'Allocation, Inode, Free-Space, Recovery',
-      items: [
-        { cmd: 'On-Disk vs In-Memory Structures', desc: 'On-disk: Boot Control Block, Volume Control Block (Superblock), Directory, FCB (Inode). In-memory: Mount Table, Directory Cache, Open-File Tables. VFS menyatukan berbagai filesystem di satu API.' },
-        { cmd: 'Contiguous Allocation', desc: 'Blok berurutan: akses sequential & direct sangat cepat, tapi external fragmentation & file sulit tumbuh (solusi: Extents).' },
-        { cmd: 'Linked Allocation & FAT', desc: 'Tiap blok simpan pointer ke blok berikutnya: nol external frag, tapi direct access lambat O(n). FAT (File Allocation Table) menyimpan semua pointer di satu tabel awal disk (bisa di-cache di RAM).' },
-        { cmd: 'Indexed Allocation & UNIX Inode', desc: 'Index block berisi semua pointer blok data. Combined UNIX Inode: 12 Direct + 1 Single Indirect + 1 Double Indirect + 1 Triple Indirect. Kapasitas = (12 + P + P^2 + P^3) * BlockSize, dengan P = BlockSize / PointerSize.' },
-        { cmd: 'Free-Space Management', desc: 'Bit Vector/Bitmap (1 bit/blok, cepat cari blok berurutan), Linked List, Grouping (simpan n alamat blok bebas per blok), Counting (pasangan alamat awal + panjang blok bebas).' },
-        { cmd: 'Caching & Recovery', desc: 'Unified Buffer Cache mencegah double caching antara page cache & buffer cache. Consistency checker (fsck) vs Journaling / Log-Structured FS (tulis transaksi ke log dulu agar crash recovery cepat).' }
-      ],
-      trap: 'Jebakan: Hitung kapasitas maksimum UNIX Inode sering keluar di UAS! Selalu hitung P = BlockSize / PointerSize dulu, baru (12 + P + P^2 + P^3) * BlockSize.'
-    },
-    {
-      bab: '16-17',
-      file: 'Pekan 13 · Silberschatz Bab 16 & 17',
-      title: 'Bab 16 & 17 — Security & Protection',
-      badge: 'Threats, Crypto, Access Matrix, RBAC',
-      items: [
-        { cmd: 'Security vs Protection & CIA', desc: 'Protection = mekanisme internal kontrol akses resource; Security = pertahanan dari ancaman eksternal/internal. CIA: Confidentiality, Integrity, Availability + Authentication.' },
-        { cmd: 'Program & Network Threats', desc: 'Trojan Horse, Trap Door, Logic Bomb, Stack/Buffer Overflow (timpa return address), Virus (butuh host file) vs Worm (mandiri via jaringan). Network: Sniffing, Spoofing, MitM, Replay, DoS/DDoS, Port Scanning.' },
-        { cmd: 'Kriptografi & Autentikasi', desc: 'Symmetric (AES/DES — cepat, 1 kunci rahasia) vs Asymmetric (RSA — public/private key, lebih lambat). Hash/MAC (integritas), Digital Signature (enkripsi hash dgn private key), PKI/CA, TLS. Password disimpan sebagai hash + salt (cegah rainbow table), OTP, MFA.' },
-        { cmd: 'Protection Principles & Rings', desc: 'Principle of Least Privilege (hak seminimal mungkin), Need-to-Know, Separation of Privilege. Protection Rings (Ring 0 kernel, Ring 3 user), UNIX setuid/setgid.' },
-        { cmd: 'Access Matrix & 4 Implementasi', desc: 'Baris = Domain, Kolom = Object, Isi = hak akses (read, write, execute, switch, copy/*, owner, control). Implementasi: Global Table (besar/jarang), ACL (per kolom/objek), Capability List (per baris/domain), Lock-Key.' },
-        { cmd: 'Revocation, RBAC & MAC', desc: 'Revocation mudah di ACL, sulit di Capability List (butuh indirection/key/back-pointer). RBAC (hak lewat Role), MAC (kebijakan wajib sistem seperti SELinux) vs DAC (pemilik bebas bagi hak).' }
-      ],
-      trap: 'Jebakan: ACL memotong Access Matrix per KOLOM (melekat pada Objek), sedangkan Capability List memotong per BARIS (melekat pada Domain/Subjek).'
-    },
-    {
-      bab: '18',
-      file: 'Pekan 14 · ch18.pdf (RedHat / Bab 18)',
-      title: 'Bab 18 — Virtual Machines & Virtualization',
-      badge: 'Hypervisor, VT-x, Live Migration, Container',
-      items: [
-        { cmd: 'Komponen & Manfaat VM', desc: 'Host (hardware), VMM/Hypervisor, Guest OS. Manfaat: isolasi, konsolidasi server, snapshot, cloning, templating, live migration, fondasi cloud computing.' },
-        { cmd: 'Trap-and-Emulate vs Binary Translation', desc: 'Trap-and-Emulate: instruksi sensitif di user mode memicu trap ke VMM (syarat Popek-Goldberg: semua instruksi sensitif harus privileged). Di x86 lama ada instruksi sensitif non-privileged (mis. popf) -> diatasi Binary Translation (VMware).' },
-        { cmd: 'Hardware Assistance (VT-x / AMD-V)', desc: 'Menambah mode root vs non-root di CPU + Nested Page Tables (EPT/RVI) sehingga tidak perlu binary translation.' },
-        { cmd: 'Tipe Hypervisor & Virtualisasi', desc: 'Type 0 (hardware/firmware: IBM LPAR), Type 1 (bare-metal: VMware ESXi, Xen, Hyper-V, KVM), Type 2 (hosted di OS: VirtualBox, VMware Workstation). Paravirtualization (guest dimodifikasi pakai hypercall, mis. Xen), Programming-env (JVM), Emulation (QEMU).' },
-        { cmd: 'Application Containment (Containers)', desc: 'Berbagi SATU kernel host dengan isolasi namespace & cgroups (Docker, LXC, Solaris Zones) -> jauh lebih ringan & cepat start dibanding VM penuh.' },
-        { cmd: 'Memory Virtualization & Live Migration', desc: 'ESX hindari double-paging lewat Ballooning (driver curi RAM guest yang idle) & Memory De-duplication (page sharing). Live Migration (6 tahap): pre-copy halaman memori -> iterasi dirty pages -> stop singkat -> transfer state CPU -> resume di host tujuan.' }
-      ],
-      trap: 'Jebakan: Container (Docker) TIDAK menjalankan guest kernel terpisah (berbagi kernel host), sedangkan Type 1 & Type 2 VM menjalankan guest OS lengkap beserta kernelnya.'
+      "id": "so-kuliah-p2",
+      "title": "Paket 2: File System, Security, Protection & Virtualization",
+      "subtitle": "Bab 13, 14, 16, 17, 18 (Silberschatz 10e) • 17 PG + 5 B/S + 3 Isian • 40 Menit",
+      "durationSec": 2400,
+      "questions": [
+        {
+          "id": 1,
+          "type": "pg",
+          "bab": "13",
+          "points": 4,
+          "q": "Ketika dua proses berbeda membuka file yang sama secara bersamaan, informasi manakah yang disimpan di **Per-Process Open-File Table** dan bukan di **System-Wide Open-File Table**?",
+          "options": [
+            "File-open count (jumlah proses yang sedang membuka file)",
+            "Lokasi blok file di penyimpanan sekunder (disk)",
+            "Current-file-position pointer (offset baca/tulis saat ini) dan mode akses proses",
+            "Ukuran total file di disk dan daftar bad block volume"
+          ],
+          "answer": 2,
+          "explain": "Dua proses yang membuka file yang sama dapat membaca posisi byte yang berbeda dan memiliki hak akses berbeda (misalnya satu read-only, satu read-write). Oleh karena itu, *current-file-position pointer* dan *access rights* disimpan di **Per-Process Open-File Table**, sedangkan metadata global seperti *file-open count* dan lokasi disk disimpan di **System-Wide Open-File Table**.",
+          "optionExplain": [
+            "Salah: *file-open count* adalah informasi global milik *System-Wide Open-File Table* untuk mengetahui kapan entri aman dihapus saat `close()`.",
+            "Salah: lokasi blok di disk bersifat independen dari proses sehingga disimpan sekali saja di *System-Wide Open-File Table*.",
+            "Benar: setiap proses membutuhkan pointer posisi baca/tulis dan hak aksesnya sendiri di *Per-Process Open-File Table*.",
+            "Salah: ukuran file merupakan metadata FCB global di *System-Wide Open-File Table*, bukan per proses."
+          ]
+        },
+        {
+          "id": 2,
+          "type": "pg",
+          "bab": "13",
+          "points": 4,
+          "q": "Perbedaan antara **Mandatory File Locking** dan **Advisory File Locking** adalah ...",
+          "options": [
+            "Mandatory locking (umumnya di Windows) ditegakkan langsung oleh OS dengan memblokir akses tak berizin, sedangkan advisory locking (umumnya di UNIX/Linux) mewajibkan aplikasi mengecek status lock secara eksplisit",
+            "Mandatory locking membiarkan programmer memutuskan sendiri apakah akan mengecek lock, sedangkan advisory locking dipaksakan oleh OS",
+            "Mandatory locking hanya mendukung shared lock, sedangkan advisory locking hanya mendukung exclusive lock",
+            "Advisory locking otomatis mengenkripsi isi file saat sedang dibuka oleh penulis"
+          ],
+          "answer": 0,
+          "explain": "Pada *mandatory locking*, begitu sebuah proses memegang *exclusive lock*, OS secara otomatis mencegah proses lain mengakses file tersebut. Pada *advisory locking*, OS hanya menyediakan fasilitas pemeriksaan lock dan programmer wajib mematuhinya secara eksplisit di dalam kode program.",
+          "optionExplain": [
+            "Benar: Windows menerapkan mandatory locking (dipaksa oleh OS), sedangkan UNIX/Linux secara standar memakai advisory locking (diserahkan pada disiplin aplikasi).",
+            "Salah: definisinya terbalik antara mandatory dan advisory locking.",
+            "Salah: baik mandatory maupun advisory sama-sama mendukung *shared lock* (reader) dan *exclusive lock* (writer).",
+            "Salah: file locking mengatur sinkronisasi akses konkuren, bukan enkripsi isi file."
+          ]
+        },
+        {
+          "id": 3,
+          "type": "pg",
+          "bab": "13",
+          "points": 4,
+          "q": "Masalah utama yang muncul pada struktur direktori **General Graph** (yang mengizinkan siklus/cycle) jika sistem hanya mengandalkan *reference counting* untuk menghapus file adalah ...",
+          "options": [
+            "File tidak bisa memiliki nama lebih dari 8 karakter",
+            "Setiap file wajib disalin secara fisik setiap kali di-share ke direktori lain",
+            "Pengguna tidak bisa menggunakan path relatif di dalam direktori",
+            "Siklus direktori yang sudah terisolasi dari root tetap memiliki reference count lebih dari nol sehingga ruang disk tidak pernah dibebaskan dan memerlukan Garbage Collection"
+          ],
+          "answer": 3,
+          "explain": "Pada graf dengan siklus, dua direktori atau lebih yang saling menunjuk bisa terputus dari root, tetapi masing-masing masih memiliki *reference count >= 1*. Akibatnya *reference counting* gagal membebaskan ruangnya sehingga diperlukan **Garbage Collection** (misalnya 2-pass *mark-and-sweep*) yang lambat di disk.",
+          "optionExplain": [
+            "Salah: batas panjang nama file ditentukan oleh desain file system, bukan oleh struktur graf direktori.",
+            "Salah: general graph dan acyclic-graph justru dirancang agar file/direktori dapat di-share tanpa menyalin data fisiknya.",
+            "Salah: path relatif tetap dapat digunakan, hanya saja traversal harus hati-hati agar tidak terkena infinite loop.",
+            "Benar: siklus terisolasi membuat reference count tidak pernah menyentuh nol, sehingga dibutuhkan Garbage Collection untuk membersihkannya."
+          ]
+        },
+        {
+          "id": 4,
+          "type": "pg",
+          "bab": "14",
+          "points": 4,
+          "q": "Kelemahan utama **Linked Allocation** murni yang kemudian diperbaiki oleh skema **File Allocation Table (FAT)** adalah ...",
+          "options": [
+            "Linked Allocation mengalami external fragmentation parah pada blok disk",
+            "Direct/random access pada Linked Allocation sangat lambat karena harus membaca blok disk satu per satu secara berurutan, sedangkan FAT memusatkan semua pointer di satu tabel awal volume yang dapat di-cache di RAM",
+            "Linked Allocation tidak mengizinkan ukuran file bertumbuh secara dinamis",
+            "FAT menghilangkan kebutuhan akan direktori sama sekali"
+          ],
+          "answer": 1,
+          "explain": "Pada Linked Allocation biasa, mencari blok ke-`i` memaksa pembacaan `i` blok disk secara berantai (lambat). FAT memindahkan semua pointer rantai ke satu tabel di awal volume; jika tabel FAT di-cache di RAM, penelusuran rantai untuk akses acak berlangsung sangat cepat tanpa banyak disk seek.",
+          "optionExplain": [
+            "Salah: Linked Allocation justru bebas dari external fragmentation karena setiap blok bebas mana pun dapat ditautkan.",
+            "Benar: FAT mengatasi kelemahan random access pada Linked Allocation dengan menyatukan seluruh pointer rantai di tabel FAT yang bisa di-cache di RAM.",
+            "Salah: Linked Allocation sangat fleksibel untuk pertumbuhan ukuran file secara dinamis.",
+            "Salah: FAT tetap memerlukan struktur direktori untuk menyimpan nama file dan nomor blok awalnya."
+          ]
+        },
+        {
+          "id": 5,
+          "type": "pg",
+          "bab": "14",
+          "points": 4,
+          "q": "Apa tujuan utama penerapan **Unified Buffer Cache** pada sistem operasi modern seperti Linux dan Windows?",
+          "options": [
+            "Memisahkan page cache dan buffer cache agar setiap file tersimpan dua kali untuk cadangan",
+            "Menggantikan fungsi disk swap agar seluruh file selalu tinggal di RAM selamanya",
+            "Mencegah terjadinya double caching (duplikasi data di RAM dan risiko inkonsistensi) ketika file diakses melalui system call `read()`/`write()` sekaligus melalui `mmap()`",
+            "Menghapus seluruh mekanisme read-ahead pada pembacaan sekuensial"
+          ],
+          "answer": 2,
+          "explain": "Jika *page cache* (untuk virtual memory dan `mmap()`) dipisahkan dari *buffer cache* (untuk I/O `read()`/`write()`), blok file yang sama dapat tersimpan dua kali di RAM (*double caching*). Ini memboroskan memori, menambah kerja CPU, dan dapat menyebabkan inkonsistensi data. Unified Buffer Cache menyatukan keduanya memakai satu page cache.",
+          "optionExplain": [
+            "Salah: menyimpan dua salinan blok yang sama di RAM justru merupakan masalah (*double caching*) yang ingin dihindari.",
+            "Salah: Unified Buffer Cache hanya mengoptimalkan caching I/O file, bukan menghapus peran penyimpanan sekunder atau swap.",
+            "Benar: Unified Buffer Cache membuat `read()`/`write()` dan `mmap()` berbagi satu cache halaman yang sama sehingga hemat RAM dan konsisten.",
+            "Salah: optimasi pembacaan sekuensial seperti *read-ahead* dan *free-behind* tetap digunakan di dalam cache."
+          ]
+        },
+        {
+          "id": 6,
+          "type": "pg",
+          "bab": "14",
+          "points": 4,
+          "q": "Mengapa **Journaling (Log-Structured) File System** seperti ext4 dan NTFS memiliki waktu pemulihan pasca-crash jauh lebih cepat dibandingkan *consistency checker* tradisional (`fsck`)?",
+          "options": [
+            "Karena semua perubahan metadata ditulis terlebih dahulu secara berurutan (sequential) ke dalam log/journal sebagai transaksi; saat crash, OS cukup me-replay transaksi yang sudah committed di log tanpa memindai seluruh disk",
+            "Karena journaling tidak pernah menulis metadata ke disk sama sekali",
+            "Karena journaling otomatis menyalin seluruh partisi disk ke cloud setiap detik",
+            "Karena journaling menonaktifkan semua bentuk caching di RAM"
+          ],
+          "answer": 0,
+          "explain": "Pada journaling FS, perubahan metadata dicatat sebagai transaksi di *circular log*. Jika terjadi crash, OS cukup memeriksa log: transaksi yang sudah *committed* di-replay (*redo*) dan transaksi yang belum selesai dibatalkan (*undo*). Pemulihan memakan hitungan detik, jauh lebih cepat daripada `fsck` yang memindai seluruh struktur disk.",
+          "optionExplain": [
+            "Benar: cukup memproses transaksi di log/journal saat boot, ditambah bonus performa karena mengubah *random write* metadata menjadi *sequential write*.",
+            "Salah: journaling justru memastikan perubahan metadata dicatat secara aman ke disk (ke log dulu, lalu diterapkan ke struktur utama).",
+            "Salah: journaling bekerja secara lokal di dalam volume disk, tidak bergantung pada cloud.",
+            "Salah: journaling tetap memanfaatkan buffer/page cache untuk performa tinggi."
+          ]
+        },
+        {
+          "id": 7,
+          "type": "pg",
+          "bab": "16",
+          "points": 4,
+          "q": "Perbedaan karakteristik utama antara **Virus** dan **Worm** dalam klasifikasi ancaman program (*program threats*) adalah ...",
+          "options": [
+            "Virus menyebar otomatis melalui jaringan tanpa campur tangan manusia, sedangkan Worm membutuhkan file induk dan interaksi pengguna",
+            "Worm selalu mengenkripsi file untuk meminta tebusan, sedangkan Virus hanya melakukan port scanning",
+            "Virus hanya menyerang sistem operasi Windows, sedangkan Worm hanya menyerang sistem operasi Linux",
+            "Virus merupakan fragmen kode yang menempel pada file/program sah dan umumnya membutuhkan aktivitas manusia untuk menyebar, sedangkan Worm adalah program mandiri yang mereplikasi diri otomatis lewat jaringan"
+          ],
+          "answer": 3,
+          "explain": "Virus menempel pada host (file executable, boot sector, atau dokumen macro) dan bergantung pada aksi manusia (membuka file atau bertukar media) untuk menyebar. Sebaliknya, Worm adalah program mandiri (*standalone*) yang memanfaatkan celah jaringan untuk mereplikasi dan menyebarkan dirinya secara otomatis tanpa bantuan manusia.",
+          "optionExplain": [
+            "Salah: definisinya terbalik antara Virus dan Worm.",
+            "Salah: malware yang mengenkripsi file untuk meminta tebusan adalah Ransomware, bukan definisi umum Worm.",
+            "Salah: baik Virus maupun Worm dapat menargetkan berbagai sistem operasi, tidak terbatas pada satu OS tertentu.",
+            "Benar: Virus bersifat parasitik dan butuh pemicu manusia, sedangkan Worm berdiri sendiri dan menyebar otomatis lewat jaringan."
+          ]
+        },
+        {
+          "id": 8,
+          "type": "pg",
+          "bab": "16",
+          "points": 4,
+          "q": "Bagaimana mekanisme pembuatan dan verifikasi **Digital Signature** berbasis kriptografi asimetris (seperti RSA) agar menjamin sifat *nonrepudiation*?",
+          "options": [
+            "Pengirim mengenkripsi hash pesan dengan public key penerima, lalu penerima memverifikasinya dengan private key penerima",
+            "Pengirim menandatangani hash pesan menggunakan private key pengirim, lalu siapa saja dapat memverifikasinya menggunakan public key pengirim",
+            "Pengirim mengenkripsi hash pesan dengan kunci simetris AES, lalu mengirim kunci tersebut secara terbuka",
+            "Pengirim cukup mengirim nilai hash SHA-256 tanpa kunci apa pun bersama pesan asli"
+          ],
+          "answer": 1,
+          "explain": "Digital Signature menggunakan pasangan kunci asimetris secara terbalik dari enkripsi biasa. Pengirim menghitung hash pesan `H(m)` lalu menandatanganinya dengan **private key miliknya**. Penerima memverifikasi menggunakan **public key pengirim**; karena hanya pengirim yang memiliki private key tersebut, pengirim tidak dapat menyangkal (*nonrepudiation*).",
+          "optionExplain": [
+            "Salah: mengenkripsi dengan public key penerima adalah mekanisme kerahasiaan (*confidentiality*), bukan digital signature.",
+            "Benar: signing dengan private key pengirim dan verifikasi dengan public key pengirim membuktikan keaslian pengirim sekaligus integritas pesan.",
+            "Salah: kunci simetris (MAC) tidak menjamin nonrepudiation karena penerima juga memiliki kunci yang sama untuk membuat tanda tangan.",
+            "Salah: hash tanpa kunci bukan authenticator karena penyerang dapat mengubah pesan lalu menghitung ulang nilai hash-nya."
+          ]
+        },
+        {
+          "id": 9,
+          "type": "pg",
+          "bab": "16",
+          "points": 4,
+          "q": "Mengapa sistem operasi UNIX/Linux menggabungkan angka acak bernama **salt** dengan password pengguna sebelum melakukan proses hashing untuk disimpan di `/etc/shadow`?",
+          "options": [
+            "Agar password dapat didekripsi kembali oleh administrator saat pengguna lupa password",
+            "Untuk menggantikan kebutuhan firewall dan enkripsi TLS pada jaringan",
+            "Untuk memperpendek ukuran file `/etc/shadow` agar muat di dalam register CPU",
+            "Agar dua pengguna dengan password sama menghasilkan nilai hash berbeda dan menggagalkan serangan tabel hash terkomputasi (rainbow table / precomputed dictionary)"
+          ],
+          "answer": 3,
+          "explain": "Penambahan *salt* unik per akun membuat password identik milik dua user berbeda menghasilkan output hash yang sama sekali berbeda. Selain itu, penyerang tidak bisa memakai tabel hash siap pakai (*rainbow table*) dan terpaksa menghitung ulang hash untuk setiap salt secara terpisah.",
+          "optionExplain": [
+            "Salah: fungsi hash bersifat satu arah (*one-way*) sehingga password memang dirancang tidak dapat didekripsi balik.",
+            "Salah: salt hanya melindungi penyimpanan kredensial password, bukan menggantikan keamanan jaringan.",
+            "Salah: penambahan salt justru menambah sedikit metadata per akun, bukan untuk memperpendek file agar muat di register.",
+            "Benar: salt menyembunyikan kesamaan password antar-user dan mematahkan serangan precomputed dictionary / rainbow table."
+          ]
+        },
+        {
+          "id": 10,
+          "type": "pg",
+          "bab": "17",
+          "points": 4,
+          "q": "Pada **Access Matrix** yang mendukung proteksi dinamis, manakah pernyataan yang tepat mengenai cakupan kerja hak khusus `owner` dan `control`?",
+          "options": [
+            "Hak `owner` bekerja pada satu kolom objek (boleh menambah/menghapus hak apa saja pada objek tersebut), sedangkan hak `control` bekerja pada satu baris domain (boleh menghapus hak pada domain tersebut)",
+            "Hak `owner` bekerja pada satu baris domain, sedangkan hak `control` bekerja pada satu kolom objek",
+            "Baik `owner` maupun `control` hanya boleh memindahkan proses dari satu domain ke domain lain tanpa mengubah isi matriks",
+            "Hak `control` otomatis memberikan kepemilikan seluruh objek di dalam sistem kepada user biasa"
+          ],
+          "answer": 0,
+          "explain": "Dalam Access Matrix (Baris = Domain, Kolom = Objek), hak `copy (*)` dan `owner` beroperasi pada **kolom** (objek yang sama). Sebaliknya, hak `control` khusus diberikan pada objek berupa domain dan beroperasi pada **baris** untuk menghapus hak akses milik domain target.",
+          "optionExplain": [
+            "Benar: `owner` memberi wewenang mengubah hak di kolom objek terkait, sementara `control` memberi wewenang menghapus hak di baris domain terkait.",
+            "Salah: terbalik; `owner` beroperasi per kolom (objek), sedangkan `control` beroperasi per baris (domain).",
+            "Salah: hak untuk berpindah dari satu domain ke domain lain adalah `switch`, bukan `owner` atau `control`.",
+            "Salah: `control` hanya berlaku terhadap domain spesifik yang tercantum di matriks dan hanya untuk menghapus hak di baris domain tersebut."
+          ]
+        },
+        {
+          "id": 11,
+          "type": "pg",
+          "bab": "17",
+          "points": 4,
+          "q": "Jika **Access Matrix** diimplementasikan dengan cara memotong matriks berdasarkan **kolom** (melekat pada setiap objek) dibandingkan memotong berdasarkan **baris** (melekat pada setiap domain), pasangan nama implementasi yang tepat berturut-turut adalah ...",
+          "options": [
+            "Capability List (kolom) dan Access Control List (baris)",
+            "Global Table (kolom) dan Lock-Key (baris)",
+            "Access Control List / ACL (kolom) dan Capability List (baris)",
+            "RBAC (kolom) dan MAC (baris)"
+          ],
+          "answer": 2,
+          "explain": "Setiap kolom Access Matrix merepresentasikan satu objek beserta daftar domain yang boleh mengaksesnya; potongan per kolom ini disebut **Access Control List (ACL)**. Setiap baris merepresentasikan satu domain beserta daftar objek yang boleh diaksesnya; potongan per baris ini disebut **Capability List**.",
+          "optionExplain": [
+            "Salah: terbalik; ACL adalah potongan per kolom (per objek), sedangkan Capability List adalah potongan per baris (per domain).",
+            "Salah: Global Table menyimpan seluruh triple `<domain, object, rights>` tanpa memotong baris/kolom, sedangkan Lock-Key adalah kompromi pola bit.",
+            "Benar: ACL melekat pada objek (kolom Access Matrix) dan Capability List melekat pada domain/subjek (baris Access Matrix).",
+            "Salah: RBAC dan MAC adalah model kebijakan kontrol akses, bukan pemotongan baris/kolom Access Matrix."
+          ]
+        },
+        {
+          "id": 12,
+          "type": "pg",
+          "bab": "17",
+          "points": 4,
+          "q": "Salah satu teknik revokasi (pencabutan hak akses) pada **Capability List** adalah metode **Indirection** (seperti pada sistem CAL), di mana capability menunjuk ke entri di tabel global sebelum ke objek asli. Keterbatasan utama teknik Indirection ini adalah ...",
+          "options": [
+            "Pencabutan hak tidak dapat dilakukan secara langsung (harus menunggu jadwal berkala)",
+            "Tidak mendukung pencabutan hak secara selektif (*selective revocation*), karena menghapus entri tabel global akan mencabut akses semua domain yang menunjuk entri tersebut",
+            "Membutuhkan pemindaian seluruh memori fisik setiap kali file dibuka",
+            "Hanya bisa digunakan pada sistem operasi berbasis Windows"
+          ],
+          "answer": 1,
+          "explain": "Pada metode *Indirection*, semua capability untuk suatu objek menunjuk ke entri perantara yang sama di *global table*. Saat entri tersebut dihapus, pencabutan berlangsung seketika (*immediate*), tetapi memengaruhi seluruh pemegang capability sekaligus sehingga tidak bersifat *selective*.",
+          "optionExplain": [
+            "Salah: pencabutan yang tertunda (*delayed*) adalah ciri metode *Reacquisition*, bukan Indirection.",
+            "Benar: menghapus entri di tabel global langsung mematikan semua capability yang merujuknya sehingga tidak bisa memilih satu domain saja.",
+            "Salah: Indirection justru menghindari pencarian ke seluruh domain dengan cukup menghapus satu entri di tabel global.",
+            "Salah: konsep Indirection adalah teknik umum sistem proteksi (dipopulerkan oleh sistem CAL), bukan eksklusif Windows."
+          ]
+        },
+        {
+          "id": 13,
+          "type": "pg",
+          "bab": "17",
+          "points": 4,
+          "q": "Apa keunggulan utama **Mandatory Access Control (MAC)** (seperti SELinux atau Windows MIC) dibandingkan **Discretionary Access Control (DAC)** tradisional?",
+          "options": [
+            "Pada MAC, pemilik file bebas membagikan hak aksesnya ke siapa saja tanpa aturan sistem",
+            "MAC menghapus kebutuhan autentikasi pengguna saat login",
+            "MAC tidak memerlukan label keamanan sama sekali pada subjek maupun objek",
+            "Pada MAC, kebijakan akses berbasis label ditegakkan secara wajib oleh sistem sehingga bahkan pengguna `root`/administrator tidak dapat melanggar kebijakan yang telah ditetapkan"
+          ],
+          "answer": 3,
+          "explain": "Pada DAC, pemilik objek bebas mengubah izin (`chmod`) dan akun `root` memiliki kekuasaan penuh tanpa batas. Sebaliknya, MAC menetapkan label keamanan pada subjek dan objek sesuai kebijakan sistem yang bersifat wajib; bahkan akun `root` atau proses yang dibajak tetap dibatasi oleh aturan MAC.",
+          "optionExplain": [
+            "Salah: kebebasan pemilik objek menentukan izin adalah definisi DAC, bukan MAC.",
+            "Salah: autentikasi identitas pengguna tetap diperlukan sebelum kebijakan kontrol akses diterapkan.",
+            "Salah: label pada subjek (proses) dan objek (file/device) justru menjadi inti mekanisme MAC.",
+            "Benar: MAC memaksakan kebijakan keamanan tingkat sistem berbasis label yang berada di atas wewenang pemilik maupun `root`."
+          ]
+        },
+        {
+          "id": 14,
+          "type": "pg",
+          "bab": "18",
+          "points": 4,
+          "q": "Mengapa teknik **Trap-and-Emulate** murni tidak dapat diterapkan pada CPU Intel x86 generasi lama (sebelum adanya Intel VT-x), sehingga VMware mengembangkan **Dynamic Binary Translation**?",
+          "options": [
+            "Karena terdapat beberapa instruksi sensitif (seperti `popf`) yang tidak bersifat privileged sehingga tidak memicu trap saat dijalankan di user mode",
+            "Karena CPU x86 lama tidak memiliki mode kernel dan mode user sama sekali",
+            "Karena CPU x86 lama tidak mendukung mekanisme paging maupun virtual memory",
+            "Karena trap-and-emulate hanya bisa berjalan pada arsitektur ARM dan JVM"
+          ],
+          "answer": 0,
+          "explain": "Menurut syarat virtualisasi Popek-Goldberg, semua instruksi sensitif harus bersifat *privileged* agar otomatis memicu trap ke VMM ketika dijalankan guest di *real user mode*. Di x86 lama, ada *special instructions* seperti `popf` yang berperilaku diam-diam tanpa memicu trap di user mode; solusinya adalah menerjemahkan instruksi tersebut secara dinamis (*Binary Translation*) dan menyimpan hasilnya di cache.",
+          "optionExplain": [
+            "Benar: keberadaan *special instructions* yang sensitif namun non-privileged (misalnya `popf`) melanggar syarat trap-and-emulate dan diatasi dengan Binary Translation.",
+            "Salah: x86 sudah memiliki protection rings (Ring 0 sampai Ring 3) untuk memisahkan kernel dan user mode.",
+            "Salah: arsitektur x86 sejak era 80386 sudah mendukung paging dan virtual memory.",
+            "Salah: trap-and-emulate pertama kali berhasil diimplementasikan pada mainframe IBM sejak tahun 1972."
+          ]
+        },
+        {
+          "id": 15,
+          "type": "pg",
+          "bab": "18",
+          "points": 4,
+          "q": "Bagaimana fitur **Hardware Assistance** seperti **Intel VT-x** dan **AMD-V** menyederhanakan dan mempercepat kerja hypervisor?",
+          "options": [
+            "Dengan menghapus kernel guest OS dan menggantinya menjadi container Docker",
+            "Dengan memaksa semua guest OS dikompilasi ulang menggunakan bahasa Java bytecode",
+            "Dengan menambahkan mode eksekusi CPU baru (host/root mode dan guest/non-root mode) serta dukungan hardware Nested Page Tables (EPT/NPT) sehingga menghilangkan kebutuhan Binary Translation",
+            "Dengan membatasi satu mesin fisik hanya boleh menjalankan satu VM pada satu waktu"
+          ],
+          "answer": 2,
+          "explain": "Intel VT-x dan AMD-V memperkenalkan mode CPU *host (root)* untuk VMM dan *guest (non-root)* untuk VM. Instruksi sensitif guest di mode non-root otomatis memicu trap (VM exit) ke VMM secara native, ditambah dukungan hardware EPT/NPT untuk memori, sehingga Binary Translation tidak lagi diperlukan.",
+          "optionExplain": [
+            "Salah: VT-x/AMD-V ditujukan untuk virtualisasi mesin penuh (VM dengan guest OS), bukan mengubahnya menjadi container.",
+            "Salah: Java bytecode adalah *programming-environment virtualization* (JVM), tidak terkait dengan Intel VT-x.",
+            "Benar: tambahan mode host/guest dan dukungan EPT/NPT pada level hardware menghilangkan overhead Binary Translation.",
+            "Salah: hardware assistance justru dirancang agar banyak VM dapat berjalan bersamaan secara efisien pada satu host."
+          ]
+        },
+        {
+          "id": 16,
+          "type": "pg",
+          "bab": "18",
+          "points": 4,
+          "q": "Manakah pasangan klasifikasi teknologi virtualisasi dan contohnya yang **paling tepat** berdasarkan Bab 18 Silberschatz?",
+          "options": [
+            "Type 1 Hypervisor: Oracle VirtualBox; Type 2 Hypervisor: VMware ESXi",
+            "Type 1 Hypervisor: VMware ESXi & RHEL KVM; Type 2 Hypervisor: VirtualBox & VMware Workstation; Paravirtualization: Xen (PV); Application Containment: Solaris Zones / Docker",
+            "Type 0 Hypervisor: Docker; Programming-Environment Virtualization: IBM LPAR",
+            "Emulation: KVM pada Linux x86 menjalankan guest Linux x86"
+          ],
+          "answer": 1,
+          "explain": "Type 0 berbasis hardware/firmware (IBM LPAR, Oracle LDOM). Type 1 berjalan bare-metal atau terintegrasi kernel OS (VMware ESXi, Citrix XenServer, Hyper-V, KVM). Type 2 berjalan sebagai aplikasi di atas host OS (VirtualBox, VMware Workstation). Paravirtualization memodifikasi guest OS memakai hypercall (Xen PV). Application Containment berbagi satu kernel host (Solaris Zones, BSD Jails, Docker).",
+          "optionExplain": [
+            "Salah: terbalik; VMware ESXi adalah Type 1 bare-metal, sedangkan VirtualBox adalah Type 2 hosted.",
+            "Benar: seluruh klasifikasi dan contoh implementasinya sesuai dengan taksonomi Bab 18 Silberschatz.",
+            "Salah: IBM LPAR adalah Type 0 Hypervisor, sedangkan JVM/.NET adalah Programming-Environment Virtualization.",
+            "Salah: Emulation menerjemahkan antar arsitektur CPU yang *berbeda*, sedangkan x86-di-atas-x86 pada KVM adalah virtualisasi Type 1."
+          ]
+        },
+        {
+          "id": 17,
+          "type": "pg",
+          "bab": "18",
+          "points": 4,
+          "q": "Dalam 6 langkah **Live Migration** VM dari Source VMM ke Target VMM, mengapa Source VMM perlu mengulang pengiriman halaman memori *read-write* sebelum membekukan (*freeze*) guest?",
+          "options": [
+            "Karena jaringan komputer selalu menghapus halaman read-only saat pengiriman pertama",
+            "Karena Live Migration mewajibkan guest OS di-reboot total terlebih dahulu sebelum berpindah host",
+            "Karena Target VMM tidak memiliki kapasitas RAM untuk menerima semua halaman sekaligus",
+            "Karena selama halaman read-write dikirim, guest masih aktif berjalan dan memodifikasi sebagian halaman (*dirty pages*); pengulangan iteratif memperkecil jumlah dirty pages terakhir sehingga waktu freeze saat cutover sangat singkat"
+          ],
+          "answer": 3,
+          "explain": "Agar pengguna tidak merasakan putus layanan, guest tetap berjalan selama fase pre-copy. Karena halaman read-write bisa terus berubah (*dirty*) selama transfer, Source VMM mengirim ulang *dirty pages* secara iteratif hingga jumlahnya sangat sedikit, lalu melakukan *freeze* singkat untuk mengirim state VCPU dan sisa dirty pages terakhir sebelum guest dilanjutkan di Target.",
+          "optionExplain": [
+            "Salah: halaman read-only tidak berubah dan cukup dikirim sekali saja pada tahap awal.",
+            "Salah: tujuan utama Live Migration justru memindahkan VM yang sedang aktif *tanpa* reboot atau memutus koneksi pengguna.",
+            "Salah: Target VMM harus memiliki kapasitas memori yang memadai untuk menampung guest VM.",
+            "Benar: iterasi pengiriman *dirty pages* meminimalkan downtime saat fase *freeze and cutover* sehingga migrasi terasa mulus bagi pengguna."
+          ]
+        },
+        {
+          "id": 18,
+          "type": "bs",
+          "bab": "13",
+          "points": 4,
+          "q": "Pada sistem file UNIX/Linux, seorang pengguna yang hanya memiliki izin baca (`r--`) pada sebuah direktori sudah dapat masuk (`cd`) ke dalam direktori tersebut dan mengakses file di dalamnya.",
+          "answer": false,
+          "explain": "Arti bit izin pada direktori UNIX berbeda dengan file biasa: bit `r` hanya mengizinkan melihat daftar nama file (`ls`), bit `w` mengizinkan membuat/menghapus/rename file di dalamnya, dan bit **`x`** wajib dimiliki untuk masuk (`cd`) atau melintasi (*traverse*) direktori tersebut.",
+          "optionExplain": {
+            "true": "Salah: tanpa bit `x` (*execute/search*), perintah `cd` atau mengakses inode file di dalam direktori akan ditolak (*permission denied*).",
+            "false": "Benar: untuk masuk (`cd`) dan melintasi direktori di UNIX/Linux wajib memiliki izin `x`, bukan sekadar `r`."
+          }
+        },
+        {
+          "id": 19,
+          "type": "bs",
+          "bab": "14",
+          "points": 4,
+          "q": "Metode **Contiguous Allocation** pada sistem file sangat memudahkan pertumbuhan ukuran file secara dinamis dan bebas dari masalah *external fragmentation*.",
+          "answer": false,
+          "explain": "Contiguous Allocation mewajibkan semua blok file bersebelahan secara fisik di disk. Meskipun akses sequential dan direct sangat cepat, metode ini menderita **external fragmentation** dan membuat file sulit tumbuh jika blok tepat di sebelahnya sudah ditempati file lain.",
+          "optionExplain": {
+            "true": "Salah: bebas external fragmentation dan mudah tumbuh adalah kelebihan Linked/Indexed Allocation, bukan Contiguous Allocation.",
+            "false": "Benar: Contiguous Allocation justru rentan external fragmentation dan menyulitkan pertumbuhan ukuran file secara dinamis."
+          }
+        },
+        {
+          "id": 20,
+          "type": "bs",
+          "bab": "16",
+          "points": 4,
+          "q": "**Signature-Based Intrusion Detection System (IDS)** mampu mendeteksi serangan baru yang polanya belum pernah diketahui sebelumnya (*zero-day attack*) secara efektif.",
+          "answer": false,
+          "explain": "Signature-Based IDS bekerja dengan mencocokkan trafik atau aktivitas terhadap basis data pola serangan yang sudah dikenal. Ia sangat akurat untuk serangan lama, tetapi **gagal mendeteksi zero-day attack**. Serangan baru tanpa signature hanya dapat dideteksi oleh **Anomaly-Based IDS** (dengan trade-off tingkat *false positive* yang lebih tinggi).",
+          "optionExplain": {
+            "true": "Salah: karena pola zero-day belum ada di database signature, Signature-Based IDS tidak dapat mengenalinya.",
+            "false": "Benar: hanya Anomaly-Based IDS yang dapat mendeteksi zero-day attack dengan membandingkan aktivitas terhadap baseline perilaku normal."
+          }
+        },
+        {
+          "id": 21,
+          "type": "bs",
+          "bab": "17",
+          "points": 4,
+          "q": "Pencabutan hak akses (*revocation*) seorang pengguna terhadap sebuah objek tertentu jauh lebih mudah dan langsung dilakukan pada **Access Control List (ACL)** dibandingkan pada **Capability List**.",
+          "answer": true,
+          "explain": "Pada ACL, seluruh daftar hak akses terhadap objek terkumpul di satu tempat pada objek tersebut, sehingga mencabut hak cukup dengan menghapus atau mengubah satu entri secara langsung (*immediate* dan *selective*). Pada Capability List, capability tersebar di berbagai domain sehingga sulit dilacak dan dicabut.",
+          "optionExplain": {
+            "true": "Benar: struktur terpusat per objek pada ACL membuat revokasi sangat mudah, sedangkan Capability List membutuhkan mekanisme tambahan seperti indirection, keys, atau back-pointers.",
+            "false": "Salah: justru revokasi yang sulit adalah kelemahan utama Capability List dibandingkan ACL."
+          }
+        },
+        {
+          "id": 22,
+          "type": "bs",
+          "bab": "18",
+          "points": 4,
+          "q": "Teknologi *application containment* seperti **Docker Containers** dan **Solaris Zones** menjalankan satu kernel guest OS tersendiri di dalam setiap container agar setara dengan Type 1 Hypervisor.",
+          "answer": false,
+          "explain": "Container tidak menjalankan guest OS maupun kernel terpisah. Seluruh container pada satu mesin **berbagi satu kernel host OS yang sama**, sementara isolasi proses, jaringan, user, dan resource dilakukan pada tingkat OS (misalnya menggunakan *namespaces* dan *cgroups* di Linux). Itulah sebabnya container jauh lebih ringan dan cepat start dibanding VM penuh.",
+          "optionExplain": {
+            "true": "Salah: menjalankan kernel guest OS terpisah per lingkungan adalah ciri Virtual Machine (Type 1 dan Type 2), bukan Container.",
+            "false": "Benar: Container berbagi satu kernel host OS yang sama sehingga overhead jauh lebih kecil dibanding hypervisor VM."
+          }
+        },
+        {
+          "id": 23,
+          "type": "isian",
+          "bab": "14",
+          "points": 4,
+          "q": "Pada struktur **UNIX Inode** dengan ukuran blok disk `B = 4 KB` (4096 byte) dan ukuran satu pointer alamat blok `p = 4 byte`, berapakah kapasitas maksimum data yang dapat dialamati oleh **1 Double Indirect Pointer** saja? (Tuliskan dalam satuan `GB`, misal `4 GB`).",
+          "accepted": [
+            "4 gb",
+            "4gb",
+            "4",
+            "4 gib",
+            "4gib"
+          ],
+          "displayAnswer": "4 GB",
+          "explain": "Langkah pertama, hitung jumlah pointer per index block: `P = B / p = 4096 / 4 = 1024 = 2^10`. Satu Double Indirect Pointer menunjuk ke `P` buah index block level-2, yang masing-masing menunjuk ke `P` buah blok data, sehingga total blok data = `P^2 = (2^10)^2 = 2^20` blok. Kapasitas total = `2^20 * 4 KB = 4.194.304 KB = 4 GB`.",
+          "wrongTraps": [
+            "Menjawab `4 MB`: angka `4 MB` (`2^10 * 4 KB`) adalah kapasitas untuk **Single Indirect Pointer** (`P * B`), bukan Double Indirect (`P^2 * B`).",
+            "Menjawab `4 TB`: angka `4 TB` (`2^30 * 4 KB`) adalah kapasitas untuk **Triple Indirect Pointer** (`P^3 * B`)."
+          ]
+        },
+        {
+          "id": 24,
+          "type": "isian",
+          "bab": "16",
+          "points": 4,
+          "q": "Pada algoritma kriptografi asimetris **RSA**, dipilih dua bilangan prima `p = 7` dan `q = 13` sehingga `N = 91` dan `phi(N) = (p-1)(q-1) = 72`. Jika kunci publik yang dipilih adalah `k_e = 5`, berapakah bilangan bulat positif terkecil untuk kunci privat `k_d` yang memenuhi `(k_e * k_d) mod 72 = 1`?",
+          "accepted": [
+            "29",
+            "kd = 29",
+            "k_d = 29",
+            "d = 29"
+          ],
+          "displayAnswer": "29",
+          "explain": "Kita mencari bilangan bulat positif terkecil `k_d` sehingga `5 * k_d = 1 (mod 72)`. Uji kelipatan `72 + 1`: untuk `k = 1`, `73` tidak habis dibagi 5; untuk `k = 2`, `2 * 72 + 1 = 145`, dan `145 / 5 = 29`. Cek: `5 * 29 = 145`, `145 mod 72 = 1`. Jadi `k_d = 29`.",
+          "wrongTraps": [
+            "Menggunakan `N = 91` sebagai modulus (`5 * k_d mod 91 = 1`, menghasilkan `55`): perhitungan pasangan kunci privat RSA wajib menggunakan modulus `phi(N) = (p-1)(q-1) = 72`, bukan `N`.",
+            "Salah menghitung `phi(N)` menjadi `p * q - 1 = 90`: rumus Euler totient untuk dua bilangan prima berbeda adalah `(p - 1) * (q - 1) = 6 * 12 = 72`."
+          ]
+        },
+        {
+          "id": 25,
+          "type": "isian",
+          "bab": "18",
+          "points": 4,
+          "q": "Pada manajemen memori hypervisor **VMware ESX**, teknik yang memasang *pseudo-device driver* di dalam kernel guest OS untuk \"mengembang\" dan memaksa guest OS membebaskan halaman memori yang sedang tidak terpakai kembali ke hypervisor disebut ...",
+          "accepted": [
+            "ballooning",
+            "balloon",
+            "memory ballooning",
+            "balloon memory manager",
+            "balloon driver"
+          ],
+          "displayAnswer": "Ballooning (Balloon Memory Manager)",
+          "explain": "Ketika host fisik kekurangan memori akibat *memory oversubscription*, VMM memerintahkan **Balloon Memory Manager (Ballooning)** di dalam guest untuk mengalokasikan memori di ruang guest. Guest OS pun terpaksa memindahkan halaman idle-nya sehingga frame fisik dapat diambil kembali oleh VMM tanpa harus melakukan *double-paging* secara membabi buta.",
+          "wrongTraps": [
+            "Menjawab `Memory De-duplication`: de-duplication (page sharing) menggabungkan halaman memori yang isinya identik di beberapa guest menjadi satu frame fisik, bukan memakai pseudo-driver pengembang.",
+            "Menjawab `Double-paging`: double-paging adalah saat VMM diam-diam men-swap halaman guest ke disk tanpa sepengetahuan guest OS, yang justru kinerjanya lebih buruk dibanding ballooning."
+          ]
+        }
+      ]
     }
   ],
-  checklist: [
-    'Menghitung Effective Access Time (EAT) pada Paging + TLB dan pada Demand Paging.',
-    'Menelusuri Page Replacement (FIFO + Belady Anomaly, OPT, LRU, Clock/Second-Chance) dan menghitung jumlah page fault.',
-    'Menghitung total head movement Disk Scheduling (FCFS, SSTF, SCAN, C-SCAN, LOOK, C-LOOK) dan membedakan level RAID.',
-    'Menghitung kapasitas maksimum file pada UNIX Inode (12 Direct + Single + Double + Triple Indirect).',
-    'Membedakan ACL (kolom Access Matrix) vs Capability List (baris Access Matrix), serta DAC vs MAC vs RBAC.',
-    'Membedakan Trap-and-Emulate, Binary Translation, Hardware Assistance (VT-x), Type 1/2 Hypervisor, Paravirtualization, dan Container.'
+  "drills": [],
+  "simulations": [],
+  "cheatsheet": [
+    {
+      "bab": "09",
+      "file": "Pekan 8 · Silberschatz Bab 9",
+      "title": "Bab 9 — Main Memory",
+      "badge": "Address Binding, Paging, TLB",
+      "items": [
+        {
+          "cmd": "Base & Limit Register",
+          "desc": "Proteksi ruang alamat proses: akses legal jika Base <= alamat < Base + Limit (dicek hardware tiap akses)."
+        },
+        {
+          "cmd": "Address Binding",
+          "desc": "Compile time (absolute code), Load time (relocatable code), Execution time (butuh MMU — paling fleksibel)."
+        },
+        {
+          "cmd": "Logical vs Physical & MMU",
+          "desc": "CPU hasilkan logical/virtual address; MMU memetakan ke physical address saat runtime (relocation register)."
+        },
+        {
+          "cmd": "Contiguous Allocation",
+          "desc": "First-Fit (cepat), Best-Fit (sisa lubang terkecil), Worst-Fit (lubang terbesar). External fragmentation (50-percent rule) diatasi Compaction."
+        },
+        {
+          "cmd": "Paging (p, d, f)",
+          "desc": "Alamat logis = (page p, offset d) -> Page Table -> (frame f, offset d). Bebas external fragmentation, tapi ada internal fragmentation (rata-rata 1/2 page)."
+        },
+        {
+          "cmd": "TLB, ASID & Rumus EAT",
+          "desc": "TLB = cache hardware Page Table. ASID = tag PID agar TLB tidak perlu di-flush saat context switch. EAT = alpha*(ma) + (1-alpha)*(2*ma) [jika TLB access paralel/diabaikan] atau alpha*(t+m) + (1-alpha)*(t+2m)."
+        },
+        {
+          "cmd": "Struktur Page Table",
+          "desc": "Hierarchical (multi-level, hemat memori utk alamat 64-bit), Hashed (clustered utk sparse address), Inverted Page Table (1 entri per frame fisik, hemat RAM tapi butuh hash/search)."
+        },
+        {
+          "cmd": "Swapping",
+          "desc": "Standard swapping memindah proses ke backing store; mobile (iOS/Android) tidak pakai swap disk melainkan memory compression / reclaim."
+        }
+      ],
+      "trap": "Jebakan: Paging menghilangkan EXTERNAL fragmentation, bukan internal fragmentation. Jangan lupa tambah waktu akses memori 2x (page table + data) saat TLB miss."
+    },
+    {
+      "bab": "10",
+      "file": "Pekan 9 · Silberschatz Bab 10",
+      "title": "Bab 10 — Virtual Memory",
+      "badge": "Demand Paging, Replacement, Thrashing",
+      "items": [
+        {
+          "cmd": "Demand Paging & Page Fault",
+          "desc": "Halaman dimuat hanya saat dibutuhkan (valid-invalid bit). 6 langkah Page Fault: trap ke OS -> cek legalitas -> cari free frame -> baca disk -> update page table (valid) -> restart instruksi."
+        },
+        {
+          "cmd": "EAT Demand Paging",
+          "desc": "EAT = (1 - p) * ma + p * page_fault_time. Karena page_fault_time (~8 ms) jauh lebih besar dari ma (~200 ns), p harus sangat kecil (< 10^-6)."
+        },
+        {
+          "cmd": "Copy-on-Write (COW)",
+          "desc": "fork() berbagi halaman antara parent & child; salinan fisik dibuat hanya jika salah satu menulis ke halaman tersebut."
+        },
+        {
+          "cmd": "Page Replacement (Ref: 7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1)",
+          "desc": "3 frame: FIFO = 15 fault (rentan Belady Anomaly: 4 frame bisa lebih banyak fault dari 3 frame!), OPT = 9 fault (terbaik teoretis), LRU = 12 fault (implementasi Counter atau Stack — bebas Belady)."
+        },
+        {
+          "cmd": "LRU Approximation & Counting",
+          "desc": "Additional-Reference-Bits, Second-Chance / Clock (ref bit = 1 -> beri kesempatan kedua & set 0), Enhanced Second-Chance (ref, mod): prioritas ganti (0,0) -> (0,1) -> (1,0) -> (1,1). LFU & MFU."
+        },
+        {
+          "cmd": "Frame Allocation & Thrashing",
+          "desc": "Equal vs Proportional; Global vs Local replacement. Thrashing = CPU sibuk paging terus (utilisasi jatuh). Solusi: Working-Set Model (delta, total D > m -> suspend proses) & Page-Fault Frequency (PFF)."
+        },
+        {
+          "cmd": "Kernel Memory Allocation",
+          "desc": "Buddy System (blok pangkat 2, coalescing cepat, internal frag) & Slab Allocator (cache objek kernel siap pakai, bebas fragmentasi, alokasi cepat)."
+        },
+        {
+          "cmd": "Program Structure (Row-Major)",
+          "desc": "Array C disimpan row-major; loop kolom-di-luar pada matriks 128x128 bisa picu 16.384 page faults vs hanya 128 page faults jika baris-di-luar."
+        }
+      ],
+      "trap": "Jebakan: Hanya FIFO yang mengalami Belady Anomaly; OPT dan LRU adalah stack algorithms sehingga bebas Belady Anomaly. Modify/dirty bit = 1 berarti korban harus ditulis balik ke disk dulu."
+    },
+    {
+      "bab": "11",
+      "file": "Pekan 10 · Silberschatz Bab 11",
+      "title": "Bab 11 — Mass-Storage Structure",
+      "badge": "HDD, SSD/NVM, Disk Scheduling, RAID",
+      "items": [
+        {
+          "cmd": "Struktur HDD",
+          "desc": "Platter, track, sector, cylinder. Positioning time = Seek time (gerak arm ke silinder) + Rotational latency (tunggu sektor berputar, rata-rata 1/2 putaran)."
+        },
+        {
+          "cmd": "NVM / SSD (NAND Flash)",
+          "desc": "Baca/tulis per page, HAPUS per block (no-overwrite). FTL memetakan LBA ke fisik, Garbage Collection (picu Write Amplification), Wear Leveling, Over-Provisioning, TRIM."
+        },
+        {
+          "cmd": "Disk Scheduling (Queue: 98,183,37,122,14,124,65,67; head=53)",
+          "desc": "FCFS = 640 cyl; SSTF = 236 (rentan starvation); SCAN (elevator, ke 0 dulu) = 236; C-SCAN (1 arah ke 199->0) = 382 (atau 183 tanpa return); LOOK = 208; C-LOOK = 322 (atau 153)."
+        },
+        {
+          "cmd": "Error & Storage Attachment",
+          "desc": "ECC deteksi & koreksi bit error; Sector sparing (ganti bad sector) vs slipping. Host-Attached, NAS (file-level via LAN), SAN (block-level jaringan khusus), Cloud Storage."
+        },
+        {
+          "cmd": "RAID Levels (0, 1, 4, 5, 6, 0+1, 1+0)",
+          "desc": "RAID 0 (striping, cepat, nol redundansi), RAID 1 (mirroring, 50% kapasitas), RAID 4 (dedicated parity), RAID 5 (distributed parity, min 3 disk, tahan 1 gagal), RAID 6 (P+Q dual parity, tahan 2 gagal), RAID 1+0 lebih tahan banting dibanding 0+1."
+        }
+      ],
+      "trap": "Jebakan: SCAN menyentuh ujung disk (0 atau 199), sedangkan LOOK berbalik di request terakhir! Pada RAID 1+0 (stripe of mirrors), gagal 1 disk tiap mirror masih aman; di RAID 0+1 satu disk gagal langsung menjatuhkan 1 stripe penuh."
+    },
+    {
+      "bab": "13",
+      "file": "Pekan 11 · Silberschatz Bab 13",
+      "title": "Bab 13 — File-System Interface",
+      "badge": "File, Directory, Access, Protection",
+      "items": [
+        {
+          "cmd": "File & Open-File Table",
+          "desc": "2 tabel: Per-process open-file table (pointer posisi saat ini, hak akses) & System-wide open-file table (open count, lokasi disk). File locking: shared (reader) vs exclusive (writer); mandatory (Windows) vs advisory (UNIX)."
+        },
+        {
+          "cmd": "Access Methods",
+          "desc": "Sequential (baca berurutan), Direct/Relative (lompat ke blok ke-n langsung), Indexed (pakai indeks/ISAM untuk file besar)."
+        },
+        {
+          "cmd": "5 Struktur Direktori",
+          "desc": "Single-level (bentrok nama), Two-level (per user), Tree-structured (hierarki path absolut/relatif), Acyclic-Graph (sharing via hard/symlink, hati-hati dangling pointer), General Graph (boleh siklus -> butuh garbage collection)."
+        },
+        {
+          "cmd": "Protection (ACL vs UNIX rwx)",
+          "desc": "ACL = daftar rinci per user/grup (fleksibel tapi panjang). UNIX = 9 bit rwx untuk Owner, Group, Universe/Other (ringkas)."
+        },
+        {
+          "cmd": "Memory-Mapped Files",
+          "desc": "Memetakan blok file langsung ke ruang alamat virtual proses -> akses file semudah akses array memori."
+        }
+      ],
+      "trap": "Jebakan: Acyclic-Graph tidak mengizinkan siklus; jika ada siklus (General Graph), reference counting gagal menghapus sampah sehingga butuh garbage collection."
+    },
+    {
+      "bab": "14",
+      "file": "Pekan 12 · Silberschatz Bab 14",
+      "title": "Bab 14 — File-System Implementation",
+      "badge": "Allocation, Inode, Free-Space, Recovery",
+      "items": [
+        {
+          "cmd": "On-Disk vs In-Memory Structures",
+          "desc": "On-disk: Boot Control Block, Volume Control Block (Superblock), Directory, FCB (Inode). In-memory: Mount Table, Directory Cache, Open-File Tables. VFS menyatukan berbagai filesystem di satu API."
+        },
+        {
+          "cmd": "Contiguous Allocation",
+          "desc": "Blok berurutan: akses sequential & direct sangat cepat, tapi external fragmentation & file sulit tumbuh (solusi: Extents)."
+        },
+        {
+          "cmd": "Linked Allocation & FAT",
+          "desc": "Tiap blok simpan pointer ke blok berikutnya: nol external frag, tapi direct access lambat O(n). FAT (File Allocation Table) menyimpan semua pointer di satu tabel awal disk (bisa di-cache di RAM)."
+        },
+        {
+          "cmd": "Indexed Allocation & UNIX Inode",
+          "desc": "Index block berisi semua pointer blok data. Combined UNIX Inode: 12 Direct + 1 Single Indirect + 1 Double Indirect + 1 Triple Indirect. Kapasitas = (12 + P + P^2 + P^3) * BlockSize, dengan P = BlockSize / PointerSize."
+        },
+        {
+          "cmd": "Free-Space Management",
+          "desc": "Bit Vector/Bitmap (1 bit/blok, cepat cari blok berurutan), Linked List, Grouping (simpan n alamat blok bebas per blok), Counting (pasangan alamat awal + panjang blok bebas)."
+        },
+        {
+          "cmd": "Caching & Recovery",
+          "desc": "Unified Buffer Cache mencegah double caching antara page cache & buffer cache. Consistency checker (fsck) vs Journaling / Log-Structured FS (tulis transaksi ke log dulu agar crash recovery cepat)."
+        }
+      ],
+      "trap": "Jebakan: Hitung kapasitas maksimum UNIX Inode sering keluar di UAS! Selalu hitung P = BlockSize / PointerSize dulu, baru (12 + P + P^2 + P^3) * BlockSize."
+    },
+    {
+      "bab": "16-17",
+      "file": "Pekan 13 · Silberschatz Bab 16 & 17",
+      "title": "Bab 16 & 17 — Security & Protection",
+      "badge": "Threats, Crypto, Access Matrix, RBAC",
+      "items": [
+        {
+          "cmd": "Security vs Protection & CIA",
+          "desc": "Protection = mekanisme internal kontrol akses resource; Security = pertahanan dari ancaman eksternal/internal. CIA: Confidentiality, Integrity, Availability + Authentication."
+        },
+        {
+          "cmd": "Program & Network Threats",
+          "desc": "Trojan Horse, Trap Door, Logic Bomb, Stack/Buffer Overflow (timpa return address), Virus (butuh host file) vs Worm (mandiri via jaringan). Network: Sniffing, Spoofing, MitM, Replay, DoS/DDoS, Port Scanning."
+        },
+        {
+          "cmd": "Kriptografi & Autentikasi",
+          "desc": "Symmetric (AES/DES — cepat, 1 kunci rahasia) vs Asymmetric (RSA — public/private key, lebih lambat). Hash/MAC (integritas), Digital Signature (enkripsi hash dgn private key), PKI/CA, TLS. Password disimpan sebagai hash + salt (cegah rainbow table), OTP, MFA."
+        },
+        {
+          "cmd": "Protection Principles & Rings",
+          "desc": "Principle of Least Privilege (hak seminimal mungkin), Need-to-Know, Separation of Privilege. Protection Rings (Ring 0 kernel, Ring 3 user), UNIX setuid/setgid."
+        },
+        {
+          "cmd": "Access Matrix & 4 Implementasi",
+          "desc": "Baris = Domain, Kolom = Object, Isi = hak akses (read, write, execute, switch, copy/*, owner, control). Implementasi: Global Table (besar/jarang), ACL (per kolom/objek), Capability List (per baris/domain), Lock-Key."
+        },
+        {
+          "cmd": "Revocation, RBAC & MAC",
+          "desc": "Revocation mudah di ACL, sulit di Capability List (butuh indirection/key/back-pointer). RBAC (hak lewat Role), MAC (kebijakan wajib sistem seperti SELinux) vs DAC (pemilik bebas bagi hak)."
+        }
+      ],
+      "trap": "Jebakan: ACL memotong Access Matrix per KOLOM (melekat pada Objek), sedangkan Capability List memotong per BARIS (melekat pada Domain/Subjek)."
+    },
+    {
+      "bab": "18",
+      "file": "Pekan 14 · ch18.pdf (RedHat / Bab 18)",
+      "title": "Bab 18 — Virtual Machines & Virtualization",
+      "badge": "Hypervisor, VT-x, Live Migration, Container",
+      "items": [
+        {
+          "cmd": "Komponen & Manfaat VM",
+          "desc": "Host (hardware), VMM/Hypervisor, Guest OS. Manfaat: isolasi, konsolidasi server, snapshot, cloning, templating, live migration, fondasi cloud computing."
+        },
+        {
+          "cmd": "Trap-and-Emulate vs Binary Translation",
+          "desc": "Trap-and-Emulate: instruksi sensitif di user mode memicu trap ke VMM (syarat Popek-Goldberg: semua instruksi sensitif harus privileged). Di x86 lama ada instruksi sensitif non-privileged (mis. popf) -> diatasi Binary Translation (VMware)."
+        },
+        {
+          "cmd": "Hardware Assistance (VT-x / AMD-V)",
+          "desc": "Menambah mode root vs non-root di CPU + Nested Page Tables (EPT/RVI) sehingga tidak perlu binary translation."
+        },
+        {
+          "cmd": "Tipe Hypervisor & Virtualisasi",
+          "desc": "Type 0 (hardware/firmware: IBM LPAR), Type 1 (bare-metal: VMware ESXi, Xen, Hyper-V, KVM), Type 2 (hosted di OS: VirtualBox, VMware Workstation). Paravirtualization (guest dimodifikasi pakai hypercall, mis. Xen), Programming-env (JVM), Emulation (QEMU)."
+        },
+        {
+          "cmd": "Application Containment (Containers)",
+          "desc": "Berbagi SATU kernel host dengan isolasi namespace & cgroups (Docker, LXC, Solaris Zones) -> jauh lebih ringan & cepat start dibanding VM penuh."
+        },
+        {
+          "cmd": "Memory Virtualization & Live Migration",
+          "desc": "ESX hindari double-paging lewat Ballooning (driver curi RAM guest yang idle) & Memory De-duplication (page sharing). Live Migration (6 tahap): pre-copy halaman memori -> iterasi dirty pages -> stop singkat -> transfer state CPU -> resume di host tujuan."
+        }
+      ],
+      "trap": "Jebakan: Container (Docker) TIDAK menjalankan guest kernel terpisah (berbagi kernel host), sedangkan Type 1 & Type 2 VM menjalankan guest OS lengkap beserta kernelnya."
+    }
+  ],
+  "checklist": [
+    "Menghitung Effective Access Time (EAT) pada Paging + TLB dan pada Demand Paging.",
+    "Menelusuri Page Replacement (FIFO + Belady Anomaly, OPT, LRU, Clock/Second-Chance) dan menghitung jumlah page fault.",
+    "Menghitung total head movement Disk Scheduling (FCFS, SSTF, SCAN, C-SCAN, LOOK, C-LOOK) dan membedakan level RAID.",
+    "Menghitung kapasitas maksimum file pada UNIX Inode (12 Direct + Single + Double + Triple Indirect).",
+    "Membedakan ACL (kolom Access Matrix) vs Capability List (baris Access Matrix), serta DAC vs MAC vs RBAC.",
+    "Membedakan Trap-and-Emulate, Binary Translation, Hardware Assistance (VT-x), Type 1/2 Hypervisor, Paravirtualization, dan Container."
   ]
 };
