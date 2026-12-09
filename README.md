@@ -1,11 +1,26 @@
 # Web Ujian — Ilmu Komputer IPB (UTS & UAS)
 
-Kumpulan web interaktif simulasi ujian, cheat sheet, bank soal, dan catatan lengkap untuk **UTS & UAS** Program Studi Ilmu Komputer IPB (Semester Ganjil 2026/2027).
+Kumpulan web interaktif simulasi ujian, cheat sheet A4, bank soal dengan pembahasan per-opsi, dan catatan lengkap untuk **UTS & UAS** Program Studi Ilmu Komputer IPB.
 
-## Struktur Repository
+## Struktur Folder
 
-- **`UAS/`** — **Super Web UAS Hub** (buka `UAS/index.html` langsung di browser, 100% offline):
-  - `data/` — Registry 6 mata kuliah UAS (`SO Praktikum`, `SO Kuliah`, `AI`, `Analgor`, `KDJK`, `SI`) + bank soal & cheat sheet.
-  - `catatan/` — Catatan lengkap UAS & ringkasan kontrak perkuliahan untuk seluruh 5 mata kuliah (termasuk rangkuman buku asli Silberschatz 10e, Leon-Garcia 2nd Ed, Textbook FOL, dan Laudon 15e).
-  - `materi-so-kuliah/`, `materi-analgor/`, `materi-ai/`, `materi-kdjk/`, `materi-si/` — Arsip lengkap slide kuliah, kontrak/RPS, modul praktikum, dan buku teks resmi.
-- **`so/`**, **`si/`**, **`ai/`**, **`analgor/`**, **`kdjk/`** — Web simulasi & materi UTS per mata kuliah.
+```text
+web ujian/
+├── UAS/                     # Super Web UAS Hub (buka UAS/index.html, 100% offline)
+│   ├── index.html           # Portal utama UAS
+│   ├── app.js / styles.css  # Engine kuis, timer, pembahasan per-opsi & random soal
+│   ├── data/                # Bank soal & cheat sheet 6 matkul (SI, SO Kuliah, SO Praktikum, KDJK, AI, Analgor)
+│   ├── cheatsheet-a4/       # Cheat sheet ukuran fisik A4 (2 halaman) SO Kuliah & KDJK
+│   ├── catatan/             # Catatan lengkap & rangkuman buku teks
+│   ├── arsip-soal-uas/      # Kumpulan soal UAS tahun-tahun sebelumnya
+│   └── materi/              # Slide kuliah, RPS, & referensi (ai, analgor, kdjk, si, so-kuliah)
+│
+└── UTS/                     # Arsip web simulasi & materi UTS
+    ├── ai/
+    ├── analgor/
+    ├── kdjk/
+    ├── si/
+    ├── so/
+    ├── materi-kuliah-si/
+    └── arsip-zip/
+```
