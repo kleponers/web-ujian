@@ -1,0 +1,4 @@
+# Exclude large offline PDFs/slides from Vercel static deployment
+materi/
+arsip-soal-uas/
+catatan/
