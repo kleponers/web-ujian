@@ -305,6 +305,45 @@
     `;
   }
 
+  function getTopicGroups(course, data) {
+    const csMap = {};
+    (data.cheatsheet || []).forEach(c => {
+      csMap[String(c.bab)] = c.title;
+    });
+    const fallbackTitles = {
+      '16': 'Bab 16 — Security (Ancaman, Kriptografi & Pertahanan)',
+      '17': 'Bab 17 — Protection & Access Matrix',
+      'LG': 'Suplemen Leon-Garcia — Multimedia & Kompresi'
+    };
+
+    const groupsMap = new Map();
+    (data.packages || []).forEach(pkg => {
+      (pkg.questions || []).forEach(q => {
+        const bab = String(q.bab);
+        if (!groupsMap.has(bab)) {
+          let title = csMap[bab] || fallbackTitles[bab] || ('Materi Bab ' + bab);
+          groupsMap.set(bab, { bab, title, questions: [] });
+        }
+        groupsMap.get(bab).questions.push(q);
+      });
+    });
+
+    // Sort naturally: numeric prefix ascending, then suffix (e.g. 8, 9, 10, 12A, 12B, 14A, 14B, LG)
+    const list = Array.from(groupsMap.values());
+    list.sort((a, b) => {
+      const ma = a.bab.match(/^(\d+)(.*)$/);
+      const mb = b.bab.match(/^(\d+)(.*)$/);
+      if (ma && mb) {
+        const diff = Number(ma[1]) - Number(mb[1]);
+        return diff !== 0 ? diff : ma[2].localeCompare(mb[2]);
+      }
+      if (ma) return -1;
+      if (mb) return 1;
+      return a.bab.localeCompare(b.bab);
+    });
+    return list;
+  }
+
   function renderCourseLobby(course, data) {
     if (!data.packages || data.packages.length === 0) {
       return `
@@ -344,14 +383,55 @@
       `;
     }).join('');
 
+    const topics = getTopicGroups(course, data);
+    const topicsHtml = topics.map(t => {
+      const topicPkgId = `topic-${course.id}-${t.bab}`;
+      const st = stats[topicPkgId] || { attempts: [], best: null };
+      const bestText = st.best !== null ? `Best ${st.best}/100` : 'Belum dicoba';
+      const durMin = Math.max(5, Math.ceil(t.questions.length * 1.2));
+      const pgCnt = t.questions.filter(q => q.type === 'pg').length;
+      const bsCnt = t.questions.filter(q => q.type === 'bs').length;
+      const isCnt = t.questions.length - pgCnt - bsCnt;
+      const mixParts = [];
+      if (pgCnt) mixParts.push(`${pgCnt} PG`);
+      if (bsCnt) mixParts.push(`${bsCnt} B/S`);
+      if (isCnt) mixParts.push(`${isCnt} Isian`);
+      return `
+        <div class="topic-card">
+          <div class="topic-top">
+            <span class="chip accent">Bab ${esc(t.bab)}</span>
+            <span style="font-size:0.78rem; color:var(--muted); font-weight:600;">${t.questions.length} Soal (${mixParts.join(' · ')})</span>
+          </div>
+          <div class="topic-title">${esc(t.title)}</div>
+          <div class="topic-foot">
+            <span style="font-size:0.78rem; color:var(--text-2); font-weight:600;">${bestText}${st.attempts.length ? ` · ${st.attempts.length}x` : ''}</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" onclick="uasStartTopicExam('${esc(t.bab)}', 'exam')">Ujian ${durMin}:00</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="uasStartTopicExam('${esc(t.bab)}', 'practice')">Latihan</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
     return `
+      <h2 class="section-heading">Paket Simulasi Lengkap (Semua Materi)</h2>
       <div class="pkg-grid">${pkgsHtml}</div>
-      <div class="card">
+
+      ${topics.length > 0 ? `
+        <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin:24px 0 12px;">
+          <h2 class="section-heading" style="margin:0;">Ujian Per Materi / Per Bab (${topics.length} Materi)</h2>
+          <span style="font-size:0.82rem; color:var(--muted);">Fokus latihan 1 bab saja — urutan soal otomatis diacak</span>
+        </div>
+        <div class="topic-grid">${topicsHtml}</div>
+      ` : ''}
+
+      <div class="card" style="margin-top:20px;">
         <h3 style="font-size:1rem; margin-bottom:8px;">Strategi Pengerjaan Cepat</h3>
         <ul style="padding-left:18px; color:var(--text-2); line-height:1.7; font-size:0.9rem;">
-          <li><strong>Kecepatan target:</strong> rata-rata 40 detik per soal. Selesaikan PG &amp; Benar/Salah cepat (&lt;20 detik/soal) agar sisa waktu cukup untuk Isian Command &amp; Tebak Output.</li>
-          <li><strong>Tandai Ragu:</strong> jika ragu dengan opsi flag, tandai dulu lalu lanjut, atau gunakan sub-tab <strong>Cheat Sheet</strong> untuk pencarian cepat.</li>
-          <li><strong>Simulasi 2&times; Attempt:</strong> gunakan Paket 1 untuk pemanasan dan Paket 2 untuk simulasi ujian penuh 30 menit.</li>
+          <li><strong>Fokus Per Materi:</strong> pakai menu <strong>Ujian Per Materi</strong> di atas untuk ngebut latihan bab yang masih lemah sebelum masuk paket campuran penuh.</li>
+          <li><strong>Pembahasan Langsung:</strong> setiap jawaban langsung menampilkan kunci, penjelasan lengkap, dan alasan kenapa opsi lain salah.</li>
+          <li><strong>Urutan Acak:</strong> setiap mulai ujian atau attempt ulang, urutan soal otomatis diacak.</li>
         </ul>
       </div>
     `;
@@ -368,14 +448,7 @@
     return out;
   }
 
-  // --- EXAM ACTIONS ---
-  window.uasStartExam = function (pkgId, mode) {
-    const course = (window.UAS_COURSES || []).find(c => c.id === state.courseId);
-    if (!course) return;
-    const data = window.UAS_DATA_STORE[course.dataKey];
-    const pkg = (data.packages || []).find(p => p.id === pkgId);
-    if (!pkg) return;
-
+  function startSessionWithPkg(course, pkg, mode) {
     const shuffledPkg = {
       ...pkg,
       questions: shuffleArray(pkg.questions || [])
@@ -412,11 +485,43 @@
     }
 
     render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // --- EXAM ACTIONS ---
+  window.uasStartExam = function (pkgId, mode) {
+    const course = (window.UAS_COURSES || []).find(c => c.id === state.courseId);
+    if (!course) return;
+    const data = window.UAS_DATA_STORE[course.dataKey];
+    const pkg = (data.packages || []).find(p => p.id === pkgId);
+    if (!pkg) return;
+    startSessionWithPkg(course, pkg, mode);
+  };
+
+  window.uasStartTopicExam = function (bab, mode) {
+    const course = (window.UAS_COURSES || []).find(c => c.id === state.courseId);
+    if (!course) return;
+    const data = window.UAS_DATA_STORE[course.dataKey];
+    const topics = getTopicGroups(course, data);
+    const topic = topics.find(t => t.bab === String(bab));
+    if (!topic || topic.questions.length === 0) return;
+
+    const durSec = Math.max(5, Math.ceil(topic.questions.length * 1.2)) * 60;
+    const uniqueQuestions = topic.questions.map((q, idx) => ({ ...q, id: idx + 1 }));
+    const virtualPkg = {
+      id: `topic-${course.id}-${topic.bab}`,
+      title: `Ujian Per Materi — ${topic.title}`,
+      subtitle: `${uniqueQuestions.length} soal khusus Bab ${topic.bab}`,
+      durationSec: durSec,
+      topicBab: topic.bab,
+      questions: uniqueQuestions
+    };
+    startSessionWithPkg(course, virtualPkg, mode);
   };
 
   function renderOptionBreakdown(q, userAns) {
     if (q.type === 'pg' && Array.isArray(q.optionExplain) && q.optionExplain.length > 0) {
-      const letters = ['A', 'B', 'C', 'D'];
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
       const rows = q.options.map((opt, i) => {
         const isRight = i === q.answer;
         const isPicked = userAns !== undefined && userAns !== null && Number(userAns) === i;
@@ -482,7 +587,7 @@
   }
 
   function renderExplainBlock(q, grade, curAns) {
-    const keyDisplay = q.type === 'pg' ? ['A', 'B', 'C', 'D'][q.answer] + '. ' + q.options[q.answer]
+    const keyDisplay = q.type === 'pg' ? ['A', 'B', 'C', 'D', 'E', 'F'][q.answer] + '. ' + q.options[q.answer]
       : q.type === 'bs' ? (q.answer ? 'Benar' : 'Salah')
       : q.displayAnswer;
     return `
@@ -510,7 +615,7 @@
 
     let inputHtml = '';
     if (q.type === 'pg') {
-      const letters = ['A', 'B', 'C', 'D'];
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
       inputHtml = '<div class="opt-list">' + q.options.map((opt, i) => {
         let cls = 'opt-btn';
         if (isChecked) {
@@ -667,14 +772,17 @@
     if (!state.exam) return;
     clearExamTimer();
     const { pkg, answers, startedAt, mode, courseId } = state.exam;
-    let totalScore = 0;
+    let earnedPoints = 0;
+    let maxPoints = 0;
     let correctCount = 0;
     const details = pkg.questions.map((q, idx) => {
       const g = gradeQuestion(q, answers[q.id]);
-      totalScore += g.earned;
+      earnedPoints += g.earned;
+      maxPoints += Number(q.points || 0);
       if (g.isCorrect) correctCount++;
       return { q, orderNo: idx + 1, userAns: answers[q.id], ...g };
     });
+    const totalScore = maxPoints > 0 ? Math.round((earnedPoints / maxPoints) * 100) : 0;
 
     const elapsedSec = Math.round((Date.now() - startedAt) / 1000);
     const stats = loadJSON(STATS_KEY);
@@ -712,10 +820,10 @@
     const itemsHtml = filtered.map(d => {
       const q = d.q;
       const userStr = d.empty ? '(Tidak dijawab)'
-        : q.type === 'pg' ? ['A', 'B', 'C', 'D'][d.userAns] + '. ' + q.options[d.userAns]
+        : q.type === 'pg' ? ['A', 'B', 'C', 'D', 'E', 'F'][d.userAns] + '. ' + q.options[d.userAns]
         : q.type === 'bs' ? (d.userAns ? 'Benar' : 'Salah')
         : String(d.userAns);
-      const keyStr = q.type === 'pg' ? ['A', 'B', 'C', 'D'][q.answer] + '. ' + q.options[q.answer]
+      const keyStr = q.type === 'pg' ? ['A', 'B', 'C', 'D', 'E', 'F'][q.answer] + '. ' + q.options[q.answer]
         : q.type === 'bs' ? (q.answer ? 'Benar' : 'Salah')
         : q.displayAnswer;
       return `
@@ -744,7 +852,10 @@
           <div style="font-size:2.2rem; font-weight:800; color:var(--primary); font-family:var(--font-mono);">${r.score}<span style="font-size:1rem; color:var(--muted);">/100</span></div>
         </div>
         <div class="btn-row" style="margin-top:16px;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="uasStartExam('${r.pkg.id}', 'exam')">Attempt Ulang</button>
+          ${r.pkg.topicBab
+            ? `<button type="button" class="btn btn-primary btn-sm" onclick="uasStartTopicExam('${esc(r.pkg.topicBab)}', 'exam')">Attempt Ulang</button>`
+            : `<button type="button" class="btn btn-primary btn-sm" onclick="uasStartExam('${r.pkg.id}', 'exam')">Attempt Ulang</button>`
+          }
           <button type="button" class="btn btn-ghost btn-sm" onclick="uasExitExam()">Kembali ke Daftar Paket</button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="uasSetReviewFilter('all')">Semua (${r.total})</button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="uasSetReviewFilter('wrong')">Salah Saja (${r.total - r.correct})</button>

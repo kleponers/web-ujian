@@ -81,7 +81,7 @@ window.UAS_COURSES = [
     accent: '#ec4899',
     accentSoft: 'rgba(236, 72, 153, 0.14)',
     status: 'ready',
-    examInfo: '80 soal campur (2 paket) · Cheat Sheet Kuliah 8–14 · 10 Esai & 10 Studi Kasus',
+    examInfo: '357 soal campur (5 paket + Ujian Per Materi) · Pembahasan per-opsi · 10 Esai & 10 Studi Kasus',
     repoUrl: 'https://class.ipb.ac.id/course/view.php?id=798',
     repoLabel: 'LMS CLASS-IPB',
     dataKey: 'si'
