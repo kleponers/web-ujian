@@ -918,3 +918,13 @@ code, .cs-cmd {
   padding-top: 10px;
   border-top: 1px solid var(--border);
 }
+.mixed-card {
+  border-color: var(--primary);
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-soft) 100%);
+}
+.pkg-ico.mixed {
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}

@@ -414,7 +414,49 @@
       `;
     }).join('');
 
+    const allCourseQs = [];
+    (data.packages || []).forEach(p => {
+      (p.questions || []).forEach(q => allCourseQs.push(q));
+    });
+    const totalBank = allCourseQs.length;
+    const defaultMixCount = totalBank >= 45 ? 45 : totalBank;
+    const mixPkgId = `mixed-${course.id}-${defaultMixCount}`;
+    const mixSt = stats[mixPkgId] || { attempts: [], best: null };
+    const mixBestTxt = mixSt.best !== null ? `${mixSt.best}/100` : 'Belum dicoba';
+    const mixDurMin = Math.max(15, Math.round(defaultMixCount * 0.67));
+    const mixPresetBtns = [25, 45, 60]
+      .filter(n => n < totalBank)
+      .map(n => `<button type="button" class="btn btn-ghost btn-sm" onclick="uasStartMixedExam(${n}, 'exam')">${n} Soal</button>`)
+      .join('');
+
+    const mixedCardHtml = totalBank > 0 ? `
+      <div class="pkg-card mixed-card" style="margin-bottom:18px;">
+        <div class="pkg-top">
+          <div class="pkg-ico mixed">MIX</div>
+          <div>
+            <div class="pkg-title">Simulasi Campuran Seluruh Bab (Random Setiap Test)</div>
+            <div class="pkg-sub">Mengambil soal secara acak dari seluruh <strong>${totalBank} soal</strong> lintas semua bab di mata kuliah ini. Setiap mulai / attempt ulang selalu dapat kombinasi soal &amp; urutan baru.</div>
+          </div>
+        </div>
+        <div class="pkg-bottom">
+          <div class="stat-inline">
+            <span>Tertinggi (${defaultMixCount} soal): <strong>${mixBestTxt}</strong></span>
+            <span>Attempt: <strong>${mixSt.attempts.length}</strong></span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="uasStartMixedExam(${defaultMixCount}, 'exam')">Mulai ${defaultMixCount} Soal (${mixDurMin}:00)</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="uasStartMixedExam(${defaultMixCount}, 'practice')">Latihan ${defaultMixCount} Soal</button>
+            ${mixPresetBtns}
+            ${totalBank > defaultMixCount ? `<button type="button" class="btn btn-ghost btn-sm" onclick="uasStartMixedExam(${totalBank}, 'exam')">Semua (${totalBank})</button>` : ''}
+          </div>
+        </div>
+      </div>
+    ` : '';
+
     return `
+      <h2 class="section-heading">Paket Campuran Acak (Seluruh Bab)</h2>
+      ${mixedCardHtml}
+
       <h2 class="section-heading">Paket Simulasi Lengkap (Semua Materi)</h2>
       <div class="pkg-grid">${pkgsHtml}</div>
 
@@ -496,6 +538,30 @@
     const pkg = (data.packages || []).find(p => p.id === pkgId);
     if (!pkg) return;
     startSessionWithPkg(course, pkg, mode);
+  };
+
+  window.uasStartMixedExam = function (count, mode) {
+    const course = (window.UAS_COURSES || []).find(c => c.id === state.courseId);
+    if (!course) return;
+    const data = window.UAS_DATA_STORE[course.dataKey];
+    const pool = [];
+    (data.packages || []).forEach(p => {
+      (p.questions || []).forEach(q => pool.push(q));
+    });
+    if (pool.length === 0) return;
+
+    const take = Math.min(Number(count) || 45, pool.length);
+    const sampled = shuffleArray(pool).slice(0, take).map((q, idx) => ({ ...q, id: idx + 1 }));
+    const durSec = Math.max(15, Math.round(take * 0.67)) * 60;
+    const virtualPkg = {
+      id: `mixed-${course.id}-${take}`,
+      title: `Simulasi Campuran Acak (${take} dari ${pool.length} Soal)`,
+      subtitle: `Campuran seluruh bab — diacak ulang setiap kali test`,
+      durationSec: durSec,
+      mixedCount: take,
+      questions: sampled
+    };
+    startSessionWithPkg(course, virtualPkg, mode);
   };
 
   window.uasStartTopicExam = function (bab, mode) {
@@ -852,7 +918,9 @@
           <div style="font-size:2.2rem; font-weight:800; color:var(--primary); font-family:var(--font-mono);">${r.score}<span style="font-size:1rem; color:var(--muted);">/100</span></div>
         </div>
         <div class="btn-row" style="margin-top:16px;">
-          ${r.pkg.topicBab
+          ${r.pkg.mixedCount
+            ? `<button type="button" class="btn btn-primary btn-sm" onclick="uasStartMixedExam(${r.pkg.mixedCount}, 'exam')">Test Ulang (Acak Baru)</button>`
+            : r.pkg.topicBab
             ? `<button type="button" class="btn btn-primary btn-sm" onclick="uasStartTopicExam('${esc(r.pkg.topicBab)}', 'exam')">Attempt Ulang</button>`
             : `<button type="button" class="btn btn-primary btn-sm" onclick="uasStartExam('${r.pkg.id}', 'exam')">Attempt Ulang</button>`
           }
