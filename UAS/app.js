@@ -1060,20 +1060,30 @@
         </div>
       `;
     }
+    const isCliCourse = course.id === 'so-praktikum';
+    const inputPlaceholder = isCliCourse ? 'Ketik latihan command di sini...' : 'Tulis jawaban / langkah perhitunganmu di sini...';
+    const simPlaceholder = isCliCourse ? 'Tulis rangkaian command untuk Soal' : 'Tulis jawaban lengkap & langkah kerjamu untuk Soal';
+    const introTitle = data.drillIntroTitle || (isCliCourse ? 'Latihan Tulis Command Tanpa Terminal' : 'Latihan Esai & Hitungan Terbimbing');
+    const introDesc = data.drillIntroDesc || (isCliCourse
+      ? 'Ketik rangkaian command di kotak latihan, lalu klik Lihat Kunci untuk mencocokkan sintaks dan rubrik penilaian.'
+      : 'Tulis jawaban dan langkah kerjamu di kotak latihan, lalu klik Lihat Kunci & Rubrik untuk mencocokkan hasilnya.');
+    const drillSecTitle = data.drillSectionTitle || `${(data.drills || []).length} Soal Drill Bertingkat`;
+    const simSecTitle = data.simSectionTitle || `${(data.simulations || []).length} Paket Simulasi Tertulis`;
+
     const drillsHtml = (data.drills || []).map((d, i) => `
       <div class="drill-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
           <strong>${esc(d.id)}</strong>
           <span class="chip">${esc(d.level)}</span>
         </div>
-        <div style="margin-bottom:10px; font-size:0.93rem;">${esc(d.prompt)}</div>
-        <textarea class="text-area" rows="2" placeholder="Ketik latihan command di sini..."></textarea>
+        <div style="margin-bottom:10px; font-size:0.93rem; white-space:pre-line; line-height:1.55;">${fmtCode(d.prompt)}</div>
+        <textarea class="text-area" rows="${isCliCourse ? 2 : 4}" placeholder="${inputPlaceholder}"></textarea>
         <div style="margin-top:10px;">
           <button type="button" class="btn btn-ghost btn-sm" onclick="const el=document.getElementById('uas-drill-ans-${i}'); el.style.display=el.style.display==='none'?'block':'none';">Lihat Kunci &amp; Rubrik</button>
         </div>
         <div id="uas-drill-ans-${i}" style="display:none; margin-top:10px;">
-          <pre class="code-block" style="margin-bottom:6px;">${esc(d.answer)}</pre>
-          <div style="font-size:0.84rem; color:var(--muted);"><strong>Rubrik:</strong> ${esc(d.rubric)}</div>
+          <pre class="code-block" style="margin-bottom:6px; white-space:pre-wrap;">${esc(d.answer)}</pre>
+          <div style="font-size:0.84rem; color:var(--muted); line-height:1.5;"><strong>Rubrik:</strong> ${esc(d.rubric)}</div>
         </div>
       </div>
     `).join('');
@@ -1083,13 +1093,13 @@
         <h3 style="font-size:1rem; margin-bottom:12px;">${esc(sim.title)}</h3>
         ${sim.tasks.map((t, ti) => `
           <div style="padding:12px 0; border-top:1px solid var(--border);">
-            <div style="font-size:0.93rem; margin-bottom:8px;"><strong>Soal ${t.no}:</strong> ${fmtCode(t.prompt)}</div>
-            <textarea class="text-area" rows="2" placeholder="Tulis rangkaian command untuk Soal ${t.no}..."></textarea>
+            <div style="font-size:0.93rem; margin-bottom:8px; white-space:pre-line; line-height:1.55;"><strong>Soal ${t.no}:</strong> ${fmtCode(t.prompt)}</div>
+            <textarea class="text-area" rows="${isCliCourse ? 2 : 5}" placeholder="${simPlaceholder} ${t.no}..."></textarea>
             <div style="margin-top:8px;">
-              <button type="button" class="btn btn-ghost btn-sm" onclick="const el=document.getElementById('uas-sim-ans-${si}-${ti}'); el.style.display=el.style.display==='none'?'block':'none';">Lihat Kunci</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="const el=document.getElementById('uas-sim-ans-${si}-${ti}'); el.style.display=el.style.display==='none'?'block':'none';">Lihat Kunci &amp; Langkah Kerja</button>
             </div>
             <div id="uas-sim-ans-${si}-${ti}" style="display:none; margin-top:8px;">
-              <pre class="code-block" style="margin:0;">${esc(t.answer)}</pre>
+              <pre class="code-block" style="margin:0; white-space:pre-wrap;">${esc(t.answer)}</pre>
             </div>
           </div>
         `).join('')}
@@ -1098,13 +1108,11 @@
 
     return `
       <div class="card" style="margin-bottom:18px;">
-        <h3 style="font-size:1rem; margin-bottom:4px;">Latihan Tulis Command Tanpa Terminal</h3>
-        <p style="font-size:0.86rem; color:var(--muted);">Ketik rangkaian command di kotak latihan, lalu klik <strong>Lihat Kunci</strong> untuk mencocokkan sintaks dan rubrik penilaian.</p>
+        <h3 style="font-size:1rem; margin-bottom:4px;">${esc(introTitle)}</h3>
+        <p style="font-size:0.86rem; color:var(--muted);">${esc(introDesc)}</p>
       </div>
-      <h3 style="font-size:1rem; color:var(--text-2); margin-bottom:12px;">10 Soal Drill Bertingkat</h3>
-      ${drillsHtml}
-      <h3 style="font-size:1rem; color:var(--text-2); margin:24px 0 12px;">3 Paket Simulasi Terminal (20 poin/soal)</h3>
-      ${simsHtml}
+      ${drillsHtml ? `<h3 style="font-size:1rem; color:var(--text-2); margin-bottom:12px;">${esc(drillSecTitle)}</h3>${drillsHtml}` : ''}
+      ${simsHtml ? `<h3 style="font-size:1rem; color:var(--text-2); margin:24px 0 12px;">${esc(simSecTitle)}</h3>${simsHtml}` : ''}
     `;
   }
 
