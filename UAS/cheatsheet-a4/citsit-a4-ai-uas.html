@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheat Sheet A4 (2 Halaman) — UAS Kecerdasan Buatan (KEB1222 / KOM1327)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="triggerKaTeX()"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    :root {
+      --scale-p1: 1.00;
+      --scale-p2: 1.00;
+      --base-p1: 10.6px;
+      --base-p2: 12.1px;
+      --ink: #111827;
+      --ink-soft: #374151;
+      --muted: #6b7280;
+      --rule: #d1d5db;
+      --rule-strong: #1f2937;
+      --tint: #f8fafc;
+      --tint-head: #f1f5f9;
+      --accent: #0369a1;
+    }
+    body {
+      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #e2e8f0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* CONTROL BAR (HIDDEN ON PRINT) */
+    .control-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: #111827;
+      color: #f3f4f6;
+      padding: 7px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      border-bottom: 1px solid #374151;
+    }
+    .cb-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cb-title {
+      font-weight: 700;
+      font-size: 12px;
+      color: #f9fafb;
+    }
+    .tab-btn, .cb-btn {
+      background: #1f2937;
+      color: #e5e7eb;
+      border: 1px solid #374151;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #f9fafb; border-color: #f9fafb; color: #111827; }
+    .cb-btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .gauge-pill {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: #064e3b;
+      color: #d1fae5;
+      border: 1px solid #059669;
+    }
+    .gauge-pill.warn { background: #78350f; color: #fef3c7; border-color: #d97706; }
+    .gauge-pill.overflow { background: #7f1d1d; color: #fee2e2; border-color: #dc2626; }
+
+    /* TRUE PHYSICAL A4 SHEET (210mm x 297mm) */
+    #metric-ruler-a4 {
+      position: fixed;
+      top: 0;
+      left: -9999px;
+      width: 210mm;
+      height: 297mm;
+      pointer-events: none;
+    }
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      max-height: 297mm;
+      margin: 12px auto;
+      background: #ffffff;
+      padding: 5mm 5.5mm 4mm;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    #page-1 { font-size: calc(var(--base-p1) * var(--scale-p1)); line-height: 1.24; }
+    #page-2 { font-size: calc(var(--base-p2) * var(--scale-p2)); line-height: 1.24; }
+
+    .soal-q code, code { overflow-wrap: anywhere; }
+
+    @media print {
+      body { background: #fff; }
+      .control-bar, .a4-cutoff-marker { display: none !important; }
+      .a4-page {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        break-after: page;
+        display: flex !important;
+      }
+      .a4-page:last-of-type { page-break-after: auto; break-after: auto; }
+    }
+
+    /* CLEAN ACADEMIC MASTHEAD */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.5px solid var(--rule-strong);
+      padding-bottom: 2.5px;
+      margin-bottom: 4.5px;
+      flex-shrink: 0;
+    }
+    .ph-title {
+      font-size: 1.22em;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .ph-meta {
+      font-size: 0.88em;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* 3-COLUMN GRID */
+    .cols-3 {
+      display: flex;
+      gap: 2.6mm;
+      flex: 1 1 auto;
+      align-items: flex-start;
+      min-height: 0;
+    }
+    .col {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5px;
+    }
+
+    /* SECTION BLOCKS */
+    .card {
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 0.5px solid var(--rule);
+      padding: 2.5px 1px 3.5px;
+      background: #ffffff;
+    }
+    .card-title {
+      font-size: 1.04em;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2.5px;
+      letter-spacing: -0.01em;
+    }
+    .card-title.note-head {
+      color: var(--ink);
+    }
+
+    .dense-ul {
+      padding-left: 10px;
+      margin: 0;
+    }
+    .dense-ul li {
+      margin-bottom: 1.8px;
+      color: var(--ink);
+    }
+    .dense-ul li:last-child { margin-bottom: 0; }
+
+    /* CALLOUTS */
+    .formula-box {
+      background: var(--tint);
+      border-left: 2px solid var(--accent);
+      border-top: 0.5px solid var(--rule);
+      border-right: 0.5px solid var(--rule);
+      border-bottom: 0.5px solid var(--rule);
+      padding: 2.5px 4.5px;
+      margin: 2.5px 0;
+    }
+    .soal-q {
+      background: var(--tint);
+      border-left: 2px solid var(--rule-strong);
+      padding: 2.5px 4.5px;
+      margin-bottom: 2.5px;
+      color: var(--ink);
+      font-size: 0.96em;
+    }
+    .note-box {
+      background: var(--tint);
+      border: 0.5px solid var(--rule);
+      padding: 3px 5px;
+    }
+    .note-list {
+      padding-left: 11px;
+      margin: 0;
+    }
+    .note-list li {
+      margin-bottom: 1.4px;
+      color: var(--ink-soft);
+    }
+
+    /* BOOKTABS-STYLE TABLES */
+    table.mini-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2.5px 0;
+      font-size: 0.93em;
+    }
+    table.mini-tbl th {
+      background: var(--tint-head);
+      color: var(--ink);
+      font-weight: 700;
+      text-align: left;
+      padding: 2px 3.5px;
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 0.75px solid var(--rule-strong);
+    }
+    table.mini-tbl td {
+      padding: 1.8px 3.5px;
+      border-bottom: 0.5px solid #e5e7eb;
+      vertical-align: top;
+      color: var(--ink);
+    }
+    table.mini-tbl tr:last-child td {
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    code {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.92em;
+      background: #f1f5f9;
+      padding: 0 2px;
+      border-radius: 2px;
+      color: #0f172a;
+    }
+
+    .katex { font-size: 1.01em !important; }
+    .katex-display { margin: 2px 0 !important; }
+
+    .page-footer {
+      border-top: 0.75px solid var(--rule);
+      padding-top: 2px;
+      margin-top: 3px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82em;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .a4-cutoff-marker {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(185, 28, 28, 0.92);
+      color: #fff;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      z-index: 50;
+    }
+    .a4-page.is-overflow .a4-cutoff-marker { display: block; }
+    .a4-page.is-overflow { outline: 2px solid #dc2626; }
+  </style>
+</head>
+<body>
+  <div id="metric-ruler-a4"></div>
+
+  <div class="control-bar">
+    <div class="cb-group">
+      <span class="cb-title">UAS AI (KEB1222 / KOM1327) · Kuliah 7–13</span>
+      <button type="button" class="tab-btn active" id="btn-view-all" onclick="setView('all')">Semua (2 Hal)</button>
+      <button type="button" class="tab-btn" id="btn-view-p1" onclick="setView('p1')">Halaman 1</button>
+      <button type="button" class="tab-btn" id="btn-view-p2" onclick="setView('p2')">Halaman 2</button>
+    </div>
+    <div class="cb-group">
+      <span>Hal 1:</span>
+      <button type="button" class="cb-btn" onclick="adjScale(1, -0.04)">A-</button>
+      <span id="lbl-s1" style="min-width:34px;text-align:center;font-weight:700;">100%</span>
+      <button type="button" class="cb-btn" onclick="adjScale(1, 0.04)">A+</button>
+      <span style="margin-left:6px;">Hal 2:</span>
+      <button type="button" class="cb-btn" onclick="adjScale(2, -0.04)">A-</button>
+      <span id="lbl-s2" style="min-width:34px;text-align:center;font-weight:700;">100%</span>
+      <button type="button" class="cb-btn" onclick="adjScale(2, 0.04)">A+</button>
+      <button type="button" class="cb-btn" onclick="resetScale()">Reset</button>
+    </div>
+    <div class="cb-group">
+      <span id="gauge-p1" class="gauge-pill">Hal 1: ...</span>
+      <span id="gauge-p2" class="gauge-pill">Hal 2: ...</span>
+      <button type="button" class="cb-btn primary" onclick="window.print()">Cetak / PDF A4</button>
+    </div>
+  </div>
+
+  <!-- HALAMAN 1 (DEPAN) -->
+  <section class="a4-page" id="page-1">
+    <header class="page-header">
+      <div class="ph-title">UAS Kecerdasan Buatan (KEB1222) — Ringkasan Cepat & Rumus (K7–K13)</div>
+      <div class="ph-meta">Halaman 1/2 · A4 (210&times;297 mm)</div>
+    </header>
+    <div class="cols-3" id="grid-p1">
+      <div class="col">
+<div class="card" data-card-id="1">
+  <div class="card-title">1. First-Order Logic (FOL) &amp; Kuantor (K7–K8)</div>
+  <ul class="dense-ul">
+    <li><strong>Beda dari Propositional Logic:</strong> FOL punya objek (konstanta), fungsi, relasi (predikat), variabel, dan kuantor.</li>
+    <li><strong>Aturan Wajib Pasangan Kuantor:</strong>
+      <br>• $\forall x\,(P(x) \Rightarrow Q(x))$: <em>"Semua P adalah Q"</em> (pakai $\Rightarrow$, jangan $\land$).
+      <br>• $\exists x\,(P(x) \land Q(x))$: <em>"Ada P yang juga Q"</em> (pakai $\land$, jangan $\Rightarrow$).</li>
+    <li><strong>Urutan Kuantor Berpengaruh:</strong> $\forall x\,\exists y\,\text{Suka}(x,y)$ (tiap orang punya yg disuka, boleh beda) $\neq$ $\exists y\,\forall x\,\text{Suka}(x,y)$ (ada 1 orang yg disukai semua).</li>
+    <li><strong>Negasi Kuantor:</strong> $\neg \forall x\,P(x) \equiv \exists x\,\neg P(x)$ dan $\neg \exists x\,P(x) \equiv \forall x\,\neg P(x)$.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="2">
+  <div class="card-title">2. Unifikasi, Chaining &amp; Resolusi CNF (K8)</div>
+  <ul class="dense-ul">
+    <li><strong>Unifikasi (MGU):</strong> cari substitusi $\theta$ paling umum biar 2 ekspresi sama. Misal $\text{Kenal}(\text{Ani}, x)$ &amp; $\text{Kenal}(y, \text{Budi}) \to \{y/\text{Ani}, x/\text{Budi}\}$. Wajib <em>occur check</em> (variabel $x$ tak boleh diganti $f(x)$).</li>
+    <li><strong>Forward vs Backward Chaining:</strong> <em>Forward</em> = mulai dari fakta $\to$ tarik kesimpulan (data-driven). <em>Backward</em> = mulai dari goal $\to$ cari aturan yg mendukungnya (goal-driven, seperti Prolog).</li>
+    <li><strong>6 Langkah Ubah ke CNF (untuk Resolusi):</strong>
+      <br>1) Hapus $\Leftrightarrow$ dan $\Rightarrow$ ($A \Rightarrow B \equiv \neg A \lor B$).
+      <br>2) Dorong $\neg$ ke dalam (De Morgan &amp; negasi kuantor).
+      <br>3) Standardisasi nama variabel tiap kuantor.
+      <br>4) <strong>Skolemisasi:</strong> hapus $\exists$. Kalau tak di dalam $\forall$, ganti konstanta baru ($C_1$). Kalau di dalam $\forall x$, ganti fungsi $F(x)$.
+      <br>5) Buang semua $\forall$. 6) Distribusikan $\lor$ ke $\land$ jadi daftar klausa.</li>
+    <li><strong>Resolution Refutation:</strong> negasikan goal ($\neg G$), masukkan ke KB dalam bentuk CNF, lalu resolusikan dua klausa yg punya literal berlawanan ($P$ dan $\neg P$) sampai muncul <strong>klausa kosong ($\square$)</strong> = terbukti.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="3">
+  <div class="card-title">3. Probabilitas &amp; Naïve Bayes (K9)</div>
+  <div class="formula-box">
+    <strong>Teorema Bayes:</strong> $P(H \mid E) = \dfrac{P(E \mid H)\cdot P(H)}{P(E)}$
+    <br><strong>Naïve Bayes:</strong> $\hat{y} = \arg\max_c P(c) \prod_{i=1}^n P(x_i \mid c)$
+    <br><strong>Laplace Smoothing:</strong> $P(x_i \mid c) = \dfrac{\text{count}(x_i, c) + 1}{\text{count}(c) + |V|}$
+  </div>
+  <ul class="dense-ul">
+    <li><strong>Asumsi "Naïve":</strong> semua fitur $x_1,\dots,x_n$ saling bebas bersyarat jika kelas $c$ diketahui: $P(x_1,\dots,x_n \mid c) = \prod P(x_i \mid c)$.</li>
+    <li><strong>Kenapa perlu Laplace Smoothing (+1):</strong> mencegah hasil perkalian jadi 0 saat ada kata/fitur yang belum pernah muncul di kelas $c$.</li>
+  </ul>
+  <table class="mini-tbl">
+    <thead><tr><th>Metrik Uji Medis</th><th>Rumus</th><th>Makna Cepat</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Sensitivity (TPR)</strong></td><td>$\text{TP}/(\text{TP}+\text{FN})$</td><td>$P(\text{Test}+ \mid \text{Sakit})$</td></tr>
+      <tr><td><strong>Specificity (TNR)</strong></td><td>$\text{TN}/(\text{TN}+\text{FP})$</td><td>$P(\text{Test}- \mid \neg\text{Sakit})$</td></tr>
+      <tr><td><strong>False Neg Rate</strong></td><td>$\text{FN}/(\text{TP}+\text{FN})$</td><td>$P(\text{Test}- \mid \text{Sakit})$</td></tr>
+      <tr><td><strong>PPV (Precision)</strong></td><td>$\text{TP}/(\text{TP}+\text{FP})$</td><td>$P(\text{Sakit} \mid \text{Test}+)$</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+      <div class="col">
+<div class="card" data-card-id="4">
+  <div class="card-title">4. Bayesian Network &amp; d-Separation (K10)</div>
+  <ul class="dense-ul">
+    <li><strong>Struktur:</strong> Graf berarah tanpa siklus (<strong>DAG</strong>) + tabel peluang bersyarat (<strong>CPT</strong>) di tiap node berdasarkan parent-nya.</li>
+    <li><strong>Faktorisasi Joint Probability:</strong> $P(X_1,\dots,X_n) = \prod_{i=1}^n P(X_i \mid \text{Parents}(X_i))$.</li>
+    <li><strong>4 Jenis Inferensi BN:</strong>
+      <br>• <em>Diagnostic</em> (bawah$\to$atas): dari akibat cari penyebab, $P(\text{Cause} \mid \text{Effect})$.
+      <br>• <em>Causal/Predictive</em> (atas$\to$bawah): dari penyebab prediksi akibat, $P(\text{Effect} \mid \text{Cause})$.
+      <br>• <em>Intercausal (Explaining Away)</em>: 2 penyebab punya 1 akibat sama; jika akibat diketahui, naiknya 1 penyebab menurunkan peluang penyebab lain.
+      <br>• <em>Mixed</em>: gabungan arah panah atas dan bawah.</li>
+  </ul>
+  <table class="mini-tbl">
+    <thead><tr><th>Pola Jalur ($X \dots Y$)</th><th>$Z$ Tak Diamati</th><th>$Z$ Diamati (Evidence)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Linear</strong> ($X \to Z \to Y$)</td><td>Aktif (dependen)</td><td><strong>Terblokir</strong> (independen)</td></tr>
+      <tr><td><strong>Diverging</strong> ($X \leftarrow Z \to Y$)</td><td>Aktif (dependen)</td><td><strong>Terblokir</strong> (independen)</td></tr>
+      <tr><td><strong>Converging / Collider</strong> ($X \to Z \leftarrow Y$)</td><td><strong>Terblokir</strong> (independen)</td><td><strong>Aktif</strong> (jika $Z$ atau turunannya diamati)</td></tr>
+    </tbody>
+  </table>
+  <ul class="dense-ul">
+    <li><strong>Aturan d-Separation:</strong> $X \perp Y \mid E$ jika <strong>SEMUA</strong> jalur tak berarah antara $X$ dan $Y$ terblokir oleh evidence $E$.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="5">
+  <div class="card-title">5. Decision Tree: ID3, C4.5 &amp; CART (K11)</div>
+  <div class="formula-box">
+    $\text{Entropy}(S) = -\sum_i p_i \log_2 p_i$ &nbsp;(murni $=0$; 50:50 $=1$)
+    $$\text{IG}(S, A) = \text{Entropy}(S) - \sum_{v \in A} \frac{|S_v|}{|S|}\,\text{Entropy}(S_v)$$
+    $\text{Gini}(S) = 1 - \sum_i p_i^2$ &nbsp;|&nbsp; $\text{GainRatio} = \frac{\text{IG}(S,A)}{\text{SplitInfo}(S,A)}$
+  </div>
+  <ul class="dense-ul">
+    <li><strong>ID3:</strong> pilih atribut dengan <strong>Information Gain terbesar</strong>. Kelemahan: bias ke atribut ber-nilai unik banyak (seperti ID/Tanggal).</li>
+    <li><strong>C4.5:</strong> perbaiki bias ID3 pakai <strong>Gain Ratio</strong>, bisa angka kontinu &amp; missing value.</li>
+    <li><strong>CART:</strong> pohon biner pakai <strong>Gini Impurity</strong> (pilih Gini terkecil).</li>
+    <li><strong>Overfitting &amp; Pruning:</strong> pohon terlalu dalam menghafal noise training. Solusi: <em>Pre-pruning</em> (batasi max depth/min samples) atau <em>Post-pruning</em> (pangkas cabang yg tak menaikkan akurasi validasi).</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="6">
+  <div class="card-title">6. Artificial Neural Network &amp; Backprop (K12)</div>
+  <div class="formula-box">
+    <strong>Forward:</strong> $z = \sum w_i x_i + b$, &nbsp; $\hat{y} = f(z)$
+    <br><strong>Sigmoid:</strong> $\sigma(z) = \frac{1}{1+e^{-z}}$, &nbsp; $\sigma'(z) = \sigma(z)(1-\sigma(z))$
+    <br><strong>Update Bobot:</strong> $w_{\text{baru}} = w_{\text{lama}} - \eta \dfrac{\partial E}{\partial w}$
+  </div>
+  <ul class="dense-ul">
+    <li><strong>Perceptron:</strong> cuma bisa pisahkan data <em>linearly separable</em> (bisa AND/OR, <strong>gagal di XOR</strong> $\to$ butuh MLP / hidden layer).</li>
+    <li><strong>Fungsi Aktivasi:</strong> <em>Sigmoid</em> $(0,1)$ rentan <strong>vanishing gradient</strong> ($\sigma'_{\max} = 0.25$); <em>Tanh</em> $(-1,1)$; <em>ReLU</em> $\max(0,z)$ cepat &amp; atasi vanishing gradient; <em>Softmax</em> ubah skor jadi distribusi probabilitas multi-kelas.</li>
+    <li><strong>Loss:</strong> Regresi pakai <strong>MSE</strong> $\frac{1}{2}(y-\hat{y})^2$; Klasifikasi pakai <strong>Cross-Entropy</strong> $-\sum y\log \hat{y}$.</li>
+    <li><strong>Learning Rate ($\eta$):</strong> terlalu kecil = lambat; terlalu besar = lompat-lompat / divergen (<em>overshooting</em>).</li>
+  </ul>
+</div>
+</div>
+      <div class="col">
+<div class="card" data-card-id="7">
+  <div class="card-title">7. Deep Learning: CNN, RNN/LSTM &amp; Regularisasi (K13)</div>
+  <div class="formula-box">
+    <strong>Dimensi Output CNN:</strong> $O = \left\lfloor \dfrac{W - F + 2P}{S} \right\rfloor + 1$
+    <br><strong>Jumlah Parameter Conv2D:</strong> $(F \times F \times C_{\text{in}} + 1) \times K_{\text{filter}}$
+  </div>
+  <ul class="dense-ul">
+    <li><strong>Shallow ML vs Deep Learning:</strong> ML klasik butuh <em>manual feature extraction</em>; DL otomatis belajar fitur bertingkat (tepi $\to$ bentuk $\to$ objek) asal data besar &amp; GPU kuat.</li>
+    <li><strong>Komponen CNN (Citra):</strong> <em>Convolution</em> (ekstrak fitur pakai filter/kernel), <em>Padding</em> ($P$, jaga ukuran tepi), <em>Stride</em> ($S$, langkah geser), <em>Pooling</em> (Max/Avg: kecilkan dimensi tanpa parameter belajar), <em>Flatten + FC</em>.</li>
+    <li><strong>Data Sekuensial (Teks/Time Series):</strong>
+      <br>• <strong>RNN:</strong> punya hidden state berulang, tapi rentan vanishing gradient utk urutan panjang.
+      <br>• <strong>LSTM:</strong> atasi memori jangka panjang pakai <strong>cell state + 3 gate</strong> (<em>Forget, Input, Output</em>).
+      <br>• <strong>GRU:</strong> lebih ringan dari LSTM, cuma pakai <strong>2 gate</strong> (<em>Reset, Update</em>).</li>
+    <li><strong>Arsitektur Lain:</strong> <em>Autoencoder</em> (encoder-decoder kompresi/denoising), <em>GAN</em> (Generator vs Discriminator), <em>Transformer</em> (Self-Attention, paralel, dasar LLM).</li>
+    <li><strong>Cegah Overfitting &amp; Stabilisasi:</strong>
+      <br>• <strong>Dropout:</strong> matikan sebagian neuron acak saat training saja (saat testing semua aktif).
+      <br>• <strong>Batch Normalization:</strong> normalisasi aktivasi per mini-batch agar training stabil &amp; cepat.
+      <br>• <strong>L1 (Lasso):</strong> paksa bobot jadi 0 (sparse). <strong>L2 (Ridge):</strong> kecilkan bobot merata.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="8">
+  <div class="card-title note-head">Ingat Cepat Jebakan B/S UAS AI</div>
+  <div class="note-box">
+    <ol class="note-list">
+      <li>$\forall x$ berpasangan dengan $\Rightarrow$; $\exists x$ berpasangan dengan $\land$.</li>
+      <li>Skolemisasi hanya menghapus $\exists$ (jika di dalam $\forall x$, pakai fungsi $f(x)$).</li>
+      <li>Resolusi membuktikan $KB \models \alpha$ dengan membuktikan $KB \land \neg \alpha$ menghasilkan $\square$.</li>
+      <li>Collider ($X \to Z \leftarrow Y$) justru <strong>terblokir</strong> saat $Z$ tak diamati, dan <strong>aktif</strong> saat $Z$ (atau turunannya) diamati.</li>
+      <li>Naïve Bayes tak selalu akurasi probabilitasnya tepat, tapi klasifikasi argmax-nya tetap kuat.</li>
+      <li>Entropy $= 0$ artinya murni 1 kelas; Entropy $= 1$ artinya 50:50 (paling acak).</li>
+      <li>Single-layer Perceptron tidak bisa menyelesaikan XOR karena tak terpisah linear.</li>
+      <li>Turunan maksimum Sigmoid hanya $0.25$ $\to$ pemicu vanishing gradient di jaringan dalam.</li>
+      <li>Pooling layer pada CNN tidak punya bobot/parameter yang dilatih.</li>
+      <li>Dropout hanya aktif saat training, dinonaktifkan saat inference/testing.</li>
+    </ol>
+  </div>
+</div>
+</div>
+    </div>
+    <footer class="page-footer">
+      <span>KEB1222 / KOM1327 Kecerdasan Buatan · Ilmu Komputer IPB · Kuliah 7–13</span>
+      <span>Halaman 1</span>
+    </footer>
+    <div class="a4-cutoff-marker">Konten melebihi batas A4 (297 mm). Kecilkan font Hal 1 (A-).</div>
+  </section>
+
+  <!-- HALAMAN 2 (BELAKANG) -->
+  <section class="a4-page" id="page-2">
+    <header class="page-header">
+      <div class="ph-title">UAS Kecerdasan Buatan (KEB1222) — Cara Hitung & Pembuktian Cepat</div>
+      <div class="ph-meta">Halaman 2/2 · A4 (210&times;297 mm)</div>
+    </header>
+    <div class="cols-3" id="grid-p2">
+      <div class="col">
+<div class="card" data-card-id="1">
+  <div class="card-title">Cara 1. Translasi FOL (Pola Soal KPR)</div>
+  <div class="soal-q">Terjemahkan: (a) $\forall x\,(\text{Mhs}(x) \Rightarrow \text{Pintar}(x))$, (b) $\exists x\,(\text{Mhs}(x) \land \text{Pintar}(x))$, (c) $\forall x\,(\text{Mhs}(x) \Rightarrow \exists y\,(\text{Mhs}(y) \land x\neq y \land \text{Cinta}(x,y)))$.</div>
+  <ul class="dense-ul">
+    <li><strong>(a):</strong> Semua mahasiswa adalah pintar.</li>
+    <li><strong>(b):</strong> Ada (setidaknya satu) mahasiswa yang pintar.</li>
+    <li><strong>(c):</strong> Setiap mahasiswa mencintai setidaknya satu mahasiswa lain (bukan dirinya sendiri).</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="2">
+  <div class="card-title">Cara 2. CNF &amp; Resolution Refutation (Pola UAS Asli)</div>
+  <div class="soal-q">Premis: (1) Semua anak suka coklat: $\forall x\,(\text{Anak}(x) \Rightarrow \text{Suka}(x, \text{Coklat}))$, (2) $\text{Anak}(\text{Ani})$. Buktikan $\text{Suka}(\text{Ani}, \text{Coklat})$ pakai Resolusi.</div>
+  <ul class="dense-ul">
+    <li><strong>Step 1 (Ubah ke CNF):</strong>
+      <br>(K1) $\neg\text{Anak}(x) \lor \text{Suka}(x, \text{Coklat})$
+      <br>(K2) $\text{Anak}(\text{Ani})$</li>
+    <li><strong>Step 2 (Negasi Goal):</strong> (K3) $\neg\text{Suka}(\text{Ani}, \text{Coklat})$.</li>
+    <li><strong>Step 3 (Resolusi + Unifikasi):</strong>
+      <br>• K1 &amp; K3 dengan $\{x/\text{Ani}\}$ menghasilkan (K4) $\neg\text{Anak}(\text{Ani})$.
+      <br>• K2 &amp; K4 menghasilkan <strong>$\square$ (kontradiksi)</strong> $\to$ <strong>Terbukti</strong>.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="3">
+  <div class="card-title">Cara 3. Bukti Conditional Independence (UAS Asli No. 1)</div>
+  <div class="soal-q">Buktikan: jika $P(X,Y\mid Z) = P(X\mid Z)P(Y\mid Z)$, maka $P(X\mid Y,Z) = P(X\mid Z)$.</div>
+  <ul class="dense-ul">
+    <li>1. Definisi peluang bersyarat: $P(X\mid Y,Z) = \dfrac{P(X,Y,Z)}{P(Y,Z)}$.</li>
+    <li>2. Bagi atas &amp; bawah dengan $P(Z)$: $= \dfrac{P(X,Y,Z)/P(Z)}{P(Y,Z)/P(Z)} = \dfrac{P(X,Y\mid Z)}{P(Y\mid Z)}$.</li>
+    <li>3. Masukkan diketahui $P(X,Y\mid Z) = P(X\mid Z)P(Y\mid Z)$:
+      $$= \frac{P(X\mid Z)\cdot P(Y\mid Z)}{P(Y\mid Z)} = P(X\mid Z)$$
+      (Terbukti bebas bersyarat).</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="4">
+  <div class="card-title">Cara 4. Tabel Kontingensi HIV/ELISA (UAS Asli No. 2)</div>
+  <div class="soal-q">1 juta orang: Carry HIV &amp; Test+ = 4.885 (TP), HIV &amp; Test- = 115 (FN), No HIV &amp; Test+ = 73.630 (FP), No HIV &amp; Test- = 921.370 (TN). Total HIV=5.000, Test+=78.515.</div>
+  <ul class="dense-ul">
+    <li><strong>False Negative Rate:</strong> $P(\text{Test}-\mid \text{HIV}) = \frac{115}{5000} = \mathbf{0.023}$ ($2.3\%$).</li>
+    <li><strong>$P(\text{HIV}\mid \text{Test}+)$:</strong> $\frac{4885}{78515} \approx \mathbf{0.0622}$ ($6.22\%$).</li>
+    <li><strong>Sensitivity:</strong> $P(\text{Test}+\mid \text{HIV}) = \frac{4885}{5000} = \mathbf{0.977}$ ($97.7\%$).</li>
+    <li><strong>Specificity:</strong> $P(\text{Test}-\mid \neg\text{HIV}) = \frac{921370}{995000} = \mathbf{0.926}$ ($92.6\%$).</li>
+  </ul>
+</div>
+</div>
+      <div class="col">
+<div class="card" data-card-id="5">
+  <div class="card-title">Cara 5. Naïve Bayes + Laplace Smoothing (K9)</div>
+  <div class="soal-q">Kelas Spam punya total 15 kata, ukuran kosakata $|V|=5$. Kata "promo" muncul 0 kali di Spam. Hitung $P(\text{"promo"} \mid \text{Spam})$.</div>
+  <ul class="dense-ul">
+    <li>Tanpa smoothing $= 0/15 = 0$ (bikin seluruh perkalian jadi 0).</li>
+    <li>Pakai Laplace (+1): $P(\text{"promo"}\mid \text{Spam}) = \dfrac{0 + 1}{15 + 5} = \dfrac{1}{20} = \mathbf{0.05}$.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="6">
+  <div class="card-title">Cara 6. Marginalisasi &amp; Cek d-Separation BN (K10)</div>
+  <div class="soal-q">Graf $A \to B$. Diketahui $P(A=T)=0.3$, $P(B=T\mid A=T)=0.8$, $P(B=T\mid A=F)=0.2$. Hitung $P(B=T)$ dan $P(A=T\mid B=T)$.</div>
+  <ul class="dense-ul">
+    <li><strong>Marginalisasi (Total Probability):</strong>
+      $P(B=T) = P(B=T\mid A=T)P(A=T) + P(B=T\mid A=F)P(A=F) = (0.8)(0.3) + (0.2)(0.7) = 0.24 + 0.14 = \mathbf{0.38}$.</li>
+    <li><strong>Inferensi Diagnostic (Bayes):</strong>
+      $P(A=T\mid B=T) = \dfrac{0.8 \times 0.3}{0.38} = \dfrac{0.24}{0.38} \approx \mathbf{0.632}$.</li>
+    <li><strong>Contoh d-Separation ($A \to C \leftarrow B$):</strong>
+      <br>• Tanpa evidence: $A \perp B$ (<strong>Benar</strong>, jalur collider terblokir di $C$).
+      <br>• Diketahui $C$: $A \perp B \mid C$ (<strong>Salah</strong>, jalur terbuka $\to$ <em>explaining away</em>).</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="7">
+  <div class="card-title">Cara 7. Hitung Entropy &amp; Information Gain ID3 (K11)</div>
+  <div class="soal-q">Dataset $S$ berisi 10 data (5 Ya, 5 Tidak). Atribut Cuaca membagi jadi: Cerah (4 Ya, 0 Tidak) dan Hujan (1 Ya, 5 Tidak). Hitung $\text{IG}(S, \text{Cuaca})$.</div>
+  <ul class="dense-ul">
+    <li><strong>Step 1 — Entropy awal:</strong> 5 Ya, 5 Tidak (50:50) $\implies \text{Entropy}(S) = \mathbf{1.0}$.</li>
+    <li><strong>Step 2 — Entropy tiap cabang:</strong>
+      <br>• Cerah (4 Ya, 0 Tidak = murni): $\text{Entropy} = \mathbf{0}$.
+      <br>• Hujan (1 Ya, 5 Tidak): $-\frac{1}{6}\log_2\frac{1}{6} - \frac{5}{6}\log_2\frac{5}{6} \approx \mathbf{0.650}$.</li>
+    <li><strong>Step 3 — Information Gain:</strong>
+      $$\text{IG} = 1.0 - \left(\frac{4}{10}(0) + \frac{6}{10}(0.650)\right)$$
+      $$= 1.0 - 0.390 = \mathbf{0.610}$$</li>
+    <li>Atribut dengan <strong>IG paling besar</strong> dipilih jadi root/node pemecah.</li>
+  </ul>
+</div>
+</div>
+      <div class="col">
+<div class="card" data-card-id="8">
+  <div class="card-title">Cara 8. Hitung Gini Impurity (CART, K11)</div>
+  <div class="soal-q">Node berisi 10 data: 8 kelas Positif, 2 kelas Negatif. Hitung Gini Impurity.</div>
+  <ul class="dense-ul">
+    <li>Proporsi: $p_1 = 0.8$, $p_2 = 0.2$.</li>
+    <li>$\text{Gini} = 1 - (0.8^2 + 0.2^2) = 1 - (0.64 + 0.04) = \mathbf{0.32}$.</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="9">
+  <div class="card-title">Cara 9. Forward &amp; Backprop 1 Iterasi (K12)</div>
+  <div class="soal-q">1 neuron linear: $x=2$, bobot awal $w=0.5$, bias $b=0$, target $y=2$, loss $E=\frac{1}{2}(y-\hat{y})^2$, learning rate $\eta=0.1$. Hitung $w_{\text{baru}}$.</div>
+  <ul class="dense-ul">
+    <li><strong>Step 1 (Forward):</strong> $\hat{y} = w\cdot x + b = 0.5(2) + 0 = \mathbf{1.0}$.</li>
+    <li><strong>Step 2 (Error/Loss):</strong> $E = \frac{1}{2}(2 - 1)^2 = \mathbf{0.5}$.</li>
+    <li><strong>Step 3 (Gradien / Chain Rule):</strong>
+      $$\frac{\partial E}{\partial w} = \frac{\partial E}{\partial \hat{y}}\cdot \frac{\partial \hat{y}}{\partial w} = -(y - \hat{y})\cdot x$$
+      $$= -(2 - 1)\cdot 2 = \mathbf{-2}$$</li>
+    <li><strong>Step 4 (Update Bobot):</strong>
+      $$w_{\text{baru}} = w - \eta \frac{\partial E}{\partial w} = 0.5 - 0.1(-2) = \mathbf{0.7}$$</li>
+    <li><em>(Jika pakai Sigmoid $\hat{y}=\sigma(z)$, kalikan gradiennya dengan $\sigma'(z) = \hat{y}(1-\hat{y})$.)</em></li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="10">
+  <div class="card-title">Cara 10. Dimensi &amp; Parameter CNN (K13)</div>
+  <div class="soal-q">Input citra RGB $32 \times 32 \times 3$, pakai 16 filter ukuran $5 \times 5$, padding $P=0$, stride $S=1$, lalu MaxPool $2 \times 2$ ($S=2$). Hitung ukuran output &amp; jumlah parameter.</div>
+  <ul class="dense-ul">
+    <li><strong>Output Conv2D:</strong> $O = \lfloor \frac{32 - 5 + 2(0)}{1} \rfloor + 1 = \mathbf{28}$ $\to$ ukuran $28 \times 28 \times 16$.</li>
+    <li><strong>Parameter Conv2D:</strong> tiap filter $= 5 \times 5 \times 3 + 1\text{ bias} = 76$. Total 16 filter $= 76 \times 16 = \mathbf{1.216}$ parameter.</li>
+    <li><strong>Output MaxPool $2\times 2$ ($S=2$):</strong> $28/2 = 14$ $\to$ ukuran $14 \times 14 \times 16$ (<strong>0 parameter baru</strong>).</li>
+  </ul>
+</div>
+
+<div class="card" data-card-id="11">
+  <div class="card-title">Cara 11. Cek Cepat Nilai $\log_2$ (Kalau Tanpa Kalkulator)</div>
+  <table class="mini-tbl">
+    <thead><tr><th>Pecahan $p$</th><th>$-\log_2 p$</th><th>$-p\log_2 p$</th></tr></thead>
+    <tbody>
+      <tr><td>$1/2 = 0.50$</td><td>$1.000$</td><td>$0.500$</td></tr>
+      <tr><td>$1/3 \approx 0.33$</td><td>$1.585$</td><td>$0.528$</td></tr>
+      <tr><td>$2/3 \approx 0.67$</td><td>$0.585$</td><td>$0.390$</td></tr>
+      <tr><td>$1/4 = 0.25$</td><td>$2.000$</td><td>$0.500$</td></tr>
+      <tr><td>$3/4 = 0.75$</td><td>$0.415$</td><td>$0.311$</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+    </div>
+    <footer class="page-footer">
+      <span>KEB1222 / KOM1327 Kecerdasan Buatan · Langkah Kerja & Pola UAS Asli</span>
+      <span>Halaman 2</span>
+    </footer>
+    <div class="a4-cutoff-marker">Konten melebihi batas A4 (297 mm). Kecilkan font Hal 2 (A-).</div>
+  </section>
+
+  <script>
+    let s1 = 1.00;
+    let s2 = 1.00;
+    const initialCards = { p1: [], p2: [] };
+
+    function captureInitialOrder() {
+      ['p1', 'p2'].forEach(k => {
+        const grid = document.getElementById('grid-' + k);
+        const cards = Array.from(grid.querySelectorAll('.card'));
+        cards.sort((a, b) => Number(a.dataset.cardId) - Number(b.dataset.cardId));
+        initialCards[k] = cards;
+      });
+    }
+
+    function balanceGrid(pageKey) {
+      const grid = document.getElementById('grid-' + pageKey);
+      if (!grid) return;
+      const cols = Array.from(grid.querySelectorAll('.col'));
+      const cards = initialCards[pageKey];
+      if (!cards || cards.length === 0) return;
+
+      const heights = cards.map(c => c.getBoundingClientRect().height || 80);
+
+      let bestSplit = [Math.ceil(cards.length / 3), Math.ceil((2 * cards.length) / 3)];
+      let bestMax = Infinity;
+
+      for (let i = 1; i < cards.length - 1; i++) {
+        for (let j = i + 1; j < cards.length; j++) {
+          const h1 = heights.slice(0, i).reduce((a, b) => a + b, 0);
+          const h2 = heights.slice(i, j).reduce((a, b) => a + b, 0);
+          const h3 = heights.slice(j).reduce((a, b) => a + b, 0);
+          const mx = Math.max(h1, h2, h3);
+          const spread = mx - Math.min(h1, h2, h3);
+          const score = mx + spread * 0.15;
+          if (score < bestMax) {
+            bestMax = score;
+            bestSplit = [i, j];
+          }
+        }
+      }
+
+      cols.forEach(c => (c.innerHTML = ''));
+      cards.slice(0, bestSplit[0]).forEach(c => cols[0].appendChild(c));
+      cards.slice(bestSplit[0], bestSplit[1]).forEach(c => cols[1].appendChild(c));
+      cards.slice(bestSplit[1]).forEach(c => cols[2].appendChild(c));
+    }
+
+    function measurePage(pageNum) {
+      const page = document.getElementById('page-' + pageNum);
+      const grid = document.getElementById('grid-p' + pageNum);
+      const gauge = document.getElementById('gauge-p' + pageNum);
+      if (!page || !grid || !gauge) return;
+
+      const rulerH = document.getElementById('metric-ruler-a4').getBoundingClientRect().height || 1122.5;
+      const headerH = page.querySelector('.page-header').getBoundingClientRect().height;
+      const footerH = page.querySelector('.page-footer').getBoundingClientRect().height;
+      const style = window.getComputedStyle(page);
+      const padV = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      const availH = rulerH - padV - headerH - footerH - 12;
+
+      const cols = Array.from(grid.querySelectorAll('.col'));
+      const maxColH = Math.max(...cols.map(c => c.scrollHeight));
+      const pct = Math.round((maxColH / availH) * 100);
+
+      gauge.classList.remove('warn', 'overflow');
+      page.classList.remove('is-overflow');
+      if (pct > 100) {
+        gauge.textContent = `Hal ${pageNum}: ${pct}% Lebih`;
+        gauge.classList.add('overflow');
+        page.classList.add('is-overflow');
+      } else if (pct >= 96) {
+        gauge.textContent = `Hal ${pageNum}: ${pct}% Penuh`;
+        gauge.classList.add('warn');
+      } else {
+        gauge.textContent = `Hal ${pageNum}: ${pct}% Pas A4`;
+      }
+    }
+
+    function updateLayout() {
+      document.documentElement.style.setProperty('--scale-p1', s1.toFixed(2));
+      document.documentElement.style.setProperty('--scale-p2', s2.toFixed(2));
+      document.getElementById('lbl-s1').textContent = Math.round(s1 * 100) + '%';
+      document.getElementById('lbl-s2').textContent = Math.round(s2 * 100) + '%';
+      requestAnimationFrame(() => {
+        balanceGrid('p1');
+        balanceGrid('p2');
+        requestAnimationFrame(() => {
+          measurePage(1);
+          measurePage(2);
+        });
+      });
+    }
+
+    function adjScale(pageNum, delta) {
+      if (pageNum === 1) s1 = Math.max(0.72, Math.min(1.36, s1 + delta));
+      else s2 = Math.max(0.72, Math.min(1.36, s2 + delta));
+      updateLayout();
+    }
+
+    function resetScale() {
+      s1 = 1.00;
+      s2 = 1.00;
+      updateLayout();
+    }
+
+    function setView(mode) {
+      const p1 = document.getElementById('page-1');
+      const p2 = document.getElementById('page-2');
+      p1.style.display = (mode === 'all' || mode === 'p1') ? 'flex' : 'none';
+      p2.style.display = (mode === 'all' || mode === 'p2') ? 'flex' : 'none';
+      ['all', 'p1', 'p2'].forEach(m => {
+        document.getElementById('btn-view-' + m).classList.toggle('active', m === mode);
+      });
+    }
+
+    function triggerKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      captureInitialOrder();
+      updateLayout();
+    }
+
+    window.addEventListener('load', () => {
+      if (initialCards.p1.length === 0) {
+        captureInitialOrder();
+        updateLayout();
+      }
+    });
+  </script>
+</body>
+</html>
