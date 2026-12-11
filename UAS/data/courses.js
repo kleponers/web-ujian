@@ -38,9 +38,10 @@ window.UAS_COURSES = [
     accent: '#0ea5e9',
     accentSoft: 'rgba(14, 165, 233, 0.14)',
     status: 'ready',
-    examInfo: '50 soal campur (2 paket) · Pembahasan per-opsi · Materi & Checklist Siap',
+    examInfo: '50 soal (2 paket + Per Materi) · Simulasi Esai KEB1222 · Cheat Sheet A4 Siap',
     repoUrl: 'https://class.ipb.ac.id/course/view.php?id=797',
     repoLabel: 'LMS CLASS-IPB',
+    a4CheatsheetUrl: 'cheatsheet-a4/citsit-a4-ai-uas.html',
     dataKey: 'ai'
   },
   {
