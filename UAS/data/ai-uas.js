@@ -1,1046 +1,1176 @@
+// Data UAS Kecerdasan Buatan (KOM1327 / KEB1222)
 window.UAS_DATA_STORE = window.UAS_DATA_STORE || {};
 window.UAS_DATA_STORE.ai = {
-  packages: [
+  "packages": [
     {
-      id: 'ai-uas-p1',
-      title: 'Paket 1: FOL, Inference, Naive Bayes & Bayesian Network (25 Soal)',
-      subtitle: 'Kuliah 8–10 · 17 PG + 5 Benar/Salah + 3 Isian/Hitungan · 40 Menit · 100 Poin',
-      durationSec: 2400,
-      questions: [
+      "id": "ai-uas-p1",
+      "title": "Paket 1: FOL, Inference, Naive Bayes & Bayesian Network (25 Soal)",
+      "subtitle": "Kuliah 8–10 · 17 PG + 5 Benar/Salah + 3 Isian/Hitungan · 40 Menit · 100 Poin",
+      "durationSec": 2400,
+      "questions": [
         {
-          id: 1,
-          type: 'pg',
-          bab: '08',
-          points: 4,
-          q: 'Manakah translasi First-Order Logic (FOL) yang paling tepat untuk kalimat "Semua anjing milik Joe itu lucu" dengan predikat Owns(x, y), Dog(x), dan Cute(x)?',
-          options: [
-            'forall x ((Owns(Joe, x) ^ Dog(x)) => Cute(x))',
-            'forall x (Owns(Joe, x) ^ Dog(x) ^ Cute(x))',
-            'exists x ((Owns(Joe, x) ^ Dog(x)) => Cute(x))',
-            'forall x (Cute(x) => (Owns(Joe, x) ^ Dog(x)))'
+          "id": 1,
+          "type": "pg",
+          "bab": "08",
+          "points": 4,
+          "q": "Manakah translasi First-Order Logic (FOL) yang paling tepat untuk kalimat \"Semua anjing milik Joe itu lucu\" dengan predikat Owns(x, y), Dog(x), dan Cute(x)?",
+          "options": [
+            "forall x ((Owns(Joe, x) ^ Dog(x)) => Cute(x))",
+            "forall x (Owns(Joe, x) ^ Dog(x) ^ Cute(x))",
+            "exists x ((Owns(Joe, x) ^ Dog(x)) => Cute(x))",
+            "forall x (Cute(x) => (Owns(Joe, x) ^ Dog(x)))"
           ],
-          answer: 0,
-          explain: 'Kuantor universal (forall x) berpasangan dengan implikasi (=>) agar predikat Cute(x) hanya disyaratkan pada objek x yang memenuhi kondisi "dimiliki Joe DAN merupakan anjing". Jika semua x memenuhi premis tersebut, barulah disimpulkan Cute(x).',
-          optionExplain: [
-            'Benar. Untuk setiap objek x, jika x dimiliki Joe dan x adalah anjing, maka x lucu. Ini pola standar pasangan forall dengan implikasi (=>).',
-            'Salah. Memakai konjungsi (^) dengan forall x menyatakan bahwa seluruh objek di semesta (termasuk meja, manusia, dll.) dimiliki Joe, berjenis anjing, dan lucu.',
-            'Salah. Kuantor eksistensial (exists x) dengan implikasi (=>) terlalu lemah karena otomatis benar asalkan ada satu objek saja yang bukan anjing milik Joe.',
-            'Salah. Arah implikasi terbalik; kalimat ini berarti "semua objek yang lucu pasti adalah anjing milik Joe".'
+          "answer": 0,
+          "explain": "Kuantor universal (forall x) berpasangan dengan implikasi (=>) agar predikat Cute(x) hanya disyaratkan pada objek x yang memenuhi kondisi \"dimiliki Joe DAN merupakan anjing\". Jika semua x memenuhi premis tersebut, barulah disimpulkan Cute(x).",
+          "optionExplain": [
+            "Benar. Untuk setiap objek x, jika x dimiliki Joe dan x adalah anjing, maka x lucu. Ini pola standar pasangan forall dengan implikasi (=>).",
+            "Salah. Memakai konjungsi (^) dengan forall x menyatakan bahwa seluruh objek di semesta (termasuk meja, manusia, dll.) dimiliki Joe, berjenis anjing, dan lucu.",
+            "Salah. Kuantor eksistensial (exists x) dengan implikasi (=>) terlalu lemah karena otomatis benar asalkan ada satu objek saja yang bukan anjing milik Joe.",
+            "Salah. Arah implikasi terbalik; kalimat ini berarti \"semua objek yang lucu pasti adalah anjing milik Joe\"."
           ]
         },
         {
-          id: 2,
-          type: 'pg',
-          bab: '08',
-          points: 4,
-          q: 'Perhatikan dua kalimat FOL berikut: (1) forall x exists y Loves(x, y) dan (2) exists y forall x Loves(x, y). Manakah pernyataan yang benar mengenai perbedaan makna keduanya?',
-          options: [
-            'Keduanya bermakna sama karena urutan kuantor tidak memengaruhi semantik FOL',
-            'Kalimat (1) berarti setiap orang mencintai seseorang (boleh berbeda), sedangkan (2) berarti ada satu orang tertentu yang dicintai semua orang',
-            'Kalimat (1) berarti ada satu orang yang dicintai semua orang, sedangkan (2) berarti setiap orang mencintai dirinya sendiri',
-            'Kalimat (2) lebih lemah daripada kalimat (1), sehingga (1) selalu mengimplikasikan (2)'
+          "id": 2,
+          "type": "pg",
+          "bab": "08",
+          "points": 4,
+          "q": "Perhatikan dua kalimat FOL berikut: (1) forall x exists y Loves(x, y) dan (2) exists y forall x Loves(x, y). Manakah pernyataan yang benar mengenai perbedaan makna keduanya?",
+          "options": [
+            "Keduanya bermakna sama karena urutan kuantor tidak memengaruhi semantik FOL",
+            "Kalimat (1) berarti setiap orang mencintai seseorang (boleh berbeda), sedangkan (2) berarti ada satu orang tertentu yang dicintai semua orang",
+            "Kalimat (1) berarti ada satu orang yang dicintai semua orang, sedangkan (2) berarti setiap orang mencintai dirinya sendiri",
+            "Kalimat (2) lebih lemah daripada kalimat (1), sehingga (1) selalu mengimplikasikan (2)"
           ],
-          answer: 1,
-          explain: 'Pada nested quantifiers, urutan kuantor sangat menentukan cakupan (scope). Pada forall x exists y Loves(x, y), pilihan y boleh bergantung pada x. Sebaliknya, pada exists y forall x Loves(x, y), satu objek y yang sama harus berlaku untuk seluruh x.',
-          optionExplain: [
-            'Salah. Urutan kuantor hanya boleh ditukar jika jenis kuantornya sama (forall x forall y atau exists x exists y), bukan campuran forall dan exists.',
-            'Benar. Pada (1) setiap x bisa memiliki pasangan y masing-masing, sedangkan pada (2) ada satu y tunggal yang dicintai oleh setiap x.',
-            'Salah. Makna kalimat (1) dan (2) tertukar, dan kalimat (2) tidak memaksa x = y (mencintai diri sendiri).',
-            'Salah. Justru kalimat (2) lebih kuat daripada (1); jika ada satu orang yang dicintai semua orang, otomatis setiap orang mencintai seseorang, bukan sebaliknya.'
+          "answer": 1,
+          "explain": "Pada nested quantifiers, urutan kuantor sangat menentukan cakupan (scope). Pada forall x exists y Loves(x, y), pilihan y boleh bergantung pada x. Sebaliknya, pada exists y forall x Loves(x, y), satu objek y yang sama harus berlaku untuk seluruh x.",
+          "optionExplain": [
+            "Salah. Urutan kuantor hanya boleh ditukar jika jenis kuantornya sama (forall x forall y atau exists x exists y), bukan campuran forall dan exists.",
+            "Benar. Pada (1) setiap x bisa memiliki pasangan y masing-masing, sedangkan pada (2) ada satu y tunggal yang dicintai oleh setiap x.",
+            "Salah. Makna kalimat (1) dan (2) tertukar, dan kalimat (2) tidak memaksa x = y (mencintai diri sendiri).",
+            "Salah. Justru kalimat (2) lebih kuat daripada (1); jika ada satu orang yang dicintai semua orang, otomatis setiap orang mencintai seseorang, bukan sebaliknya."
           ]
         },
         {
-          id: 3,
-          type: 'pg',
-          bab: '08',
-          points: 4,
-          q: 'Saat mengonversi kalimat FOL "forall x exists y (Person(x) => Loves(x, y))" ke dalam bentuk CNF, bagaimanakah hasil Skolemization yang benar?',
-          options: [
-            '~Person(x) v Loves(x, C1) dengan C1 konstanta Skolem',
-            '~Person(x) v Loves(x, F(x)) dengan F(x) fungsi Skolem',
-            '~Person(F(y)) v Loves(F(y), y) dengan F(y) fungsi Skolem',
-            'Person(x) ^ ~Loves(x, y) setelah menghilangkan kedua kuantor'
+          "id": 3,
+          "type": "pg",
+          "bab": "08",
+          "points": 4,
+          "q": "Saat mengonversi kalimat FOL \"forall x exists y (Person(x) => Loves(x, y))\" ke dalam bentuk CNF, bagaimanakah hasil Skolemization yang benar?",
+          "options": [
+            "~Person(x) v Loves(x, C1) dengan C1 konstanta Skolem",
+            "~Person(x) v Loves(x, F(x)) dengan F(x) fungsi Skolem",
+            "~Person(F(y)) v Loves(F(y), y) dengan F(y) fungsi Skolem",
+            "Person(x) ^ ~Loves(x, y) setelah menghilangkan kedua kuantor"
           ],
-          answer: 1,
-          explain: 'Dalam Skolemization, variabel eksistensial (exists y) yang berada di dalam cakupan kuantor universal (forall x) harus diganti dengan fungsi Skolem yang berargumen semua variabel universal di luarnya, yaitu F(x). Setelah itu implikasi diubah menjadi ~Person(x) v Loves(x, F(x)) dan forall x dibuang.',
-          optionExplain: [
-            'Salah. Mengganti y dengan konstanta C1 menyiratkan semua orang mencintai satu objek C1 yang sama, padahal y boleh berbeda untuk tiap x.',
-            'Benar. Karena exists y berada dalam cakupan forall x, y diganti fungsi Skolem F(x), lalu implikasi A => B diubah menjadi ~A v B.',
-            'Salah. Yang di-Skolemisasi adalah variabel eksistensial y, bukan variabel universal x.',
-            'Salah. Konversi implikasi A => B menjadi ~A v B, bukan A ^ ~B, dan kuantor eksistensial y tidak boleh dibuang begitu saja tanpa Skolemization.'
+          "answer": 1,
+          "explain": "Dalam Skolemization, variabel eksistensial (exists y) yang berada di dalam cakupan kuantor universal (forall x) harus diganti dengan fungsi Skolem yang berargumen semua variabel universal di luarnya, yaitu F(x). Setelah itu implikasi diubah menjadi ~Person(x) v Loves(x, F(x)) dan forall x dibuang.",
+          "optionExplain": [
+            "Salah. Mengganti y dengan konstanta C1 menyiratkan semua orang mencintai satu objek C1 yang sama, padahal y boleh berbeda untuk tiap x.",
+            "Benar. Karena exists y berada dalam cakupan forall x, y diganti fungsi Skolem F(x), lalu implikasi A => B diubah menjadi ~A v B.",
+            "Salah. Yang di-Skolemisasi adalah variabel eksistensial y, bukan variabel universal x.",
+            "Salah. Konversi implikasi A => B menjadi ~A v B, bukan A ^ ~B, dan kuantor eksistensial y tidak boleh dibuang begitu saja tanpa Skolemization."
           ]
         },
         {
-          id: 4,
-          type: 'pg',
-          bab: '08',
-          points: 4,
-          q: 'Diketahui dua ekspresi FOL: P1 = Knows(John, x) dan P2 = Knows(y, Mother(y)). Manakah Most General Unifier (MGU) yang dihasilkan oleh UNIFY(P1, P2)?',
-          options: [
-            '{y / John, x / Mother(John)}',
-            '{x / John, y / Mother(x)}',
-            '{y / John, x / Mother(y)} tanpa menerapkan substitusi berantai',
-            'Gagal unifikasi karena Mother(y) adalah fungsi, bukan konstanta'
+          "id": 4,
+          "type": "pg",
+          "bab": "08",
+          "points": 4,
+          "q": "Diketahui dua ekspresi FOL: P1 = Knows(John, x) dan P2 = Knows(y, Mother(y)). Manakah Most General Unifier (MGU) yang dihasilkan oleh UNIFY(P1, P2)?",
+          "options": [
+            "{y / John, x / Mother(John)}",
+            "{x / John, y / Mother(x)}",
+            "{y / John, x / Mother(y)} tanpa menerapkan substitusi berantai",
+            "Gagal unifikasi karena Mother(y) adalah fungsi, bukan konstanta"
           ],
-          answer: 0,
-          explain: 'Unifikasi mencocokkan argumen pertama (John dengan y) sehingga diperoleh {y / John}. Lalu argumen kedua (x dengan Mother(y)) dicocokkan dengan substitusi y yang sudah ada, menghasilkan {x / Mother(John)}. Hasilnya kedua ekspresi menjadi Knows(John, Mother(John)).',
-          optionExplain: [
-            'Benar. Dengan y = John dan x = Mother(John), P1 dan P2 sama-sama menjadi Knows(John, Mother(John)).',
-            'Salah. Variabel x berada di posisi argumen kedua, bukan posisi pertama yang cocok dengan John.',
-            'Salah. Substitusi yang belum dikomposisikan membuat P1 menjadi Knows(John, Mother(y)) sementara P2 menjadi Knows(John, Mother(John)), belum identik.',
-            'Salah. Term fungsi seperti Mother(y) sah diunifikasi dengan variabel x selama tidak melanggar occur check (x tidak muncul di dalam Mother(y)).'
+          "answer": 0,
+          "explain": "Unifikasi mencocokkan argumen pertama (John dengan y) sehingga diperoleh {y / John}. Lalu argumen kedua (x dengan Mother(y)) dicocokkan dengan substitusi y yang sudah ada, menghasilkan {x / Mother(John)}. Hasilnya kedua ekspresi menjadi Knows(John, Mother(John)).",
+          "optionExplain": [
+            "Benar. Dengan y = John dan x = Mother(John), P1 dan P2 sama-sama menjadi Knows(John, Mother(John)).",
+            "Salah. Variabel x berada di posisi argumen kedua, bukan posisi pertama yang cocok dengan John.",
+            "Salah. Substitusi yang belum dikomposisikan membuat P1 menjadi Knows(John, Mother(y)) sementara P2 menjadi Knows(John, Mother(John)), belum identik.",
+            "Salah. Term fungsi seperti Mother(y) sah diunifikasi dengan variabel x selama tidak melanggar occur check (x tidak muncul di dalam Mother(y))."
           ]
         },
         {
-          id: 5,
-          type: 'pg',
-          bab: '08',
-          points: 4,
-          q: 'Dalam pembuktian Resolution Refutation untuk membuktikan goal Suka(Ani, Coklat) dari Knowledge Base (KB) berbentuk CNF, langkah awal apa yang wajib dilakukan sebelum melakukan resolusi berpasangan?',
-          options: [
-            'Menambahkan goal Suka(Ani, Coklat) langsung ke dalam KB lalu mencari tautologi',
-            'Menambahkan negasi goal ~Suka(Ani, Coklat) ke dalam KB lalu mencari penurunan hingga klausa kosong (kontradiksi)',
-            'Menghapus semua klausa yang mengandung predikat Suka dari KB',
-            'Mengubah semua klausa CNF menjadi Disjunctive Normal Form (DNF)'
+          "id": 5,
+          "type": "pg",
+          "bab": "08",
+          "points": 4,
+          "q": "Dalam pembuktian Resolution Refutation untuk membuktikan goal Suka(Ani, Coklat) dari Knowledge Base (KB) berbentuk CNF, langkah awal apa yang wajib dilakukan sebelum melakukan resolusi berpasangan?",
+          "options": [
+            "Menambahkan goal Suka(Ani, Coklat) langsung ke dalam KB lalu mencari tautologi",
+            "Menambahkan negasi goal ~Suka(Ani, Coklat) ke dalam KB lalu mencari penurunan hingga klausa kosong (kontradiksi)",
+            "Menghapus semua klausa yang mengandung predikat Suka dari KB",
+            "Mengubah semua klausa CNF menjadi Disjunctive Normal Form (DNF)"
           ],
-          answer: 1,
-          explain: 'Resolution bekerja dengan prinsip proof by contradiction (refutation): KB |= alpha jika dan hanya jika (KB ^ ~alpha) bersifat unsatisfiable. Oleh karena itu, negasi goal ~Suka(Ani, Coklat) dimasukkan ke KB CNF, lalu diresolusi hingga muncul empty clause (kotak).',
-          optionExplain: [
-            'Salah. Menambahkan goal positif tanpa negasi tidak menguji apakah KB menimbulkan kontradiksi bila goal dianggap salah.',
-            'Benar. Negasi goal ~Suka(Ani, Coklat) ditambahkan ke kumpulan klausa CNF, lalu diresolusi bersama unifikasi hingga diperoleh klausa kosong.',
-            'Salah. Menghapus klausa yang memuat predikat Suka justru menghilangkan aturan yang menghubungkan makanan dengan kesukaan Ani.',
-            'Salah. Algoritma Resolution mensyaratkan bentuk Conjunctive Normal Form (CNF), bukan DNF.'
+          "answer": 1,
+          "explain": "Resolution bekerja dengan prinsip proof by contradiction (refutation): KB |= alpha jika dan hanya jika (KB ^ ~alpha) bersifat unsatisfiable. Oleh karena itu, negasi goal ~Suka(Ani, Coklat) dimasukkan ke KB CNF, lalu diresolusi hingga muncul empty clause (kotak).",
+          "optionExplain": [
+            "Salah. Menambahkan goal positif tanpa negasi tidak menguji apakah KB menimbulkan kontradiksi bila goal dianggap salah.",
+            "Benar. Negasi goal ~Suka(Ani, Coklat) ditambahkan ke kumpulan klausa CNF, lalu diresolusi bersama unifikasi hingga diperoleh klausa kosong.",
+            "Salah. Menghapus klausa yang memuat predikat Suka justru menghilangkan aturan yang menghubungkan makanan dengan kesukaan Ani.",
+            "Salah. Algoritma Resolution mensyaratkan bentuk Conjunctive Normal Form (CNF), bukan DNF."
           ]
         },
         {
-          id: 6,
-          type: 'pg',
-          bab: '08',
-          points: 4,
-          q: 'Manakah pernyataan yang paling tepat membedakan Forward Chaining dan Backward Chaining pada Horn Knowledge Base?',
-          options: [
-            'Forward Chaining bersifat goal-driven (mulai dari query), sedangkan Backward Chaining bersifat data-driven (mulai dari fakta)',
-            'Forward Chaining bersifat data-driven (mulai dari fakta menuju kesimpulan baru), sedangkan Backward Chaining bersifat goal-driven (mulai dari query mundur ke premis)',
-            'Forward Chaining hanya dapat bekerja pada Propositional Logic, sedangkan Backward Chaining khusus untuk Deep Learning',
-            'Backward Chaining selalu menurunkan seluruh fakta yang mungkin dari KB terlebih dahulu sebelum memeriksa query'
+          "id": 6,
+          "type": "pg",
+          "bab": "08",
+          "points": 4,
+          "q": "Manakah pernyataan yang paling tepat membedakan Forward Chaining dan Backward Chaining pada Horn Knowledge Base?",
+          "options": [
+            "Forward Chaining bersifat goal-driven (mulai dari query), sedangkan Backward Chaining bersifat data-driven (mulai dari fakta)",
+            "Forward Chaining bersifat data-driven (mulai dari fakta menuju kesimpulan baru), sedangkan Backward Chaining bersifat goal-driven (mulai dari query mundur ke premis)",
+            "Forward Chaining hanya dapat bekerja pada Propositional Logic, sedangkan Backward Chaining khusus untuk Deep Learning",
+            "Backward Chaining selalu menurunkan seluruh fakta yang mungkin dari KB terlebih dahulu sebelum memeriksa query"
           ],
-          answer: 1,
-          explain: 'Forward Chaining mulai dari fakta-fakta yang diketahui di KB lalu memicu (fire) aturan yang premisnya terpenuhi hingga query tercapai. Backward Chaining mulai dari query (goal), mencari aturan yang kepalanya cocok dengan query, lalu membuktikan subgoal premisnya secara rekursif.',
-          optionExplain: [
-            'Salah. Definisi keduanya tertukar; data-driven adalah Forward Chaining dan goal-driven adalah Backward Chaining.',
-            'Benar. Forward Chaining bergerak maju dari fakta ke kesimpulan, sedangkan Backward Chaining bergerak mundur dari target query ke fakta pendukung.',
-            'Salah. Keduanya bekerja pada Horn KB baik di Propositional Logic maupun First-Order Logic (dengan unifikasi).',
-            'Salah. Justru Forward Chaining yang berisiko menurunkan banyak fakta tidak relevan; Backward Chaining hanya menelusuri aturan yang relevan dengan query.'
+          "answer": 1,
+          "explain": "Forward Chaining mulai dari fakta-fakta yang diketahui di KB lalu memicu (fire) aturan yang premisnya terpenuhi hingga query tercapai. Backward Chaining mulai dari query (goal), mencari aturan yang kepalanya cocok dengan query, lalu membuktikan subgoal premisnya secara rekursif.",
+          "optionExplain": [
+            "Salah. Definisi keduanya tertukar; data-driven adalah Forward Chaining dan goal-driven adalah Backward Chaining.",
+            "Benar. Forward Chaining bergerak maju dari fakta ke kesimpulan, sedangkan Backward Chaining bergerak mundur dari target query ke fakta pendukung.",
+            "Salah. Keduanya bekerja pada Horn KB baik di Propositional Logic maupun First-Order Logic (dengan unifikasi).",
+            "Salah. Justru Forward Chaining yang berisiko menurunkan banyak fakta tidak relevan; Backward Chaining hanya menelusuri aturan yang relevan dengan query."
           ]
         },
         {
-          id: 7,
-          type: 'pg',
-          bab: '09',
-          points: 4,
-          q: 'Pada klasifikasi Naive Bayes, kita sering membandingkan nilai P(Y) * Prod P(X_i | Y) antar kelas tanpa membagi dengan evidence P(X). Mengapa P(X) boleh diabaikan saat menentukan kelas prediksi, tetapi wajib dihitung saat meminta nilai probabilitas posterior?',
-          options: [
-            'Karena P(X) selalu bernilai 1 untuk semua data uji',
-            'Karena P(X) bernilai sama (konstan) untuk semua kandidat kelas Y sehingga tidak mengubah urutan pemenang, namun diperlukan sebagai faktor normalisasi agar jumlah posterior sama dengan 1',
-            'Karena P(X) selalu lebih kecil dari P(Y) sehingga tidak signifikan',
-            'Karena Teorema Bayes tidak memuat P(X) pada kasus multi-fitur'
+          "id": 7,
+          "type": "pg",
+          "bab": "09",
+          "points": 4,
+          "q": "Pada klasifikasi Naive Bayes, kita sering membandingkan nilai P(Y) * Prod P(X_i | Y) antar kelas tanpa membagi dengan evidence P(X). Mengapa P(X) boleh diabaikan saat menentukan kelas prediksi, tetapi wajib dihitung saat meminta nilai probabilitas posterior?",
+          "options": [
+            "Karena P(X) selalu bernilai 1 untuk semua data uji",
+            "Karena P(X) bernilai sama (konstan) untuk semua kandidat kelas Y sehingga tidak mengubah urutan pemenang, namun diperlukan sebagai faktor normalisasi agar jumlah posterior sama dengan 1",
+            "Karena P(X) selalu lebih kecil dari P(Y) sehingga tidak signifikan",
+            "Karena Teorema Bayes tidak memuat P(X) pada kasus multi-fitur"
           ],
-          answer: 1,
-          explain: 'Untuk satu data uji X yang sama, nilai evidence P(X) = sum_y P(X | y)P(y) konstan di semua kelas kandidat y. Maka pembagian dengan P(X) tidak mengubah argmax. Namun untuk memperoleh peluang posterior sejati P(Y | X) yang totalnya 1, pembagian dengan P(X) wajib dilakukan.',
-          optionExplain: [
-            'Salah. P(X) adalah peluang gabungan kemunculan fitur X yang umumnya sangat kecil (< 1), bukan selalu 1.',
-            'Benar. Sebagai konstanta positif terhadap kelas Y, P(X) tidak mengubah peringkat MAP, tetapi dibutuhkan untuk menormalisasi skor menjadi distribusi probabilitas.',
-            'Salah. Besar kecilnya P(X) relatif terhadap P(Y) bukan alasan pengabaiannya; alasannya adalah sifat konstannya terhadap pilihan kelas Y.',
-            'Salah. Teorema Bayes tetap memuat penyebut P(X) baik untuk satu fitur maupun banyak fitur.'
+          "answer": 1,
+          "explain": "Untuk satu data uji X yang sama, nilai evidence P(X) = sum_y P(X | y)P(y) konstan di semua kelas kandidat y. Maka pembagian dengan P(X) tidak mengubah argmax. Namun untuk memperoleh peluang posterior sejati P(Y | X) yang totalnya 1, pembagian dengan P(X) wajib dilakukan.",
+          "optionExplain": [
+            "Salah. P(X) adalah peluang gabungan kemunculan fitur X yang umumnya sangat kecil (< 1), bukan selalu 1.",
+            "Benar. Sebagai konstanta positif terhadap kelas Y, P(X) tidak mengubah peringkat MAP, tetapi dibutuhkan untuk menormalisasi skor menjadi distribusi probabilitas.",
+            "Salah. Besar kecilnya P(X) relatif terhadap P(Y) bukan alasan pengabaiannya; alasannya adalah sifat konstannya terhadap pilihan kelas Y.",
+            "Salah. Teorema Bayes tetap memuat penyebut P(X) baik untuk satu fitur maupun banyak fitur."
           ]
         },
         {
-          id: 8,
-          type: 'pg',
-          bab: '09',
-          points: 4,
-          q: 'Diketahui peubah acak X dan Y memenuhi P(X, Y | Z) = P(X | Z) * P(Y | Z) dengan P(Y | Z) > 0. Langkah aljabar manakah yang secara sah membuktikan bahwa P(X | Y, Z) = P(X | Z)?',
-          options: [
-            'Menggunakan P(X | Y, Z) = P(X, Y | Z) / P(Y | Z), lalu substitusikan P(X, Y | Z) = P(X | Z)P(Y | Z) dan coret P(Y | Z)',
-            'Mengasumsikan P(X, Y) = P(X)P(Y) lalu membagi kedua ruas dengan P(Z)',
-            'Menuliskan P(X | Y, Z) = P(X | Z) * P(Y | Z) karena probabilitas selalu dikalikan',
-            'Menghapus Y secara langsung karena Z sudah menjadi syarat di sisi kanan'
+          "id": 8,
+          "type": "pg",
+          "bab": "09",
+          "points": 4,
+          "q": "Diketahui peubah acak X dan Y memenuhi P(X, Y | Z) = P(X | Z) * P(Y | Z) dengan P(Y | Z) > 0. Langkah aljabar manakah yang secara sah membuktikan bahwa P(X | Y, Z) = P(X | Z)?",
+          "options": [
+            "Menggunakan P(X | Y, Z) = P(X, Y | Z) / P(Y | Z), lalu substitusikan P(X, Y | Z) = P(X | Z)P(Y | Z) dan coret P(Y | Z)",
+            "Mengasumsikan P(X, Y) = P(X)P(Y) lalu membagi kedua ruas dengan P(Z)",
+            "Menuliskan P(X | Y, Z) = P(X | Z) * P(Y | Z) karena probabilitas selalu dikalikan",
+            "Menghapus Y secara langsung karena Z sudah menjadi syarat di sisi kanan"
           ],
-          answer: 0,
-          explain: 'Dari definisi peluang bersyarat, P(X | Y, Z) = P(X, Y, Z) / P(Y, Z). Bagi pembilang dan penyebut dengan P(Z) sehingga menjadi P(X, Y | Z) / P(Y | Z). Substitusikan premis P(X, Y | Z) = P(X | Z)P(Y | Z), lalu P(Y | Z) saling meniadakan sehingga tersisa P(X | Z).',
-          optionExplain: [
-            'Benar. Ini pembuktian eksak tiga langkah menggunakan aturan rantai bersyarat dan substitusi premis.',
-            'Salah. Independensi bersyarat terhadap Z tidak menyiratkan X dan Y bebas secara marginal tanpa Z (P(X, Y) belum tentu sama dengan P(X)P(Y)).',
-            'Salah. P(X | Z) * P(Y | Z) adalah nilai P(X, Y | Z), bukan P(X | Y, Z).',
-            'Salah. Menghapus Y langsung adalah mengasumsikan apa yang justru sedang diminta untuk dibuktikan (circular reasoning).'
+          "answer": 0,
+          "explain": "Dari definisi peluang bersyarat, P(X | Y, Z) = P(X, Y, Z) / P(Y, Z). Bagi pembilang dan penyebut dengan P(Z) sehingga menjadi P(X, Y | Z) / P(Y | Z). Substitusikan premis P(X, Y | Z) = P(X | Z)P(Y | Z), lalu P(Y | Z) saling meniadakan sehingga tersisa P(X | Z).",
+          "optionExplain": [
+            "Benar. Ini pembuktian eksak tiga langkah menggunakan aturan rantai bersyarat dan substitusi premis.",
+            "Salah. Independensi bersyarat terhadap Z tidak menyiratkan X dan Y bebas secara marginal tanpa Z (P(X, Y) belum tentu sama dengan P(X)P(Y)).",
+            "Salah. P(X | Z) * P(Y | Z) adalah nilai P(X, Y | Z), bukan P(X | Y, Z).",
+            "Salah. Menghapus Y langsung adalah mengasumsikan apa yang justru sedang diminta untuk dibuktikan (circular reasoning)."
           ]
         },
         {
-          id: 9,
-          type: 'pg',
-          bab: '09',
-          points: 4,
-          q: 'Pada Naive Bayes dengan Laplace Smoothing (alpha = 1), rumus estimasi likelihood untuk fitur kategorikal X_i yang memiliki K_i nilai unik adalah P(X_i = x | Y = y) = (count(x, y) + 1) / (count(y) + D). Nilai D yang benar adalah:',
-          options: [
-            'Jumlah total kelas target Y',
-            'Jumlah seluruh baris data latih N',
-            'Jumlah nilai unik (kategori) K_i pada fitur X_i',
-            'Jumlah total seluruh fitur dalam dataset'
+          "id": 9,
+          "type": "pg",
+          "bab": "09",
+          "points": 4,
+          "q": "Pada Naive Bayes dengan Laplace Smoothing (alpha = 1), rumus estimasi likelihood untuk fitur kategorikal X_i yang memiliki K_i nilai unik adalah P(X_i = x | Y = y) = (count(x, y) + 1) / (count(y) + D). Nilai D yang benar adalah:",
+          "options": [
+            "Jumlah total kelas target Y",
+            "Jumlah seluruh baris data latih N",
+            "Jumlah nilai unik (kategori) K_i pada fitur X_i",
+            "Jumlah total seluruh fitur dalam dataset"
           ],
-          answer: 2,
-          explain: 'Laplace smoothing menambahkan 1 ke setiap kemungkinan kategori fitur X_i (sebanyak K_i kategori). Agar jumlah probabilitas sum_x P(X_i = x | Y = y) tetap sama dengan 1, penyebut harus ditambah alpha * K_i (untuk alpha = 1, ditambah K_i).',
-          optionExplain: [
-            'Salah. Menambah jumlah kelas Y akan membuat total probabilitas seluruh nilai fitur X_i dalam kelas y tidak lagi berjumlah 1 (kecuali kebetulan K_i = jumlah kelas).',
-            'Salah. Menambah total data N di penyebut membuat probabilitas menyusut berlebihan dan tidak ternormalisasi ke 1.',
-            'Benar. Karena setiap dari K_i kategori fitur X_i mendapat tambahan +1 di pembilang, penyebut ditambah K_i agar distribusi tetap valid.',
-            'Salah. Distribusi bersyarat dihitung per fitur X_i secara terpisah, sehingga normalisasinya bergantung pada K_i, bukan jumlah fitur.'
+          "answer": 2,
+          "explain": "Laplace smoothing menambahkan 1 ke setiap kemungkinan kategori fitur X_i (sebanyak K_i kategori). Agar jumlah probabilitas sum_x P(X_i = x | Y = y) tetap sama dengan 1, penyebut harus ditambah alpha * K_i (untuk alpha = 1, ditambah K_i).",
+          "optionExplain": [
+            "Salah. Menambah jumlah kelas Y akan membuat total probabilitas seluruh nilai fitur X_i dalam kelas y tidak lagi berjumlah 1 (kecuali kebetulan K_i = jumlah kelas).",
+            "Salah. Menambah total data N di penyebut membuat probabilitas menyusut berlebihan dan tidak ternormalisasi ke 1.",
+            "Benar. Karena setiap dari K_i kategori fitur X_i mendapat tambahan +1 di pembilang, penyebut ditambah K_i agar distribusi tetap valid.",
+            "Salah. Distribusi bersyarat dihitung per fitur X_i secara terpisah, sehingga normalisasinya bergantung pada K_i, bukan jumlah fitur."
           ]
         },
         {
-          id: 10,
-          type: 'pg',
-          bab: '09',
-          points: 4,
-          q: 'Pada prediksi penyakit tanaman padi dengan Naive Bayes diketahui P(Penyakit) = 0.35, P(Sehat) = 0.65, P(Bercak | Penyakit) = 0.8, P(Bercak | Sehat) = 0.2, P(Menguning | Penyakit) = 0.7, dan P(Menguning | Sehat) = 0.3. Jika ditemukan tanaman dengan Bercak = Ya dan Menguning = Ya, berapakah skor unnormalized kelas Penyakit dan keputusan klasifikasinya?',
-          options: [
-            'Skor Penyakit = 0.196; keputusan: Penyakit (karena skor Sehat = 0.039)',
-            'Skor Penyakit = 0.560; keputusan: Penyakit (karena prior diabaikan)',
-            'Skor Penyakit = 0.196; keputusan: Sehat (karena prior Sehat 0.65 lebih besar)',
-            'Skor Penyakit = 0.039; keputusan: Sehat (karena skor Sehat = 0.196)'
+          "id": 10,
+          "type": "pg",
+          "bab": "09",
+          "points": 4,
+          "q": "Pada prediksi penyakit tanaman padi dengan Naive Bayes diketahui P(Penyakit) = 0.35, P(Sehat) = 0.65, P(Bercak | Penyakit) = 0.8, P(Bercak | Sehat) = 0.2, P(Menguning | Penyakit) = 0.7, dan P(Menguning | Sehat) = 0.3. Jika ditemukan tanaman dengan Bercak = Ya dan Menguning = Ya, berapakah skor unnormalized kelas Penyakit dan keputusan klasifikasinya?",
+          "options": [
+            "Skor Penyakit = 0.196; keputusan: Penyakit (karena skor Sehat = 0.039)",
+            "Skor Penyakit = 0.560; keputusan: Penyakit (karena prior diabaikan)",
+            "Skor Penyakit = 0.196; keputusan: Sehat (karena prior Sehat 0.65 lebih besar)",
+            "Skor Penyakit = 0.039; keputusan: Sehat (karena skor Sehat = 0.196)"
           ],
-          answer: 0,
-          explain: 'Skor unnormalized Penyakit = P(Penyakit) * P(Bercak | Penyakit) * P(Menguning | Penyakit) = 0.35 * 0.8 * 0.7 = 0.196. Skor unnormalized Sehat = 0.65 * 0.2 * 0.3 = 0.039. Karena 0.196 > 0.039 (posterior Penyakit ~83.4%), keputusan adalah Penyakit.',
-          optionExplain: [
-            'Benar. 0.35 * 0.8 * 0.7 = 0.196 untuk Penyakit dan 0.65 * 0.2 * 0.3 = 0.039 untuk Sehat, sehingga kelas Penyakit menang.',
-            'Salah. Nilai 0.560 hanya mengalikan 0.8 * 0.7 tanpa mengalikan prior P(Penyakit) = 0.35.',
-            'Salah. Keputusan Naive Bayes didasarkan pada posterior (prior * likelihood), bukan semata-mata prior awal.',
-            'Salah. Angka skor antara kelas Penyakit dan kelas Sehat tertukar.'
+          "answer": 0,
+          "explain": "Skor unnormalized Penyakit = P(Penyakit) * P(Bercak | Penyakit) * P(Menguning | Penyakit) = 0.35 * 0.8 * 0.7 = 0.196. Skor unnormalized Sehat = 0.65 * 0.2 * 0.3 = 0.039. Karena 0.196 > 0.039 (posterior Penyakit ~83.4%), keputusan adalah Penyakit.",
+          "optionExplain": [
+            "Benar. 0.35 * 0.8 * 0.7 = 0.196 untuk Penyakit dan 0.65 * 0.2 * 0.3 = 0.039 untuk Sehat, sehingga kelas Penyakit menang.",
+            "Salah. Nilai 0.560 hanya mengalikan 0.8 * 0.7 tanpa mengalikan prior P(Penyakit) = 0.35.",
+            "Salah. Keputusan Naive Bayes didasarkan pada posterior (prior * likelihood), bukan semata-mata prior awal.",
+            "Salah. Angka skor antara kelas Penyakit dan kelas Sehat tertukar."
           ]
         },
         {
-          id: 11,
-          type: 'pg',
-          bab: '09',
-          points: 4,
-          q: 'Dalam uji HIV ELISA pada 1.000.000 orang, tercatat: 4.885 orang HIV & Test+ (TP), 115 orang HIV & Test- (FN), 73.630 orang No HIV & Test+ (FP), dan 921.370 orang No HIV & Test- (TN). Mengapa P(HIV | Test+) hanya sekitar 6.22% padahal sensitivitas P(Test+ | HIV) sangat tinggi (97.7%)?',
-          options: [
-            'Karena jumlah False Negative (115) lebih besar daripada True Positive (4.885)',
-            'Karena prior/prevalensi HIV sangat kecil (0.5%), sehingga dari 995.000 orang sehat muncul 73.630 False Positive yang jauh melampaui 4.885 True Positive',
-            'Karena P(HIV | Test+) selalu sama dengan 1 dikurangi P(Test+ | HIV)',
-            'Karena tabel kontingensi tidak dapat dipakai untuk menghitung Teorema Bayes'
+          "id": 11,
+          "type": "pg",
+          "bab": "09",
+          "points": 4,
+          "q": "Dalam uji HIV ELISA pada 1.000.000 orang, tercatat: 4.885 orang HIV & Test+ (TP), 115 orang HIV & Test- (FN), 73.630 orang No HIV & Test+ (FP), dan 921.370 orang No HIV & Test- (TN). Mengapa P(HIV | Test+) hanya sekitar 6.22% padahal sensitivitas P(Test+ | HIV) sangat tinggi (97.7%)?",
+          "options": [
+            "Karena jumlah False Negative (115) lebih besar daripada True Positive (4.885)",
+            "Karena prior/prevalensi HIV sangat kecil (0.5%), sehingga dari 995.000 orang sehat muncul 73.630 False Positive yang jauh melampaui 4.885 True Positive",
+            "Karena P(HIV | Test+) selalu sama dengan 1 dikurangi P(Test+ | HIV)",
+            "Karena tabel kontingensi tidak dapat dipakai untuk menghitung Teorema Bayes"
           ],
-          answer: 1,
-          explain: 'P(HIV | Test+) = TP / (TP + FP) = 4.885 / (4.885 + 73.630) = 4.885 / 78.515 ≈ 0.0622 (6.22%). Meskipun spesifisitas tes cukup tinggi (92.6%), tingkat False Positive 7.4% dikalikan populasi sehat yang sangat besar (995.000) menghasilkan 73.630 FP, mendominasi hasil positif.',
-          optionExplain: [
-            'Salah. TP (4.885) jauh lebih besar dari FN (115); penyebab rendahnya posterior bukan FN melainkan banyaknya FP.',
-            'Benar. Ini adalah fenomena base-rate fallacy: prior penyakit yang sangat langka membuat jumlah absolut FP jauh lebih besar daripada TP.',
-            'Salah. P(HIV | Test+) dan P(Test+ | HIV) tidak saling berkomplemen terhadap 1; keduanya memiliki ruang syarat yang berbeda.',
-            'Salah. Tabel kontingensi justru merepresentasikan frekuensi gabungan langsung yang ekuivalen dengan perhitungan Teorema Bayes.'
+          "answer": 1,
+          "explain": "P(HIV | Test+) = TP / (TP + FP) = 4.885 / (4.885 + 73.630) = 4.885 / 78.515 ≈ 0.0622 (6.22%). Meskipun spesifisitas tes cukup tinggi (92.6%), tingkat False Positive 7.4% dikalikan populasi sehat yang sangat besar (995.000) menghasilkan 73.630 FP, mendominasi hasil positif.",
+          "optionExplain": [
+            "Salah. TP (4.885) jauh lebih besar dari FN (115); penyebab rendahnya posterior bukan FN melainkan banyaknya FP.",
+            "Benar. Ini adalah fenomena base-rate fallacy: prior penyakit yang sangat langka membuat jumlah absolut FP jauh lebih besar daripada TP.",
+            "Salah. P(HIV | Test+) dan P(Test+ | HIV) tidak saling berkomplemen terhadap 1; keduanya memiliki ruang syarat yang berbeda.",
+            "Salah. Tabel kontingensi justru merepresentasikan frekuensi gabungan langsung yang ekuivalen dengan perhitungan Teorema Bayes."
           ]
         },
         {
-          id: 12,
-          type: 'pg',
-          bab: '10',
-          points: 4,
-          q: 'Apa perbedaan mendasar antara Naive Bayes dan Bayesian Network (BN) serta keuntungan utama faktorisasi CPT pada BN untuk n variabel biner?',
-          options: [
-            'Naive Bayes membolehkan siklus pada graf, sedangkan Bayesian Network tidak membolehkan siklus',
-            'Naive Bayes mengasumsikan semua fitur saling bebas bersyarat terhadap kelas, sedangkan BN memodelkan ketergantungan antar-variabel lewat DAG dan memangkas jumlah parameter dari 2^n - 1 menjadi jauh lebih sedikit',
-            'Bayesian Network membutuhkan lebih banyak parameter daripada full joint probability distribution',
-            'Naive Bayes hanya bisa dipakai untuk data kontinu, sedangkan BN hanya untuk data biner'
+          "id": 12,
+          "type": "pg",
+          "bab": "10",
+          "points": 4,
+          "q": "Apa perbedaan mendasar antara Naive Bayes dan Bayesian Network (BN) serta keuntungan utama faktorisasi CPT pada BN untuk n variabel biner?",
+          "options": [
+            "Naive Bayes membolehkan siklus pada graf, sedangkan Bayesian Network tidak membolehkan siklus",
+            "Naive Bayes mengasumsikan semua fitur saling bebas bersyarat terhadap kelas, sedangkan BN memodelkan ketergantungan antar-variabel lewat DAG dan memangkas jumlah parameter dari 2^n - 1 menjadi jauh lebih sedikit",
+            "Bayesian Network membutuhkan lebih banyak parameter daripada full joint probability distribution",
+            "Naive Bayes hanya bisa dipakai untuk data kontinu, sedangkan BN hanya untuk data biner"
           ],
-          answer: 1,
-          explain: 'Naive Bayes hanyalah kasus khusus BN berbentuk bintang (kelas -> setiap fitur) dengan asumsi independensi bersyarat antar-fitur. BN umum memakai DAG untuk merepresentasikan dependensi langsung antar-variabel, sehingga setiap node hanya perlu CPT terhadap parent-nya (bukan 2^n - 1 angka).',
-          optionExplain: [
-            'Salah. Baik struktur Naive Bayes maupun Bayesian Network sama-sama berupa DAG (Directed Acyclic Graph) tanpa siklus.',
-            'Benar. BN menangkap ketergantungan parsial secara fleksibel sekaligus sangat hemat parameter dibanding tabel distribusi gabungan penuh.',
-            'Salah. Justru BN mengurangi jumlah parameter secara drastis berkat asumsi Markov lokal.',
-            'Salah. Keduanya dapat bekerja pada variabel diskrit/kategorikal maupun kontinu (dengan distribusi parametrik seperti Gaussian).'
+          "answer": 1,
+          "explain": "Naive Bayes hanyalah kasus khusus BN berbentuk bintang (kelas -> setiap fitur) dengan asumsi independensi bersyarat antar-fitur. BN umum memakai DAG untuk merepresentasikan dependensi langsung antar-variabel, sehingga setiap node hanya perlu CPT terhadap parent-nya (bukan 2^n - 1 angka).",
+          "optionExplain": [
+            "Salah. Baik struktur Naive Bayes maupun Bayesian Network sama-sama berupa DAG (Directed Acyclic Graph) tanpa siklus.",
+            "Benar. BN menangkap ketergantungan parsial secara fleksibel sekaligus sangat hemat parameter dibanding tabel distribusi gabungan penuh.",
+            "Salah. Justru BN mengurangi jumlah parameter secara drastis berkat asumsi Markov lokal.",
+            "Salah. Keduanya dapat bekerja pada variabel diskrit/kategorikal maupun kontinu (dengan distribusi parametrik seperti Gaussian)."
           ]
         },
         {
-          id: 13,
-          type: 'pg',
-          bab: '10',
-          points: 4,
-          q: 'Pada Bayesian Network Charniak (Family-Out) terdapat panah: fo -> lo, fo -> do, bp -> do, dan do -> hb (fo dan bp adalah root node). Manakah rumus faktorisasi Joint Probability P(fo, bp, lo, do, hb) yang benar?',
-          options: [
-            'P(fo) * P(bp) * P(lo | fo) * P(do | fo, bp) * P(hb | do)',
-            'P(fo) * P(bp | fo) * P(lo | fo) * P(do | fo) * P(hb | do, bp)',
-            'P(fo) * P(bp) * P(lo) * P(do) * P(hb)',
-            'P(fo | do) * P(bp | do) * P(lo | fo) * P(do) * P(hb | do)'
+          "id": 13,
+          "type": "pg",
+          "bab": "10",
+          "points": 4,
+          "q": "Pada Bayesian Network Charniak (Family-Out) terdapat panah: fo -> lo, fo -> do, bp -> do, dan do -> hb (fo dan bp adalah root node). Manakah rumus faktorisasi Joint Probability P(fo, bp, lo, do, hb) yang benar?",
+          "options": [
+            "P(fo) * P(bp) * P(lo | fo) * P(do | fo, bp) * P(hb | do)",
+            "P(fo) * P(bp | fo) * P(lo | fo) * P(do | fo) * P(hb | do, bp)",
+            "P(fo) * P(bp) * P(lo) * P(do) * P(hb)",
+            "P(fo | do) * P(bp | do) * P(lo | fo) * P(do) * P(hb | do)"
           ],
-          answer: 0,
-          explain: 'Aturan rantai Bayesian Network menyatakan P(X_1..X_n) = Prod P(X_i | Parents(X_i)). Root node fo dan bp tidak punya parent (pakai prior), parent lo adalah {fo}, parent do adalah {fo, bp}, dan parent hb adalah {do}.',
-          optionExplain: [
-            'Benar. Setiap faktor tepat mengondisikan masing-masing node hanya pada himpunan parent langsungnya di DAG.',
-            'Salah. bp tidak memiliki parent fo, do memiliki dua parent (fo dan bp), dan hb hanya memiliki parent do (bukan bp).',
-            'Salah. Mengalikan semua prior tanpa syarat berarti mengasumsikan seluruh 5 variabel saling bebas total, mengabaikan seluruh panah DAG.',
-            'Salah. Arah pengondisian terbalik; faktorisasi BN selalu mengondisikan child diberikan parent, bukan parent diberikan child.'
+          "answer": 0,
+          "explain": "Aturan rantai Bayesian Network menyatakan P(X_1..X_n) = Prod P(X_i | Parents(X_i)). Root node fo dan bp tidak punya parent (pakai prior), parent lo adalah {fo}, parent do adalah {fo, bp}, dan parent hb adalah {do}.",
+          "optionExplain": [
+            "Benar. Setiap faktor tepat mengondisikan masing-masing node hanya pada himpunan parent langsungnya di DAG.",
+            "Salah. bp tidak memiliki parent fo, do memiliki dua parent (fo dan bp), dan hb hanya memiliki parent do (bukan bp).",
+            "Salah. Mengalikan semua prior tanpa syarat berarti mengasumsikan seluruh 5 variabel saling bebas total, mengabaikan seluruh panah DAG.",
+            "Salah. Arah pengondisian terbalik; faktorisasi BN selalu mengondisikan child diberikan parent, bukan parent diberikan child."
           ]
         },
         {
-          id: 14,
-          type: 'pg',
-          bab: '10',
-          points: 4,
-          q: 'Dalam aturan d-separation pada Bayesian Network, perhatikan 3 struktur koneksi antara X dan Y melalui node tengah Z: (i) Linear X -> Z -> Y, (ii) Diverging X <- Z -> Y, dan (iii) Converging X -> Z <- Y. Jika Z DIAMATI (menjadi evidence), struktur manakah yang membuat X dan Y menjadi SALING BEBAS (terblokir)?',
-          options: [
-            'Hanya struktur (iii) Converging',
-            'Struktur (i) Linear dan (ii) Diverging',
-            'Semua struktur (i), (ii), dan (iii)',
-            'Hanya struktur (i) Linear'
+          "id": 14,
+          "type": "pg",
+          "bab": "10",
+          "points": 4,
+          "q": "Dalam aturan d-separation pada Bayesian Network, perhatikan 3 struktur koneksi antara X dan Y melalui node tengah Z: (i) Linear X -> Z -> Y, (ii) Diverging X <- Z -> Y, dan (iii) Converging X -> Z <- Y. Jika Z DIAMATI (menjadi evidence), struktur manakah yang membuat X dan Y menjadi SALING BEBAS (terblokir)?",
+          "options": [
+            "Hanya struktur (iii) Converging",
+            "Struktur (i) Linear dan (ii) Diverging",
+            "Semua struktur (i), (ii), dan (iii)",
+            "Hanya struktur (i) Linear"
           ],
-          answer: 1,
-          explain: 'Ketika node tengah Z diamati, jalur pada struktur Linear (X -> Z -> Y) dan Diverging (X <- Z -> Y) menjadi terblokir sehingga X dan Y bebas bersyarat diberikan Z. Sebaliknya, pada Converging (X -> Z <- Y), mengamati Z justru membuka jalur sehingga X dan Y menjadi dependen.',
-          optionExplain: [
-            'Salah. Pada Converging, mengamati Z justru membuka jalur ketergantungan (explaining away), bukan memblokirnya.',
-            'Benar. Linear dan Diverging sama-sama terblokir jika Z diketahui, sedangkan Converging berlaku kebalikannya.',
-            'Salah. Converging berperilaku berkebalikan dari Linear dan Diverging saat Z diamati.',
-            'Salah. Struktur Diverging (common cause) juga terblokir saat penyebab bersama Z sudah diketahui.'
+          "answer": 1,
+          "explain": "Ketika node tengah Z diamati, jalur pada struktur Linear (X -> Z -> Y) dan Diverging (X <- Z -> Y) menjadi terblokir sehingga X dan Y bebas bersyarat diberikan Z. Sebaliknya, pada Converging (X -> Z <- Y), mengamati Z justru membuka jalur sehingga X dan Y menjadi dependen.",
+          "optionExplain": [
+            "Salah. Pada Converging, mengamati Z justru membuka jalur ketergantungan (explaining away), bukan memblokirnya.",
+            "Benar. Linear dan Diverging sama-sama terblokir jika Z diketahui, sedangkan Converging berlaku kebalikannya.",
+            "Salah. Converging berperilaku berkebalikan dari Linear dan Diverging saat Z diamati.",
+            "Salah. Struktur Diverging (common cause) juga terblokir saat penyebab bersama Z sudah diketahui."
           ]
         },
         {
-          id: 15,
-          type: 'pg',
-          bab: '10',
-          points: 4,
-          q: 'Pada graf Bayesian Network dengan struktur Converging Smoking (S) -> Cancer (C) <- Exposure (E), dan Cancer (C) -> LungTumor (L). Diketahui pasien terdeteksi memiliki LungTumor (L = Yes), sementara status Cancer belum diamati langsung. Bagaimana hubungan antara S dan E?',
-          options: [
-            'S dan E tetap saling bebas karena C sendiri tidak diamati secara langsung',
-            'S dan E menjadi bergantung (dependent) karena L adalah keturunan (descendant) dari collider C yang diamati',
-            'S menjadi penyebab langsung dari E melalui jalur memutar',
-            'Peluang E pasti menjadi 0 begitu L diamati'
+          "id": 15,
+          "type": "pg",
+          "bab": "10",
+          "points": 4,
+          "q": "Pada graf Bayesian Network dengan struktur Converging Smoking (S) -> Cancer (C) <- Exposure (E), dan Cancer (C) -> LungTumor (L). Diketahui pasien terdeteksi memiliki LungTumor (L = Yes), sementara status Cancer belum diamati langsung. Bagaimana hubungan antara S dan E?",
+          "options": [
+            "S dan E tetap saling bebas karena C sendiri tidak diamati secara langsung",
+            "S dan E menjadi bergantung (dependent) karena L adalah keturunan (descendant) dari collider C yang diamati",
+            "S menjadi penyebab langsung dari E melalui jalur memutar",
+            "Peluang E pasti menjadi 0 begitu L diamati"
           ],
-          answer: 1,
-          explain: 'Pada aturan d-separation untuk struktur Converging (collider C), jalur antara S dan E terbuka jika C diamati ATAU minimal satu keturunan (descendant) C diamati. Karena L adalah anak dari C dan diamati, S dan E menjadi dependen (efek explaining away berlaku).',
-          optionExplain: [
-            'Salah. Mengamati keturunan (descendant) dari collider tetap memberikan informasi tentang collider C sehingga membuka jalur antara S dan E.',
-            'Benar. Karena L adalah keturunan C yang diamati, collider C aktif/terbuka dan S tidak lagi bebas bersyarat dari E.',
-            'Salah. Ketergantungan probabilistik (explaining away) tidak mengubah struktur kausal sehingga S tidak menjadi penyebab E.',
-            'Salah. Mengamati efek L justru menaikkan peluang awal baik S maupun E; peluang E baru turun jika S kemudian diketahui terjadi, dan tidak otomatis menjadi 0.'
+          "answer": 1,
+          "explain": "Pada aturan d-separation untuk struktur Converging (collider C), jalur antara S dan E terbuka jika C diamati ATAU minimal satu keturunan (descendant) C diamati. Karena L adalah anak dari C dan diamati, S dan E menjadi dependen (efek explaining away berlaku).",
+          "optionExplain": [
+            "Salah. Mengamati keturunan (descendant) dari collider tetap memberikan informasi tentang collider C sehingga membuka jalur antara S dan E.",
+            "Benar. Karena L adalah keturunan C yang diamati, collider C aktif/terbuka dan S tidak lagi bebas bersyarat dari E.",
+            "Salah. Ketergantungan probabilistik (explaining away) tidak mengubah struktur kausal sehingga S tidak menjadi penyebab E.",
+            "Salah. Mengamati efek L justru menaikkan peluang awal baik S maupun E; peluang E baru turun jika S kemudian diketahui terjadi, dan tidak otomatis menjadi 0."
           ]
         },
         {
-          id: 16,
-          type: 'pg',
-          bab: '10',
-          points: 4,
-          q: 'Pada graf Heart Disease (Exercise -> HeartDisease <- Diet; HeartDisease -> BloodPressure; HeartDisease -> ChestPain), seorang dokter mengetahui bahwa pasien memiliki Diet = Unhealthy (penyebab di atas) DAN mengalami ChestPain = Yes (gejala di bawah), lalu ingin menghitung P(HeartDisease = Yes | Diet = Unhealthy, ChestPain = Yes). Jenis inferensi Bayesian Network apakah ini?',
-          options: [
-            'Diagnostic Inference murni',
-            'Causal (Predictive) Inference murni',
-            'Intercausal Inference (Explaining Away)',
-            'Mixed (Combined) Inference'
+          "id": 16,
+          "type": "pg",
+          "bab": "10",
+          "points": 4,
+          "q": "Pada graf Heart Disease (Exercise -> HeartDisease <- Diet; HeartDisease -> BloodPressure; HeartDisease -> ChestPain), seorang dokter mengetahui bahwa pasien memiliki Diet = Unhealthy (penyebab di atas) DAN mengalami ChestPain = Yes (gejala di bawah), lalu ingin menghitung P(HeartDisease = Yes | Diet = Unhealthy, ChestPain = Yes). Jenis inferensi Bayesian Network apakah ini?",
+          "options": [
+            "Diagnostic Inference murni",
+            "Causal (Predictive) Inference murni",
+            "Intercausal Inference (Explaining Away)",
+            "Mixed (Combined) Inference"
           ],
-          answer: 3,
-          explain: 'Query berada pada node tengah (HeartDisease) dengan evidence yang datang sekaligus dari atas/penyebab (Diet = Unhealthy, arah causal) dan dari bawah/akibat (ChestPain = Yes, arah diagnostic). Kombinasi arah penalaran ini disebut Mixed (Combined) Inference.',
-          optionExplain: [
-            'Salah. Diagnostic murni hanya menggunakan evidence dari node akibat (bawah) menuju penyebab (atas), tanpa evidence Diet di atas.',
-            'Salah. Causal murni hanya menalar dari penyebab (atas) ke akibat (bawah), tanpa evidence gejala ChestPain di bawah.',
-            'Salah. Intercausal menanyakan satu penyebab ketika akibat dan penyebab alternatif lainnya diketahui (misal P(Exercise | Diet, HeartDisease)).',
-            'Benar. Karena menggabungkan evidence dari arah penyebab (top-down) dan arah akibat (bottom-up) secara bersamaan.'
+          "answer": 3,
+          "explain": "Query berada pada node tengah (HeartDisease) dengan evidence yang datang sekaligus dari atas/penyebab (Diet = Unhealthy, arah causal) dan dari bawah/akibat (ChestPain = Yes, arah diagnostic). Kombinasi arah penalaran ini disebut Mixed (Combined) Inference.",
+          "optionExplain": [
+            "Salah. Diagnostic murni hanya menggunakan evidence dari node akibat (bawah) menuju penyebab (atas), tanpa evidence Diet di atas.",
+            "Salah. Causal murni hanya menalar dari penyebab (atas) ke akibat (bawah), tanpa evidence gejala ChestPain di bawah.",
+            "Salah. Intercausal menanyakan satu penyebab ketika akibat dan penyebab alternatif lainnya diketahui (misal P(Exercise | Diet, HeartDisease)).",
+            "Benar. Karena menggabungkan evidence dari arah penyebab (top-down) dan arah akibat (bottom-up) secara bersamaan."
           ]
         },
         {
-          id: 17,
-          type: 'pg',
-          bab: '10',
-          points: 4,
-          q: 'Manakah pernyataan yang benar mengenai kompleksitas dan metode inferensi pada Bayesian Network?',
-          options: [
-            'Inferensi eksak pada Bayesian Network umum dapat diselesaikan dalam waktu polinomial untuk semua topologi graf',
-            'Pada Singly Connected Network (Polytree), inferensi eksak dapat diselesaikan dalam waktu linear; sedangkan untuk Multiply Connected Network dipakai teknik seperti Clustering/Junction Tree atau aproksimasi Sampling',
-            'Algoritma Logic Sampling adalah metode inferensi eksak yang tidak pernah memiliki error aproksimasi',
-            'Performa metode aproksimasi (sampling) hanya dipengaruhi oleh topologi graf dan tidak terpengaruh oleh nilai probabilitas yang sangat kecil'
+          "id": 17,
+          "type": "pg",
+          "bab": "10",
+          "points": 4,
+          "q": "Manakah pernyataan yang benar mengenai kompleksitas dan metode inferensi pada Bayesian Network?",
+          "options": [
+            "Inferensi eksak pada Bayesian Network umum dapat diselesaikan dalam waktu polinomial untuk semua topologi graf",
+            "Pada Singly Connected Network (Polytree), inferensi eksak dapat diselesaikan dalam waktu linear; sedangkan untuk Multiply Connected Network dipakai teknik seperti Clustering/Junction Tree atau aproksimasi Sampling",
+            "Algoritma Logic Sampling adalah metode inferensi eksak yang tidak pernah memiliki error aproksimasi",
+            "Performa metode aproksimasi (sampling) hanya dipengaruhi oleh topologi graf dan tidak terpengaruh oleh nilai probabilitas yang sangat kecil"
           ],
-          answer: 1,
-          explain: 'Secara umum, inferensi eksak pada BN bersifat NP-hard. Khusus pada Polytree (singly connected, maksimal 1 jalur tak berarah antar dua node), belief propagation berjalan dalam waktu linear. Pada graf multiply connected, dipakai Junction Tree (eksak) atau metode Sampling seperti Rejection/Likelihood Sampling dan MCMC (aproksimasi).',
-          optionExplain: [
-            'Salah. Inferensi eksak pada BN dengan topologi umum (multiply connected) terbukti NP-hard, bukan polinomial.',
-            'Benar. Polytree mendukung inferensi eksak linear, sedangkan jaringan bercabang ganda memerlukan pengelompokan (Junction Tree) atau aproksimasi sampling.',
-            'Salah. Logic Sampling berbasis pembangkitan sampel acak sehingga merupakan metode aproksimasi, bukan eksak.',
-            'Salah. Justru kebalikannya: inferensi eksak sensitif pada topologi graf, sedangkan sampling sensitif pada nilai probabilitas (misal evidence yang sangat jarang membuat banyak sampel ditolak).'
+          "answer": 1,
+          "explain": "Secara umum, inferensi eksak pada BN bersifat NP-hard. Khusus pada Polytree (singly connected, maksimal 1 jalur tak berarah antar dua node), belief propagation berjalan dalam waktu linear. Pada graf multiply connected, dipakai Junction Tree (eksak) atau metode Sampling seperti Rejection/Likelihood Sampling dan MCMC (aproksimasi).",
+          "optionExplain": [
+            "Salah. Inferensi eksak pada BN dengan topologi umum (multiply connected) terbukti NP-hard, bukan polinomial.",
+            "Benar. Polytree mendukung inferensi eksak linear, sedangkan jaringan bercabang ganda memerlukan pengelompokan (Junction Tree) atau aproksimasi sampling.",
+            "Salah. Logic Sampling berbasis pembangkitan sampel acak sehingga merupakan metode aproksimasi, bukan eksak.",
+            "Salah. Justru kebalikannya: inferensi eksak sensitif pada topologi graf, sedangkan sampling sensitif pada nilai probabilitas (misal evidence yang sangat jarang membuat banyak sampel ditolak)."
           ]
         },
         {
-          id: 18,
-          type: 'bs',
-          bab: '08',
-          points: 4,
-          q: 'Dalam pembuktian Resolution Refutation terhadap KB ^ ~alpha, apabila proses resolusi berakhir dengan menghasilkan klausa kosong (empty clause), maka kesimpulannya adalah pernyataan alpha terbukti SALAH.',
-          answer: false,
-          explain: 'Pernyataan ini salah. Klausa kosong menandakan bahwa (KB ^ ~alpha) bersifat kontradiksi (unsatisfiable). Karena menganggap alpha salah menimbulkan kontradiksi dengan KB, maka pernyataan alpha justru terbukti BENAR (KB |= alpha).',
-          optionExplain: {
-            true: 'Salah. Menganggap hasil klausa kosong berarti alpha salah adalah jebakan klasik. Yang diuji kontradiksinya adalah ~alpha (negasi goal), bukan alpha.',
-            false: 'Benar. Munculnya klausa kosong membuktikan KB ^ ~alpha tidak mungkin benar, sehingga secara logis KB pasti mengimplikasikan alpha (alpha terbukti benar).'
+          "id": 18,
+          "type": "bs",
+          "bab": "08",
+          "points": 4,
+          "q": "Dalam pembuktian Resolution Refutation terhadap KB ^ ~alpha, apabila proses resolusi berakhir dengan menghasilkan klausa kosong (empty clause), maka kesimpulannya adalah pernyataan alpha terbukti SALAH.",
+          "answer": false,
+          "explain": "Pernyataan ini salah. Klausa kosong menandakan bahwa (KB ^ ~alpha) bersifat kontradiksi (unsatisfiable). Karena menganggap alpha salah menimbulkan kontradiksi dengan KB, maka pernyataan alpha justru terbukti BENAR (KB |= alpha).",
+          "optionExplain": {
+            "true": "Salah. Menganggap hasil klausa kosong berarti alpha salah adalah jebakan klasik. Yang diuji kontradiksinya adalah ~alpha (negasi goal), bukan alpha.",
+            "false": "Benar. Munculnya klausa kosong membuktikan KB ^ ~alpha tidak mungkin benar, sehingga secara logis KB pasti mengimplikasikan alpha (alpha terbukti benar)."
           }
         },
         {
-          id: 19,
-          type: 'bs',
-          bab: '08',
-          points: 4,
-          q: 'Saat mengonversi kalimat First-Order Logic ke bentuk CNF, variabel eksistensial (exists y) yang berada di dalam cakupan kuantor universal (forall x) harus di-Skolemisasi menggunakan fungsi Skolem F(x), bukan sekadar konstanta baru.',
-          answer: true,
-          explain: 'Benar. Karena nilai y yang memenuhi kalimat boleh bergantung pada pilihan x, penggantian dengan konstanta tunggal akan mengubah makna kalimat. Fungsi Skolem F(x) mempertahankan ketergantungan tersebut secara tepat.',
-          optionExplain: {
-            true: 'Benar. Fungsi Skolem harus menerima seluruh variabel dari kuantor universal yang melingkupi kuantor eksistensial tersebut sebagai argumennya.',
-            false: 'Salah. Konstanta Skolem hanya digunakan jika kuantor eksistensial tidak berada di dalam cakupan kuantor universal mana pun.'
+          "id": 19,
+          "type": "bs",
+          "bab": "08",
+          "points": 4,
+          "q": "Saat mengonversi kalimat First-Order Logic ke bentuk CNF, variabel eksistensial (exists y) yang berada di dalam cakupan kuantor universal (forall x) harus di-Skolemisasi menggunakan fungsi Skolem F(x), bukan sekadar konstanta baru.",
+          "answer": true,
+          "explain": "Benar. Karena nilai y yang memenuhi kalimat boleh bergantung pada pilihan x, penggantian dengan konstanta tunggal akan mengubah makna kalimat. Fungsi Skolem F(x) mempertahankan ketergantungan tersebut secara tepat.",
+          "optionExplain": {
+            "true": "Benar. Fungsi Skolem harus menerima seluruh variabel dari kuantor universal yang melingkupi kuantor eksistensial tersebut sebagai argumennya.",
+            "false": "Salah. Konstanta Skolem hanya digunakan jika kuantor eksistensial tidak berada di dalam cakupan kuantor universal mana pun."
           }
         },
         {
-          id: 20,
-          type: 'bs',
-          bab: '09',
-          points: 4,
-          q: 'Pada Naive Bayes tanpa Laplace smoothing, jika satu fitur uji memiliki frekuensi kemunculan 0 pada kelas tertentu di data latih, maka seluruh hasil perkalian posterior untuk kelas tersebut akan menjadi 0 meskipun fitur-fitur lain sangat kuat mendukung kelas tersebut.',
-          answer: true,
-          explain: 'Benar. Ini adalah Zero-Frequency Problem. Karena Naive Bayes mengalikan semua likelihood P(x_i | C), satu saja nilai 0 akan membuat hasil perkalian seluruhnya bernilai 0.',
-          optionExplain: {
-            true: 'Benar. Perkalian dengan nol langsung menghapus kontribusi probabilitas dari seluruh fitur lainnya, itulah sebabnya Laplace smoothing diperlukan.',
-            false: 'Salah. Pada rumus perkalian standar Naive Bayes tanpa smoothing, faktor 0 tidak diabaikan melainkan langsung menjadikan skor kelas tersebut 0.'
+          "id": 20,
+          "type": "bs",
+          "bab": "09",
+          "points": 4,
+          "q": "Pada Naive Bayes tanpa Laplace smoothing, jika satu fitur uji memiliki frekuensi kemunculan 0 pada kelas tertentu di data latih, maka seluruh hasil perkalian posterior untuk kelas tersebut akan menjadi 0 meskipun fitur-fitur lain sangat kuat mendukung kelas tersebut.",
+          "answer": true,
+          "explain": "Benar. Ini adalah Zero-Frequency Problem. Karena Naive Bayes mengalikan semua likelihood P(x_i | C), satu saja nilai 0 akan membuat hasil perkalian seluruhnya bernilai 0.",
+          "optionExplain": {
+            "true": "Benar. Perkalian dengan nol langsung menghapus kontribusi probabilitas dari seluruh fitur lainnya, itulah sebabnya Laplace smoothing diperlukan.",
+            "false": "Salah. Pada rumus perkalian standar Naive Bayes tanpa smoothing, faktor 0 tidak diabaikan melainkan langsung menjadikan skor kelas tersebut 0."
           }
         },
         {
-          id: 21,
-          type: 'bs',
-          bab: '10',
-          points: 4,
-          q: 'Pada struktur Converging (A -> B <- C) di Bayesian Network, apabila node B dan seluruh keturunannya tidak diamati (tidak ada evidence pada B maupun turunannya), maka A dan C saling bergantung (dependent).',
-          answer: false,
-          explain: 'Salah. Pada struktur Converging (V-structure), dua penyebab A dan C secara marginal saling BEBAS (independent) selama akibat bersama B dan keturunannya tidak diamati. Jalur baru terbuka (menjadi dependen) apabila B atau keturunannya diamati.',
-          optionExplain: {
-            true: 'Salah. Anda tertukar dengan struktur Linear/Diverging. Pada Converging, tidak mengamati B justru memblokir jalur antara A dan C.',
-            false: 'Benar. Tanpa informasi mengenai efek bersama B (atau keturunannya), mengetahui penyebab A tidak memberi informasi apa pun tentang penyebab alternatif C.'
+          "id": 21,
+          "type": "bs",
+          "bab": "10",
+          "points": 4,
+          "q": "Pada struktur Converging (A -> B <- C) di Bayesian Network, apabila node B dan seluruh keturunannya tidak diamati (tidak ada evidence pada B maupun turunannya), maka A dan C saling bergantung (dependent).",
+          "answer": false,
+          "explain": "Salah. Pada struktur Converging (V-structure), dua penyebab A dan C secara marginal saling BEBAS (independent) selama akibat bersama B dan keturunannya tidak diamati. Jalur baru terbuka (menjadi dependen) apabila B atau keturunannya diamati.",
+          "optionExplain": {
+            "true": "Salah. Anda tertukar dengan struktur Linear/Diverging. Pada Converging, tidak mengamati B justru memblokir jalur antara A dan C.",
+            "false": "Benar. Tanpa informasi mengenai efek bersama B (atau keturunannya), mengetahui penyebab A tidak memberi informasi apa pun tentang penyebab alternatif C."
           }
         },
         {
-          id: 22,
-          type: 'bs',
-          bab: '10',
-          points: 4,
-          q: 'Pada Causal Bayesian Network, menghitung distribusi hasil intervensi P(Y | do(X = x)) dilakukan dengan cara memutus seluruh panah yang masuk ke node X (graph mutilation) lalu menetapkan nilai X = x.',
-          answer: true,
-          explain: 'Benar. Operator do(X = x) dari Judea Pearl merepresentasikan intervensi paksa terhadap X, sehingga penyebab-penyebab alami X (panah masuk ke X) tidak lagi memengaruhi X, sementara pengaruh X ke anak-anaknya (panah keluar) tetap dipertahankan.',
-          optionExplain: {
-            true: 'Benar. Graph mutilation menghapus semua panah masuk ke X karena nilai X kini ditetapkan secara eksternal, bukan oleh parent-nya.',
-            false: 'Salah. Mempertahankan panah masuk ke X berarti menghitung peluang observasional P(Y | X = x), bukan peluang intervensi P(Y | do(X = x)).'
+          "id": 22,
+          "type": "bs",
+          "bab": "10",
+          "points": 4,
+          "q": "Pada Causal Bayesian Network, menghitung distribusi hasil intervensi P(Y | do(X = x)) dilakukan dengan cara memutus seluruh panah yang masuk ke node X (graph mutilation) lalu menetapkan nilai X = x.",
+          "answer": true,
+          "explain": "Benar. Operator do(X = x) dari Judea Pearl merepresentasikan intervensi paksa terhadap X, sehingga penyebab-penyebab alami X (panah masuk ke X) tidak lagi memengaruhi X, sementara pengaruh X ke anak-anaknya (panah keluar) tetap dipertahankan.",
+          "optionExplain": {
+            "true": "Benar. Graph mutilation menghapus semua panah masuk ke X karena nilai X kini ditetapkan secara eksternal, bukan oleh parent-nya.",
+            "false": "Salah. Mempertahankan panah masuk ke X berarti menghitung peluang observasional P(Y | X = x), bukan peluang intervensi P(Y | do(X = x))."
           }
         },
         {
-          id: 23,
-          type: 'isian',
-          bab: '09',
-          points: 4,
-          q: 'Dalam klasifikasi teks Naive Bayes, terdapat 8 dokumen berlabel Spam. Kata "promo" muncul 0 kali pada dokumen Spam, sedangkan jumlah kosakata unik fitur tersebut adalah K = 12. Dengan Laplace smoothing (alpha = 1), berapakah nilai P("promo" | Spam)? Tulis dalam angka desimal (contoh: 0.25).',
-          accepted: ['0.05', '0,05', '.05', '1/20', '5%'],
-          displayAnswer: '0.05',
-          explain: 'Menggunakan rumus Laplace smoothing: P(x | y) = (count(x, y) + alpha) / (count(y) + alpha * K) = (0 + 1) / (8 + 1 * 12) = 1 / 20 = 0.05.',
-          wrongTraps: [
-            'Menjawab 0.125 (1/8) karena lupa menambahkan jumlah kategori unik K = 12 pada penyebut.',
-            'Menjawab 0.1 (1/10) karena menambahkan jumlah kelas (2) ke penyebut, padahal yang ditambahkan adalah jumlah nilai unik fitur K = 12.'
+          "id": 23,
+          "type": "isian",
+          "bab": "09",
+          "points": 4,
+          "q": "Dalam klasifikasi teks Naive Bayes, terdapat 8 dokumen berlabel Spam. Kata \"promo\" muncul 0 kali pada dokumen Spam, sedangkan jumlah kosakata unik fitur tersebut adalah K = 12. Dengan Laplace smoothing (alpha = 1), berapakah nilai P(\"promo\" | Spam)? Tulis dalam angka desimal (contoh: 0.25).",
+          "accepted": [
+            "0.05",
+            "0,05",
+            ".05",
+            "1/20",
+            "5%"
+          ],
+          "displayAnswer": "0.05",
+          "explain": "Menggunakan rumus Laplace smoothing: P(x | y) = (count(x, y) + alpha) / (count(y) + alpha * K) = (0 + 1) / (8 + 1 * 12) = 1 / 20 = 0.05.",
+          "wrongTraps": [
+            "Menjawab 0.125 (1/8) karena lupa menambahkan jumlah kategori unik K = 12 pada penyebut.",
+            "Menjawab 0.1 (1/10) karena menambahkan jumlah kelas (2) ke penyebut, padahal yang ditambahkan adalah jumlah nilai unik fitur K = 12."
           ]
         },
         {
-          id: 24,
-          type: 'isian',
-          bab: '10',
-          points: 4,
-          q: 'Pada Bayesian Network Heart Disease, Exercise (E) dan Diet (D) adalah dua root node yang saling bebas dan keduanya mengarah ke Heart Disease (HD). Diketahui P(E=Yes) = 0.7, P(E=No) = 0.3, P(HD=Yes | E=Yes, D=Healthy) = 0.25, dan P(HD=Yes | E=No, D=Healthy) = 0.55. Hitunglah P(HD=Yes | D=Healthy) dalam desimal 2 angka di belakang koma.',
-          accepted: ['0.34', '0,34', '0.340', '0,340', '34%'],
-          displayAnswer: '0.34',
-          explain: 'Lakukan marginalisasi (sum out) atas E karena E tidak diketahui dan E bebas dari D: P(HD=Yes | D=Healthy) = P(HD=Yes | E=Yes, D=Healthy) * P(E=Yes) + P(HD=Yes | E=No, D=Healthy) * P(E=No) = (0.25 * 0.7) + (0.55 * 0.3) = 0.175 + 0.165 = 0.34.',
-          wrongTraps: [
-            'Menjawab 0.40 karena merata-ratakan langsung (0.25 + 0.55) / 2 tanpa membobotkan dengan peluang prior P(E=Yes) = 0.7 dan P(E=No) = 0.3.',
-            'Menjawab 0.25 karena langsung mengambil satu baris CPT saja tanpa memarginalisasi variabel parent E yang tidak diamati.'
+          "id": 24,
+          "type": "isian",
+          "bab": "10",
+          "points": 4,
+          "q": "Pada Bayesian Network Heart Disease, Exercise (E) dan Diet (D) adalah dua root node yang saling bebas dan keduanya mengarah ke Heart Disease (HD). Diketahui P(E=Yes) = 0.7, P(E=No) = 0.3, P(HD=Yes | E=Yes, D=Healthy) = 0.25, dan P(HD=Yes | E=No, D=Healthy) = 0.55. Hitunglah P(HD=Yes | D=Healthy) dalam desimal 2 angka di belakang koma.",
+          "accepted": [
+            "0.34",
+            "0,34",
+            "0.340",
+            "0,340",
+            "34%"
+          ],
+          "displayAnswer": "0.34",
+          "explain": "Lakukan marginalisasi (sum out) atas E karena E tidak diketahui dan E bebas dari D: P(HD=Yes | D=Healthy) = P(HD=Yes | E=Yes, D=Healthy) * P(E=Yes) + P(HD=Yes | E=No, D=Healthy) * P(E=No) = (0.25 * 0.7) + (0.55 * 0.3) = 0.175 + 0.165 = 0.34.",
+          "wrongTraps": [
+            "Menjawab 0.40 karena merata-ratakan langsung (0.25 + 0.55) / 2 tanpa membobotkan dengan peluang prior P(E=Yes) = 0.7 dan P(E=No) = 0.3.",
+            "Menjawab 0.25 karena langsung mengambil satu baris CPT saja tanpa memarginalisasi variabel parent E yang tidak diamati."
           ]
         },
         {
-          id: 25,
-          type: 'isian',
-          bab: '08',
-          points: 4,
-          q: 'Dalam proses konversi kalimat First-Order Logic (FOL) ke bentuk CNF, apakah nama tahapan yang mengganti variabel pada kuantor eksistensial (exists) dengan konstanta atau fungsi baru agar kuantor tersebut dapat dihilangkan?',
-          accepted: ['skolemization', 'skolemisasi', 'skolemisation', 'skolem'],
-          displayAnswer: 'Skolemization (Skolemisasi)',
-          explain: 'Skolemization adalah langkah ke-4/5 konversi FOL ke CNF untuk mengeliminasi kuantor eksistensial dengan menggantinya menjadi Skolem constant (jika di luar forall) atau Skolem function (jika di dalam cakupan forall).',
-          wrongTraps: [
-            'Menjawab Unification; Unification adalah pencocokan dua literal dengan substitusi MGU saat resolusi, bukan penghilangan kuantor eksistensial.',
-            'Menjawab Standardization; Standardization hanya mengganti nama variabel agar tidak bentrok antar kuantor sebelum Skolemization.'
+          "id": 25,
+          "type": "isian",
+          "bab": "08",
+          "points": 4,
+          "q": "Dalam proses konversi kalimat First-Order Logic (FOL) ke bentuk CNF, apakah nama tahapan yang mengganti variabel pada kuantor eksistensial (exists) dengan konstanta atau fungsi baru agar kuantor tersebut dapat dihilangkan?",
+          "accepted": [
+            "skolemization",
+            "skolemisasi",
+            "skolemisation",
+            "skolem"
+          ],
+          "displayAnswer": "Skolemization (Skolemisasi)",
+          "explain": "Skolemization adalah langkah ke-4/5 konversi FOL ke CNF untuk mengeliminasi kuantor eksistensial dengan menggantinya menjadi Skolem constant (jika di luar forall) atau Skolem function (jika di dalam cakupan forall).",
+          "wrongTraps": [
+            "Menjawab Unification; Unification adalah pencocokan dua literal dengan substitusi MGU saat resolusi, bukan penghilangan kuantor eksistensial.",
+            "Menjawab Standardization; Standardization hanya mengganti nama variabel agar tidak bentrok antar kuantor sebelum Skolemization."
           ]
         }
       ]
     },
     {
-      id: 'ai-uas-p2',
-      title: 'Paket 2: Decision Tree, Neural Network & Deep Learning (25 Soal)',
-      subtitle: 'Kuliah 11–13 · 17 PG + 5 Benar/Salah + 3 Isian/Hitungan · 40 Menit · 100 Poin',
-      durationSec: 2400,
-      questions: [
+      "id": "ai-uas-p2",
+      "title": "Paket 2: Decision Tree, Neural Network & Deep Learning (25 Soal)",
+      "subtitle": "Kuliah 11–13 · 17 PG + 5 Benar/Salah + 3 Isian/Hitungan · 40 Menit · 100 Poin",
+      "durationSec": 2400,
+      "questions": [
         {
-          id: 1,
-          type: 'pg',
-          bab: '12A',
-          points: 4,
-          q: 'Sebuah agen belajar memainkan gim papan dengan mencoba berbagai langkah lalu menerima sinyal +1 saat menang dan -1 saat kalah tanpa diberikan contoh langkah benar untuk setiap posisi. Paradigma pembelajaran mesin apakah yang digunakan agen tersebut?',
-          options: [
-            'Supervised Learning',
-            'Unsupervised Learning',
-            'Reinforcement Learning',
-            'Inductive Classification berbasis ID3'
+          "id": 1,
+          "type": "pg",
+          "bab": "12A",
+          "points": 4,
+          "q": "Sebuah agen belajar memainkan gim papan dengan mencoba berbagai langkah lalu menerima sinyal +1 saat menang dan -1 saat kalah tanpa diberikan contoh langkah benar untuk setiap posisi. Paradigma pembelajaran mesin apakah yang digunakan agen tersebut?",
+          "options": [
+            "Supervised Learning",
+            "Unsupervised Learning",
+            "Reinforcement Learning",
+            "Inductive Classification berbasis ID3"
           ],
-          answer: 2,
-          explain: 'Reinforcement Learning adalah paradigma di mana agen berinteraksi dengan lingkungan, melakukan aksi, dan belajar dari sinyal umpan balik berupa reward atau punishment untuk memaksimalkan total reward jangka panjang.',
-          optionExplain: [
-            'Salah. Supervised Learning membutuhkan pasangan data latih (input, label target benar) untuk setiap contoh.',
-            'Salah. Unsupervised Learning mencari pola atau klaster dari data tanpa label dan tanpa sinyal reward/punishment.',
-            'Benar. Belajar dari interaksi lingkungan melalui sinyal reward (+1) dan punishment (-1) adalah ciri khas Reinforcement Learning.',
-            'Salah. ID3 adalah algoritma Supervised Learning untuk klasifikasi berbasis label kelas yang sudah diketahui.'
+          "answer": 2,
+          "explain": "Reinforcement Learning adalah paradigma di mana agen berinteraksi dengan lingkungan, melakukan aksi, dan belajar dari sinyal umpan balik berupa reward atau punishment untuk memaksimalkan total reward jangka panjang.",
+          "optionExplain": [
+            "Salah. Supervised Learning membutuhkan pasangan data latih (input, label target benar) untuk setiap contoh.",
+            "Salah. Unsupervised Learning mencari pola atau klaster dari data tanpa label dan tanpa sinyal reward/punishment.",
+            "Benar. Belajar dari interaksi lingkungan melalui sinyal reward (+1) dan punishment (-1) adalah ciri khas Reinforcement Learning.",
+            "Salah. ID3 adalah algoritma Supervised Learning untuk klasifikasi berbasis label kelas yang sudah diketahui."
           ]
         },
         {
-          id: 2,
-          type: 'pg',
-          bab: '12A',
-          points: 4,
-          q: 'Pada klasifikasi biner (2 kelas) dalam Decision Tree, nilai Entropy(S) = -p1 log2(p1) - p2 log2(p2) mencapai nilai minimum dan maksimum berturut-turut pada kondisi:',
-          options: [
-            'Minimum 0 saat data terbagi 50:50; maksimum 1 saat semua data berasal dari 1 kelas',
-            'Minimum 0 saat semua data murni 1 kelas; maksimum 1 saat data terbagi seimbang 50:50',
-            'Minimum -1 saat data murni 1 kelas; maksimum 0 saat data terbagi 50:50',
-            'Minimum 0.5 saat data seimbang 50:50; maksimum 2 saat semua data murni 1 kelas'
+          "id": 2,
+          "type": "pg",
+          "bab": "12A",
+          "points": 4,
+          "q": "Pada klasifikasi biner (2 kelas) dalam Decision Tree, nilai Entropy(S) = -p1 log2(p1) - p2 log2(p2) mencapai nilai minimum dan maksimum berturut-turut pada kondisi:",
+          "options": [
+            "Minimum 0 saat data terbagi 50:50; maksimum 1 saat semua data berasal dari 1 kelas",
+            "Minimum 0 saat semua data murni 1 kelas; maksimum 1 saat data terbagi seimbang 50:50",
+            "Minimum -1 saat data murni 1 kelas; maksimum 0 saat data terbagi 50:50",
+            "Minimum 0.5 saat data seimbang 50:50; maksimum 2 saat semua data murni 1 kelas"
           ],
-          answer: 1,
-          explain: 'Entropy mengukur tingkat ketidakteraturan (impurity). Saat semua data berada pada satu kelas (p = 1), Entropy = -1 * log2(1) = 0 (murni). Saat proporsi 50:50 (p = 0.5), Entropy = -0.5(-1) - 0.5(-1) = 1 bit (ketidakpastian maksimal untuk 2 kelas).',
-          optionExplain: [
-            'Salah. Makna minimum dan maksimumnya terbalik; 50:50 justru memiliki ketidakpastian (Entropy) tertinggi.',
-            'Benar. Node murni memiliki Entropy = 0, sedangkan campuran biner seimbang 50:50 memiliki Entropy = 1.',
-            'Salah. Nilai Entropy tidak pernah negatif karena 0 <= p <= 1 membuat log2(p) <= 0 lalu dikali tanda minus di depan.',
-            'Salah. Nilai maksimum Entropy biner adalah log2(2) = 1, bukan 2, dan 0.5 adalah maksimum Gini Impurity biner.'
+          "answer": 1,
+          "explain": "Entropy mengukur tingkat ketidakteraturan (impurity). Saat semua data berada pada satu kelas (p = 1), Entropy = -1 * log2(1) = 0 (murni). Saat proporsi 50:50 (p = 0.5), Entropy = -0.5(-1) - 0.5(-1) = 1 bit (ketidakpastian maksimal untuk 2 kelas).",
+          "optionExplain": [
+            "Salah. Makna minimum dan maksimumnya terbalik; 50:50 justru memiliki ketidakpastian (Entropy) tertinggi.",
+            "Benar. Node murni memiliki Entropy = 0, sedangkan campuran biner seimbang 50:50 memiliki Entropy = 1.",
+            "Salah. Nilai Entropy tidak pernah negatif karena 0 <= p <= 1 membuat log2(p) <= 0 lalu dikali tanda minus di depan.",
+            "Salah. Nilai maksimum Entropy biner adalah log2(2) = 1, bukan 2, dan 0.5 adalah maksimum Gini Impurity biner."
           ]
         },
         {
-          id: 3,
-          type: 'pg',
-          bab: '12A',
-          points: 4,
-          q: 'Dalam membangun pohon keputusan menggunakan algoritma ID3, apakah fungsi objektif (objective function) yang digunakan pada setiap simpul, dan kapan pemecahan cabang berhenti?',
-          options: [
-            'Meminimalkan Information Gain; berhenti setelah 1 level pemecahan saja',
-            'Memaksimalkan Information Gain; terus memecah cabang yang belum murni (Entropy > 0) hingga semua daun murni atau atribut habis',
-            'Memaksimalkan Entropy pada setiap cabang anak agar data makin beragam',
-            'Memilih atribut secara acak lalu menghitung akurasi setelah pohon selesai'
+          "id": 3,
+          "type": "pg",
+          "bab": "12A",
+          "points": 4,
+          "q": "Dalam membangun pohon keputusan menggunakan algoritma ID3, apakah fungsi objektif (objective function) yang digunakan pada setiap simpul, dan kapan pemecahan cabang berhenti?",
+          "options": [
+            "Meminimalkan Information Gain; berhenti setelah 1 level pemecahan saja",
+            "Memaksimalkan Information Gain; terus memecah cabang yang belum murni (Entropy > 0) hingga semua daun murni atau atribut habis",
+            "Memaksimalkan Entropy pada setiap cabang anak agar data makin beragam",
+            "Memilih atribut secara acak lalu menghitung akurasi setelah pohon selesai"
           ],
-          answer: 1,
-          explain: 'Algoritma ID3 bersifat greedy top-down dengan fungsi objektif memilih atribut yang memaksimalkan Information Gain (penurunan Entropy terbesar). Setiap cabang yang masih berisi campuran kelas (Entropy > 0) harus dipecah lagi pada level berikutnya hingga mencapai daun murni atau tidak ada atribut tersisa.',
-          optionExplain: [
-            'Salah. ID3 memaksimalkan (bukan meminimalkan) Information Gain, dan tidak berhenti di Level 1 jika masih ada cabang campuran.',
-            'Benar. Memaksimalkan Information Gain berarti meminimalkan rata-rata Entropy tertimbang di cabang anak, dan proses berulang sampai semua daun murni.',
-            'Salah. Tujuannya justru menurunkan Entropy sekecil mungkin (menuju 0) pada node anak.',
-            'Salah. Pemilihan acak bukan cara kerja ID3; ID3 selalu menghitung Gain seluruh atribut kandidat secara deterministik.'
+          "answer": 1,
+          "explain": "Algoritma ID3 bersifat greedy top-down dengan fungsi objektif memilih atribut yang memaksimalkan Information Gain (penurunan Entropy terbesar). Setiap cabang yang masih berisi campuran kelas (Entropy > 0) harus dipecah lagi pada level berikutnya hingga mencapai daun murni atau tidak ada atribut tersisa.",
+          "optionExplain": [
+            "Salah. ID3 memaksimalkan (bukan meminimalkan) Information Gain, dan tidak berhenti di Level 1 jika masih ada cabang campuran.",
+            "Benar. Memaksimalkan Information Gain berarti meminimalkan rata-rata Entropy tertimbang di cabang anak, dan proses berulang sampai semua daun murni.",
+            "Salah. Tujuannya justru menurunkan Entropy sekecil mungkin (menuju 0) pada node anak.",
+            "Salah. Pemilihan acak bukan cara kerja ID3; ID3 selalu menghitung Gain seluruh atribut kandidat secara deterministik."
           ]
         },
         {
-          id: 4,
-          type: 'pg',
-          bab: '12A',
-          points: 4,
-          q: 'Mengapa algoritma C4.5 mengganti kriteria Information Gain pada ID3 menjadi Gain Ratio, dan kriteria apa yang digunakan oleh algoritma CART?',
-          options: [
-            'ID3 bias terhadap atribut bernilai unik sangat banyak (seperti ID/Tanggal), sehingga C4.5 menormalisasi Gain dengan SplitInfo; sedangkan CART menggunakan Gini Impurity',
-            'ID3 hanya bisa dipakai untuk data numerik, sehingga C4.5 memakai Gini Impurity dan CART memakai Entropy',
-            'ID3 terlalu lambat menghitung logaritma, sehingga C4.5 menghilangkan Entropy sepenuhnya dan CART memakai Gain Ratio',
-            'ID3 selalu memilih atribut dengan jumlah cabang paling sedikit, sehingga C4.5 memberi bonus pada atribut bercabang banyak'
+          "id": 4,
+          "type": "pg",
+          "bab": "12A",
+          "points": 4,
+          "q": "Mengapa algoritma C4.5 mengganti kriteria Information Gain pada ID3 menjadi Gain Ratio, dan kriteria apa yang digunakan oleh algoritma CART?",
+          "options": [
+            "ID3 bias terhadap atribut bernilai unik sangat banyak (seperti ID/Tanggal), sehingga C4.5 menormalisasi Gain dengan SplitInfo; sedangkan CART menggunakan Gini Impurity",
+            "ID3 hanya bisa dipakai untuk data numerik, sehingga C4.5 memakai Gini Impurity dan CART memakai Entropy",
+            "ID3 terlalu lambat menghitung logaritma, sehingga C4.5 menghilangkan Entropy sepenuhnya dan CART memakai Gain Ratio",
+            "ID3 selalu memilih atribut dengan jumlah cabang paling sedikit, sehingga C4.5 memberi bonus pada atribut bercabang banyak"
           ],
-          answer: 0,
-          explain: 'Atribut seperti ID atau Tanggal memecah data menjadi banyak partisi sangat kecil yang langsung murni (Entropy = 0) sehingga Information Gain-nya maksimal tetapi tidak bisa menggeneralisasi. C4.5 mengatasi bias ini dengan membagi Gain terhadap SplitInfo (Gain Ratio). Sementara itu, CART menggunakan Gini Impurity = 1 - sum p_i^2.',
-          optionExplain: [
-            'Benar. Gain Ratio = Gain / SplitInfo menghukum atribut dengan terlalu banyak pecahan, dan CART memakai Gini Impurity.',
-            'Salah. Justru ID3 standar hanya untuk atribut kategorikal (C4.5 menambah dukungan numerik), dan pasangan C4.5/CART-nya tertukar.',
-            'Salah. C4.5 tetap memakai Entropy (untuk Gain dan SplitInfo), sedangkan CART tidak memakai Gain Ratio.',
-            'Salah. Bias ID3 justru mengarah ke atribut dengan jumlah nilai unik paling BANYAK, bukan paling sedikit.'
+          "answer": 0,
+          "explain": "Atribut seperti ID atau Tanggal memecah data menjadi banyak partisi sangat kecil yang langsung murni (Entropy = 0) sehingga Information Gain-nya maksimal tetapi tidak bisa menggeneralisasi. C4.5 mengatasi bias ini dengan membagi Gain terhadap SplitInfo (Gain Ratio). Sementara itu, CART menggunakan Gini Impurity = 1 - sum p_i^2.",
+          "optionExplain": [
+            "Benar. Gain Ratio = Gain / SplitInfo menghukum atribut dengan terlalu banyak pecahan, dan CART memakai Gini Impurity.",
+            "Salah. Justru ID3 standar hanya untuk atribut kategorikal (C4.5 menambah dukungan numerik), dan pasangan C4.5/CART-nya tertukar.",
+            "Salah. C4.5 tetap memakai Entropy (untuk Gain dan SplitInfo), sedangkan CART tidak memakai Gain Ratio.",
+            "Salah. Bias ID3 justru mengarah ke atribut dengan jumlah nilai unik paling BANYAK, bukan paling sedikit."
           ]
         },
         {
-          id: 5,
-          type: 'pg',
-          bab: '12A',
-          points: 4,
-          q: 'Sebuah Decision Tree memiliki akurasi 99.8% pada data latih tetapi hanya 68% pada data validasi karena pohon tumbuh terlalu dalam dan menghafal noise. Manakah pernyataan yang tepat mengenai Pre-pruning dan Post-pruning untuk mengatasi masalah ini?',
-          options: [
-            'Pre-pruning memangkas pohon setelah tumbuh penuh menggunakan validation set, sedangkan Post-pruning menghentikan pertumbuhan pohon sejak awal',
-            'Pre-pruning menghentikan pemecahan simpul lebih awal (misal batas max depth atau minimum sampel), sedangkan Post-pruning membiarkan pohon tumbuh penuh lalu memangkas subtree yang tidak meningkatkan performa validasi',
-            'Baik Pre-pruning maupun Post-pruning bertujuan meningkatkan kedalaman pohon agar training error menjadi 0%',
-            'Pruning hanya dapat dilakukan dengan menambah lebih banyak atribut input ke dataset'
+          "id": 5,
+          "type": "pg",
+          "bab": "12A",
+          "points": 4,
+          "q": "Sebuah Decision Tree memiliki akurasi 99.8% pada data latih tetapi hanya 68% pada data validasi karena pohon tumbuh terlalu dalam dan menghafal noise. Manakah pernyataan yang tepat mengenai Pre-pruning dan Post-pruning untuk mengatasi masalah ini?",
+          "options": [
+            "Pre-pruning memangkas pohon setelah tumbuh penuh menggunakan validation set, sedangkan Post-pruning menghentikan pertumbuhan pohon sejak awal",
+            "Pre-pruning menghentikan pemecahan simpul lebih awal (misal batas max depth atau minimum sampel), sedangkan Post-pruning membiarkan pohon tumbuh penuh lalu memangkas subtree yang tidak meningkatkan performa validasi",
+            "Baik Pre-pruning maupun Post-pruning bertujuan meningkatkan kedalaman pohon agar training error menjadi 0%",
+            "Pruning hanya dapat dilakukan dengan menambah lebih banyak atribut input ke dataset"
           ],
-          answer: 1,
-          explain: 'Gejala training accuracy sangat tinggi namun validation accuracy jauh lebih rendah menandakan overfitting. Pre-pruning (early stopping) mencegah cabang tumbuh terlalu dalam sejak awal, sedangkan Post-pruning memangkas cabang dari bawah ke atas setelah pohon penuh terbentuk dengan mengevaluasi validation set.',
-          optionExplain: [
-            'Salah. Definisi Pre-pruning dan Post-pruning pada opsi ini terbalik.',
-            'Benar. Pre-pruning menerapkan syarat berhenti dini saat membangun pohon, sementara Post-pruning menyederhanakan pohon penuh berdasarkan performa validasi.',
-            'Salah. Pruning justru mengurangi kedalaman/kompleksitas pohon agar generalisasi membaik, bukan memaksa training error jadi 0%.',
-            'Salah. Menambah atribut tidak menyederhanakan pohon dan justru dapat memperparah overfitting.'
+          "answer": 1,
+          "explain": "Gejala training accuracy sangat tinggi namun validation accuracy jauh lebih rendah menandakan overfitting. Pre-pruning (early stopping) mencegah cabang tumbuh terlalu dalam sejak awal, sedangkan Post-pruning memangkas cabang dari bawah ke atas setelah pohon penuh terbentuk dengan mengevaluasi validation set.",
+          "optionExplain": [
+            "Salah. Definisi Pre-pruning dan Post-pruning pada opsi ini terbalik.",
+            "Benar. Pre-pruning menerapkan syarat berhenti dini saat membangun pohon, sementara Post-pruning menyederhanakan pohon penuh berdasarkan performa validasi.",
+            "Salah. Pruning justru mengurangi kedalaman/kompleksitas pohon agar generalisasi membaik, bukan memaksa training error jadi 0%.",
+            "Salah. Menambah atribut tidak menyederhanakan pohon dan justru dapat memperparah overfitting."
           ]
         },
         {
-          id: 6,
-          type: 'pg',
-          bab: '12B',
-          points: 4,
-          q: 'Mengapa Single-Layer Perceptron tidak dapat mempelajari gerbang logika XOR, dan bagaimana arsitektur Neural Network mengatasi keterbatasan tersebut?',
-          options: [
-            'Karena XOR memiliki 3 kelas output, sehingga butuh Softmax di output layer',
-            'Karena data XOR tidak dapat dipisahkan oleh satu garis lurus (tidak linearly separable), sehingga dibutuhkan Multi-Layer Perceptron (minimal 1 hidden layer) dengan fungsi aktivasi non-linear',
-            'Karena Single-Layer Perceptron tidak memiliki parameter bias b',
-            'Karena gerbang XOR hanya bisa diselesaikan dengan algoritma Decision Tree, bukan Neural Network'
+          "id": 6,
+          "type": "pg",
+          "bab": "12B",
+          "points": 4,
+          "q": "Mengapa Single-Layer Perceptron tidak dapat mempelajari gerbang logika XOR, dan bagaimana arsitektur Neural Network mengatasi keterbatasan tersebut?",
+          "options": [
+            "Karena XOR memiliki 3 kelas output, sehingga butuh Softmax di output layer",
+            "Karena data XOR tidak dapat dipisahkan oleh satu garis lurus (tidak linearly separable), sehingga dibutuhkan Multi-Layer Perceptron (minimal 1 hidden layer) dengan fungsi aktivasi non-linear",
+            "Karena Single-Layer Perceptron tidak memiliki parameter bias b",
+            "Karena gerbang XOR hanya bisa diselesaikan dengan algoritma Decision Tree, bukan Neural Network"
           ],
-          answer: 1,
-          explain: 'Single-Layer Perceptron hanya membentuk satu hyperplane linear (w^T x + b = 0). Gerbang AND dan OR bersifat linearly separable sehingga bisa diselesaikan, sedangkan XOR tidak dapat dipisahkan oleh satu garis lurus. MLP dengan hidden layer dan aktivasi non-linear menggabungkan beberapa batas keputusan untuk memisahkan XOR.',
-          optionExplain: [
-            'Salah. XOR tetap merupakan masalah klasifikasi biner (output 0 atau 1), bukan 3 kelas.',
-            'Benar. Non-linearitas dari hidden layer memungkinkan MLP mempelajari batas keputusan non-linear seperti XOR.',
-            'Salah. Single-Layer Perceptron memiliki bias b, tetapi penambahan bias hanya menggeser garis lurus dan tidak membuatnya menjadi kurva non-linear.',
-            'Salah. Neural Network berlapis (MLP) mampu menyelesaikan XOR dengan akurasi 100%.'
+          "answer": 1,
+          "explain": "Single-Layer Perceptron hanya membentuk satu hyperplane linear (w^T x + b = 0). Gerbang AND dan OR bersifat linearly separable sehingga bisa diselesaikan, sedangkan XOR tidak dapat dipisahkan oleh satu garis lurus. MLP dengan hidden layer dan aktivasi non-linear menggabungkan beberapa batas keputusan untuk memisahkan XOR.",
+          "optionExplain": [
+            "Salah. XOR tetap merupakan masalah klasifikasi biner (output 0 atau 1), bukan 3 kelas.",
+            "Benar. Non-linearitas dari hidden layer memungkinkan MLP mempelajari batas keputusan non-linear seperti XOR.",
+            "Salah. Single-Layer Perceptron memiliki bias b, tetapi penambahan bias hanya menggeser garis lurus dan tidak membuatnya menjadi kurva non-linear.",
+            "Salah. Neural Network berlapis (MLP) mampu menyelesaikan XOR dengan akurasi 100%."
           ]
         },
         {
-          id: 7,
-          type: 'pg',
-          bab: '12B',
-          points: 4,
-          q: 'Manakah pasangan fungsi aktivasi, rentang output, dan kegunaan utamanya yang PALING TEPAT?',
-          options: [
-            'Sigmoid: rentang (-1, 1), umum dipakai untuk hidden layer CNN dalam agar bebas vanishing gradient',
-            'Tanh: rentang [0, inf), umum dipakai untuk klasifikasi multi-kelas di output layer',
-            'ReLU: rentang [0, inf) dengan max(0, z), cepat & meredam vanishing gradient di hidden layer; Softmax: rentang (0, 1) berjumlah 1 untuk output klasifikasi multi-kelas',
-            'Softmax: rentang (-inf, inf), dipakai untuk menggantikan bias di setiap hidden layer'
+          "id": 7,
+          "type": "pg",
+          "bab": "12B",
+          "points": 4,
+          "q": "Manakah pasangan fungsi aktivasi, rentang output, dan kegunaan utamanya yang PALING TEPAT?",
+          "options": [
+            "Sigmoid: rentang (-1, 1), umum dipakai untuk hidden layer CNN dalam agar bebas vanishing gradient",
+            "Tanh: rentang [0, inf), umum dipakai untuk klasifikasi multi-kelas di output layer",
+            "ReLU: rentang [0, inf) dengan max(0, z), cepat & meredam vanishing gradient di hidden layer; Softmax: rentang (0, 1) berjumlah 1 untuk output klasifikasi multi-kelas",
+            "Softmax: rentang (-inf, inf), dipakai untuk menggantikan bias di setiap hidden layer"
           ],
-          answer: 2,
-          explain: 'ReLU = max(0, z) memetakan nilai ke [0, inf) dengan turunan konstan 1 untuk z > 0 sehingga efisien dan mengurangi vanishing gradient di hidden layer. Softmax menormalisasi logit menjadi distribusi probabilitas di (0, 1) dengan jumlah total 1 untuk klasifikasi multi-kelas.',
-          optionExplain: [
-            'Salah. Rentang Sigmoid adalah (0, 1), bukan (-1, 1) (itu Tanh), dan Sigmoid justru rentan vanishing gradient.',
-            'Salah. Rentang Tanh adalah (-1, 1), bukan [0, inf), dan Tanh tidak menghasilkan distribusi probabilitas multi-kelas.',
-            'Benar. Karakteristik, rentang, dan penempatan ReLU serta Softmax keduanya tepat.',
-            'Salah. Softmax menghasilkan probabilitas di (0, 1) yang totalnya 1 dan digunakan di output layer, bukan pengganti bias.'
+          "answer": 2,
+          "explain": "ReLU = max(0, z) memetakan nilai ke [0, inf) dengan turunan konstan 1 untuk z > 0 sehingga efisien dan mengurangi vanishing gradient di hidden layer. Softmax menormalisasi logit menjadi distribusi probabilitas di (0, 1) dengan jumlah total 1 untuk klasifikasi multi-kelas.",
+          "optionExplain": [
+            "Salah. Rentang Sigmoid adalah (0, 1), bukan (-1, 1) (itu Tanh), dan Sigmoid justru rentan vanishing gradient.",
+            "Salah. Rentang Tanh adalah (-1, 1), bukan [0, inf), dan Tanh tidak menghasilkan distribusi probabilitas multi-kelas.",
+            "Benar. Karakteristik, rentang, dan penempatan ReLU serta Softmax keduanya tepat.",
+            "Salah. Softmax menghasilkan probabilitas di (0, 1) yang totalnya 1 dan digunakan di output layer, bukan pengganti bias."
           ]
         },
         {
-          id: 8,
-          type: 'pg',
-          bab: '12B',
-          points: 4,
-          q: 'Diketahui turunan fungsi aktivasi Sigmoid adalah sigma\'(z) = y(1 - y) dengan y = sigma(z). Berapakah nilai maksimum turunan Sigmoid, dan mengapa hal ini memicu masalah Vanishing Gradient pada jaringan yang sangat dalam?',
-          options: [
-            'Maksimum 0.25 (saat z = 0, y = 0.5); perkalian berulang bilangan <= 0.25 melalui Chain Rule membuat gradien mengecil mendekati 0 di layer awal',
-            'Maksimum 1.0 (saat z = 0); perkalian berulang nilai 1.0 membuat gradien meledak tak terhingga',
-            'Maksimum 0.5 (saat z = 1); gradien menjadi negatif sehingga bobot tidak pernah diperbarui',
-            'Maksimum 2.0 (saat z sangat besar); membuat aktivasi selalu bernilai 0'
+          "id": 8,
+          "type": "pg",
+          "bab": "12B",
+          "points": 4,
+          "q": "Diketahui turunan fungsi aktivasi Sigmoid adalah sigma'(z) = y(1 - y) dengan y = sigma(z). Berapakah nilai maksimum turunan Sigmoid, dan mengapa hal ini memicu masalah Vanishing Gradient pada jaringan yang sangat dalam?",
+          "options": [
+            "Maksimum 0.25 (saat z = 0, y = 0.5); perkalian berulang bilangan <= 0.25 melalui Chain Rule membuat gradien mengecil mendekati 0 di layer awal",
+            "Maksimum 1.0 (saat z = 0); perkalian berulang nilai 1.0 membuat gradien meledak tak terhingga",
+            "Maksimum 0.5 (saat z = 1); gradien menjadi negatif sehingga bobot tidak pernah diperbarui",
+            "Maksimum 2.0 (saat z sangat besar); membuat aktivasi selalu bernilai 0"
           ],
-          answer: 0,
-          explain: 'Nilai y(1 - y) mencapai puncaknya pada y = 0.5 sebesar 0.5 * 0.5 = 0.25, dan mendekati 0 saat |z| besar (saturasi). Pada jaringan dalam, Backpropagation mengalikan turunan-turunan ini di setiap layer lewat Chain Rule, sehingga gradien menyusut secara eksponensial (vanishing gradient).',
-          optionExplain: [
-            'Benar. Karena turunan Sigmoid paling besar hanya 0.25 (dan jauh lebih kecil di area saturasi), perkalian berantai lintas banyak layer membuat gradien hampir nol.',
-            'Salah. Turunan maksimum 1.0 dimiliki oleh Tanh (saat z = 0) dan ReLU (saat z > 0), bukan Sigmoid.',
-            'Salah. Saat y = 0.5, y(1 - y) = 0.25, bukan 0.5, dan turunan Sigmoid selalu positif (tidak pernah negatif).',
-            'Salah. Saat |z| sangat besar, turunan Sigmoid justru mendekati 0, bukan 2.0.'
+          "answer": 0,
+          "explain": "Nilai y(1 - y) mencapai puncaknya pada y = 0.5 sebesar 0.5 * 0.5 = 0.25, dan mendekati 0 saat |z| besar (saturasi). Pada jaringan dalam, Backpropagation mengalikan turunan-turunan ini di setiap layer lewat Chain Rule, sehingga gradien menyusut secara eksponensial (vanishing gradient).",
+          "optionExplain": [
+            "Benar. Karena turunan Sigmoid paling besar hanya 0.25 (dan jauh lebih kecil di area saturasi), perkalian berantai lintas banyak layer membuat gradien hampir nol.",
+            "Salah. Turunan maksimum 1.0 dimiliki oleh Tanh (saat z = 0) dan ReLU (saat z > 0), bukan Sigmoid.",
+            "Salah. Saat y = 0.5, y(1 - y) = 0.25, bukan 0.5, dan turunan Sigmoid selalu positif (tidak pernah negatif).",
+            "Salah. Saat |z| sangat besar, turunan Sigmoid justru mendekati 0, bukan 2.0."
           ]
         },
         {
-          id: 9,
-          type: 'pg',
-          bab: '12B',
-          points: 4,
-          q: 'Dalam melatih Artificial Neural Network, manakah perbedaan penggunaan fungsi loss Mean Squared Error (MSE) dan Cross-Entropy Loss yang paling tepat?',
-          options: [
-            'MSE umum digunakan untuk masalah regresi (prediksi nilai kontinu), sedangkan Cross-Entropy umum digunakan untuk klasifikasi (mengukur selisih distribusi probabilitas prediksi terhadap label kelas)',
-            'MSE hanya boleh digunakan pada klasifikasi biner, sedangkan Cross-Entropy khusus untuk regresi linear',
-            'Cross-Entropy tidak memerlukan label target y_true karena bersifat unsupervised',
-            'MSE tidak dapat diturunkan sehingga tidak bisa dipakai dalam Backpropagation'
+          "id": 9,
+          "type": "pg",
+          "bab": "12B",
+          "points": 4,
+          "q": "Dalam melatih Artificial Neural Network, manakah perbedaan penggunaan fungsi loss Mean Squared Error (MSE) dan Cross-Entropy Loss yang paling tepat?",
+          "options": [
+            "MSE umum digunakan untuk masalah regresi (prediksi nilai kontinu), sedangkan Cross-Entropy umum digunakan untuk klasifikasi (mengukur selisih distribusi probabilitas prediksi terhadap label kelas)",
+            "MSE hanya boleh digunakan pada klasifikasi biner, sedangkan Cross-Entropy khusus untuk regresi linear",
+            "Cross-Entropy tidak memerlukan label target y_true karena bersifat unsupervised",
+            "MSE tidak dapat diturunkan sehingga tidak bisa dipakai dalam Backpropagation"
           ],
-          answer: 0,
-          explain: 'MSE mengukur rata-rata kuadrat selisih angka kontinu (y - t)^2 sehingga standar untuk regresi (meski kadang dipakai di contoh sederhana Backprop). Cross-Entropy mengukur divergensi distribusi probabilitas prediksi (dari Sigmoid/Softmax) terhadap kelas target sehingga sangat efektif untuk klasifikasi.',
-          optionExplain: [
-            'Benar. MSE cocok untuk target kontinu (regresi), sedangkan Cross-Entropy memberikan gradien yang lebih baik dan tajam untuk output probabilitas klasifikasi.',
-            'Salah. Keduanya tertukar; Cross-Entropy untuk klasifikasi dan MSE untuk regresi.',
-            'Salah. Cross-Entropy adalah fungsi loss untuk Supervised Learning yang secara eksplisit membandingkan prediksi dengan label target.',
-            'Salah. MSE (khususnya half-MSE 1/2(y-t)^2) sangat mudah diturunkan terhadap y, menghasilkan (y - t).'
+          "answer": 0,
+          "explain": "MSE mengukur rata-rata kuadrat selisih angka kontinu (y - t)^2 sehingga standar untuk regresi (meski kadang dipakai di contoh sederhana Backprop). Cross-Entropy mengukur divergensi distribusi probabilitas prediksi (dari Sigmoid/Softmax) terhadap kelas target sehingga sangat efektif untuk klasifikasi.",
+          "optionExplain": [
+            "Benar. MSE cocok untuk target kontinu (regresi), sedangkan Cross-Entropy memberikan gradien yang lebih baik dan tajam untuk output probabilitas klasifikasi.",
+            "Salah. Keduanya tertukar; Cross-Entropy untuk klasifikasi dan MSE untuk regresi.",
+            "Salah. Cross-Entropy adalah fungsi loss untuk Supervised Learning yang secara eksplisit membandingkan prediksi dengan label target.",
+            "Salah. MSE (khususnya half-MSE 1/2(y-t)^2) sangat mudah diturunkan terhadap y, menghasilkan (y - t)."
           ]
         },
         {
-          id: 10,
-          type: 'pg',
-          bab: '12B',
-          points: 4,
-          q: 'Pada Backpropagation untuk output neuron beraktivasi Sigmoid dengan fungsi loss L = 1/2 * (y - t)^2, diketahui output prediksi y = 0.731, target t = 0.90, dan aktivasi neuron hidden sebelumnya a_h = 1.0. Bagaimana rumus gradien dL/dw_(h,o) menurut Chain Rule?',
-          options: [
-            'dL/dw_(h,o) = (y - t) * y * (1 - y) * a_h',
-            'dL/dw_(h,o) = (y + t) * a_h',
-            'dL/dw_(h,o) = (y - t) / a_h',
-            'dL/dw_(h,o) = y * (1 - y) + a_h'
+          "id": 10,
+          "type": "pg",
+          "bab": "12B",
+          "points": 4,
+          "q": "Pada Backpropagation untuk output neuron beraktivasi Sigmoid dengan fungsi loss L = 1/2 * (y - t)^2, diketahui output prediksi y = 0.731, target t = 0.90, dan aktivasi neuron hidden sebelumnya a_h = 1.0. Bagaimana rumus gradien dL/dw_(h,o) menurut Chain Rule?",
+          "options": [
+            "dL/dw_(h,o) = (y - t) * y * (1 - y) * a_h",
+            "dL/dw_(h,o) = (y + t) * a_h",
+            "dL/dw_(h,o) = (y - t) / a_h",
+            "dL/dw_(h,o) = y * (1 - y) + a_h"
           ],
-          answer: 0,
-          explain: 'Berdasarkan Chain Rule: dL/dw_(h,o) = (dL/dy) * (dy/dz_out) * (dz_out/dw_(h,o)). Masing-masing faktornya adalah dL/dy = (y - t), turunan Sigmoid dy/dz_out = y(1 - y), dan dz_out/dw_(h,o) = a_h. Maka hasilnya adalah (y - t) * y(1 - y) * a_h.',
-          optionExplain: [
-            'Benar. Ini hasil langsung penerapan Chain Rule tiga faktor pada output layer dengan loss half-MSE dan aktivasi Sigmoid.',
-            'Salah. Turunan 1/2(y - t)^2 adalah (y - t), bukan (y + t), dan turunan fungsi aktivasi Sigmoid tidak boleh dilewatkan.',
-            'Salah. Dalam Chain Rule, turunan parsial dikalikan (bukan dibagi), dan faktor turunan Sigmoid y(1 - y) hilang.',
-            'Salah. Chain Rule menggunakan operasi perkalian, bukan penjumlahan, serta wajib melibatkan selisih error (y - t).'
+          "answer": 0,
+          "explain": "Berdasarkan Chain Rule: dL/dw_(h,o) = (dL/dy) * (dy/dz_out) * (dz_out/dw_(h,o)). Masing-masing faktornya adalah dL/dy = (y - t), turunan Sigmoid dy/dz_out = y(1 - y), dan dz_out/dw_(h,o) = a_h. Maka hasilnya adalah (y - t) * y(1 - y) * a_h.",
+          "optionExplain": [
+            "Benar. Ini hasil langsung penerapan Chain Rule tiga faktor pada output layer dengan loss half-MSE dan aktivasi Sigmoid.",
+            "Salah. Turunan 1/2(y - t)^2 adalah (y - t), bukan (y + t), dan turunan fungsi aktivasi Sigmoid tidak boleh dilewatkan.",
+            "Salah. Dalam Chain Rule, turunan parsial dikalikan (bukan dibagi), dan faktor turunan Sigmoid y(1 - y) hilang.",
+            "Salah. Chain Rule menggunakan operasi perkalian, bukan penjumlahan, serta wajib melibatkan selisih error (y - t)."
           ]
         },
         {
-          id: 11,
-          type: 'pg',
-          bab: '12B',
-          points: 4,
-          q: 'Apa dampak yang paling mungkin terjadi saat melatih Neural Network dengan Gradient Descent jika nilai learning rate (eta) ditetapkan TERLALU BESAR?',
-          options: [
-            'Proses pelatihan selalu mencapai global minimum lebih cepat dengan loss nol',
-            'Langkah pembaruan bobot melompati titik minimum (overshooting) sehingga nilai loss berosilasi hebat atau malah divergen (membesar)',
-            'Bobot jaringan tidak pernah berubah sama sekali sejak iterasi pertama',
-            'Jumlah hidden layer pada arsitektur otomatis berkurang'
+          "id": 11,
+          "type": "pg",
+          "bab": "12B",
+          "points": 4,
+          "q": "Apa dampak yang paling mungkin terjadi saat melatih Neural Network dengan Gradient Descent jika nilai learning rate (eta) ditetapkan TERLALU BESAR?",
+          "options": [
+            "Proses pelatihan selalu mencapai global minimum lebih cepat dengan loss nol",
+            "Langkah pembaruan bobot melompati titik minimum (overshooting) sehingga nilai loss berosilasi hebat atau malah divergen (membesar)",
+            "Bobot jaringan tidak pernah berubah sama sekali sejak iterasi pertama",
+            "Jumlah hidden layer pada arsitektur otomatis berkurang"
           ],
-          answer: 1,
-          explain: 'Learning rate (eta) menentukan besar langkah pembaruan bobot w_baru = w_lama - eta * (dL/dw). Jika eta terlalu besar, pembaruan melampaui lembah minimum (overshooting) sehingga loss naik-turun liar atau divergen. Sebaliknya, jika terlalu kecil, konvergensi sangat lambat.',
-          optionExplain: [
-            'Salah. Learning rate terlalu besar justru merusak konvergensi dan tidak menjamin tercapainya minimum.',
-            'Benar. Overshooting membuat bobot memantul melewati titik minimum sehingga pelatihan tidak stabil atau divergen.',
-            'Salah. Bobot tidak berubah terjadi jika learning rate = 0 atau gradien = 0, bukan jika learning rate terlalu besar.',
-            'Salah. Learning rate adalah hyperparameter optimasi dan tidak mengubah jumlah layer arsitektur.'
+          "answer": 1,
+          "explain": "Learning rate (eta) menentukan besar langkah pembaruan bobot w_baru = w_lama - eta * (dL/dw). Jika eta terlalu besar, pembaruan melampaui lembah minimum (overshooting) sehingga loss naik-turun liar atau divergen. Sebaliknya, jika terlalu kecil, konvergensi sangat lambat.",
+          "optionExplain": [
+            "Salah. Learning rate terlalu besar justru merusak konvergensi dan tidak menjamin tercapainya minimum.",
+            "Benar. Overshooting membuat bobot memantul melewati titik minimum sehingga pelatihan tidak stabil atau divergen.",
+            "Salah. Bobot tidak berubah terjadi jika learning rate = 0 atau gradien = 0, bukan jika learning rate terlalu besar.",
+            "Salah. Learning rate adalah hyperparameter optimasi dan tidak mengubah jumlah layer arsitektur."
           ]
         },
         {
-          id: 12,
-          type: 'pg',
-          bab: '13',
-          points: 4,
-          q: 'Manakah perbandingan yang paling akurat antara Neural Network tradisional (shallow NN / ML klasik) dan Deep Learning?',
-          options: [
-            'Shallow NN memiliki ratusan hidden layer, sedangkan Deep Learning hanya memakai 1 hidden layer agar cepat',
-            'Shallow NN umumnya membutuhkan ekstraksi fitur manual oleh manusia dan cocok untuk data kecil-menengah, sedangkan Deep Learning memiliki banyak hidden layer untuk automatic hierarchical feature extraction namun butuh data besar dan komputasi GPU',
-            'Deep Learning selalu lebih mudah diinterpretasi (white-box) dibandingkan Decision Tree atau shallow NN',
-            'Deep Learning tidak menggunakan algoritma Backpropagation maupun Gradient Descent'
+          "id": 12,
+          "type": "pg",
+          "bab": "13",
+          "points": 4,
+          "q": "Manakah perbandingan yang paling akurat antara Neural Network tradisional (shallow NN / ML klasik) dan Deep Learning?",
+          "options": [
+            "Shallow NN memiliki ratusan hidden layer, sedangkan Deep Learning hanya memakai 1 hidden layer agar cepat",
+            "Shallow NN umumnya membutuhkan ekstraksi fitur manual oleh manusia dan cocok untuk data kecil-menengah, sedangkan Deep Learning memiliki banyak hidden layer untuk automatic hierarchical feature extraction namun butuh data besar dan komputasi GPU",
+            "Deep Learning selalu lebih mudah diinterpretasi (white-box) dibandingkan Decision Tree atau shallow NN",
+            "Deep Learning tidak menggunakan algoritma Backpropagation maupun Gradient Descent"
           ],
-          answer: 1,
-          explain: 'Deep Learning adalah subset dari Neural Network dengan banyak hidden layer yang mampu mempelajari representasi fitur secara otomatis dan hierarkis (end-to-end) dari data mentah (citra, teks, suara). Konsekuensinya, DL membutuhkan dataset besar, komputasi GPU/TPU, dan cenderung bersifat black-box.',
-          optionExplain: [
-            'Salah. Deskripsi kedalaman layer antara shallow NN dan Deep Learning terbalik.',
-            'Benar. Mencakup keempat pembeda utama: kedalaman layer, automatic feature learning, kebutuhan data besar, dan kebutuhan komputasi GPU.',
-            'Salah. Deep Learning cenderung bersifat black-box (sulit diinterpretasi secara eksplisit), berbeda dengan Decision Tree yang menghasilkan aturan IF-THEN.',
-            'Salah. Sebagian besar arsitektur Deep Learning (MLP dalam, CNN, RNN, Transformer) tetap dilatih menggunakan Backpropagation dan varian Gradient Descent (SGD/Adam).'
+          "answer": 1,
+          "explain": "Deep Learning adalah subset dari Neural Network dengan banyak hidden layer yang mampu mempelajari representasi fitur secara otomatis dan hierarkis (end-to-end) dari data mentah (citra, teks, suara). Konsekuensinya, DL membutuhkan dataset besar, komputasi GPU/TPU, dan cenderung bersifat black-box.",
+          "optionExplain": [
+            "Salah. Deskripsi kedalaman layer antara shallow NN dan Deep Learning terbalik.",
+            "Benar. Mencakup keempat pembeda utama: kedalaman layer, automatic feature learning, kebutuhan data besar, dan kebutuhan komputasi GPU.",
+            "Salah. Deep Learning cenderung bersifat black-box (sulit diinterpretasi secara eksplisit), berbeda dengan Decision Tree yang menghasilkan aturan IF-THEN.",
+            "Salah. Sebagian besar arsitektur Deep Learning (MLP dalam, CNN, RNN, Transformer) tetap dilatih menggunakan Backpropagation dan varian Gradient Descent (SGD/Adam)."
           ]
         },
         {
-          id: 13,
-          type: 'pg',
-          bab: '13',
-          points: 4,
-          q: 'Pada Convolutional Neural Network (CNN), manakah pernyataan yang tepat mengenai peran lapisan Convolution, Padding, Stride, dan Pooling?',
-          options: [
-            'Convolution melakukan downsampling acak, sedangkan Pooling menambahkan jumlah kanal warna gambar',
-            'Convolution mengekstrak fitur spasial lokal menggunakan filter/kernel (parameter sharing); Padding menjaga dimensi spasial tepi; Stride mengatur langkah pergeseran filter; dan Pooling melakukan downsampling untuk mengurangi dimensi serta memberi invariansi translasi',
-            'Pooling memperbesar resolusi spasial citra agar jumlah parameter Fully Connected meningkat',
-            'Padding dan Stride hanya dipakai pada lapisan Fully Connected, bukan lapisan Convolution'
+          "id": 13,
+          "type": "pg",
+          "bab": "13",
+          "points": 4,
+          "q": "Pada Convolutional Neural Network (CNN), manakah pernyataan yang tepat mengenai peran lapisan Convolution, Padding, Stride, dan Pooling?",
+          "options": [
+            "Convolution melakukan downsampling acak, sedangkan Pooling menambahkan jumlah kanal warna gambar",
+            "Convolution mengekstrak fitur spasial lokal menggunakan filter/kernel (parameter sharing); Padding menjaga dimensi spasial tepi; Stride mengatur langkah pergeseran filter; dan Pooling melakukan downsampling untuk mengurangi dimensi serta memberi invariansi translasi",
+            "Pooling memperbesar resolusi spasial citra agar jumlah parameter Fully Connected meningkat",
+            "Padding dan Stride hanya dipakai pada lapisan Fully Connected, bukan lapisan Convolution"
           ],
-          answer: 1,
-          explain: 'Pada CNN, lapisan Convolution menggeser kernel dengan langkah sebesar Stride (dan opsional Padding di tepi agar ukuran/informasi tepi terjaga) untuk menghasilkan feature map. Lapisan Pooling (seperti Max Pooling) mereduksi ukuran spasial feature map guna menekan jumlah parameter dan meningkatkan ketahanan terhadap pergeseran kecil.',
-          optionExplain: [
-            'Salah. Downsampling dilakukan oleh Pooling (bukan Convolution), dan Pooling tidak menambah jumlah kanal.',
-            'Benar. Keempat peran komponen utama CNN dijelaskan secara tepat dan saling melengkapi.',
-            'Salah. Pooling justru memperkecil (downsampling) resolusi spasial agar komputasi lebih ringan dan mencegah overfitting.',
-            'Salah. Padding dan Stride adalah hyperparameter khas lapisan Convolution dan Pooling, bukan Fully Connected.'
+          "answer": 1,
+          "explain": "Pada CNN, lapisan Convolution menggeser kernel dengan langkah sebesar Stride (dan opsional Padding di tepi agar ukuran/informasi tepi terjaga) untuk menghasilkan feature map. Lapisan Pooling (seperti Max Pooling) mereduksi ukuran spasial feature map guna menekan jumlah parameter dan meningkatkan ketahanan terhadap pergeseran kecil.",
+          "optionExplain": [
+            "Salah. Downsampling dilakukan oleh Pooling (bukan Convolution), dan Pooling tidak menambah jumlah kanal.",
+            "Benar. Keempat peran komponen utama CNN dijelaskan secara tepat dan saling melengkapi.",
+            "Salah. Pooling justru memperkecil (downsampling) resolusi spasial agar komputasi lebih ringan dan mencegah overfitting.",
+            "Salah. Padding dan Stride adalah hyperparameter khas lapisan Convolution dan Pooling, bukan Fully Connected."
           ]
         },
         {
-          id: 14,
-          type: 'pg',
-          bab: '13',
-          points: 4,
-          q: 'Mengapa arsitektur LSTM (Long Short-Term Memory) diperkenalkan untuk mengatasi kelemahan RNN standar pada data sekuensial panjang?',
-          options: [
-            'Karena RNN standar tidak dapat menerima input teks maupun time-series',
-            'Karena RNN standar rentan mengalami Vanishing Gradient pada sekuens panjang, sedangkan LSTM menggunakan cell state dan 3 gerbang (Forget, Input, Output) untuk menjaga aliran informasi dan gradien jangka panjang',
-            'Karena LSTM menghapus seluruh koneksi berulang (recurrent) dan menggantinya dengan konvolusi 2D',
-            'Karena LSTM tidak memiliki bobot yang perlu dilatih dengan Backpropagation'
+          "id": 14,
+          "type": "pg",
+          "bab": "13",
+          "points": 4,
+          "q": "Mengapa arsitektur LSTM (Long Short-Term Memory) diperkenalkan untuk mengatasi kelemahan RNN standar pada data sekuensial panjang?",
+          "options": [
+            "Karena RNN standar tidak dapat menerima input teks maupun time-series",
+            "Karena RNN standar rentan mengalami Vanishing Gradient pada sekuens panjang, sedangkan LSTM menggunakan cell state dan 3 gerbang (Forget, Input, Output) untuk menjaga aliran informasi dan gradien jangka panjang",
+            "Karena LSTM menghapus seluruh koneksi berulang (recurrent) dan menggantinya dengan konvolusi 2D",
+            "Karena LSTM tidak memiliki bobot yang perlu dilatih dengan Backpropagation"
           ],
-          answer: 1,
-          explain: 'Pada sekuens panjang, Backpropagation Through Time (BPTT) di RNN standar membuat gradien mengecil (vanishing gradient) sehingga model lupa konteks jauh. LSTM memecahkannya melalui jalur memori cell state yang dikontrol oleh 3 gerbang: Forget Gate, Input Gate, dan Output Gate.',
-          optionExplain: [
-            'Salah. RNN standar memang dirancang untuk data sekuensial seperti teks dan time-series, hanya saja lemah pada ketergantungan jangka panjang.',
-            'Benar. Cell state bersama Forget, Input, dan Output Gate memungkinkan LSTM mengingat informasi penting lintas banyak langkah waktu.',
-            'Salah. LSTM tetap merupakan arsitektur rekuren; yang mengganti rekurensi dengan mekanisme paralel adalah Transformer (Self-Attention).',
-            'Salah. Seluruh parameter gerbang LSTM tetap dilatih menggunakan Backpropagation Through Time.'
+          "answer": 1,
+          "explain": "Pada sekuens panjang, Backpropagation Through Time (BPTT) di RNN standar membuat gradien mengecil (vanishing gradient) sehingga model lupa konteks jauh. LSTM memecahkannya melalui jalur memori cell state yang dikontrol oleh 3 gerbang: Forget Gate, Input Gate, dan Output Gate.",
+          "optionExplain": [
+            "Salah. RNN standar memang dirancang untuk data sekuensial seperti teks dan time-series, hanya saja lemah pada ketergantungan jangka panjang.",
+            "Benar. Cell state bersama Forget, Input, dan Output Gate memungkinkan LSTM mengingat informasi penting lintas banyak langkah waktu.",
+            "Salah. LSTM tetap merupakan arsitektur rekuren; yang mengganti rekurensi dengan mekanisme paralel adalah Transformer (Self-Attention).",
+            "Salah. Seluruh parameter gerbang LSTM tetap dilatih menggunakan Backpropagation Through Time."
           ]
         },
         {
-          id: 15,
-          type: 'pg',
-          bab: '13',
-          points: 4,
-          q: 'Apa fungsi utama dari teknik Dropout dan Batch Normalization dalam pelatihan Deep Neural Network?',
-          options: [
-            'Dropout menonaktifkan sebagian neuron secara acak saat training untuk mencegah overfitting (co-adaptation), sedangkan Batch Normalization menormalkan distribusi aktivasi per mini-batch untuk menstabilkan dan mempercepat konvergensi pelatihan',
-            'Dropout memperbanyak jumlah neuron di setiap epoch, sedangkan Batch Normalization menghapus data latih yang bernilai negatif',
-            'Dropout hanya digunakan pada data uji (testing), sedangkan Batch Normalization menggantikan fungsi loss',
-            'Keduanya berfungsi untuk mengubah model Supervised menjadi Unsupervised'
+          "id": 15,
+          "type": "pg",
+          "bab": "13",
+          "points": 4,
+          "q": "Apa fungsi utama dari teknik Dropout dan Batch Normalization dalam pelatihan Deep Neural Network?",
+          "options": [
+            "Dropout menonaktifkan sebagian neuron secara acak saat training untuk mencegah overfitting (co-adaptation), sedangkan Batch Normalization menormalkan distribusi aktivasi per mini-batch untuk menstabilkan dan mempercepat konvergensi pelatihan",
+            "Dropout memperbanyak jumlah neuron di setiap epoch, sedangkan Batch Normalization menghapus data latih yang bernilai negatif",
+            "Dropout hanya digunakan pada data uji (testing), sedangkan Batch Normalization menggantikan fungsi loss",
+            "Keduanya berfungsi untuk mengubah model Supervised menjadi Unsupervised"
           ],
-          answer: 0,
-          explain: 'Dropout memaksa jaringan tidak bergantung secara berlebihan pada kombinasi neuron tertentu dengan mematikan neuron secara acak selama training (regularisasi). Batch Normalization menstandardisasi aktivasi (mean ~ 0, varians ~ 1) di tiap mini-batch lalu menerapkan skala/geser yang dapat dipelajari, sehingga mengurangi pergeseran distribusi internal dan mempercepat training.',
-          optionExplain: [
-            'Benar. Dropout bertindak sebagai regularizer pencegah overfitting, sementara Batch Normalization menstabilkan distribusi aktivasi antar-layer.',
-            'Salah. Dropout mematikan (bukan menambah) neuron saat training, dan Batch Normalization tidak menghapus data negatif.',
-            'Salah. Dropout justru dimatikan saat testing (seluruh neuron aktif), dan Batch Normalization adalah layer normalisasi, bukan fungsi loss.',
-            'Salah. Keduanya adalah teknik pelatihan/regularisasi yang tidak mengubah paradigma Supervised menjadi Unsupervised.'
+          "answer": 0,
+          "explain": "Dropout memaksa jaringan tidak bergantung secara berlebihan pada kombinasi neuron tertentu dengan mematikan neuron secara acak selama training (regularisasi). Batch Normalization menstandardisasi aktivasi (mean ~ 0, varians ~ 1) di tiap mini-batch lalu menerapkan skala/geser yang dapat dipelajari, sehingga mengurangi pergeseran distribusi internal dan mempercepat training.",
+          "optionExplain": [
+            "Benar. Dropout bertindak sebagai regularizer pencegah overfitting, sementara Batch Normalization menstabilkan distribusi aktivasi antar-layer.",
+            "Salah. Dropout mematikan (bukan menambah) neuron saat training, dan Batch Normalization tidak menghapus data negatif.",
+            "Salah. Dropout justru dimatikan saat testing (seluruh neuron aktif), dan Batch Normalization adalah layer normalisasi, bukan fungsi loss.",
+            "Salah. Keduanya adalah teknik pelatihan/regularisasi yang tidak mengubah paradigma Supervised menjadi Unsupervised."
           ]
         },
         {
-          id: 16,
-          type: 'pg',
-          bab: '13',
-          points: 4,
-          q: 'Manakah pernyataan yang paling tepat membedakan regularisasi L1 (Lasso) dan L2 (Ridge / Weight Decay) pada Neural Network?',
-          options: [
-            'L1 menambahkan penalti kuadrat bobot (sum w^2) sehingga semua bobot menjadi besar; L2 menambahkan penalti absolut (sum |w|)',
-            'L1 menambahkan penalti nilai absolut bobot (lambda * sum |w|) yang cenderung mendorong banyak bobot menjadi tepat 0 (sparsity / seleksi fitur), sedangkan L2 menambahkan penalti kuadrat bobot (lambda * sum w^2) yang memperkecil bobot secara merata mendekati 0 tanpa memaksanya tepat 0',
-            'L1 hanya bisa dipakai untuk CNN, sedangkan L2 hanya bisa dipakai untuk Decision Tree',
-            'Regularisasi L1 dan L2 sama-sama bertujuan memperbesar nilai bobot agar model lebih cepat menghafal data latih'
+          "id": 16,
+          "type": "pg",
+          "bab": "13",
+          "points": 4,
+          "q": "Manakah pernyataan yang paling tepat membedakan regularisasi L1 (Lasso) dan L2 (Ridge / Weight Decay) pada Neural Network?",
+          "options": [
+            "L1 menambahkan penalti kuadrat bobot (sum w^2) sehingga semua bobot menjadi besar; L2 menambahkan penalti absolut (sum |w|)",
+            "L1 menambahkan penalti nilai absolut bobot (lambda * sum |w|) yang cenderung mendorong banyak bobot menjadi tepat 0 (sparsity / seleksi fitur), sedangkan L2 menambahkan penalti kuadrat bobot (lambda * sum w^2) yang memperkecil bobot secara merata mendekati 0 tanpa memaksanya tepat 0",
+            "L1 hanya bisa dipakai untuk CNN, sedangkan L2 hanya bisa dipakai untuk Decision Tree",
+            "Regularisasi L1 dan L2 sama-sama bertujuan memperbesar nilai bobot agar model lebih cepat menghafal data latih"
           ],
-          answer: 1,
-          explain: 'Regularisasi menambahkan suku penalti kompleksitas bobot ke dalam fungsi loss agar model tidak overfitting. Penalti L1 (norma absolut) menghasilkan solusi sparse (banyak bobot tepat 0), sedangkan penalti L2 (norma kuadrat / weight decay) menyusutkan bobot besar secara halus dan merata.',
-          optionExplain: [
-            'Salah. Rumus penalti L1 dan L2 tertukar, dan regularisasi bertujuan memperkecil bobot, bukan membesarkannya.',
-            'Benar. L1 (sum |w|) mendorong sparsity (bobot tepat nol), sedangkan L2 (sum w^2) menjaga bobot tetap kecil secara merata.',
-            'Salah. Baik L1 maupun L2 dapat diterapkan pada berbagai arsitektur Neural Network (MLP, CNN, RNN) maupun model linear.',
-            'Salah. Justru kebalikannya: regularisasi menghukum bobot yang terlalu besar agar model tidak menghafal noise data latih.'
+          "answer": 1,
+          "explain": "Regularisasi menambahkan suku penalti kompleksitas bobot ke dalam fungsi loss agar model tidak overfitting. Penalti L1 (norma absolut) menghasilkan solusi sparse (banyak bobot tepat 0), sedangkan penalti L2 (norma kuadrat / weight decay) menyusutkan bobot besar secara halus dan merata.",
+          "optionExplain": [
+            "Salah. Rumus penalti L1 dan L2 tertukar, dan regularisasi bertujuan memperkecil bobot, bukan membesarkannya.",
+            "Benar. L1 (sum |w|) mendorong sparsity (bobot tepat nol), sedangkan L2 (sum w^2) menjaga bobot tetap kecil secara merata.",
+            "Salah. Baik L1 maupun L2 dapat diterapkan pada berbagai arsitektur Neural Network (MLP, CNN, RNN) maupun model linear.",
+            "Salah. Justru kebalikannya: regularisasi menghukum bobot yang terlalu besar agar model tidak menghafal noise data latih."
           ]
         },
         {
-          id: 17,
-          type: 'pg',
-          bab: '13',
-          points: 4,
-          q: 'Manakah pasangan arsitektur Deep Learning dan kategori/mekanismenya yang SALAH?',
-          options: [
-            'Autoencoder (AE): Unsupervised/Generative, terdiri dari Encoder -> Latent Space -> Decoder untuk kompresi atau denoising',
-            'GAN (Generative Adversarial Network): Generative, mempertandingkan Generator (pembuat data sintetis) melawan Discriminator (pembeda asli vs palsu)',
-            'Transformer: menggunakan mekanisme Self-Attention sehingga mampu memproses sekuens secara paralel dan menangkap konteks jarak jauh',
-            'CNN (Convolutional Neural Network): model Generative tanpa label yang selalu melatih dua jaringan saling bersaing'
+          "id": 17,
+          "type": "pg",
+          "bab": "13",
+          "points": 4,
+          "q": "Manakah pasangan arsitektur Deep Learning dan kategori/mekanismenya yang SALAH?",
+          "options": [
+            "Autoencoder (AE): Unsupervised/Generative, terdiri dari Encoder -> Latent Space -> Decoder untuk kompresi atau denoising",
+            "GAN (Generative Adversarial Network): Generative, mempertandingkan Generator (pembuat data sintetis) melawan Discriminator (pembeda asli vs palsu)",
+            "Transformer: menggunakan mekanisme Self-Attention sehingga mampu memproses sekuens secara paralel dan menangkap konteks jarak jauh",
+            "CNN (Convolutional Neural Network): model Generative tanpa label yang selalu melatih dua jaringan saling bersaing"
           ],
-          answer: 3,
-          explain: 'CNN pada dasarnya adalah model Discriminative/Supervised untuk data grid/citra (ekstraksi fitur spasial lewat konvolusi dan pooling). Yang merupakan model Generative dengan dua jaringan saling bersaing adalah GAN, bukan CNN.',
-          optionExplain: [
-            'Salah (pernyataan ini benar). Autoencoder memampatkan input ke latent space lewat Encoder lalu merekonstruksinya lewat Decoder.',
-            'Salah (pernyataan ini benar). GAN terdiri atas Generator dan Discriminator yang dilatih secara adversarial.',
-            'Salah (pernyataan ini benar). Self-Attention pada Transformer memungkinkan pemrosesan paralel dan menjadi fondasi LLM modern.',
-            'Benar (inilah pernyataan yang salah). CNN adalah model Discriminative untuk data spasial, sedangkan dua jaringan bersaing adalah ciri GAN.'
+          "answer": 3,
+          "explain": "CNN pada dasarnya adalah model Discriminative/Supervised untuk data grid/citra (ekstraksi fitur spasial lewat konvolusi dan pooling). Yang merupakan model Generative dengan dua jaringan saling bersaing adalah GAN, bukan CNN.",
+          "optionExplain": [
+            "Salah (pernyataan ini benar). Autoencoder memampatkan input ke latent space lewat Encoder lalu merekonstruksinya lewat Decoder.",
+            "Salah (pernyataan ini benar). GAN terdiri atas Generator dan Discriminator yang dilatih secara adversarial.",
+            "Salah (pernyataan ini benar). Self-Attention pada Transformer memungkinkan pemrosesan paralel dan menjadi fondasi LLM modern.",
+            "Benar (inilah pernyataan yang salah). CNN adalah model Discriminative untuk data spasial, sedangkan dua jaringan bersaing adalah ciri GAN."
           ]
         },
         {
-          id: 18,
-          type: 'bs',
-          bab: '12A',
-          points: 4,
-          q: 'Pada klasifikasi biner dalam Decision Tree, nilai Entropy sebesar 0 menunjukkan bahwa ketidakpastian data berada pada tingkat tertinggi karena proporsi kedua kelas terbagi rata 50:50.',
-          answer: false,
-          explain: 'Salah. Entropy sebesar 0 justru menandakan simpul yang 100% murni (semua data berada di satu kelas saja, ketidakpastian terendah). Proporsi seimbang 50:50 memiliki Entropy maksimum sebesar 1 bit.',
-          optionExplain: {
-            true: 'Salah. Nilai Entropy 0 berarti tidak ada ketidakpastian sama sekali (murni), bukan ketidakpastian tertinggi.',
-            false: 'Benar. Kondisi 50:50 pada klasifikasi biner menghasilkan Entropy = 1, sedangkan Entropy = 0 terjadi ketika semua sampel berasal dari kelas yang sama.'
+          "id": 18,
+          "type": "bs",
+          "bab": "12A",
+          "points": 4,
+          "q": "Pada klasifikasi biner dalam Decision Tree, nilai Entropy sebesar 0 menunjukkan bahwa ketidakpastian data berada pada tingkat tertinggi karena proporsi kedua kelas terbagi rata 50:50.",
+          "answer": false,
+          "explain": "Salah. Entropy sebesar 0 justru menandakan simpul yang 100% murni (semua data berada di satu kelas saja, ketidakpastian terendah). Proporsi seimbang 50:50 memiliki Entropy maksimum sebesar 1 bit.",
+          "optionExplain": {
+            "true": "Salah. Nilai Entropy 0 berarti tidak ada ketidakpastian sama sekali (murni), bukan ketidakpastian tertinggi.",
+            "false": "Benar. Kondisi 50:50 pada klasifikasi biner menghasilkan Entropy = 1, sedangkan Entropy = 0 terjadi ketika semua sampel berasal dari kelas yang sama."
           }
         },
         {
-          id: 19,
-          type: 'bs',
-          bab: '12B',
-          points: 4,
-          q: 'Single-Layer Perceptron tanpa hidden layer dapat menyelesaikan gerbang logika XOR dengan akurasi 100% asalkan nilai learning rate diatur cukup kecil dan jumlah epoch diperbanyak.',
-          answer: false,
-          explain: 'Salah. Ketidakmampuan Single-Layer Perceptron menyelesaikan XOR disebabkan oleh sifat geometrisnya yang hanya membentuk satu batas keputusan linear, sedangkan XOR tidak linearly separable. Mengubah learning rate atau menambah epoch tidak dapat mengatasi keterbatasan arsitektur ini.',
-          optionExplain: {
-            true: 'Salah. Berapa pun jumlah epoch atau sekecil apa pun learning rate-nya, satu garis lurus tidak pernah bisa memisahkan kelas XOR.',
-            false: 'Benar. Untuk menyelesaikan XOR secara akurat, diperlukan minimal satu hidden layer dengan fungsi aktivasi non-linear (MLP).'
+          "id": 19,
+          "type": "bs",
+          "bab": "12B",
+          "points": 4,
+          "q": "Single-Layer Perceptron tanpa hidden layer dapat menyelesaikan gerbang logika XOR dengan akurasi 100% asalkan nilai learning rate diatur cukup kecil dan jumlah epoch diperbanyak.",
+          "answer": false,
+          "explain": "Salah. Ketidakmampuan Single-Layer Perceptron menyelesaikan XOR disebabkan oleh sifat geometrisnya yang hanya membentuk satu batas keputusan linear, sedangkan XOR tidak linearly separable. Mengubah learning rate atau menambah epoch tidak dapat mengatasi keterbatasan arsitektur ini.",
+          "optionExplain": {
+            "true": "Salah. Berapa pun jumlah epoch atau sekecil apa pun learning rate-nya, satu garis lurus tidak pernah bisa memisahkan kelas XOR.",
+            "false": "Benar. Untuk menyelesaikan XOR secara akurat, diperlukan minimal satu hidden layer dengan fungsi aktivasi non-linear (MLP)."
           }
         },
         {
-          id: 20,
-          type: 'bs',
-          bab: '12B',
-          points: 4,
-          q: 'Pada Backpropagation dengan fungsi loss L = 1/2 * (y - t)^2 dan aturan pembaruan w_baru = w_lama - eta * (dL/dw), jika prediksi y lebih kecil dari target t dan input neuron a_h bernilai positif, maka bobot w akan dinaikkan agar prediksi berikutnya mendekati target.',
-          answer: true,
-          explain: 'Benar. Jika y < t, maka (y - t) bernilai negatif. Karena turunan aktivasi Sigmoid y(1 - y) > 0 dan a_h > 0, gradien dL/dw bernilai negatif. Maka w_baru = w_lama - eta * (negatif) = w_lama + nilai positif, sehingga bobot naik.',
-          optionExplain: {
-            true: 'Benar. Tanda minus pada aturan Gradient Descent bertemu dengan gradien negatif menghasilkan penambahan bobot, mendorong output y naik menuju target t.',
-            false: 'Salah. Jika bobot diturunkan saat y < t dan a_h > 0, nilai z dan prediksi y justru makin kecil dan menjauhi target t.'
+          "id": 20,
+          "type": "bs",
+          "bab": "12B",
+          "points": 4,
+          "q": "Pada Backpropagation dengan fungsi loss L = 1/2 * (y - t)^2 dan aturan pembaruan w_baru = w_lama - eta * (dL/dw), jika prediksi y lebih kecil dari target t dan input neuron a_h bernilai positif, maka bobot w akan dinaikkan agar prediksi berikutnya mendekati target.",
+          "answer": true,
+          "explain": "Benar. Jika y < t, maka (y - t) bernilai negatif. Karena turunan aktivasi Sigmoid y(1 - y) > 0 dan a_h > 0, gradien dL/dw bernilai negatif. Maka w_baru = w_lama - eta * (negatif) = w_lama + nilai positif, sehingga bobot naik.",
+          "optionExplain": {
+            "true": "Benar. Tanda minus pada aturan Gradient Descent bertemu dengan gradien negatif menghasilkan penambahan bobot, mendorong output y naik menuju target t.",
+            "false": "Salah. Jika bobot diturunkan saat y < t dan a_h > 0, nilai z dan prediksi y justru makin kecil dan menjauhi target t."
           }
         },
         {
-          id: 21,
-          type: 'bs',
-          bab: '13',
-          points: 4,
-          q: 'Teknik Dropout menonaktifkan neuron secara acak baik pada tahap pelatihan (training) maupun pada tahap pengujian (inference/testing) agar hasil prediksi model tetap acak.',
-          answer: false,
-          explain: 'Salah. Dropout hanya menonaktifkan neuron secara acak selama tahap pelatihan (training). Pada tahap pengujian/inference, seluruh neuron diaktifkan (dengan penskalaan agar ekspektasi aktivasi konsisten) sehingga prediksi bersifat deterministik dan memanfaatkan kapasitas penuh jaringan.',
-          optionExplain: {
-            true: 'Salah. Mematikan neuron secara acak saat inference akan membuat prediksi tidak stabil dan menurunkan akurasi.',
-            false: 'Benar. Dropout aktif saat training untuk mencegah co-adaptation, dan dinonaktifkan saat inference/testing.'
+          "id": 21,
+          "type": "bs",
+          "bab": "13",
+          "points": 4,
+          "q": "Teknik Dropout menonaktifkan neuron secara acak baik pada tahap pelatihan (training) maupun pada tahap pengujian (inference/testing) agar hasil prediksi model tetap acak.",
+          "answer": false,
+          "explain": "Salah. Dropout hanya menonaktifkan neuron secara acak selama tahap pelatihan (training). Pada tahap pengujian/inference, seluruh neuron diaktifkan (dengan penskalaan agar ekspektasi aktivasi konsisten) sehingga prediksi bersifat deterministik dan memanfaatkan kapasitas penuh jaringan.",
+          "optionExplain": {
+            "true": "Salah. Mematikan neuron secara acak saat inference akan membuat prediksi tidak stabil dan menurunkan akurasi.",
+            "false": "Benar. Dropout aktif saat training untuk mencegah co-adaptation, dan dinonaktifkan saat inference/testing."
           }
         },
         {
-          id: 22,
-          type: 'bs',
-          bab: '13',
-          points: 4,
-          q: 'Arsitektur GRU (Gated Recurrent Unit) memiliki jumlah gerbang yang lebih sedikit daripada LSTM, yaitu 2 gerbang (Reset Gate dan Update Gate) dibandingkan 3 gerbang pada LSTM (Forget, Input, dan Output Gate).',
-          answer: true,
-          explain: 'Benar. GRU menyederhanakan arsitektur LSTM dengan menggabungkan cell state dan hidden state serta hanya memakai 2 gerbang (Reset Gate dan Update Gate), sehingga jumlah parameternya lebih sedikit dan pelatihannya cenderung lebih cepat.',
-          optionExplain: {
-            true: 'Benar. LSTM memiliki 3 gerbang (Forget, Input, Output), sedangkan GRU memiliki 2 gerbang (Reset dan Update).',
-            false: 'Salah. GRU memang dirancang sebagai varian yang lebih ringkas daripada LSTM dengan 2 gerbang saja.'
+          "id": 22,
+          "type": "bs",
+          "bab": "13",
+          "points": 4,
+          "q": "Arsitektur GRU (Gated Recurrent Unit) memiliki jumlah gerbang yang lebih sedikit daripada LSTM, yaitu 2 gerbang (Reset Gate dan Update Gate) dibandingkan 3 gerbang pada LSTM (Forget, Input, dan Output Gate).",
+          "answer": true,
+          "explain": "Benar. GRU menyederhanakan arsitektur LSTM dengan menggabungkan cell state dan hidden state serta hanya memakai 2 gerbang (Reset Gate dan Update Gate), sehingga jumlah parameternya lebih sedikit dan pelatihannya cenderung lebih cepat.",
+          "optionExplain": {
+            "true": "Benar. LSTM memiliki 3 gerbang (Forget, Input, Output), sedangkan GRU memiliki 2 gerbang (Reset dan Update).",
+            "false": "Salah. GRU memang dirancang sebagai varian yang lebih ringkas daripada LSTM dengan 2 gerbang saja."
           }
         },
         {
-          id: 23,
-          type: 'isian',
-          bab: '12A',
-          points: 4,
-          q: 'Sebuah simpul Decision Tree berisi 10 data klasifikasi biner yang terdiri dari 8 data kelas Positif dan 2 data kelas Negatif. Hitunglah nilai Gini Impurity = 1 - (p1^2 + p2^2) pada simpul tersebut dalam desimal 2 angka di belakang koma.',
-          accepted: ['0.32', '0,32', '.32', '0.320', '0,320'],
-          displayAnswer: '0.32',
-          explain: 'Proporsi kelas adalah p1 = 8/10 = 0.8 dan p2 = 2/10 = 0.2. Maka Gini(S) = 1 - (0.8^2 + 0.2^2) = 1 - (0.64 + 0.04) = 1 - 0.68 = 0.32.',
-          wrongTraps: [
-            'Menjawab 0.68 karena lupa mengurangkan hasil penjumlahan kuadrat proporsi (0.64 + 0.04) dari angka 1.',
-            'Menjawab 0.72 karena menghitung Entropy (-0.8 log2 0.8 - 0.2 log2 0.2), padahal soal meminta Gini Impurity.'
+          "id": 23,
+          "type": "isian",
+          "bab": "12A",
+          "points": 4,
+          "q": "Sebuah simpul Decision Tree berisi 10 data klasifikasi biner yang terdiri dari 8 data kelas Positif dan 2 data kelas Negatif. Hitunglah nilai Gini Impurity = 1 - (p1^2 + p2^2) pada simpul tersebut dalam desimal 2 angka di belakang koma.",
+          "accepted": [
+            "0.32",
+            "0,32",
+            ".32",
+            "0.320",
+            "0,320"
+          ],
+          "displayAnswer": "0.32",
+          "explain": "Proporsi kelas adalah p1 = 8/10 = 0.8 dan p2 = 2/10 = 0.2. Maka Gini(S) = 1 - (0.8^2 + 0.2^2) = 1 - (0.64 + 0.04) = 1 - 0.68 = 0.32.",
+          "wrongTraps": [
+            "Menjawab 0.68 karena lupa mengurangkan hasil penjumlahan kuadrat proporsi (0.64 + 0.04) dari angka 1.",
+            "Menjawab 0.72 karena menghitung Entropy (-0.8 log2 0.8 - 0.2 log2 0.2), padahal soal meminta Gini Impurity."
           ]
         },
         {
-          id: 24,
-          type: 'isian',
-          bab: '12B',
-          points: 4,
-          q: 'Dalam satu iterasi Backpropagation, diketahui bobot awal w_lama = 2.0, learning rate eta = 0.1, dan gradien dL/dw = -0.5. Menggunakan aturan pembaruan Gradient Descent w_baru = w_lama - eta * (dL/dw), berapakah nilai w_baru?',
-          accepted: ['2.05', '2,05', '2.050', '2,050'],
-          displayAnswer: '2.05',
-          explain: 'Substitusikan ke rumus Gradient Descent: w_baru = 2.0 - (0.1 * -0.5) = 2.0 - (-0.05) = 2.0 + 0.05 = 2.05.',
-          wrongTraps: [
-            'Menjawab 1.95 karena salah tanda (mengurangkan 0.05 alih-alih menjumlahkan akibat minus bertemu minus).',
-            'Menjawab 2.5 karena lupa mengalikan gradien (-0.5) dengan learning rate eta = 0.1.'
+          "id": 24,
+          "type": "isian",
+          "bab": "12B",
+          "points": 4,
+          "q": "Dalam satu iterasi Backpropagation, diketahui bobot awal w_lama = 2.0, learning rate eta = 0.1, dan gradien dL/dw = -0.5. Menggunakan aturan pembaruan Gradient Descent w_baru = w_lama - eta * (dL/dw), berapakah nilai w_baru?",
+          "accepted": [
+            "2.05",
+            "2,05",
+            "2.050",
+            "2,050"
+          ],
+          "displayAnswer": "2.05",
+          "explain": "Substitusikan ke rumus Gradient Descent: w_baru = 2.0 - (0.1 * -0.5) = 2.0 - (-0.05) = 2.0 + 0.05 = 2.05.",
+          "wrongTraps": [
+            "Menjawab 1.95 karena salah tanda (mengurangkan 0.05 alih-alih menjumlahkan akibat minus bertemu minus).",
+            "Menjawab 2.5 karena lupa mengalikan gradien (-0.5) dengan learning rate eta = 0.1."
           ]
         },
         {
-          id: 25,
-          type: 'isian',
-          bab: '13',
-          points: 4,
-          q: 'Sebuah citra input berukuran 32 x 32 dilewatkan ke lapisan Konvolusi 2D dengan filter berukuran F = 5 x 5, padding P = 0, dan stride S = 1. Menggunakan rumus Output = floor((W - F + 2P) / S) + 1, berapakah panjang sisi output feature map (tulis satu bilangan bulat saja)?',
-          accepted: ['28', '28x28', '28 x 28'],
-          displayAnswer: '28',
-          explain: 'Substitusikan W = 32, F = 5, P = 0, dan S = 1 ke rumus dimensi konvolusi: Output = floor((32 - 5 + 2 * 0) / 1) + 1 = 27 + 1 = 28 (sehingga feature map berukuran 28 x 28).',
-          wrongTraps: [
-            'Menjawab 27 karena lupa menambahkan +1 pada akhir rumus dimensi output konvolusi.',
-            'Menjawab 32 karena mengira padding = 0 mempertahankan ukuran citra (untuk mempertahankan ukuran 32 dengan F = 5 dan S = 1 diperlukan padding P = 2).'
+          "id": 25,
+          "type": "isian",
+          "bab": "13",
+          "points": 4,
+          "q": "Sebuah citra input berukuran 32 x 32 dilewatkan ke lapisan Konvolusi 2D dengan filter berukuran F = 5 x 5, padding P = 0, dan stride S = 1. Menggunakan rumus Output = floor((W - F + 2P) / S) + 1, berapakah panjang sisi output feature map (tulis satu bilangan bulat saja)?",
+          "accepted": [
+            "28",
+            "28x28",
+            "28 x 28"
+          ],
+          "displayAnswer": "28",
+          "explain": "Substitusikan W = 32, F = 5, P = 0, dan S = 1 ke rumus dimensi konvolusi: Output = floor((32 - 5 + 2 * 0) / 1) + 1 = 27 + 1 = 28 (sehingga feature map berukuran 28 x 28).",
+          "wrongTraps": [
+            "Menjawab 27 karena lupa menambahkan +1 pada akhir rumus dimensi output konvolusi.",
+            "Menjawab 32 karena mengira padding = 0 mempertahankan ukuran citra (untuk mempertahankan ukuran 32 dengan F = 5 dan S = 1 diperlukan padding P = 2)."
           ]
         }
       ]
     }
   ],
-  drills: [],
-  simulations: [],
-  cheatsheet: [
+  "drills": [],
+  "simulations": [],
+  "cheatsheet": [
     {
-      bab: '08',
-      file: 'Kuliah 8 · FOL & Inference',
-      title: 'K8 — First-Order Logic (FOL) & Inference',
-      badge: 'CNF, Skolemization, Resolution, Chaining',
-      items: [
-        { cmd: 'Sintaks FOL & Pasangan Kuantor', desc: 'Kuantor Universal (forall x) WAJIB berpasangan dengan implikasi (=>). Kuantor Eksistensial (exists x) WAJIB berpasangan dengan konjungsi (^). De Morgan: ~forall x P(x) <=> exists x ~P(x).' },
-        { cmd: 'Konversi ke CNF (6 Langkah)', desc: '1) Hilangkan <=> dan => (A=>B menjadi ~A v B); 2) Dorong negasi ~ ke dalam (De Morgan); 3) Standardisasi variabel; 4) Skolemization (ganti exists dgn konstanta/fungsi Skolem dari forall luarnya); 5) Buang forall; 6) Distribusikan v terhadap ^.' },
-        { cmd: 'Resolution (Refutation Proof)', desc: 'Tambahkan NEGASI dari goal (~alpha) ke KB (dalam bentuk CNF). Lakukan resolusi berpasangan dengan Unification (MGU) hingga menghasilkan klausa kosong (kotak / kontradiksi) -> terbukti!' },
-        { cmd: 'Unification & Generalized Modus Ponens', desc: 'Unify(p, q) mencari substitusi theta sehingga p*theta = q*theta (paling umum = MGU). Horn Clause memiliki maksimal 1 literal positif.' },
-        { cmd: 'Forward Chaining vs Backward Chaining', desc: 'Forward Chaining: data-driven (fakta -> aturan -> kesimpulan baru, cocok utk monitoring). Backward Chaining: goal-driven (mulai dari query/goal mundur ke fakta, cocok utk diagnosis).' },
-        { cmd: 'Soundness & Completeness', desc: 'Sound: hanya menurunkan kalimat yang benar-benar entailed. Complete: bisa menurunkan semua kalimat yang entailed. Resolution bersifat sound dan refutation-complete untuk FOL.' }
+      "bab": "08",
+      "file": "Kuliah 8 · FOL & Inference",
+      "title": "K8 — First-Order Logic (FOL) & Inference",
+      "badge": "CNF, Skolemization, Resolution, Chaining",
+      "items": [
+        {
+          "cmd": "Sintaks FOL & Pasangan Kuantor",
+          "desc": "Kuantor Universal (forall x) WAJIB berpasangan dengan implikasi (=>). Kuantor Eksistensial (exists x) WAJIB berpasangan dengan konjungsi (^). De Morgan: ~forall x P(x) <=> exists x ~P(x)."
+        },
+        {
+          "cmd": "Konversi ke CNF (6 Langkah)",
+          "desc": "1) Hilangkan <=> dan => (A=>B menjadi ~A v B); 2) Dorong negasi ~ ke dalam (De Morgan); 3) Standardisasi variabel; 4) Skolemization (ganti exists dgn konstanta/fungsi Skolem dari forall luarnya); 5) Buang forall; 6) Distribusikan v terhadap ^."
+        },
+        {
+          "cmd": "Resolution (Refutation Proof)",
+          "desc": "Tambahkan NEGASI dari goal (~alpha) ke KB (dalam bentuk CNF). Lakukan resolusi berpasangan dengan Unification (MGU) hingga menghasilkan klausa kosong (kotak / kontradiksi) -> terbukti!"
+        },
+        {
+          "cmd": "Unification & Generalized Modus Ponens",
+          "desc": "Unify(p, q) mencari substitusi theta sehingga p*theta = q*theta (paling umum = MGU). Horn Clause memiliki maksimal 1 literal positif."
+        },
+        {
+          "cmd": "Forward Chaining vs Backward Chaining",
+          "desc": "Forward Chaining: data-driven (fakta -> aturan -> kesimpulan baru, cocok utk monitoring). Backward Chaining: goal-driven (mulai dari query/goal mundur ke fakta, cocok utk diagnosis)."
+        },
+        {
+          "cmd": "Soundness & Completeness",
+          "desc": "Sound: hanya menurunkan kalimat yang benar-benar entailed. Complete: bisa menurunkan semua kalimat yang entailed. Resolution bersifat sound dan refutation-complete untuk FOL."
+        }
       ],
-      trap: 'Jebakan: Di ujian FOL (seperti kasus Ani menyukai Coklat), JANGAN lupa negasikan goal (~Suka(Ani, Coklat)) sebelum mulai Resolusi, dan ubah semua aturan ke CNF dulu!'
+      "trap": "Jebakan: Di ujian FOL (seperti kasus Ani menyukai Coklat), JANGAN lupa negasikan goal (~Suka(Ani, Coklat)) sebelum mulai Resolusi, dan ubah semua aturan ke CNF dulu!"
     },
     {
-      bab: '09',
-      file: 'Kuliah 9 · Naive Bayes & Latihan',
-      title: 'K9 — Probabilitas & Naïve Bayes Classifier',
-      badge: 'Teorema Bayes, Independence, Laplace',
-      items: [
-        { cmd: 'Teorema Bayes', desc: 'P(C | X) = [ P(X | C) * P(C) ] / P(X). Posterior = (Likelihood * Prior) / Evidence.' },
-        { cmd: 'Bukti Conditional Independence', desc: 'Jika P(X, Y | Z) = P(X | Z)P(Y | Z), maka P(X | Y, Z) = P(X, Y | Z) / P(Y | Z) = [P(X|Z)P(Y|Z)] / P(Y|Z) = P(X | Z).' },
-        { cmd: 'Asumsi Naïve Bayes', desc: 'Semua fitur X_1..X_n diasumsikan saling bebas bersyarat (conditionally independent) diberikan kelas C: P(X | C) = Prod P(x_i | C). Pilih kelas C dengan nilai P(C) * Prod P(x_i | C) terbesar (MAP).' },
-        { cmd: 'Zero-Frequency & Laplace Smoothing', desc: 'Jika ada frekuensi 0 pada P(x_i | C), perkalian jadi 0. Solusi Laplace (+1): P(x_i | C) = (count(x_i, C) + 1) / (count(C) + k), dengan k = jumlah nilai unik fitur.' },
-        { cmd: 'Evaluasi Tabel Kontingensi (Kasus HIV ELISA)', desc: 'False Negative Rate = P(Test- | HIV) = FN / (TP + FN). Precision/Posterior = P(HIV | Test+) = TP / (TP + FP). Sensitivity/TPR = TP / (TP + FN). Specificity/TNR = TN / (TN + FP).' }
+      "bab": "09",
+      "file": "Kuliah 9 · Naive Bayes & Latihan",
+      "title": "K9 — Probabilitas & Naïve Bayes Classifier",
+      "badge": "Teorema Bayes, Independence, Laplace",
+      "items": [
+        {
+          "cmd": "Teorema Bayes",
+          "desc": "P(C | X) = [ P(X | C) * P(C) ] / P(X). Posterior = (Likelihood * Prior) / Evidence."
+        },
+        {
+          "cmd": "Bukti Conditional Independence",
+          "desc": "Jika P(X, Y | Z) = P(X | Z)P(Y | Z), maka P(X | Y, Z) = P(X, Y | Z) / P(Y | Z) = [P(X|Z)P(Y|Z)] / P(Y|Z) = P(X | Z)."
+        },
+        {
+          "cmd": "Asumsi Naïve Bayes",
+          "desc": "Semua fitur X_1..X_n diasumsikan saling bebas bersyarat (conditionally independent) diberikan kelas C: P(X | C) = Prod P(x_i | C). Pilih kelas C dengan nilai P(C) * Prod P(x_i | C) terbesar (MAP)."
+        },
+        {
+          "cmd": "Zero-Frequency & Laplace Smoothing",
+          "desc": "Jika ada frekuensi 0 pada P(x_i | C), perkalian jadi 0. Solusi Laplace (+1): P(x_i | C) = (count(x_i, C) + 1) / (count(C) + k), dengan k = jumlah nilai unik fitur."
+        },
+        {
+          "cmd": "Evaluasi Tabel Kontingensi (Kasus HIV ELISA)",
+          "desc": "False Negative Rate = P(Test- | HIV) = FN / (TP + FN). Precision/Posterior = P(HIV | Test+) = TP / (TP + FP). Sensitivity/TPR = TP / (TP + FN). Specificity/TNR = TN / (TN + FP)."
+        }
       ],
-      trap: 'Jebakan: P(Test+ | HIV) TIDAK SAMA dengan P(HIV | Test+)! Pada kasus penyakit langka (prior kecil), P(HIV | Test+) bisa sangat rendah (6.22%) meski tesnya akurat 97.7%.'
+      "trap": "Jebakan: P(Test+ | HIV) TIDAK SAMA dengan P(HIV | Test+)! Pada kasus penyakit langka (prior kecil), P(HIV | Test+) bisa sangat rendah (6.22%) meski tesnya akurat 97.7%."
     },
     {
-      bab: '10',
-      file: 'Kuliah 10/11 · Bayesian Network',
-      title: 'K10/11 — Bayesian Network & d-Separation',
-      badge: 'DAG, CPT, 3 Koneksi, 4 Inferensi',
-      items: [
-        { cmd: 'Struktur & Faktorisasi Joint Probability', desc: 'DAG (Directed Acyclic Graph) + CPT (Conditional Probability Table) di tiap simpul. Joint: P(X_1..X_n) = Prod P(X_i | Parents(X_i)).' },
-        { cmd: '3 Tipe Koneksi & d-Separation', desc: '1) Serial/Linear (A->B->C): terblokir jika B diketahui. 2) Diverging (A<-B->C): terblokir jika B diketahui. 3) Converging / V-structure (A->B<-C): TERBLOKIR jika B & keturunannya TIDAK diketahui; TERBUKA (dependen!) jika B atau keturunannya diketahui.' },
-        { cmd: 'Explaining Away', desc: 'Terjadi pada Converging (A->B<-C): saat efek B diketahui, mengetahui penyebab A menurunkan keyakinan terhadap penyebab alternatif C.' },
-        { cmd: '4 Jenis Inferensi Bayesian Network', desc: '1) Diagnostic (efek -> sebab, bottom-up), 2) Causal/Predictive (sebab -> efek, top-down), 3) Intercausal (antar sebab ketika efek diketahui / explaining away), 4) Mixed (kombinasi sebab & efek sekaligus).' },
-        { cmd: 'Inferensi Eksak vs Aproksimasi & Causal BN', desc: 'Eksak: Variable Elimination, Polytree, Junction Tree/Clustering. Aproksimasi: Logic/Rejection/Likelihood Sampling, MCMC. Causal BN: do(X=x) memutus semua panah masuk ke X (graph mutilation).' }
+      "bab": "10",
+      "file": "Kuliah 10/11 · Bayesian Network",
+      "title": "K10/11 — Bayesian Network & d-Separation",
+      "badge": "DAG, CPT, 3 Koneksi, 4 Inferensi",
+      "items": [
+        {
+          "cmd": "Struktur & Faktorisasi Joint Probability",
+          "desc": "DAG (Directed Acyclic Graph) + CPT (Conditional Probability Table) di tiap simpul. Joint: P(X_1..X_n) = Prod P(X_i | Parents(X_i))."
+        },
+        {
+          "cmd": "3 Tipe Koneksi & d-Separation",
+          "desc": "1) Serial/Linear (A->B->C): terblokir jika B diketahui. 2) Diverging (A<-B->C): terblokir jika B diketahui. 3) Converging / V-structure (A->B<-C): TERBLOKIR jika B & keturunannya TIDAK diketahui; TERBUKA (dependen!) jika B atau keturunannya diketahui."
+        },
+        {
+          "cmd": "Explaining Away",
+          "desc": "Terjadi pada Converging (A->B<-C): saat efek B diketahui, mengetahui penyebab A menurunkan keyakinan terhadap penyebab alternatif C."
+        },
+        {
+          "cmd": "4 Jenis Inferensi Bayesian Network",
+          "desc": "1) Diagnostic (efek -> sebab, bottom-up), 2) Causal/Predictive (sebab -> efek, top-down), 3) Intercausal (antar sebab ketika efek diketahui / explaining away), 4) Mixed (kombinasi sebab & efek sekaligus)."
+        },
+        {
+          "cmd": "Inferensi Eksak vs Aproksimasi & Causal BN",
+          "desc": "Eksak: Variable Elimination, Polytree, Junction Tree/Clustering. Aproksimasi: Logic/Rejection/Likelihood Sampling, MCMC. Causal BN: do(X=x) memutus semua panah masuk ke X (graph mutilation)."
+        }
       ],
-      trap: 'Jebakan: Pada struktur Converging (A -> B <- C), jika B TIDAK diketahui, A dan C saling BEBAS (independent). Begitu B diketahui, A dan C menjadi DEPENDEN!'
+      "trap": "Jebakan: Pada struktur Converging (A -> B <- C), jika B TIDAK diketahui, A dan C saling BEBAS (independent). Begitu B diketahui, A dan C menjadi DEPENDEN!"
     },
     {
-      bab: '12A',
-      file: 'Kuliah 11/12 · Learning from Observation',
-      title: 'K11/12 — Decision Tree (ID3, C4.5, CART)',
-      badge: 'Entropy, Information Gain, Pruning',
-      items: [
-        { cmd: 'Tipe Pembelajaran Mesin', desc: 'Supervised (ada label: klasifikasi/regresi), Unsupervised (tanpa label: clustering), Reinforcement Learning (reward/punishment).' },
-        { cmd: 'Entropy (Ketidakmurnian)', desc: 'H(S) = - sum p_i * log2(p_i). Jika semua data 1 kelas -> Entropy = 0 (murni). Jika 50:50 (biner) -> Entropy = 1 (maksimal).' },
-        { cmd: 'Information Gain (ID3)', desc: 'Gain(S, A) = H(S) - sum_{v in Values(A)} (|S_v| / |S|) * H(S_v). Objective function ID3: pilih atribut dengan Information Gain TERBESAR sebagai root/node.' },
-        { cmd: 'C4.5 (Gain Ratio) & CART (Gini)', desc: 'ID3 bias ke atribut dengan banyak nilai unik (mis. ID/Tanggal). C4.5 atasi dengan Gain Ratio = Gain / SplitInfo. CART memakai Gini Impurity = 1 - sum p_i^2.' },
-        { cmd: 'Overfitting & Pruning', desc: 'Pohon terlalu dalam menghafal noise training. Diatasi dengan Pre-pruning (batas kedalaman / min samples) atau Post-pruning (pangkas subtree memakai validation set).' }
+      "bab": "12A",
+      "file": "Kuliah 11/12 · Learning from Observation",
+      "title": "K11/12 — Decision Tree (ID3, C4.5, CART)",
+      "badge": "Entropy, Information Gain, Pruning",
+      "items": [
+        {
+          "cmd": "Tipe Pembelajaran Mesin",
+          "desc": "Supervised (ada label: klasifikasi/regresi), Unsupervised (tanpa label: clustering), Reinforcement Learning (reward/punishment)."
+        },
+        {
+          "cmd": "Entropy (Ketidakmurnian)",
+          "desc": "H(S) = - sum p_i * log2(p_i). Jika semua data 1 kelas -> Entropy = 0 (murni). Jika 50:50 (biner) -> Entropy = 1 (maksimal)."
+        },
+        {
+          "cmd": "Information Gain (ID3)",
+          "desc": "Gain(S, A) = H(S) - sum_{v in Values(A)} (|S_v| / |S|) * H(S_v). Objective function ID3: pilih atribut dengan Information Gain TERBESAR sebagai root/node."
+        },
+        {
+          "cmd": "C4.5 (Gain Ratio) & CART (Gini)",
+          "desc": "ID3 bias ke atribut dengan banyak nilai unik (mis. ID/Tanggal). C4.5 atasi dengan Gain Ratio = Gain / SplitInfo. CART memakai Gini Impurity = 1 - sum p_i^2."
+        },
+        {
+          "cmd": "Overfitting & Pruning",
+          "desc": "Pohon terlalu dalam menghafal noise training. Diatasi dengan Pre-pruning (batas kedalaman / min samples) atau Post-pruning (pangkas subtree memakai validation set)."
+        }
       ],
-      trap: 'Jebakan: Di soal membangun pohon ID3, JANGAN berhenti di Level 1 kalau masih ada cabang yang belum murni (Entropy > 0) — lanjutkan hitung Gain di Level 2 sampai semua daun murni!'
+      "trap": "Jebakan: Di soal membangun pohon ID3, JANGAN berhenti di Level 1 kalau masih ada cabang yang belum murni (Entropy > 0) — lanjutkan hitung Gain di Level 2 sampai semua daun murni!"
     },
     {
-      bab: '12B',
-      file: 'Kuliah 12/13 · Neural Network & Backprop',
-      title: 'K12/13 — Neural Network, Forward & Backpropagation',
-      badge: 'Perceptron, Aktivasi, Chain Rule, Weight Update',
-      items: [
-        { cmd: 'Neuron & Fungsi Aktivasi', desc: 'z = sum(w_i * x_i) + b, output y = f(z). Sigmoid: 1/(1+e^-z), turunan y(1-y). Tanh: (-1..1). ReLU: max(0, z) (cegah vanishing gradient). Softmax: distribusi probabilitas multi-kelas.' },
-        { cmd: 'Perceptron & Keterbatasan XOR', desc: 'Single-layer Perceptron hanya bisa memisahkan data linearly separable (AND/OR bisa, XOR TIDAK bisa -> butuh Multi-Layer Perceptron / hidden layer).' },
-        { cmd: 'Forward Propagation & Loss MSE', desc: 'Hitung net input z dan aktivasi a lapis demi lapis dari input -> hidden -> output. Error/Loss MSE: E = 1/2 * sum(target - output)^2.' },
-        { cmd: 'Backpropagation (Chain Rule)', desc: 'Output layer: delta_k = (y_k - t_k) * f\'(z_k). Hidden layer: delta_j = (sum_k delta_k * w_jk) * f\'(z_j). Gradien: dE/dw_ij = delta_j * a_i.' },
-        { cmd: 'Gradient Descent Weight Update', desc: 'w_baru = w_lama - eta * (dE / dw), dengan eta = learning rate. Jika dE/dw positif, bobot dikurangi; jika negatif, bobot ditambah.' }
+      "bab": "12B",
+      "file": "Kuliah 12/13 · Neural Network & Backprop",
+      "title": "K12/13 — Neural Network, Forward & Backpropagation",
+      "badge": "Perceptron, Aktivasi, Chain Rule, Weight Update",
+      "items": [
+        {
+          "cmd": "Neuron & Fungsi Aktivasi",
+          "desc": "z = sum(w_i * x_i) + b, output y = f(z). Sigmoid: 1/(1+e^-z), turunan y(1-y). Tanh: (-1..1). ReLU: max(0, z) (cegah vanishing gradient). Softmax: distribusi probabilitas multi-kelas."
+        },
+        {
+          "cmd": "Perceptron & Keterbatasan XOR",
+          "desc": "Single-layer Perceptron hanya bisa memisahkan data linearly separable (AND/OR bisa, XOR TIDAK bisa -> butuh Multi-Layer Perceptron / hidden layer)."
+        },
+        {
+          "cmd": "Forward Propagation & Loss MSE",
+          "desc": "Hitung net input z dan aktivasi a lapis demi lapis dari input -> hidden -> output. Error/Loss MSE: E = 1/2 * sum(target - output)^2."
+        },
+        {
+          "cmd": "Backpropagation (Chain Rule)",
+          "desc": "Output layer: delta_k = (y_k - t_k) * f'(z_k). Hidden layer: delta_j = (sum_k delta_k * w_jk) * f'(z_j). Gradien: dE/dw_ij = delta_j * a_i."
+        },
+        {
+          "cmd": "Gradient Descent Weight Update",
+          "desc": "w_baru = w_lama - eta * (dE / dw), dengan eta = learning rate. Jika dE/dw positif, bobot dikurangi; jika negatif, bobot ditambah."
+        }
       ],
-      trap: 'Jebakan: Hati-hati tanda pada delta output: jika pakai delta = (output - target) * f\'(z), maka update adalah w_baru = w_lama - eta * delta * input (kurang). Jika pakai (target - output), maka tambah (+).'
+      "trap": "Jebakan: Hati-hati tanda pada delta output: jika pakai delta = (output - target) * f'(z), maka update adalah w_baru = w_lama - eta * delta * input (kurang). Jika pakai (target - output), maka tambah (+)."
     },
     {
-      bab: '13',
-      file: 'Kuliah 13 · Deep Learning & Review',
-      title: 'K13 — Deep Learning & Taksonomi Arsitektur',
-      badge: 'NN vs DL, CNN, RNN/LSTM, AE, GAN, Transformer',
-      items: [
-        { cmd: 'Neural Network vs Deep Learning', desc: 'NN klasik punya 1–2 hidden layer & butuh manual feature extraction. Deep Learning punya banyak hidden layer (deep), otomatis melakukan representation/feature learning, butuh data & komputasi GPU besar.' },
-        { cmd: 'CNN (Convolutional Neural Network)', desc: 'Khusus data grid/citra. Lapisan utama: Convolution (ekstrak fitur lokal via kernel/filter), Pooling (downsampling/invariansi translasi), Fully Connected.' },
-        { cmd: 'RNN, LSTM & GRU', desc: 'Khusus data sekuensial (teks, time-series, audio). RNN standar rentan vanishing gradient jangka panjang -> diatasi LSTM (forget, input, output gate + cell state) & GRU.' },
-        { cmd: 'Autoencoder (AE/VAE) & GAN', desc: 'Autoencoder (Encoder -> Latent Space -> Decoder) untuk kompresi/denoising/generatif (VAE). GAN: 2 jaringan bersaing — Generator (buat data palsu) vs Discriminator (bedakan asli vs palsu).' },
-        { cmd: 'Transfer Learning, DRL & Transformer', desc: 'Transfer Learning: pakai ulang bobot model pretrained. DRL: gabung DL + Reinforcement Learning. Transformer: mekanisme Self-Attention (paralel, dasar LLM).' }
+      "bab": "13",
+      "file": "Kuliah 13 · Deep Learning & Review",
+      "title": "K13 — Deep Learning & Taksonomi Arsitektur",
+      "badge": "NN vs DL, CNN, RNN/LSTM, AE, GAN, Transformer",
+      "items": [
+        {
+          "cmd": "Neural Network vs Deep Learning",
+          "desc": "NN klasik punya 1–2 hidden layer & butuh manual feature extraction. Deep Learning punya banyak hidden layer (deep), otomatis melakukan representation/feature learning, butuh data & komputasi GPU besar."
+        },
+        {
+          "cmd": "CNN (Convolutional Neural Network)",
+          "desc": "Khusus data grid/citra. Lapisan utama: Convolution (ekstrak fitur lokal via kernel/filter), Pooling (downsampling/invariansi translasi), Fully Connected."
+        },
+        {
+          "cmd": "RNN, LSTM & GRU",
+          "desc": "Khusus data sekuensial (teks, time-series, audio). RNN standar rentan vanishing gradient jangka panjang -> diatasi LSTM (forget, input, output gate + cell state) & GRU."
+        },
+        {
+          "cmd": "Autoencoder (AE/VAE) & GAN",
+          "desc": "Autoencoder (Encoder -> Latent Space -> Decoder) untuk kompresi/denoising/generatif (VAE). GAN: 2 jaringan bersaing — Generator (buat data palsu) vs Discriminator (bedakan asli vs palsu)."
+        },
+        {
+          "cmd": "Transfer Learning, DRL & Transformer",
+          "desc": "Transfer Learning: pakai ulang bobot model pretrained. DRL: gabung DL + Reinforcement Learning. Transformer: mekanisme Self-Attention (paralel, dasar LLM)."
+        }
       ],
-      trap: 'Jebakan: Di soal UAS AI, sering ditanya "perbedaan NN dan Deep Learning" — pastikan sebutkan kedalaman layer, automatic feature extraction, kebutuhan data/komputasi, dan performa pada data besar.'
+      "trap": "Jebakan: Di soal UAS AI, sering ditanya \"perbedaan NN dan Deep Learning\" — pastikan sebutkan kedalaman layer, automatic feature extraction, kebutuhan data/komputasi, dan performa pada data besar."
     }
   ],
-  checklist: [
-    'Mengubah kalimat bahasa alami ke FOPL, mengonversi ke CNF (termasuk Skolemization), dan membuktikan goal dengan Resolusi.',
-    'Membuktikan conditional independence dan menghitung probabilitas Naive Bayes (termasuk tabel kontingensi & Laplace smoothing).',
-    'Menentukan dependensi lewat 3 struktur d-separation (Serial, Diverging, Converging/Explaining Away) dan menghitung inferensi pada Bayesian Network.',
-    'Menghitung Entropy & Information Gain (ID3) secara manual hingga daun murni (multi-level) dan menggambar pohon keputusan.',
-    'Menghitung 1 iterasi Forward Pass, Loss MSE, dan Backward Propagation (weight update) pada MLP dengan aktivasi Sigmoid.',
-    'Menjelaskan perbedaan NN vs Deep Learning serta kegunaan CNN, RNN/LSTM, Autoencoder, GAN, dan Transformer.'
-  ]
+  "checklist": [
+    "Mengubah kalimat bahasa alami ke FOPL, mengonversi ke CNF (termasuk Skolemization), dan membuktikan goal dengan Resolusi.",
+    "Membuktikan conditional independence dan menghitung probabilitas Naive Bayes (termasuk tabel kontingensi & Laplace smoothing).",
+    "Menentukan dependensi lewat 3 struktur d-separation (Serial, Diverging, Converging/Explaining Away) dan menghitung inferensi pada Bayesian Network.",
+    "Menghitung Entropy & Information Gain (ID3) secara manual hingga daun murni (multi-level) dan menggambar pohon keputusan.",
+    "Menghitung 1 iterasi Forward Pass, Loss MSE, dan Backward Propagation (weight update) pada MLP dengan aktivasi Sigmoid.",
+    "Menjelaskan perbedaan NN vs Deep Learning serta kegunaan CNN, RNN/LSTM, Autoencoder, GAN, dan Transformer."
+  ],
+  "drillIntroTitle": "Simulasi Ujian Tertulis Esai & Hitungan AI (Format KEB1222)",
+  "drillIntroDesc": "Latihan menjawab soal tertulis (B/S + alasan singkat, pembuktian, tracing, dan hitungan langkah demi langkah) sesuai format ujian KEB1222. Tulis jawabanmu lalu buka kunci & rubrik penilaian.",
+  "drillSectionTitle": "10 Drill Esai & Hitungan Per Topik (Kuliah 8–13)",
+  "simSectionTitle": "2 Paket Simulasi UAS Tertulis Penuh (120 Menit · 100 Poin/Paket)"
 };
