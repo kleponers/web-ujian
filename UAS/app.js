@@ -6,10 +6,12 @@
   const state = {
     view: 'dashboard', // 'dashboard' | 'course'
     courseId: null,
-    subtab: 'sim',     // 'sim' | 'cs' | 'drill'
+    subtab: 'sim',     // 'sim' | 'cs' | 'a4' | 'drill'
     csBabFilter: 'all',
     csSearch: '',
     exam: null,        // { courseId, pkg, mode, idx, answers, flagged, checked, timeLeft, timerId, startedAt }
+    writtenExam: null, // { courseId, sim, simIdx, mode, idx, answers, scores, revealed, timeLeft, timerId, startedAt }
+    writtenReview: null,
     lastReview: null   // { courseId, pkg, score, correct, total, elapsedSec, autoTimeout, details, best }
   };
 
@@ -119,11 +121,17 @@
       clearInterval(state.exam.timerId);
       state.exam.timerId = null;
     }
+    if (state.writtenExam && state.writtenExam.timerId) {
+      clearInterval(state.writtenExam.timerId);
+      state.writtenExam.timerId = null;
+    }
   }
 
   window.uasGoDashboard = function () {
     clearExamTimer();
     state.exam = null;
+    state.writtenExam = null;
+    state.writtenReview = null;
     state.lastReview = null;
     state.view = 'dashboard';
     state.courseId = null;
@@ -133,6 +141,8 @@
   window.uasOpenCourse = function (courseId, subtab) {
     clearExamTimer();
     state.exam = null;
+    state.writtenExam = null;
+    state.writtenReview = null;
     state.lastReview = null;
     state.view = 'course';
     state.courseId = courseId;
@@ -149,6 +159,8 @@
   window.uasSwitchSubtab = function (subtab) {
     clearExamTimer();
     state.exam = null;
+    state.writtenExam = null;
+    state.writtenReview = null;
     state.lastReview = null;
     state.subtab = subtab;
     render();
@@ -276,7 +288,9 @@
 
     let bodyHtml = '';
     if (state.subtab === 'sim') {
-      if (state.exam) bodyHtml = renderExamRunner();
+      if (state.writtenExam) bodyHtml = renderWrittenExamRunner();
+      else if (state.writtenReview) bodyHtml = renderWrittenExamResults();
+      else if (state.exam) bodyHtml = renderExamRunner();
       else if (state.lastReview) bodyHtml = renderExamResults();
       else bodyHtml = renderCourseLobby(course, data);
     } else if (state.subtab === 'cs') {
@@ -453,7 +467,45 @@
       </div>
     ` : '';
 
+    const writtenSims = (data.simulations || []).filter(s => s && Array.isArray(s.tasks) && s.tasks.length > 0 && course.id !== 'so-praktikum');
+    const writtenSectionHtml = writtenSims.length > 0 ? `
+      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <h2 class="section-heading" style="margin:0;">Paket Simulasi Ujian Tertulis (Esai &amp; Hitungan &middot; ${writtenSims.length} Paket)</h2>
+        <span style="font-size:0.82rem; color:var(--muted);">Format ujian asli dengan timer 120 menit &amp; penilaian mandiri (self-grading)</span>
+      </div>
+      <div class="pkg-grid" style="margin-bottom:22px;">
+        ${writtenSims.map((sim, idx) => {
+          const wId = sim.id || `written-${course.id}-${idx + 1}`;
+          const st = stats[wId] || { attempts: [], best: null };
+          const bestTxt = st.best !== null ? `${st.best}/100` : 'Belum dicoba';
+          const durMin = Math.round((sim.durationSec || 7200) / 60);
+          return `
+            <div class="pkg-card mixed-card">
+              <div class="pkg-top">
+                <div class="pkg-ico mixed">U${idx + 1}</div>
+                <div>
+                  <div class="pkg-title">${esc(sim.title)}</div>
+                  <div class="pkg-sub">${esc(sim.subtitle || `${sim.tasks.length} soal besar esai & hitungan · ${durMin} menit · 100 poin`)}</div>
+                </div>
+              </div>
+              <div class="pkg-bottom">
+                <div class="stat-inline">
+                  <span>Tertinggi: <strong>${bestTxt}</strong></span>
+                  <span>Attempt: <strong>${st.attempts.length}</strong></span>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="uasStartWrittenExam(${idx}, 'exam')">Mulai ${durMin}:00</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="uasStartWrittenExam(${idx}, 'practice')">Latihan</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    ` : '';
+
     return `
+      ${writtenSectionHtml}
       <h2 class="section-heading">Paket Campuran Acak (Seluruh Bab)</h2>
       ${mixedCardHtml}
 
@@ -528,6 +580,229 @@
 
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // --- WRITTEN EXAM RUNNER (TIMED ESSAY & CALCULATION SIMULATOR) ---
+  window.uasStartWrittenExam = function (simIdx, mode) {
+    const course = (window.UAS_COURSES || []).find(c => c.id === state.courseId);
+    if (!course) return;
+    const data = window.UAS_DATA_STORE[course.dataKey];
+    const writtenSims = (data.simulations || []).filter(s => s && Array.isArray(s.tasks) && s.tasks.length > 0 && course.id !== 'so-praktikum');
+    const sim = writtenSims[simIdx];
+    if (!sim) return;
+
+    clearExamTimer();
+    state.exam = null;
+    state.lastReview = null;
+    state.writtenReview = null;
+    state.writtenExam = {
+      courseId: course.id,
+      sim,
+      simIdx,
+      mode,
+      idx: 0,
+      answers: {},
+      scores: {},
+      revealed: {},
+      timeLeft: sim.durationSec || 7200,
+      timerId: null,
+      startedAt: Date.now()
+    };
+
+    if (mode === 'exam') {
+      state.writtenExam.timerId = setInterval(() => {
+        if (!state.writtenExam) return;
+        state.writtenExam.timeLeft--;
+        const valEl = document.getElementById('uas-written-timer-val');
+        const boxEl = document.getElementById('uas-written-timer-box');
+        if (valEl) valEl.textContent = fmtTime(Math.max(0, state.writtenExam.timeLeft));
+        if (boxEl) boxEl.classList.toggle('warn', state.writtenExam.timeLeft <= 600);
+        if (state.writtenExam.timeLeft <= 0) {
+          clearExamTimer();
+          window.uasFinishWrittenExam(true);
+        }
+      }, 1000);
+    }
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.uasWrittenInput = function (taskNo, val) {
+    if (!state.writtenExam) return;
+    state.writtenExam.answers[taskNo] = val;
+  };
+  window.uasWrittenToggleKey = function (taskNo) {
+    if (!state.writtenExam) return;
+    state.writtenExam.revealed[taskNo] = !state.writtenExam.revealed[taskNo];
+    render();
+  };
+  window.uasWrittenSetScore = function (taskNo, pts) {
+    if (!state.writtenExam) return;
+    state.writtenExam.scores[taskNo] = Number(pts);
+    render();
+  };
+  window.uasWrittenJump = function (newIdx) {
+    if (!state.writtenExam) return;
+    if (newIdx >= 0 && newIdx < state.writtenExam.sim.tasks.length) {
+      state.writtenExam.idx = newIdx;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+  window.uasExitWrittenExam = function () {
+    clearExamTimer();
+    state.writtenExam = null;
+    state.writtenReview = null;
+    render();
+  };
+  window.uasFinishWrittenExam = function (autoTimeout) {
+    if (!state.writtenExam) return;
+    clearExamTimer();
+    const { courseId, sim, simIdx, mode, answers, scores, startedAt } = state.writtenExam;
+    let earned = 0;
+    let maxPts = 0;
+    const details = sim.tasks.map((t, i) => {
+      const pts = Number(t.points || Math.round(100 / sim.tasks.length));
+      const sc = scores[t.no] !== undefined ? Number(scores[t.no]) : 0;
+      earned += sc;
+      maxPts += pts;
+      return { task: t, maxPts: pts, score: sc, userAns: answers[t.no] || '' };
+    });
+    const finalScore = maxPts > 0 ? Math.round((earned / maxPts) * 100) : 0;
+    const elapsedSec = Math.round((Date.now() - startedAt) / 1000);
+    const wId = sim.id || `written-${courseId}-${simIdx + 1}`;
+    const stats = loadJSON(STATS_KEY);
+    if (!stats[wId]) stats[wId] = { attempts: [], best: null };
+    stats[wId].attempts.push({ score: finalScore, mode, elapsedSec, date: new Date().toLocaleString('id-ID') });
+    if (stats[wId].best === null || finalScore > stats[wId].best) stats[wId].best = finalScore;
+    saveJSON(STATS_KEY, stats);
+
+    state.writtenReview = {
+      courseId, sim, simIdx, mode, score: finalScore, earned, maxPts, elapsedSec, autoTimeout, details, best: stats[wId].best
+    };
+    state.writtenExam = null;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  function renderWrittenExamRunner() {
+    const { sim, mode, idx, answers, scores, revealed, timeLeft } = state.writtenExam;
+    const task = sim.tasks[idx];
+    const total = sim.tasks.length;
+    const maxPts = Number(task.points || Math.round(100 / total));
+    const curScore = scores[task.no];
+    const isRev = Boolean(revealed[task.no]);
+    const pct = Math.round(((idx + 1) / total) * 100);
+    const gradedTotal = sim.tasks.reduce((acc, t) => acc + (scores[t.no] !== undefined ? Number(scores[t.no]) : 0), 0);
+    const scoreSteps = [0, Math.round(maxPts * 0.25), Math.round(maxPts * 0.5), Math.round(maxPts * 0.75), maxPts];
+
+    const navBtns = sim.tasks.map((t, i) => {
+      let cls = 'nav-num';
+      if (i === idx) cls += ' current';
+      else if (scores[t.no] !== undefined) cls += (scores[t.no] >= (Number(t.points || 20) * 0.7) ? ' rev-ok' : ' rev-bad');
+      else if (answers[t.no] && answers[t.no].trim()) cls += ' answered';
+      return `<button type="button" class="${cls}" onclick="uasWrittenJump(${i})">${t.no}</button>`;
+    }).join('');
+
+    return `
+      <div class="exam-layout">
+        <div class="q-card">
+          <div class="q-top">
+            <div class="q-meta">
+              <span class="chip accent">Soal ${idx + 1} / ${total}</span>
+              <span class="chip">Esai &amp; Hitungan</span>
+              <span class="chip">${maxPts} Poin</span>
+            </div>
+            <span style="font-size:0.82rem; font-weight:700; color:var(--muted);">${esc(sim.title)}</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+          ${task.title ? `<div style="font-size:0.9rem; font-weight:800; color:var(--primary); margin-bottom:6px;">${esc(task.title)}</div>` : ''}
+          <div class="q-text" style="white-space:pre-line; line-height:1.6;">${fmtCode(task.prompt)}</div>
+          <textarea rows="8" class="text-area" style="margin-top:12px;"
+            placeholder="Tulis langkah kerja, pembuktian, atau jawaban esaimu di sini (atau kerjakan di kertas lalu cek kunci di bawah)..."
+            oninput="uasWrittenInput(${task.no}, this.value)">${esc(answers[task.no] || '')}</textarea>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px;">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="uasWrittenToggleKey(${task.no})">
+              ${isRev ? 'Sembunyikan Kunci' : 'Buka Kunci &amp; Nilai Mandiri'}
+            </button>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span style="font-size:0.8rem; font-weight:700; color:var(--muted);">Skor Soal Ini:</span>
+              ${scoreSteps.map(v => `
+                <button type="button" class="btn btn-sm ${curScore === v ? 'btn-primary' : 'btn-ghost'}" onclick="uasWrittenSetScore(${task.no}, ${v})">${v}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${isRev ? `
+            <div class="explain-box ok" style="margin-top:14px;">
+              <div style="font-weight:800; margin-bottom:8px;">Kunci Jawaban, Langkah Kerja &amp; Rubrik (Maks ${maxPts} Poin)</div>
+              <pre class="code-block" style="margin:0; white-space:pre-wrap; line-height:1.55;">${esc(task.answer)}</pre>
+            </div>
+          ` : ''}
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:22px; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="btn btn-ghost btn-sm" ${idx === 0 ? 'disabled' : ''} onclick="uasWrittenJump(${idx - 1})">&larr; Soal Sebelumnya</button>
+            <div class="btn-row">
+              ${idx < total - 1
+                ? `<button type="button" class="btn btn-primary btn-sm" onclick="uasWrittenJump(${idx + 1})">Soal Berikutnya &rarr;</button>`
+                : `<button type="button" class="btn btn-primary btn-sm" onclick="uasFinishWrittenExam(false)">Selesai &amp; Simpan Nilai</button>`
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="side-card">
+          ${mode === 'exam' ? `
+            <div id="uas-written-timer-box" class="timer-box ${timeLeft <= 600 ? 'warn' : ''}">
+              <span class="timer-label">SISA WAKTU</span>
+              <span id="uas-written-timer-val" class="timer-val">${fmtTime(timeLeft)}</span>
+            </div>
+          ` : `
+            <div class="timer-box">
+              <span class="timer-label">MODE LATIHAN</span>
+              <span class="timer-val" style="font-size:0.9rem;">Tanpa Timer</span>
+            </div>
+          `}
+          <div style="font-size:0.82rem; font-weight:700; color:var(--text-2);">Skor Sementara: ${gradedTotal} / 100</div>
+          <div class="nav-grid">${navBtns}</div>
+          <div style="display:grid; gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="uasFinishWrittenExam(false)">Selesai &amp; Simpan Nilai</button>
+            <button type="button" class="btn btn-ghost btn-sm" style="width:100%;" onclick="uasExitWrittenExam()">Keluar ke Daftar Paket</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderWrittenExamResults() {
+    const r = state.writtenReview;
+    return `
+      <div class="card" style="margin-bottom:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+          <div>
+            <h2 style="font-size:1.3rem;">${r.autoTimeout ? 'Waktu Habis — ' : ''}Hasil ${esc(r.sim.title)}</h2>
+            <div style="font-size:0.86rem; color:var(--muted); margin-top:4px;">Durasi ${fmtTime(r.elapsedSec)} &middot; Skor Mandiri ${r.earned}/${r.maxPts} &middot; Rekor Tertinggi: <strong>${r.best}/100</strong></div>
+          </div>
+          <div style="font-size:2.2rem; font-weight:800; color:var(--primary); font-family:var(--font-mono);">${r.score}<span style="font-size:1rem; color:var(--muted);">/100</span></div>
+        </div>
+        <div class="btn-row" style="margin-top:16px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="uasStartWrittenExam(${r.simIdx}, '${r.mode}')">Kerjakan Ulang</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="uasExitWrittenExam()">Kembali ke Daftar Paket</button>
+        </div>
+      </div>
+      ${r.details.map(d => `
+        <div class="review-item ${d.score >= d.maxPts * 0.7 ? 'ok' : 'bad'}">
+          <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; font-size:0.88rem;">
+            <strong>Soal ${d.task.no}${d.task.title ? ' — ' + esc(d.task.title) : ''}</strong>
+            <span style="font-weight:700;">Skor Mandiri: ${d.score}/${d.maxPts}</span>
+          </div>
+          <div class="q-text" style="font-size:0.93rem; white-space:pre-line; margin-bottom:8px;">${fmtCode(d.task.prompt)}</div>
+          ${d.userAns ? `<div style="font-size:0.85rem; margin-bottom:8px;"><strong>Jawabanmu:</strong><pre class="code-block" style="margin-top:4px; white-space:pre-wrap;">${esc(d.userAns)}</pre></div>` : ''}
+          <div style="font-size:0.85rem;"><strong>Kunci &amp; Pembahasan:</strong><pre class="code-block" style="margin-top:4px; white-space:pre-wrap;">${esc(d.task.answer)}</pre></div>
+        </div>
+      `).join('')}
+    `;
   }
 
   // --- EXAM ACTIONS ---
