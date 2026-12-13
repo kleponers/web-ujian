@@ -10,7 +10,7 @@
 | :--- | :---: | :---: | :--- | :---: | :---: | :--- |
 | **Sistem Operasi** | `KOM1313` | **25%** (+ Praktikum 25%) | UTS 24%, Tugas 21%, Partisipasi 5% | ≥ 80 | **80%** (<80% → UAS = 0) | Buku: Silberschatz 10e. UASP praktikum: 45 soal, 30 menit, 2× attempt, open-book GitHub `os-lab`. |
 | **Sistem Informasi** | `KOM133A` | *(di situs web MK)* | Quiz 1 & 2, Tugas, UTS, UAS | *(standar IPB)* | *(standar IPB)* | Buku: Laudon 15e (2024). Kontrak tidak diunggah di LMS, tautan eksternal ke `sites.google.com/view/kom133a/`. |
-| **Kecerdasan Buatan** | `KOM1327` | *(tidak ada di General LMS)* | Tugas, LKP Praktikum, Project Tugas Akhir | *(standar IPB)* | *(standar IPB)* | Tidak ada file Kontrak/RPS di bagian General LMS. Ada Project Tugas Akhir (Laporan Awal & Akhir). |
+| **Kecerdasan Buatan** | `KOM1327` | **30%** | UTS **30%**, Proyek Akhir (PA) **20%**, Praktikum **10%**, Tugas Perorangan (TP) **10%** | *(standar IPB)* | *(standar IPB)* | PA terdiri dari program komputer, laporan, dan presentasi. |
 | **Analisis Algoritme** | `KOM1303` | **20%** | Portofolio/PBL **40%**, UTS 20%, Tugas Responsi 10%, Partisipasi 10% | ≥ 80 | *(standar IPB)* | Pustaka: CLRS 3rd ed. (2009). Bobot terbesar ada di Portofolio/PBL (40%). |
 | **Komunikasi Data & Jaringan Komputer** | `KOM1314` | **25%** (+ Praktikum 30%) | UTS 25%, Tugas Studi Kasus 15%, Kuis 5%, Praktikum Grup 15% + Individu 15% | ≥ 80 | **80%** (<80% → UAS = 0) | Buku: Leon-Garcia & Widjaja 2nd ed. Tidak ada kuis susulan; perbaikan hanya untuk nilai D/E (maks C). |
 
