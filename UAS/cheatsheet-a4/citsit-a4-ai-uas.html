@@ -20,7 +20,7 @@
     :root {
       --scale-p1: 1.00;
       --scale-p2: 1.00;
-      --base-p1: 10.6px;
+      --base-p1: 9.9px;
       --base-p2: 12.1px;
       --ink: #111827;
       --ink-soft: #374151;
@@ -356,6 +356,7 @@
       <br>4) <strong>Skolemisasi:</strong> hapus $\exists$. Kalau tak di dalam $\forall$, ganti konstanta baru ($C_1$). Kalau di dalam $\forall x$, ganti fungsi $F(x)$.
       <br>5) Buang semua $\forall$. 6) Distribusikan $\lor$ ke $\land$ jadi daftar klausa.</li>
     <li><strong>Resolution Refutation:</strong> negasikan goal ($\neg G$), masukkan ke KB dalam bentuk CNF, lalu resolusikan dua klausa yg punya literal berlawanan ($P$ dan $\neg P$) sampai muncul <strong>klausa kosong ($\square$)</strong> = terbukti.</li>
+    <li><strong>Soundness &amp; Completeness (KPR):</strong> <em>Sound</em> ($KB \vdash \alpha \implies KB \models \alpha$): tak pernah hasilkan kesimpulan salah. <em>Complete</em> ($KB \models \alpha \implies KB \vdash \alpha$): semua kesimpulan benar pasti ditemukan. Forward/Backward Chaining sound &amp; complete utk Horn clauses; Resolusi sound &amp; refutation-complete utk FOL.</li>
   </ul>
 </div>
 
@@ -368,7 +369,8 @@
   </div>
   <ul class="dense-ul">
     <li><strong>Asumsi "Naïve":</strong> semua fitur $x_1,\dots,x_n$ saling bebas bersyarat jika kelas $c$ diketahui: $P(x_1,\dots,x_n \mid c) = \prod P(x_i \mid c)$.</li>
-    <li><strong>Kenapa perlu Laplace Smoothing (+1):</strong> mencegah hasil perkalian jadi 0 saat ada kata/fitur yang belum pernah muncul di kelas $c$.</li>
+    <li><strong>Kenapa perlu Laplace Smoothing (+1):</strong> cegah perkalian jadi 0 saat fitur belum pernah muncul di kelas $c$. Ingat: $|V|$ / $K_j$ = jumlah nilai unik <strong>tiap fitur</strong> (bisa beda antar fitur!).</li>
+    <li><strong>Generatif vs Diskriminatif (KPR):</strong> <em>Generatif</em> pelajari $P(X,Y)$ / cara data terbentuk, bisa generate sampel (Naïve Bayes, BN, GAN, VAE). <em>Diskriminatif</em> langsung pelajari batas $P(Y\mid X)$ (Decision Tree, NN/MLP, CNN, SVM).</li>
   </ul>
   <table class="mini-tbl">
     <thead><tr><th>Metrik Uji Medis</th><th>Rumus</th><th>Makna Cepat</th></tr></thead>
