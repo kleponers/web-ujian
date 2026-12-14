@@ -53,7 +53,7 @@ window.UAS_COURSES = [
     accent: '#10b981',
     accentSoft: 'rgba(16, 185, 129, 0.14)',
     status: 'ready',
-    examInfo: '70 soal Exam IPB (3 paket + FigJam Bang Syafiq) · Pembahasan per-opsi · Cheat Sheet A4 Siap',
+    examInfo: '110 soal Exam IPB (4 paket · +Prediksi Final 40 Soal 120 mnt) · Pembahasan per-opsi · Cheat Sheet A4 Siap',
     repoUrl: 'https://class.ipb.ac.id/course/view.php?id=793',
     repoLabel: 'LMS CLASS-IPB',
     a4CheatsheetUrl: 'cheatsheet-a4/citsit-a4-analgor-uas.html',
