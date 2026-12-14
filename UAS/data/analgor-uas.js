@@ -1288,75 +1288,75 @@ window.UAS_DATA_STORE.analgor = {
         },
         {
           "id": 16,
-          "type": "tf",
+          "type": "bs",
           "bab": "11",
           "points": 5,
           "q": "Pada pseudocode Backtracking `boolean solve(Node n)` (UAS 2022 & Kuis LMS), jika `n` adalah simpul daun (`leaf node`) yang BUKAN `goal node`, maka fungsi langsung mengembalikan `false` untuk memicu proses backtrack ke simpul induk.",
           "answer": true,
           "explain": "Benar! Baris (2)-(4) pada pseudocode standar Backtracking mengecek `if n is a leaf node { if the leaf is a goal node, return true; else return false; }`. Mengembalikan `false` memberi sinyal jalan buntu sehingga induknya mencoba cabang anak berikutnya.",
-          "optionExplain": [
-            "Benar. Jika simpul daun bukan solusi (goal node), fungsi mengembalikan false agar pencarian mundur (backtrack) dan mencoba cabang lain.",
-            "Salah. Justru itulah mekanisme base case yang menghentikan cabang buntu dan memicu backtracking."
-          ]
+          "optionExplain": {
+            "true": "Benar. Jika simpul daun bukan solusi (goal node), fungsi mengembalikan false agar pencarian mundur (backtrack) dan mencoba cabang lain.",
+            "false": "Salah. Justru itulah mekanisme base case yang menghentikan cabang buntu dan memicu backtracking."
+          }
         },
         {
           "id": 17,
-          "type": "tf",
+          "type": "bs",
           "bab": "12",
           "points": 5,
           "q": "Algoritma Dijkstra selalu menghasilkan jarak terpendek yang benar pada graf berarah meskipun graf tersebut memiliki sisi berbobot negatif, asalkan tidak terdapat negative-weight cycle.",
           "answer": false,
           "explain": "Salah! Dijkstra bersifat Greedy: begitu sebuah simpul ditandai final, jaraknya dianggap sudah minimum dan tidak pernah diperbarui lagi. Jika ada bobot sisi negatif (meski tanpa siklus negatif), jalur lain di masa depan bisa menghasilkan jarak lebih pendek sehingga Dijkstra gagal. Untuk bobot negatif, gunakan Bellman-Ford.",
-          "optionExplain": [
-            "Salah. Dijkstra dapat gagal walau hanya ada satu sisi berbobot negatif tanpa siklus negatif.",
-            "Benar (pernyataan salah). Syarat mutlak Dijkstra adalah semua bobot sisi non-negatif (>= 0); untuk bobot negatif wajib memakai Bellman-Ford."
-          ]
+          "optionExplain": {
+            "true": "Salah. Dijkstra dapat gagal walau hanya ada satu sisi berbobot negatif tanpa siklus negatif.",
+            "false": "Benar (pernyataan salah). Syarat mutlak Dijkstra adalah semua bobot sisi non-negatif (>= 0); untuk bobot negatif wajib memakai Bellman-Ford."
+          }
         },
         {
           "id": 18,
-          "type": "tf",
+          "type": "bs",
           "bab": "10",
           "points": 5,
           "q": "Algoritma Greedy untuk Coin Change selalu menghasilkan jumlah koin minimum untuk SEMUA jenis himpunan denominasi koin.",
           "answer": false,
           "explain": "Salah! Greedy hanya optimal pada sistem koin kanonik (seperti rupiah/dolar atau Galleon-Sickle-Knut). Pada sistem koin non-kanonik seperti {1, 3, 4} dengan target 6, Greedy memilih 4 + 1 + 1 (3 koin), sedangkan solusi optimal (DP) adalah 3 + 3 (2 koin).",
-          "optionExplain": [
-            "Salah. Ada banyak counterexample sistem koin non-kanonik seperti {1, 3, 4} untuk target 6.",
-            "Benar (pernyataan salah). Untuk denominasi sembarang, wajib menggunakan Dynamic Programming agar dijamin optimal."
-          ]
+          "optionExplain": {
+            "true": "Salah. Ada banyak counterexample sistem koin non-kanonik seperti {1, 3, 4} untuk target 6.",
+            "false": "Benar (pernyataan salah). Untuk denominasi sembarang, wajib menggunakan Dynamic Programming agar dijamin optimal."
+          }
         },
         {
           "id": 19,
-          "type": "tf",
+          "type": "bs",
           "bab": "13",
           "points": 5,
           "q": "Dalam teori kompleksitas komputasi, singkatan \"NP\" berarti \"Non-Polynomial\" yaitu masalah yang tidak dapat diselesaikan dalam waktu polinomial.",
           "answer": false,
           "explain": "Salah (Jebakan paling terkenal di Bab 13!). NP adalah singkatan dari \"Nondeterministic Polynomial\" — himpunan masalah keputusan yang solusinya dapat diverifikasi dalam waktu polinomial (atau diselesaikan dalam waktu polinomial oleh mesin Turing nondeterministik). Semua masalah di P juga berada di NP (P subseteq NP).",
-          "optionExplain": [
-            "Salah. NP bukan \"Non-Polynomial\"; bahkan seluruh masalah polinomial (kelas P) termasuk di dalam NP.",
-            "Benar (pernyataan salah). NP berarti Nondeterministic Polynomial."
-          ]
+          "optionExplain": {
+            "true": "Salah. NP bukan \"Non-Polynomial\"; bahkan seluruh masalah polinomial (kelas P) termasuk di dalam NP.",
+            "false": "Benar (pernyataan salah). NP berarti Nondeterministic Polynomial."
+          }
         },
         {
           "id": 20,
-          "type": "tf",
+          "type": "bs",
           "bab": "08",
           "points": 5,
           "q": "Merge Sort memiliki kompleksitas waktu worst-case `Theta(n log n)` dan bersifat `stable`, sedangkan Quick Sort standar bersifat `in-place` tetapi memiliki worst-case `Theta(n^2)`.",
           "answer": true,
           "explain": "Benar! Merge Sort selalu membagi array tepat dua sama besar sehingga worst-case tetap Theta(n log n) dan menjaga urutan elemen bernilai sama (stable), namun butuh array bantu O(n). Quick Sort standar melakukan partisi langsung di tempat (in-place) tetapi jatuh ke Theta(n^2) jika partisi selalu timpang (misalnya array terurut dengan pivot ujung).",
-          "optionExplain": [
-            "Benar. Semua sifat Merge Sort (worst-case Theta(n log n), stable) dan Quick Sort standar (in-place, worst-case Theta(n^2)) pada pernyataan ini tepat.",
-            "Salah. Pernyataan tersebut sepenuhnya benar sesuai analisis Merge Sort dan Quick Sort."
-          ]
+          "optionExplain": {
+            "true": "Benar. Semua sifat Merge Sort (worst-case Theta(n log n), stable) dan Quick Sort standar (in-place, worst-case Theta(n^2)) pada pernyataan ini tepat.",
+            "false": "Salah. Pernyataan tersebut sepenuhnya benar sesuai analisis Merge Sort dan Quick Sort."
+          }
         }
       ]
     },
     {
       "id": "analgor-uas-p4",
       "title": "Paket 4: Prediksi Final Exam IPB (40 Soal · 120 Menit)",
-      "subtitle": "Prediksi Paling Besar Kemungkinan Keluar • Bab 8–13 • Tanpa Kalkulator",
+      "subtitle": "24 PG + 8 Benar/Salah + 8 Isian Singkat • 120 Menit • Tanpa Kalkulator",
       "durationSec": 7200,
       "questions": [
         {
@@ -1403,24 +1403,16 @@ window.UAS_DATA_STORE.analgor = {
         },
         {
           "id": 3,
-          "type": "pg",
+          "type": "bs",
           "bab": "08",
           "points": 2,
-          "q": "Manakah di antara relasi rekurensi berikut yang TIDAK DAPAT diselesaikan dengan Master Theorem standar?",
-          "options": [
-            "T(n) = 3T(n/3) + n/2",
-            "T(n) = 7T(n/3) + n^2",
-            "T(n) = 64T(n/8) - n^2 log n",
-            "T(n) = 6T(n/3) + n^3 log n"
-          ],
-          "answer": 2,
-          "explain": "Master Theorem mensyaratkan f(n) positif secara asimptotik. Pada T(n) = 64T(n/8) - n^2 log n, suku f(n) = -n^2 log n bernilai negatif sehingga Master Theorem tidak berlaku.",
-          "optionExplain": [
-            "Salah. Bisa diselesaikan dengan Kasus 2: n^(log_3 3) = n dan f(n) = Theta(n) -> Theta(n log n).",
-            "Salah. Bisa diselesaikan dengan Kasus 3: log_3 7 ≈ 1.77 < 2 -> Theta(n^2).",
-            "Benar. Fungsi f(n) = -n^2 log n bernilai negatif, melanggar syarat Master Theorem.",
-            "Salah. Bisa diselesaikan dengan Kasus 3: log_3 6 ≈ 1.63 < 3 -> Theta(n^3 log n)."
-          ]
+          "q": "Relasi rekurensi `T(n) = 64T(n/8) - n^2 log n` dapat diselesaikan menggunakan Master Theorem Kasus 1 karena `n^(log_8 64) = n^2`.",
+          "answer": false,
+          "explain": "Salah. Master Theorem mensyaratkan fungsi `f(n)` bernilai positif secara asimptotik. Karena `f(n) = -n^2 log n` bernilai negatif, Master Theorem tidak dapat diterapkan.",
+          "optionExplain": {
+            "true": "Keliru. Tanda minus pada `-n^2 log n` melanggar syarat dasar `f(n) > 0` pada Master Theorem.",
+            "false": "Tepat. Master Theorem gagal apabila `f(n)` bernilai negatif."
+          }
         },
         {
           "id": 4,
@@ -1466,65 +1458,48 @@ window.UAS_DATA_STORE.analgor = {
         },
         {
           "id": 6,
-          "type": "pg",
+          "type": "isian",
           "bab": "08",
           "points": 3,
-          "q": "Jumlah perbandingan eksak untuk mencari nilai minimum dan maksimum sekaligus pada array berukuran `n = 16` menggunakan algoritma Divide and Conquer (`MinMax`) adalah ...",
-          "options": [
-            "16 perbandingan",
-            "22 perbandingan",
-            "30 perbandingan",
-            "32 perbandingan"
+          "q": "Berapakah jumlah perbandingan eksak untuk mencari nilai minimum dan maksimum sekaligus pada array berukuran `n = 16` menggunakan algoritma Divide and Conquer (`MinMax`)? (Tulis angkanya saja)",
+          "accepted": [
+            "22",
+            "22 perbandingan"
           ],
-          "answer": 1,
+          "displayAnswer": "22",
           "explain": "Rumus eksak jumlah perbandingan MinMax Divide & Conquer untuk n = 2^k adalah (3n/2) - 2. Untuk n = 16: (3 * 16 / 2) - 2 = 24 - 2 = 22 perbandingan (lebih hemat dibanding metode naif 2n - 2 = 30).",
-          "optionExplain": [
-            "Salah. 16 perbandingan terlalu kecil untuk mencari min dan max sekaligus.",
-            "Benar. (3 * 16 / 2) - 2 = 24 - 2 = 22 perbandingan.",
-            "Salah. 30 = 2n - 2 adalah jumlah perbandingan algoritma iteratif biasa (tanpa Divide & Conquer).",
-            "Salah. 32 = 2n bahkan lebih boros dari metode iteratif naif."
+          "wrongTraps": [
+            "Menjawab `30` (rumus `2n - 2`): itu jumlah perbandingan metode iteratif naif, bukan Divide & Conquer.",
+            "Menjawab `24` (`3n/2`): lupa mengurangkan `2` dari base case `T(2) = 1`."
           ]
         },
         {
           "id": 7,
-          "type": "pg",
+          "type": "bs",
           "bab": "08",
           "points": 2,
-          "q": "Semua pernyataan berikut mengenai perbedaan Divide & Conquer (DnC) dan Dynamic Programming (DP) adalah BENAR, KECUALI ...",
-          "options": [
-            "Submasalah pada DnC bersifat independen (tidak saling tumpang tindih)",
-            "DP menyelesaikan submasalah yang saling tumpang tindih (overlapping subproblems)",
-            "Teknik memoization sering diterapkan pada algoritma Divide & Conquer standar seperti Merge Sort",
-            "Algoritma Strassen dan Closest Pair termasuk paradigma Divide & Conquer"
-          ],
-          "answer": 2,
-          "explain": "Memoization digunakan pada Dynamic Programming (Top-Down) untuk menyimpan hasil submasalah yang dipanggil berulang kali. Pada DnC seperti Merge Sort, setiap subarray unik dan tidak pernah dihitung ulang sehingga memoization tidak berguna.",
-          "optionExplain": [
-            "Salah (pernyataan benar). Ciri utama DnC memang submasalah yang saling bebas.",
-            "Salah (pernyataan benar). Overlapping subproblems adalah syarat utama DP.",
-            "Benar (pernyataan salah/KECUALI). Memoization adalah ciri DP, bukan Divide & Conquer.",
-            "Salah (pernyataan benar). Strassen O(n^2.807) dan Closest Pair O(n log n) keduanya algoritma DnC klasik."
-          ]
+          "q": "Teknik memoization (menyimpan hasil submasalah dalam tabel/cache) sangat efektif diterapkan pada algoritma Divide & Conquer standar seperti Merge Sort karena submasalahnya saling tumpang tindih.",
+          "answer": false,
+          "explain": "Salah. Submasalah pada Merge Sort (Divide & Conquer) bersifat independen (tidak pernah dihitung berulang), sehingga memoization tidak berguna. Memoization adalah teknik untuk Dynamic Programming (Top-Down).",
+          "optionExplain": {
+            "true": "Keliru. Overlapping subproblems adalah ciri Dynamic Programming, bukan Divide & Conquer.",
+            "false": "Tepat. Memoization hanya efektif pada Dynamic Programming, bukan Divide & Conquer."
+          }
         },
         {
           "id": 8,
-          "type": "pg",
+          "type": "isian",
           "bab": "09",
           "points": 3,
-          "q": "[Kasus 0/1 Knapsack — No. 8–9] Kapasitas tas maksimum `W = 10 kg` dengan 4 item: Item 1 `(w=4, p=14)`, Item 2 `(w=3, p=11)`, Item 3 `(w=5, p=18)`, Item 4 `(w=2, p=7)`. Profit maksimum yang dapat diperoleh adalah ...",
-          "options": [
-            "32",
-            "34",
-            "36",
-            "39"
+          "q": "[Kasus 0/1 Knapsack — No. 8–9] Kapasitas tas maksimum `W = 10 kg` dengan 4 item: Item 1 `(w=4, p=14)`, Item 2 `(w=3, p=11)`, Item 3 `(w=5, p=18)`, Item 4 `(w=2, p=7)`. Berapakah profit maksimum yang dapat diperoleh? (Tulis angkanya saja)",
+          "accepted": [
+            "36"
           ],
-          "answer": 2,
+          "displayAnswer": "36",
           "explain": "Cek kombinasi dengan total bobot <= 10: Item 2+3+4 memiliki bobot 3+5+2 = 10 kg dengan profit 11+18+7 = 36. Kombinasi lain: Item 1+3 (w=9, p=32), Item 1+2+4 (w=9, p=32). Jadi profit maksimum = 36.",
-          "optionExplain": [
-            "Salah. 32 adalah profit dari Item 1 + Item 3 (bobot 9) atau Item 1 + Item 2 + Item 4 (bobot 9), masih bisa lebih besar.",
-            "Salah. Tidak ada kombinasi layak berprofit 34 yang mengalahkan 36.",
-            "Benar. Item 2 (3,11) + Item 3 (5,18) + Item 4 (2,7) tepat berbobot 10 kg dengan profit 36.",
-            "Salah. Untuk mencapai 39 (misal Item 1+2+3 = 43) bobotnya melebihi kapasitas 10 kg."
+          "wrongTraps": [
+            "Menjawab `32`: kombinasi Item 1+3 (bobot 9) atau Item 1+2+4 (bobot 9) belum optimal.",
+            "Menjawab `43`: total bobot Item 1+2+3 adalah 12 kg > 10 kg (melebihi kapasitas)."
           ]
         },
         {
@@ -1571,23 +1546,18 @@ window.UAS_DATA_STORE.analgor = {
         },
         {
           "id": 11,
-          "type": "pg",
+          "type": "isian",
           "bab": "09",
           "points": 3,
-          "q": "[Kasus MCM — Lanjutan] Dengan vektor dimensi `p = [5, 10, 3, 12, 5]`, berapakah biaya perkalian skalar MINIMUM total `m[1,4]` untuk mengalikan `A x B x C x D`?",
-          "options": [
-            "330",
-            "405",
-            "580",
-            "630"
+          "q": "[Kasus MCM — Lanjutan] Dengan vektor dimensi `p = [5, 10, 3, 12, 5]` (`A(5x10), B(10x3), C(3x12), D(12x5)`), berapakah biaya perkalian skalar MINIMUM total `m[1,4]` untuk `A x B x C x D`? (Tulis angkanya saja)",
+          "accepted": [
+            "405"
           ],
-          "answer": 1,
+          "displayAnswer": "405",
           "explain": "Panjang 2: m[1,2]=150, m[2,3]=360, m[3,4]=180. Panjang 3: m[1,3]=min(0+360+600, 150+0+180)=330 (k=2); m[2,4]=min(0+180+150, 360+0+600)=330 (k=2). Panjang 4: m[1,4]=min(k=1: 0+330+5*10*5=580; k=2: 150+180+5*3*5=405; k=3: 330+0+5*12*5=630) = 405.",
-          "optionExplain": [
-            "Salah. 330 adalah nilai m[1,3] atau m[2,4] (hanya 3 matriks), belum mengalikan matriks ke-4.",
-            "Benar. Titik potong k=2 menghasilkan 150 + 180 + (5 * 3 * 5) = 330 + 75 = 405.",
-            "Salah. 580 adalah biaya untuk titik potong k=1 yaitu A(B(CD)), masih lebih mahal dari 405.",
-            "Salah. 630 adalah biaya untuk titik potong k=3 yaitu ((AB)C)D, paling mahal."
+          "wrongTraps": [
+            "Menjawab `580` (`k=1`: `A(B(CD))`) atau `630` (`k=3`: `((AB)C)D`): masih lebih mahal dibanding `k=2` (`(AB)(CD)` = `150 + 180 + 75 = 405`).",
+            "Menjawab `330`: itu baru biaya 3 matriks (`m[1,3]` atau `m[2,4]`), belum mengalikan matriks ke-4."
           ]
         },
         {
@@ -1634,23 +1604,19 @@ window.UAS_DATA_STORE.analgor = {
         },
         {
           "id": 14,
-          "type": "pg",
+          "type": "isian",
           "bab": "09",
           "points": 2,
-          "q": "[Kasus LCS — Lanjutan] String LCS yang diperoleh dari hasil traceback tabel DP `X = \"AGGTAB\"` dan `Y = \"GXTXAYB\"` adalah ...",
-          "options": [
-            "AGTB",
+          "q": "[Kasus LCS — Lanjutan] Tuliskan string Longest Common Subsequence (LCS) hasil traceback untuk `X = \"AGGTAB\"` dan `Y = \"GXTXAYB\"`! (Tulis huruf kapital tanpa spasi)",
+          "accepted": [
             "GTAB",
-            "GGAB",
-            "GTAX"
+            "gtab"
           ],
-          "answer": 1,
+          "displayAnswer": "GTAB",
           "explain": "Saat traceback dari sel pojok kanan bawah c[6,7] = 4, huruf dicatat hanya ketika x_i == y_j (panah diagonal). Huruf yang cocok berurutan dari kiri ke kanan adalah G, T, A, B -> \"GTAB\".",
-          "optionExplain": [
-            "Salah. Di string Y = \"GXTXAYB\", huruf A muncul SETELAH G dan T, bukan sebelum G.",
-            "Benar. G-T-A-B muncul berurutan baik di \"AGGTAB\" maupun di \"GXTXAYB\".",
-            "Salah. String Y hanya memiliki satu huruf G, tidak mungkin ada \"GG\".",
-            "Salah. Huruf X tidak ada di string \"AGGTAB\"."
+          "wrongTraps": [
+            "Menjawab `AGTB`: pada string `Y = \"GXTXAYB\"`, huruf `A` muncul setelah `G` dan `T`, bukan di depan.",
+            "Menjawab `GGAB`: string `Y` hanya memiliki satu huruf `G`."
           ]
         },
         {
@@ -1676,44 +1642,32 @@ window.UAS_DATA_STORE.analgor = {
         },
         {
           "id": 16,
-          "type": "pg",
+          "type": "bs",
           "bab": "09",
           "points": 2,
-          "q": "Pada masalah Coin Change dengan himpunan koin `{1, 3, 4}` untuk menukar nilai `6`, perbandingan hasil algoritma Greedy dan Dynamic Programming adalah ...",
-          "options": [
-            "Greedy menghasilkan 2 koin dan DP menghasilkan 2 koin",
-            "Greedy menghasilkan 3 koin (4+1+1), sedangkan DP menghasilkan 2 koin (3+3)",
-            "Greedy menghasilkan 2 koin (3+3), sedangkan DP menghasilkan 3 koin (4+1+1)",
-            "Keduanya gagal menemukan solusi untuk nilai 6"
-          ],
-          "answer": 1,
-          "explain": "Sistem koin {1, 3, 4} bersifat non-kanonik. Greedy langsung mengambil koin terbesar <= 6 yaitu 4, tersisa 2 sehingga ambil 1+1 (total 3 koin). DP memeriksa semua submasalah dan menemukan solusi optimal 3+3 (2 koin).",
-          "optionExplain": [
-            "Salah. Greedy selalu mengambil koin 4 terlebih dahulu, sehingga tidak bisa mendapatkan 2 koin.",
-            "Benar. Ini counterexample klasik yang membuktikan Greedy tidak selalu optimal untuk Coin Change non-kanonik.",
-            "Salah. Terbalik: DP yang pasti menemukan solusi optimal 2 koin (3+3).",
-            "Salah. Keduanya menghasilkan solusi valid bernilai 6, hanya saja Greedy tidak optimal."
-          ]
+          "q": "Pada masalah Coin Change dengan himpunan koin `{1, 3, 4}` untuk menukar nilai `6`, algoritma Greedy menghasilkan jumlah koin yang sama optimalnya dengan Dynamic Programming.",
+          "answer": false,
+          "explain": "Salah. Himpunan `{1, 3, 4}` bersifat non-kanonik: Greedy memilih `4 + 1 + 1` (3 koin), sedangkan solusi optimal DP adalah `3 + 3` (2 koin).",
+          "optionExplain": {
+            "true": "Keliru. Greedy mengambil koin 4 terlebih dahulu sehingga butuh 3 koin, kalah dari DP (2 koin).",
+            "false": "Tepat. Sistem koin non-kanonik `{1, 3, 4}` adalah counterexample klasik kegagalan Greedy."
+          }
         },
         {
           "id": 17,
-          "type": "pg",
+          "type": "isian",
           "bab": "10",
           "points": 3,
-          "q": "Diketahui mata uang kanonik: `1 Emas = 10 Perak`, `1 Perak = 25 Perunggu`. Dengan algoritma Greedy, jumlah koin minimum untuk menukar `783 Perunggu` adalah ...",
-          "options": [
-            "10 koin",
-            "12 koin",
-            "14 koin",
-            "16 koin"
+          "q": "Diketahui mata uang kanonik: `1 Emas = 10 Perak` dan `1 Perak = 25 Perunggu`. Menggunakan algoritma Greedy, berapakah jumlah koin MINIMUM untuk menukar `783 Perunggu`? (Tulis angkanya saja)",
+          "accepted": [
+            "12",
+            "12 koin"
           ],
-          "answer": 1,
+          "displayAnswer": "12",
           "explain": "Konversi ke Perunggu: 1 Emas = 10 * 25 = 250 Perunggu, 1 Perak = 25, 1 Perunggu = 1. Bagi dari terbesar: floor(783 / 250) = 3 Emas (750), sisa 33. Lalu floor(33 / 25) = 1 Perak (25), sisa 8 Perunggu. Total koin = 3 + 1 + 8 = 12 koin.",
-          "optionExplain": [
-            "Salah. 10 koin tidak cukup untuk menyusun sisa 8 Perunggu setelah 3 Emas dan 1 Perak.",
-            "Benar. 3 Emas (750) + 1 Perak (25) + 8 Perunggu (8) = 783, total 3 + 1 + 8 = 12 koin.",
-            "Salah. 14 koin terlalu banyak; cek ulang pembagian 783 / 250 = 3 sisa 33.",
-            "Salah. 16 koin tidak optimal."
+          "wrongTraps": [
+            "Salah mengonversi 1 Emas: `10 * 25 = 250 Perunggu`, bukan `200` atau `2500`.",
+            "Hanya menuliskan jumlah Emas (`3`) atau sisa Perunggu (`8`), lupa menjumlahkan `3 + 1 + 8 = 12`."
           ]
         },
         {
@@ -1760,44 +1714,31 @@ window.UAS_DATA_STORE.analgor = {
         },
         {
           "id": 20,
-          "type": "pg",
+          "type": "bs",
           "bab": "10",
           "points": 2,
-          "q": "Pada Activity Selection Problem, mengapa memilih aktivitas berdasarkan \"durasi paling singkat\" TIDAK selalu menghasilkan solusi optimal?",
-          "options": [
-            "Karena kompleksitas pengurutannya menjadi O(n^2)",
-            "Karena aktivitas berdurasi singkat bisa berada tepat di tengah sehingga memblokir dua aktivitas lain yang lebih menguntungkan",
-            "Karena aktivitas berdurasi singkat selalu dimulai paling akhir",
-            "Karena algoritma Greedy tidak boleh menggunakan pengurutan"
-          ],
-          "answer": 1,
-          "explain": "Contoh counterexample: A(1,5), B(4,6), C(5,9). B berdurasi paling singkat (2 jam), tetapi jika B dipilih maka A dan C keduanya terblokir (hanya dapat 1 aktivitas), padahal memilih A dan C memberi 2 aktivitas.",
-          "optionExplain": [
-            "Salah. Pengurutan berdasarkan durasi tetap O(n log n), masalahnya ada pada kebenaran (optimality), bukan kecepatan.",
-            "Benar. Counterexample A(1,5), B(4,6), C(5,9) membuktikan memilih durasi terpendek (B) memblokir A dan C.",
-            "Salah. Aktivitas singkat bisa berada di awal, tengah, maupun akhir.",
-            "Salah. Hampir semua algoritma Greedy (termasuk Activity Selection by finish time) justru diawali dengan pengurutan."
-          ]
+          "q": "Pada Activity Selection Problem, memilih aktivitas berdasarkan durasi paling singkat terlebih dahulu selalu menghasilkan jumlah aktivitas maksimum yang optimal.",
+          "answer": false,
+          "explain": "Salah. Counterexample: `A(1,5)`, `B(4,6)`, `C(5,9)`. Memilih durasi terpendek `B` memblokir `A` dan `C` (hanya 1 aktivitas), padahal `A` dan `C` memberi 2 aktivitas. Kriteria Greedy yang optimal adalah waktu selesai (`finish time`) paling awal.",
+          "optionExplain": {
+            "true": "Keliru. Aktivitas pendek di tengah dapat memblokir dua aktivitas di kiri dan kanannya.",
+            "false": "Tepat. Kriteria optimal wajib mengurutkan berdasarkan waktu selesai (`finish time`) paling awal."
+          }
         },
         {
           "id": 21,
-          "type": "pg",
+          "type": "isian",
           "bab": "10",
           "points": 3,
-          "q": "Pada Fractional Knapsack dengan kapasitas `W = 20 kg`, tersedia 4 barang: A `(w=6, p=30)`, B `(w=10, p=40)`, C `(w=8, p=48)`, D `(w=5, p=15)`. Profit maksimum yang dapat diperoleh adalah ...",
-          "options": [
-            "96",
-            "102",
-            "106",
-            "118"
+          "q": "Pada Fractional Knapsack dengan kapasitas `W = 20 kg`, tersedia 4 barang: A `(w=6, p=30)`, B `(w=10, p=40)`, C `(w=8, p=48)`, D `(w=5, p=15)`. Berapakah profit maksimum yang dapat diperoleh? (Tulis angkanya saja)",
+          "accepted": [
+            "102"
           ],
-          "answer": 1,
+          "displayAnswer": "102",
           "explain": "Hitung rasio p/w: C = 48/8 = 6, A = 30/6 = 5, B = 40/10 = 4, D = 15/5 = 3. Ambil C penuh (8 kg, p=48, sisa 12), ambil A penuh (6 kg, p=30, sisa 6), ambil 6/10 dari B (p = 6/10 * 40 = 24). Total = 48 + 30 + 24 = 102.",
-          "optionExplain": [
-            "Salah. 96 terlalu rendah; pastikan rasio C (6) dan A (5) diambil penuh terlebih dahulu.",
-            "Benar. C penuh (48) + A penuh (30) + 6/10 dari B (24) = 102.",
-            "Salah. Cek pecahan B: sisa kapasitas 20 - 8 - 6 = 6 kg, sehingga profit pecahan B = 6 * 4 = 24 (total 102, bukan 106).",
-            "Salah. 118 adalah total profit A+B+C yang bobotnya 24 kg > 20 kg."
+          "wrongTraps": [
+            "Lupa mengurutkan rasio `p/w` (C=6, A=5, B=4, D=3) dan langsung mengambil urut abjad A, B, C.",
+            "Salah menghitung pecahan barang B: sisa kapasitas `20 - 8 - 6 = 6 kg`, sehingga profitnya `(6/10) * 40 = 24` (total `48 + 30 + 24 = 102`)."
           ]
         },
         {
@@ -1865,24 +1806,16 @@ window.UAS_DATA_STORE.analgor = {
         },
         {
           "id": 25,
-          "type": "pg",
+          "type": "bs",
           "bab": "11",
           "points": 2,
-          "q": "Masih pada pseudocode `boolean solve(Node n)`, apa yang terjadi ketika baris `for each child c of n { if solve(c) succeeds, return true }` selesai tanpa ada satu pun anak yang berhasil, lalu mencapai baris `return false`?",
-          "options": [
-            "Program langsung berhenti dengan menyatakan solusi ditemukan",
-            "Sub-pohon berakar di n tidak memiliki solusi, sehingga pencarian mundur (backtrack) ke simpul induk dari n",
-            "Pencarian otomatis beralih dari DFS menjadi BFS",
-            "Semua anak dari n akan diuji ulang dari awal secara acak"
-          ],
-          "answer": 1,
-          "explain": "Jika seluruh anak c dari n mengembalikan false, artinya tidak ada lintasan menuju goal dari n. Mengembalikan false membuat pemanggil (parent dari n) lanjut mencoba cabang anak lainnya (backtrack).",
-          "optionExplain": [
-            "Salah. Return false menandakan kegagalan cabang, bukan keberhasilan.",
-            "Benar. Return false memicu backtrack ke induk n untuk mencoba alternatif cabang berikutnya.",
-            "Salah. Backtracking tetap menggunakan DFS, tidak berubah ke BFS.",
-            "Salah. Cabang yang sudah gagal tidak diuji ulang."
-          ]
+          "q": "Pada pseudocode Backtracking `boolean solve(Node n)`, apabila seluruh anak `c` dari simpul `n` gagal menemukan solusi lalu fungsi mengeksekusi `return false`, maka pencarian akan mundur (backtrack) ke simpul induk dari `n`.",
+          "answer": true,
+          "explain": "Benar. Mengembalikan `false` memberi sinyal bahwa sub-pohon berakar di `n` adalah jalan buntu sehingga induk `n` dapat melanjutkan loop untuk mencoba cabang anak berikutnya.",
+          "optionExplain": {
+            "true": "Tepat. Mekanisme `return false` setelah semua anak gagal itulah yang memicu backtrack ke induk.",
+            "false": "Keliru. Justru itulah cara rekursi DFS pada Backtracking mundur ke level sebelumnya."
+          }
         },
         {
           "id": 26,
@@ -1970,23 +1903,18 @@ window.UAS_DATA_STORE.analgor = {
         },
         {
           "id": 30,
-          "type": "pg",
+          "type": "isian",
           "bab": "11",
           "points": 3,
-          "q": "Pada Backtracking 0/1 Knapsack dengan Bounding Function `B = CurrProfit + GreedyRK(i+1, W - CurrW)` (gaya latihan Bang Syafiq), diketahui `W = 10` dan 4 item sudah terurut rasio `V/W` menurun: `A(w=4, v=24)`, `B(w=3, v=15)`, `C(w=5, v=20)`, `D(w=2, v=6)`. Berapakah nilai batas atas `B` pada simpul akar (root)?",
-          "options": [
-            "39",
-            "45",
-            "51",
-            "59"
+          "q": "Pada Backtracking 0/1 Knapsack dengan Bounding Function `B = CurrProfit + GreedyRK(i+1, W - CurrW)` (gaya Bang Syafiq), diketahui `W = 10` dan 4 item sudah terurut rasio `V/W` menurun: `A(w=4, v=24)`, `B(w=3, v=15)`, `C(w=5, v=20)`, `D(w=2, v=6)`. Berapakah nilai batas atas `B` pada simpul akar (root)? (Tulis angkanya saja)",
+          "accepted": [
+            "51"
           ],
-          "answer": 2,
+          "displayAnswer": "51",
           "explain": "Di root (CurrW=0, CurrP=0), GreedyRK mengisi kapasitas 10 kg secara fractional sesuai urutan V/W: ambil A penuh (4 kg, v=24, sisa 6), ambil B penuh (3 kg, v=15, sisa 3), lalu ambil 3/5 dari C (3/5 * 20 = 12). Jadi B_root = 24 + 15 + 12 = 51.",
-          "optionExplain": [
-            "Salah. 39 hanya menghitung A + B (7 kg) tanpa memanfaatkan sisa 3 kg secara fractional dari item C.",
-            "Salah. 45 = A + B + D (bobot 9 kg), padahal GreedyRK harus memakai item urutan berikutnya yaitu C (rasio 4 > rasio D yaitu 3).",
-            "Benar. 24 + 15 + (3/5 * 20) = 39 + 12 = 51.",
-            "Salah. 59 = A + B + C utuh yang bobotnya 12 kg > 10 kg."
+          "wrongTraps": [
+            "Menjawab `39`: lupa mengisi sisa 3 kg secara fractional dari item C (`(3/5) * 20 = 12`).",
+            "Menjawab `45`: mengambil item D (rasio 3) alih-alih pecahan item C (rasio 4)."
           ]
         },
         {
@@ -2012,23 +1940,18 @@ window.UAS_DATA_STORE.analgor = {
         },
         {
           "id": 32,
-          "type": "pg",
+          "type": "isian",
           "bab": "12",
           "points": 3,
-          "q": "[Kasus Graf MST — No. 32–34] Diberikan graf tak berarah terhubung dengan 7 simpul (`A–G`) dan 10 sisi berbobot: `F-G(1)`, `A-B(2)`, `C-E(2)`, `B-C(3)`, `E-F(3)`, `A-D(4)`, `D-F(4)`, `B-D(5)`, `D-E(6)`, `E-G(7)`. Total bobot Minimum Spanning Tree (MST) graf tersebut adalah ...",
-          "options": [
-            "13",
-            "15",
-            "17",
-            "19"
+          "q": "[Kasus Graf MST — No. 32–34] Diberikan graf tak berarah terhubung dengan 7 simpul (`A–G`) dan 10 sisi berbobot: `F-G(1)`, `A-B(2)`, `C-E(2)`, `B-C(3)`, `E-F(3)`, `A-D(4)`, `D-F(4)`, `B-D(5)`, `D-E(6)`, `E-G(7)`. Berapakah total bobot Minimum Spanning Tree (MST) graf tersebut? (Tulis angkanya saja)",
+          "accepted": [
+            "15"
           ],
-          "answer": 1,
+          "displayAnswer": "15",
           "explain": "Jalankan Kruskal (urut bobot kecil): ambil F-G(1), A-B(2), C-E(2), B-C(3), E-F(3), A-D(4). Sudah terkumpul 6 sisi (7 - 1 = 6) tanpa siklus dan semua 7 simpul terhubung. Total bobot = 1 + 2 + 2 + 3 + 3 + 4 = 15.",
-          "optionExplain": [
-            "Salah. 13 hanya menjumlahkan 5 sisi (1+2+2+3+3=11 belum termasuk simpul D).",
-            "Benar. 6 sisi terpilih: FG(1) + AB(2) + CE(2) + BC(3) + EF(3) + AD(4) = 15.",
-            "Salah. 17 terlalu besar karena mengganti sisi A-D(4) atau lainnya dengan sisi lebih mahal.",
-            "Salah. 19 memasukkan sisi yang tidak optimal atau berlebih."
+          "wrongTraps": [
+            "Menjawab `11` atau `13`: belum menghubungkan simpul D (jumlah sisi MST wajib `V - 1 = 6` sisi).",
+            "Memasukkan sisi `D-F(4)` padahal `A-D(4)` sudah menghubungkan D, sehingga terbentuk 7 sisi (mengandung siklus)."
           ]
         },
         {
@@ -2075,24 +1998,16 @@ window.UAS_DATA_STORE.analgor = {
         },
         {
           "id": 35,
-          "type": "pg",
+          "type": "bs",
           "bab": "12",
           "points": 2,
-          "q": "Manakah pernyataan yang TEPAT membedakan algoritma Kruskal dan algoritma Prim?",
-          "options": [
-            "Solusi parsial Kruskal berupa satu pohon tunggal, sedangkan Prim berupa forest",
-            "Solusi parsial Kruskal berupa forest (kumpulan pohon terpisah yang menyatu), sedangkan Prim selalu menumbuhkan satu pohon tunggal dari satu simpul awal",
-            "Kruskal cocok untuk graf padat (dense), sedangkan Prim cocok untuk graf jarang (sparse)",
-            "Kruskal memakai Dynamic Programming, sedangkan Prim memakai Greedy"
-          ],
-          "answer": 1,
-          "explain": "Kruskal memilih sisi termurah secara global sehingga solusi sementaranya membentuk forest (banyak pohon terpisah) hingga menyatu menjadi satu MST, dan cocok untuk graf sparse O(E log E). Prim menumbuhkan satu pohon tunggal dari satu titik awal dan cocok untuk graf dense.",
-          "optionExplain": [
-            "Salah. Terbalik: Kruskal yang berupa forest dan Prim yang berupa satu pohon tunggal.",
-            "Benar. Ciri khas Kruskal (forest, edge-based) dan Prim (single tree, vertex-based) tepat.",
-            "Salah. Terbalik: Kruskal lebih unggul di graf sparse, Prim (dengan array/matriks O(V^2)) unggul di graf dense.",
-            "Salah. Baik Kruskal maupun Prim sama-sama menggunakan paradigma Greedy."
-          ]
+          "q": "Pada pencarian Minimum Spanning Tree (MST), solusi parsial algoritma Kruskal berupa kumpulan pohon terpisah (*forest*) yang berangsur menyatu, sedangkan solusi parsial algoritma Prim selalu berupa satu pohon tunggal yang tumbuh dari satu simpul awal.",
+          "answer": true,
+          "explain": "Benar. Kruskal memilih sisi termurah secara global dari seluruh graf (sehingga membentuk *forest* sampai tersisa 1 pohon), sementara Prim selalu menambahkan sisi termurah yang terhubung langsung ke pohon tunggal yang sedang tumbuh.",
+          "optionExplain": {
+            "true": "Tepat. Perbedaan struktur solusi parsial Kruskal (*forest*) vs Prim (*single tree*) benar.",
+            "false": "Keliru. Pernyataan tersebut akurat sesuai cara kerja Kruskal dan Prim."
+          }
         },
         {
           "id": 36,
@@ -2117,24 +2032,16 @@ window.UAS_DATA_STORE.analgor = {
         },
         {
           "id": 37,
-          "type": "pg",
+          "type": "bs",
           "bab": "12",
           "points": 2,
-          "q": "Mengapa algoritma Dijkstra gagal pada graf `A->B(2), A->C(5), C->B(-10)` dan algoritma apa yang harus digunakan sebagai penggantinya?",
-          "options": [
-            "Karena ada siklus; ganti dengan Kruskal",
-            "Karena Dijkstra langsung mengunci simpul B dengan jarak 2 dan tidak pernah memperbaruinya lagi meskipun A->C->B = -5; ganti dengan Bellman-Ford (O(VE))",
-            "Karena graf berarah; ganti dengan Prim",
-            "Karena bobot 5 terlalu besar; ganti dengan BFS"
-          ],
-          "answer": 1,
-          "explain": "Dijkstra bersifat Greedy: ia memilih B(2) lebih dulu daripada C(5) lalu mengunci B sebagai final, sehingga tidak melihat jalur A->C->B = 5 + (-10) = -5. Untuk graf dengan bobot sisi negatif, gunakan Bellman-Ford yang merelaksasi seluruh sisi V - 1 kali dalam O(VE).",
-          "optionExplain": [
-            "Salah. Graf tersebut bahkan tidak punya siklus, dan Kruskal adalah algoritma MST bukan Shortest Path.",
-            "Benar. Dijkstra mengunci B=2 secara prematur; Bellman-Ford menangani bobot negatif dengan tepat.",
-            "Salah. Dijkstra memang bekerja di graf berarah, dan Prim adalah untuk MST.",
-            "Salah. BFS hanya untuk graf tak berbobot."
-          ]
+          "q": "Algoritma Dijkstra tetap menghasilkan jarak terpendek yang benar pada graf `A->B(2), A->C(5), C->B(-10)` karena tidak terdapat siklus negatif (*negative-weight cycle*) di dalam graf tersebut.",
+          "answer": false,
+          "explain": "Salah. Dijkstra bersifat Greedy: ia langsung mengunci `B` dengan jarak `2` dan tidak pernah memperbaruinya lagi meskipun jalur `A->C->B` bernilai `5 + (-10) = -5`. Untuk bobot negatif (meski tanpa siklus negatif), wajib pakai Bellman-Ford.",
+          "optionExplain": {
+            "true": "Keliru. Dijkstra gagal begitu ada sisi berbobot negatif, bahkan tanpa siklus negatif.",
+            "false": "Tepat. Syarat mutlak Dijkstra adalah semua bobot sisi non-negatif (`>= 0`)."
+          }
         },
         {
           "id": 38,
@@ -2180,24 +2087,16 @@ window.UAS_DATA_STORE.analgor = {
         },
         {
           "id": 40,
-          "type": "pg",
+          "type": "bs",
           "bab": "13",
           "points": 2,
-          "q": "Pada reduksi polinomial `HCP <=_p TSP` (Hamiltonian Circuit ke Traveling Salesman), cara transformasi yang benar adalah ..., dan status algoritma `Search(A, x)` yang memakai `k = Pilih(1, n)` lalu `Sukses()/Gagal()` adalah ...",
-          "options": [
-            "Beri bobot 0 tiap sisi, cari tur <= n; BUKAN algoritma non-deterministik",
-            "Beri bobot 1 pada tiap sisi graf (tak ada sisi = tak hingga) lalu cari tur TSP dengan total bobot <= n; TERMASUK algoritma non-deterministik (True)",
-            "Beri bobot acak tiap sisi, cari tur >= n; TERMASUK algoritma non-deterministik",
-            "Hapus semua sisi graf; algoritma deterministik O(1)"
-          ],
-          "answer": 1,
-          "explain": "Reduksi HCP <=_p TSP memberi bobot 1 pada setiap sisi yang ada di graf G (dan >1 atau tak hingga jika tidak ada sisi), lalu mencari tur TSP berbiaya <= n (jumlah simpul). Sementara Search(A,x) dengan Pilih(1,n) + Sukses/Gagal adalah contoh klasik algoritma non-deterministik (tahap guessing + verifying).",
-          "optionExplain": [
-            "Salah. Bobotnya 1 (bukan 0) dan Search(A,x) dengan Pilih(1,n) adalah True (non-deterministik).",
-            "Benar. Transformasi HCP <=_p TSP dan klasifikasi algoritma non-deterministik keduanya tepat.",
-            "Salah. Bobot harus seragam 1 dengan batas <= n, bukan acak >= n.",
-            "Salah. Menghapus sisi merusak struktur graf dan operasi Pilih(1,n) bersifat non-deterministik."
-          ]
+          "q": "Algoritma `Search(A, x)` yang memilih indeks secara acak dengan `k = Pilih(1, n)` lalu memeriksa `if (A[k] == x) then Sukses() else Gagal()` termasuk contoh algoritma non-deterministik.",
+          "answer": true,
+          "explain": "Benar. Ini adalah contoh klasik algoritma non-deterministik yang terdiri dari tahap penerkaan (*guessing stage* lewat `Pilih(1, n)`) dan tahap verifikasi (*verifying stage* lewat `Sukses()/Gagal()`).",
+          "optionExplain": {
+            "true": "Tepat. Keberadaan operasi `Pilih` + `Sukses/Gagal` adalah ciri baku algoritma non-deterministik.",
+            "false": "Keliru. Algoritma tersebut bukan deterministik karena menggunakan fungsi pilihan nondeterministik `Pilih(1, n)`."
+          }
         }
       ]
     }
