@@ -964,6 +964,394 @@ window.UAS_DATA_STORE.analgor = {
           ]
         }
       ]
+    },
+    {
+      "id": "analgor-uas-p3",
+      "title": "Paket 3: Simulasi Exam IPB (Asli 2021/2022 + FigJam Bang Syafiq)",
+      "subtitle": "Pertemuan 8–13 • 15 PG + 5 Benar/Salah • 35 Menit • Tanpa Kalkulator",
+      "durationSec": 2100,
+      "questions": [
+        {
+          "id": 1,
+          "type": "pg",
+          "bab": "08",
+          "points": 5,
+          "q": "Pada Quick Sort, jika pivot yang dipilih selalu tepat berada pada kuartil ke-3 ($Q_3$) dari data yang sedang dipartisi, manakah pernyataan yang BENAR mengenai ukuran kedua partisi?",
+          "options": [
+            "Partisi kiri memiliki elemen lebih sedikit (25%) dan partisi kanan lebih banyak (75%)",
+            "Partisi kiri memiliki elemen lebih banyak (75%) dan partisi kanan lebih sedikit (25%)",
+            "Kedua partisi selalu sama besar (50% vs 50%)",
+            "Kompleksitas waktu menjadi Theta(n^2) karena partisi tidak seimbang 50-50"
+          ],
+          "answer": 1,
+          "explain": "Kuartil ke-3 (Q3) adalah nilai yang membagi data sehingga 75% data bernilai <= Q3 dan 25% data bernilai > Q3. Karena Quick Sort meletakkan elemen <= pivot di sebelah kiri, maka partisi kiri justru lebih banyak (75%) dan partisi kanan lebih sedikit (25%). Meski tidak 50-50, rasio konstan 3:1 tetap menghasilkan kompleksitas O(n log n).",
+          "optionExplain": [
+            "Salah (Jebakan UAS 2021!). 75% data berada di bawah Q3, sehingga partisi kiri (<= pivot) justru lebih banyak, bukan lebih sedikit.",
+            "Benar. Elemen <= Q3 mencakup 75% data dan masuk ke partisi kiri, sedangkan 25% sisanya masuk ke partisi kanan.",
+            "Salah. Partisi 50%-50% hanya terjadi jika pivot adalah median (Q2), bukan Q3.",
+            "Salah. Pembagian dengan rasio konstan apa pun (bahkan 99:1 atau 75:25) tetap menghasilkan kedalaman pohon rekursi O(log n) sehingga total waktu tetap Theta(n log n)."
+          ]
+        },
+        {
+          "id": 2,
+          "type": "pg",
+          "bab": "08",
+          "points": 5,
+          "q": "Untuk mencari nilai minimum dan maksimum sekaligus pada array berukuran `n = 8` menggunakan Divide and Conquer (`MinMax`), jumlah perbandingan eksak yang diperlukan adalah ...",
+          "options": [
+            "8 perbandingan",
+            "10 perbandingan",
+            "14 perbandingan",
+            "16 perbandingan"
+          ],
+          "answer": 1,
+          "explain": "Rumus eksak jumlah perbandingan MinMax Divide & Conquer untuk n = 2^k adalah (3n/2) - 2. Untuk n = 8: (3 * 8 / 2) - 2 = 12 - 2 = 10 perbandingan (4 pasang base case x 1 cmp + 2 combine level 1 x 2 cmp + 1 combine root x 2 cmp = 10). Lebih hemat dari metode naif yang butuh 2n - 2 = 14 perbandingan.",
+          "optionExplain": [
+            "Salah. 8 perbandingan belum cukup karena 4 pasangan base case saja butuh 4 perbandingan, lalu masih butuh 6 perbandingan saat menggabungkan (combine).",
+            "Benar. Sesuai rumus (3n/2) - 2 = 12 - 2 = 10 perbandingan.",
+            "Salah. 14 = 2n - 2 adalah jumlah perbandingan algoritma iteratif naif (tanpa Divide & Conquer).",
+            "Salah. 16 = 2n terlalu besar; bahkan metode naif pun hanya butuh 2n - 2 = 14."
+          ]
+        },
+        {
+          "id": 3,
+          "type": "pg",
+          "bab": "08",
+          "points": 5,
+          "q": "Menghitung jumlah inversi (pasangan indeks `i < j` dengan `A[i] > A[j]`) secara efisien dapat diselesaikan dalam waktu `O(n log n)` dengan memodifikasi algoritma ...",
+          "options": [
+            "Binary Search",
+            "Merge Sort",
+            "Insertion Sort",
+            "Counting Sort"
+          ],
+          "answer": 1,
+          "explain": "Saat tahap Combine (merge) pada Merge Sort, jika elemen dari subarray kanan R[j] lebih kecil dari elemen subarray kiri L[i], maka R[j] membentuk inversi dengan L[i] dan seluruh elemen tersisa di subarray kiri (sebanyak mid - i + 1). Total waktu tetap O(n log n).",
+          "optionExplain": [
+            "Salah. Binary Search hanya bekerja pada array yang sudah terurut, sedangkan inversi mengukur ketidakterurutan.",
+            "Benar. Modifikasi tahap merge pada Merge Sort menghitung seluruh cross-inversion dalam O(n) per level sehingga total O(n log n).",
+            "Salah. Insertion Sort memang melakukan swap sebanyak jumlah inversi, tetapi kompleksitas worst-case-nya O(n^2), bukan O(n log n).",
+            "Salah. Counting Sort hanya mengurutkan bilangan bulat berdasarkan frekuensi tanpa melacak posisi relatif antar pasangan indeks."
+          ]
+        },
+        {
+          "id": 4,
+          "type": "pg",
+          "bab": "09",
+          "points": 5,
+          "q": "Diketahui 4 matriks `A1(10 x 5)`, `A2(5 x 8)`, `A3(8 x 2)`, dan `A4(2 x 4)`. Menggunakan Dynamic Programming Matrix Chain Multiplication, nilai `m[1,3]` dan `m[2,4]` berturut-turut adalah ...",
+          "options": [
+            "180 dan 120",
+            "560 dan 224",
+            "180 dan 224",
+            "400 dan 80"
+          ],
+          "answer": 0,
+          "explain": "Vektor dimensi p = [10, 5, 8, 2, 4]. Panjang 2: m[1,2]=10*5*8=400, m[2,3]=5*8*2=80, m[3,4]=8*2*4=64. Untuk m[1,3]: min(k=1: 0+80+10*5*2 = 180, k=2: 400+0+10*8*2 = 560) = 180. Untuk m[2,4]: min(k=2: 0+64+5*8*4 = 224, k=3: 80+0+5*2*4 = 120) = 120.",
+          "optionExplain": [
+            "Benar. m[1,3] = 180 (titik potong k=1) dan m[2,4] = 120 (titik potong k=3).",
+            "Salah. 560 dan 224 adalah nilai maksimum (pilihan k yang lebih buruk), bukan minimum.",
+            "Salah. m[1,3] benar 180, tetapi m[2,4] bisa lebih kecil lagi yaitu 120 saat k=3 (bukan 224 saat k=2).",
+            "Salah. 400 dan 80 adalah nilai m[1,2] dan m[2,3] (panjang rantai 2), bukan m[1,3] dan m[2,4]."
+          ]
+        },
+        {
+          "id": 5,
+          "type": "pg",
+          "bab": "09",
+          "points": 5,
+          "q": "Pada soal 0/1 Knapsack (UAS 2022) dengan kapasitas `W = 9 kg` dan 3 item: Item 1 `(w=3, p=10)`, Item 2 `(w=2, p=12)`, Item 3 `(w=5, p=8)`. Item yang terpilih dan profit maksimumnya adalah ...",
+          "options": [
+            "Item 1 dan Item 3, profit = 18",
+            "Item 2 dan Item 3, profit = 20",
+            "Item 1 dan Item 2, profit = 22",
+            "Item 1, Item 2, dan Item 3, profit = 30"
+          ],
+          "answer": 2,
+          "explain": "Total bobot semua item adalah 3 + 2 + 5 = 10 kg > 9 kg, jadi tidak bisa diambil semua. Kombinasi layak: Item 1+2 (bobot 5, profit 22), Item 2+3 (bobot 7, profit 20), Item 1+3 (bobot 8, profit 18). Nilai maksimum adalah 22 dengan Item 1 dan Item 2.",
+          "optionExplain": [
+            "Salah. Bobot 8 <= 9 layak, tetapi profit 18 masih kalah dari kombinasi Item 1 + Item 2 (22).",
+            "Salah. Bobot 7 <= 9 layak, tetapi profit 20 masih kalah dari 22.",
+            "Benar. Item 1 (w=3, p=10) + Item 2 (w=2, p=12) memberi bobot 5 <= 9 dan profit maksimum 22.",
+            "Salah. Total bobot 3 + 2 + 5 = 10 kg melebihi kapasitas maksimum 9 kg (tidak layak)."
+          ]
+        },
+        {
+          "id": 6,
+          "type": "pg",
+          "bab": "10",
+          "points": 5,
+          "q": "Diketahui mata uang: 1 Galleon = 17 Sickle, 1 Sickle = 29 Knut. Dengan strategi Greedy untuk menukar uang `2017 Knut` menjadi jumlah koin paling sedikit, hasil penukarannya adalah ...",
+          "options": [
+            "4 Galleon, 1 Sickle, 16 Knut (total 21 koin)",
+            "3 Galleon, 18 Sickle, 16 Knut (total 37 koin)",
+            "4 Galleon, 2 Sickle, 0 Knut (total 6 koin)",
+            "5 Galleon, 0 Sickle, 0 Knut (total 5 koin)"
+          ],
+          "answer": 0,
+          "explain": "Konversi ke Knut: 1 Galleon = 17 * 29 = 493 Knut, 1 Sickle = 29 Knut, 1 Knut = 1 Knut. Langkah Greedy: floor(2017 / 493) = 4 Galleon (4 * 493 = 1972), sisa = 2017 - 1972 = 45 Knut. Lalu floor(45 / 29) = 1 Sickle (29), sisa = 16 Knut. Total = 4 + 1 + 16 = 21 koin.",
+          "optionExplain": [
+            "Benar. 4*493 + 1*29 + 16*1 = 1972 + 29 + 16 = 2017 Knut dengan total 21 koin (optimal karena sistem koin kanonik).",
+            "Salah. 18 Sickle bisa ditukar menjadi 1 Galleon + 1 Sickle sehingga jumlah koin berkurang 16 buah.",
+            "Salah. 4*493 + 2*29 = 1972 + 58 = 2030 Knut (kelebihan 13 Knut dari 2017).",
+            "Salah. 5*493 = 2465 Knut (jauh melebihi 2017 Knut)."
+          ]
+        },
+        {
+          "id": 7,
+          "type": "pg",
+          "bab": "10",
+          "points": 5,
+          "q": "Pada masalah Fractional Knapsack dengan kapasitas `W = 50`, tersedia 3 barang: A `(w=10, p=6000)`, B `(w=20, p=10000)`, C `(w=30, p=12000)`. Profit maksimum dengan strategi Greedy adalah ...",
+          "options": [
+            "22.000",
+            "24.000",
+            "28.000",
+            "30.000"
+          ],
+          "answer": 1,
+          "explain": "Hitung rasio p/w: A = 6000/10 = 600, B = 10000/20 = 500, C = 12000/30 = 400. Urutan Greedy: ambil A penuh (w=10, p=6000, sisa 40), ambil B penuh (w=20, p=10000, sisa 20), lalu ambil 20/30 = 2/3 bagian dari C (p = 2/3 * 12000 = 8000). Total profit = 6000 + 10000 + 8000 = 24.000.",
+          "optionExplain": [
+            "Salah. 22.000 adalah profit jika hanya mengambil B + C penuh (bobot 50, tanpa A yang justru punya rasio tertinggi).",
+            "Benar. A penuh (6.000) + B penuh (10.000) + 2/3 dari C (8.000) = 24.000.",
+            "Salah. 28.000 melebihi kapasitas 50 (total semua barang saja 28.000 butuh bobot 60).",
+            "Salah. 30.000 bahkan melebihi jumlah profit seluruh barang yang ada (6000+10000+12000 = 28.000)."
+          ]
+        },
+        {
+          "id": 8,
+          "type": "pg",
+          "bab": "10",
+          "points": 5,
+          "q": "Pada masalah Activity Selection (memilih sebanyak mungkin aktivitas yang tidak saling tumpang tindih), kriteria Greedy yang PASTI menghasilkan solusi optimal adalah memilih aktivitas yang ...",
+          "options": [
+            "Waktu mulainya (start time) paling awal",
+            "Durasinya paling singkat",
+            "Waktu selesainya (finish time) paling awal",
+            "Jumlah bentroknya paling sedikit"
+          ],
+          "answer": 2,
+          "explain": "Mengurutkan dan memilih aktivitas dengan waktu selesai (finish time) paling awal selalu menyisakan rentang waktu paling panjang bagi aktivitas-aktivitas berikutnya. Ketiga kriteria lainnya memiliki counterexample yang gagal optimal.",
+          "optionExplain": [
+            "Salah. Aktivitas yang mulai paling awal bisa berdurasi sangat panjang sehingga memblokir banyak aktivitas pendek lainnya.",
+            "Salah. Aktivitas berdurasi terpendek bisa berada tepat di tengah dua aktivitas lain sehingga hanya bisa ambil 1 alih-alih 2.",
+            "Benar. Finish time paling awal memenuhi Greedy Choice Property dan dijamin optimal dalam O(n log n).",
+            "Salah. Kriteria bentrok paling sedikit juga memiliki counterexample pada kasus tertentu sehingga tidak menjamin optimal."
+          ]
+        },
+        {
+          "id": 9,
+          "type": "pg",
+          "bab": "11",
+          "points": 5,
+          "q": "Pada Backtracking 0/1 Knapsack menggunakan Bounding Function `B = CurrProfit + GreedyRK(i+1, W - CurrW)` (seperti latihan Bab 11 Bang Syafiq), syarat utama sebelum menelusuri pohon ruang status dan aturan pemangkasan (pruning) yang benar adalah ...",
+          "options": [
+            "Item diurutkan berdasarkan bobot terkecil; pangkas cabang jika B >= MaxProfit",
+            "Item diurutkan berdasarkan rasio Profit/Bobot (V/W) menurun; pangkas cabang jika CurrW > W atau B <= MaxProfit",
+            "Item diurutkan berdasarkan profit terbesar; pangkas cabang hanya jika CurrW == W",
+            "Item tidak perlu diurutkan; pangkas cabang jika CurrProfit < MaxProfit"
+          ],
+          "answer": 1,
+          "explain": "Fungsi GreedyRK menghitung batas atas (upper bound) profit memakai relaksasi Fractional Knapsack, yang hanya valid jika item sudah terurut berdasarkan rasio V/W menurun. Cabang dipangkas (pruned) jika kapasitas terlampaui (CurrW > W) atau potensi profit maksimumnya tidak bisa mengalahkan rekor terbaik saat ini (B <= MaxProfit).",
+          "optionExplain": [
+            "Salah. Urutan harus berdasarkan rasio V/W menurun, dan pruning dilakukan saat B <= MaxProfit (bukan B >= MaxProfit).",
+            "Benar. Urutkan V/W menurun agar GreedyRK menghasilkan upper bound valid; pangkas jika melebihi kapasitas atau B <= MaxProfit.",
+            "Salah. Urutan profit terbesar tidak menjamin upper bound Fractional Knapsack yang valid, dan tidak memangkas cabang tidak menjanjikan.",
+            "Salah. Jika item tidak diurutkan V/W menurun, nilai GreedyRK bukan batas atas sejati sehingga pruning bisa keliru membuang solusi optimal."
+          ]
+        },
+        {
+          "id": 10,
+          "type": "pg",
+          "bab": "11",
+          "points": 5,
+          "q": "Diberikan 5 item untuk Backtracking 0/1 Knapsack (`W = 11`): B `(w=3, v=12)`, E `(w=5, v=10)`, D `(w=3, v=5)`, A `(w=4, v=6)`, C `(w=7, v=8)` (sudah terurut rasio `V/W` menurun). Berapakah nilai batas atas `B` pada simpul akar (root) dan profit maksimum optimalnya?",
+          "options": [
+            "B_root = 27 dan profit optimal = 27 (item B, E, D)",
+            "B_root = 28 dan profit optimal = 26 (item B, E, A)",
+            "B_root = 25 dan profit optimal = 22 (item B, E)",
+            "B_root = 30 dan profit optimal = 27 (item B, E, D)"
+          ],
+          "answer": 0,
+          "explain": "Dari urutan rasio V/W: B (w=3, v=12, r=4), E (w=5, v=10, r=2), D (w=3, v=5, r=1.67). Jumlah bobot B+E+D = 3 + 5 + 3 = 11 kg (pas dengan W=11 tanpa perlu pecahan!), sehingga B_root = 12 + 10 + 5 = 27. Karena solusi bulat (B, E, D) mencapai 27 yang sama dengan batas atas root, otomatis semua cabang lain (B <= 27) langsung ter-prune dan 27 adalah profit optimal.",
+          "optionExplain": [
+            "Benar. B+E+D tepat berbobot 11 dengan profit 27, sehingga B_root = 27 dan langsung menjadi profit optimal.",
+            "Salah. Bobot B+E+A = 3+5+4 = 12 > 11 (melebihi kapasitas).",
+            "Salah. B+E baru berbobot 8, masih tersisa kapasitas 3 yang pas diisi item D (profit +5 menjadi 27).",
+            "Salah. Dengan urutan V/W menurun, 11 kg penuh terisi oleh B(3)+E(5)+D(3) = 27, tidak bisa mencapai 30."
+          ]
+        },
+        {
+          "id": 11,
+          "type": "pg",
+          "bab": "11",
+          "points": 5,
+          "q": "Pada masalah N-Queens, dua ratu yang diletakkan pada baris dan kolom `(r1, c1)` dan `(r2, c2)` saling menyerang pada diagonal jika dan hanya jika ...",
+          "options": [
+            "r1 + r2 == c1 + c2",
+            "|r1 - r2| == |c1 - c2|",
+            "r1 * c1 == r2 * c2",
+            "|r1 - c1| == |r2 + c2|"
+          ],
+          "answer": 1,
+          "explain": "Dua petak papan catur berada pada diagonal yang sama (baik diagonal utama maupun anti-diagonal) jika selisih baris sama dengan selisih kolomnya: |r1 - r2| == |c1 - c2|.",
+          "optionExplain": [
+            "Salah. Contoh: (1,1) dan (2,2) ada di diagonal yang sama, tapi r1+r2 = 3 sedangkan c1+c2 = 3; namun (1,2) dan (2,1) punya r1+r2=3, c1+c2=3 juga, padahal (1,2) dan (3,2) tidak se-diagonal meski cek kolom berbeda. Rumus umum diagonal adalah |r1 - r2| == |c1 - c2|.",
+            "Benar. Persamaan |r1 - r2| == |c1 - c2| mencakup kedua arah diagonal (gradien +1 dan -1).",
+            "Salah. Perkalian koordinat tidak merepresentasikan garis diagonal papan catur.",
+            "Salah. Ekspresi ini tidak mewakili kondisi diagonal pada grid."
+          ]
+        },
+        {
+          "id": 12,
+          "type": "pg",
+          "bab": "12",
+          "points": 5,
+          "q": "Pada graf lengkap tak berarah `K_n` (setiap pasang simpul dihubungkan tepat satu sisi), berapakah jumlah sisi total dan jumlah Minimum Spanning Tree (spanning tree) yang mungkin terbentuk?",
+          "options": [
+            "Jumlah sisi = n(n-1), jumlah spanning tree = n!",
+            "Jumlah sisi = n(n-1)/2, jumlah spanning tree = n^(n-2)",
+            "Jumlah sisi = n-1, jumlah spanning tree = 2^n",
+            "Jumlah sisi = n^2/2, jumlah spanning tree = (n-1)!"
+          ],
+          "answer": 1,
+          "explain": "Graf lengkap tak berarah K_n memiliki kombinasi C(n,2) = n(n-1)/2 sisi (misalnya K_5 punya 10 sisi). Menurut Rumus Cayley, jumlah spanning tree berbeda pada graf lengkap berlabel K_n adalah n^(n-2) (misalnya K_5 punya 5^3 = 125 spanning tree).",
+          "optionExplain": [
+            "Salah. n(n-1) adalah jumlah sisi graf lengkap BERARAH (tanpa loop), dan jumlah spanning tree bukan n!.",
+            "Benar. Jumlah sisi K_n adalah n(n-1)/2 dan jumlah spanning tree berdasarkan Teorema Cayley adalah n^(n-2).",
+            "Salah. n-1 adalah jumlah sisi pada sebuah pohon (tree), bukan graf lengkap.",
+            "Salah. Kedua rumus tidak sesuai dengan sifat graf lengkap maupun Teorema Cayley."
+          ]
+        },
+        {
+          "id": 13,
+          "type": "pg",
+          "bab": "12",
+          "points": 5,
+          "q": "Manakah perbandingan yang PALING TEPAT antara algoritma Kruskal dan Prim untuk mencari Minimum Spanning Tree (MST)?",
+          "options": [
+            "Kruskal selalu menghasilkan total bobot MST lebih kecil dibanding Prim",
+            "Kruskal memilih sisi termurah secara global yang tidak membentuk siklus (cocok untuk graf sparse), sedangkan Prim menumbuhkan satu pohon dari satu simpul awal (cocok untuk graf dense)",
+            "Prim dapat menangani siklus negatif, sedangkan Kruskal tidak",
+            "Kruskal hanya bisa dipakai untuk graf berarah, sedangkan Prim untuk graf tak berarah"
+          ],
+          "answer": 1,
+          "explain": "Baik Kruskal maupun Prim selalu menghasilkan total bobot MST yang sama (optimal). Bedanya: Kruskal berbasis sisi (mengurutkan semua sisi O(E log E), cek siklus pakai Union-Find, cocok untuk graf sparse), sedangkan Prim berbasis simpul (menumbuhkan satu pohon tunggal, cocok untuk graf dense).",
+          "optionExplain": [
+            "Salah. Total bobot MST yang dihasilkan Kruskal dan Prim PASTI sama (keduanya optimal).",
+            "Benar. Kruskal berbasis sisi (edge-based, cocok sparse) dan Prim berbasis simpul (vertex-based, cocok dense).",
+            "Salah. Keduanya bekerja untuk MST (boleh bobot negatif sekalipun); isu negative cycle adalah pada Shortest Path (Dijkstra vs Bellman-Ford).",
+            "Salah. MST didefinisikan untuk graf tak berarah berbobot; keduanya sama-sama bekerja pada graf tak berarah."
+          ]
+        },
+        {
+          "id": 14,
+          "type": "pg",
+          "bab": "12",
+          "points": 5,
+          "q": "Pada algoritma Floyd-Warshall untuk All-Pairs Shortest Path (`O(V^3)`), urutan loop yang WAJIB benar agar hasil matriks jarak terpendek `D[i][j]` valid adalah ...",
+          "options": [
+            "for i -> for j -> for k (simpul perantara k di loop terdalam)",
+            "for k -> for i -> for j (simpul perantara k di loop terluar)",
+            "for i -> for k -> for j (simpul asal i di loop terluar)",
+            "Urutan loop i, j, k bebas dan tidak memengaruhi hasil akhir"
+          ],
+          "answer": 1,
+          "explain": "Rumus DP Floyd-Warshall adalah D^(k)[i,j] = min(D^(k-1)[i,j], D^(k-1)[i,k] + D^(k-1)[k,j]). Agar seluruh jarak dengan simpul perantara {1..k-1} sudah terhitung sebelum masuk tahap k, loop k WAJIB berada di paling luar.",
+          "optionExplain": [
+            "Salah. Jika k di dalam, jalur yang melewati beberapa simpul perantara tidak akan ter-update secara berantai.",
+            "Benar. Loop k wajib paling luar agar submasalah DP bertahap dari perantara 1 hingga V.",
+            "Salah. Menaruh i di luar membuat D[k][j] belum selesai dihitung untuk tahap k sebelumnya.",
+            "Salah. Urutan loop sangat krusial dalam DP Floyd-Warshall; salah urut menghasilkan jarak yang belum optimal."
+          ]
+        },
+        {
+          "id": 15,
+          "type": "pg",
+          "bab": "13",
+          "points": 5,
+          "q": "Untuk membuktikan bahwa suatu masalah keputusan baru `B` termasuk kelas **NP-Complete**, dua langkah yang harus dilakukan adalah ...",
+          "options": [
+            "Buktikan B ada di P, lalu reduksi B <=_p A (dengan A masalah NPC)",
+            "Buktikan B ada di NP, lalu reduksi A <=_p B (dari masalah NPC yang sudah dikenal A ke B)",
+            "Buktikan B ada di NP, lalu reduksi B <=_p A (dari B ke masalah NPC yang sudah dikenal A)",
+            "Buktikan bahwa tidak ada algoritma polinomial yang bisa menyelesaikan B"
+          ],
+          "answer": 1,
+          "explain": "Definisi NP-Complete adalah B in NP dan B in NP-Hard. Untuk membuktikan B NP-Hard, kita mereduksi masalah NPC yang sudah diketahui A ke B dalam waktu polinomial (A <=_p B), yang artinya B minimal sesulit A. Arah reduksi TIDAK BOLEH terbalik!",
+          "optionExplain": [
+            "Salah. Jika B ada di P, itu justru membuktikan B mudah (kecuali P=NP), dan arah reduksinya juga terbalik.",
+            "Benar. Langkah 1: verifikasi B in NP. Langkah 2: reduksi polinomial dari NPC lama A ke B (A <=_p B).",
+            "Salah (Jebakan klasik!). Mereduksi B <=_p A hanya membuktikan B tidak lebih sulit dari A (semua masalah di P juga bisa direduksi ke A!).",
+            "Salah. Sampai sekarang belum ada bukti bahwa P != NP, jadi kita tidak membuktikan ketiadaan algoritma polinomial secara langsung."
+          ]
+        },
+        {
+          "id": 16,
+          "type": "tf",
+          "bab": "11",
+          "points": 5,
+          "q": "Pada pseudocode Backtracking `boolean solve(Node n)` (UAS 2022 & Kuis LMS), jika `n` adalah simpul daun (`leaf node`) yang BUKAN `goal node`, maka fungsi langsung mengembalikan `false` untuk memicu proses backtrack ke simpul induk.",
+          "answer": true,
+          "explain": "Benar! Baris (2)-(4) pada pseudocode standar Backtracking mengecek `if n is a leaf node { if the leaf is a goal node, return true; else return false; }`. Mengembalikan `false` memberi sinyal jalan buntu sehingga induknya mencoba cabang anak berikutnya.",
+          "optionExplain": [
+            "Benar. Jika simpul daun bukan solusi (goal node), fungsi mengembalikan false agar pencarian mundur (backtrack) dan mencoba cabang lain.",
+            "Salah. Justru itulah mekanisme base case yang menghentikan cabang buntu dan memicu backtracking."
+          ]
+        },
+        {
+          "id": 17,
+          "type": "tf",
+          "bab": "12",
+          "points": 5,
+          "q": "Algoritma Dijkstra selalu menghasilkan jarak terpendek yang benar pada graf berarah meskipun graf tersebut memiliki sisi berbobot negatif, asalkan tidak terdapat negative-weight cycle.",
+          "answer": false,
+          "explain": "Salah! Dijkstra bersifat Greedy: begitu sebuah simpul ditandai final, jaraknya dianggap sudah minimum dan tidak pernah diperbarui lagi. Jika ada bobot sisi negatif (meski tanpa siklus negatif), jalur lain di masa depan bisa menghasilkan jarak lebih pendek sehingga Dijkstra gagal. Untuk bobot negatif, gunakan Bellman-Ford.",
+          "optionExplain": [
+            "Salah. Dijkstra dapat gagal walau hanya ada satu sisi berbobot negatif tanpa siklus negatif.",
+            "Benar (pernyataan salah). Syarat mutlak Dijkstra adalah semua bobot sisi non-negatif (>= 0); untuk bobot negatif wajib memakai Bellman-Ford."
+          ]
+        },
+        {
+          "id": 18,
+          "type": "tf",
+          "bab": "10",
+          "points": 5,
+          "q": "Algoritma Greedy untuk Coin Change selalu menghasilkan jumlah koin minimum untuk SEMUA jenis himpunan denominasi koin.",
+          "answer": false,
+          "explain": "Salah! Greedy hanya optimal pada sistem koin kanonik (seperti rupiah/dolar atau Galleon-Sickle-Knut). Pada sistem koin non-kanonik seperti {1, 3, 4} dengan target 6, Greedy memilih 4 + 1 + 1 (3 koin), sedangkan solusi optimal (DP) adalah 3 + 3 (2 koin).",
+          "optionExplain": [
+            "Salah. Ada banyak counterexample sistem koin non-kanonik seperti {1, 3, 4} untuk target 6.",
+            "Benar (pernyataan salah). Untuk denominasi sembarang, wajib menggunakan Dynamic Programming agar dijamin optimal."
+          ]
+        },
+        {
+          "id": 19,
+          "type": "tf",
+          "bab": "13",
+          "points": 5,
+          "q": "Dalam teori kompleksitas komputasi, singkatan \"NP\" berarti \"Non-Polynomial\" yaitu masalah yang tidak dapat diselesaikan dalam waktu polinomial.",
+          "answer": false,
+          "explain": "Salah (Jebakan paling terkenal di Bab 13!). NP adalah singkatan dari \"Nondeterministic Polynomial\" — himpunan masalah keputusan yang solusinya dapat diverifikasi dalam waktu polinomial (atau diselesaikan dalam waktu polinomial oleh mesin Turing nondeterministik). Semua masalah di P juga berada di NP (P subseteq NP).",
+          "optionExplain": [
+            "Salah. NP bukan \"Non-Polynomial\"; bahkan seluruh masalah polinomial (kelas P) termasuk di dalam NP.",
+            "Benar (pernyataan salah). NP berarti Nondeterministic Polynomial."
+          ]
+        },
+        {
+          "id": 20,
+          "type": "tf",
+          "bab": "08",
+          "points": 5,
+          "q": "Merge Sort memiliki kompleksitas waktu worst-case `Theta(n log n)` dan bersifat `stable`, sedangkan Quick Sort standar bersifat `in-place` tetapi memiliki worst-case `Theta(n^2)`.",
+          "answer": true,
+          "explain": "Benar! Merge Sort selalu membagi array tepat dua sama besar sehingga worst-case tetap Theta(n log n) dan menjaga urutan elemen bernilai sama (stable), namun butuh array bantu O(n). Quick Sort standar melakukan partisi langsung di tempat (in-place) tetapi jatuh ke Theta(n^2) jika partisi selalu timpang (misalnya array terurut dengan pivot ujung).",
+          "optionExplain": [
+            "Benar. Semua sifat Merge Sort (worst-case Theta(n log n), stable) dan Quick Sort standar (in-place, worst-case Theta(n^2)) pada pernyataan ini tepat.",
+            "Salah. Pernyataan tersebut sepenuhnya benar sesuai analisis Merge Sort dan Quick Sort."
+          ]
+        }
+      ]
     }
   ],
   "drills": [],
