@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cheat Sheet Prediksi Soal UAS Analisis Algoritme (Mudah Disalin)</title>
+  <title>Catatan Prediksi UAS Analisis Algoritme (A4)</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="triggerKaTeX()"></script>
@@ -13,21 +13,17 @@
     :root {
       --scale-p1: 1.00;
       --scale-p2: 1.00;
-      --base-p1: 10.9px;
-      --base-p2: 10.8px;
+      --base-p1: 12.2px;
+      --base-p2: 12.2px;
       --ink: #111827;
-      --ink-soft: #374151;
-      --muted: #6b7280;
+      --muted: #4b5563;
       --rule: #d1d5db;
-      --rule-strong: #1f2937;
-      --tint: #f8fafc;
-      --tint-head: #f1f5f9;
-      --accent: #0f766e;
+      --rule-strong: #111827;
     }
     body {
       font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
       color: var(--ink);
-      background: #e2e8f0;
+      background: #e5e7eb;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -46,7 +42,7 @@
       padding: 3px 9px; border-radius: 5px; font-size: 11px; font-weight: 600; cursor: pointer;
     }
     .tab-btn.active { background: #f9fafb; border-color: #f9fafb; color: #111827; }
-    .cb-btn.primary { background: #0d9488; border-color: #0d9488; color: #fff; }
+    .cb-btn.primary { background: #111827; border-color: #9ca3af; color: #fff; }
     .gauge-pill {
       padding: 2px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 600;
       background: #064e3b; color: #d1fae5; border: 1px solid #059669;
@@ -61,13 +57,13 @@
     .a4-page {
       width: 210mm; height: 297mm; max-height: 297mm;
       margin: 12px auto; background: #ffffff;
-      padding: 5.5mm 6mm 4.5mm;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+      padding: 7mm 8mm 6mm;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
       position: relative; overflow: hidden;
       display: flex; flex-direction: column;
     }
-    #page-1 { font-size: calc(var(--base-p1) * var(--scale-p1)); line-height: 1.26; }
-    #page-2 { font-size: calc(var(--base-p2) * var(--scale-p2)); line-height: 1.26; }
+    #page-1 { font-size: calc(var(--base-p1) * var(--scale-p1)); line-height: 1.32; }
+    #page-2 { font-size: calc(var(--base-p2) * var(--scale-p2)); line-height: 1.32; }
 
     @media print {
       body { background: #fff; }
@@ -82,65 +78,63 @@
     .page-header {
       display: flex; justify-content: space-between; align-items: baseline;
       border-bottom: 1.5px solid var(--rule-strong);
-      padding-bottom: 2.5px; margin-bottom: 5px; flex-shrink: 0;
+      padding-bottom: 3px; margin-bottom: 6px; flex-shrink: 0;
     }
-    .ph-title { font-size: 1.2em; font-weight: 800; color: var(--ink); }
-    .ph-meta { font-size: 0.88em; font-weight: 600; color: var(--muted); }
+    .ph-title { font-size: 1.15em; font-weight: 700; color: var(--ink); }
+    .ph-meta { font-size: 0.88em; color: var(--muted); }
 
-    /* 2-COLUMN LAYOUT: LEBIH LEGA & GAMPANG DISALIN TANGAN */
     .cols-2 {
-      display: flex; gap: 4mm; flex: 1 1 auto; align-items: flex-start; min-height: 0;
+      display: flex; gap: 6mm; flex: 1 1 auto; align-items: flex-start; min-height: 0;
     }
     .col {
       flex: 1 1 0; min-width: 0;
-      display: flex; flex-direction: column; gap: 4.5px;
+      display: flex; flex-direction: column; gap: 6px;
     }
 
     .card {
-      border-top: 1.2px solid var(--rule-strong);
-      border-bottom: 0.5px solid var(--rule);
-      padding: 3px 1px 4px;
-      background: #ffffff;
+      padding: 0 0 5px;
+      border-bottom: 0.75px solid var(--rule);
     }
+    .card:last-child { border-bottom: none; }
+
     .card-title {
-      font-size: 1.04em; font-weight: 800; color: var(--accent);
+      font-size: 1.03em; font-weight: 700; color: var(--ink);
       margin-bottom: 2.5px;
     }
-    .sub-lbl {
-      font-weight: 700; color: var(--ink);
-    }
-    .dense-ul { padding-left: 12px; margin: 1.5px 0; }
-    .dense-ul li { margin-bottom: 1.6px; color: var(--ink); }
-    .dense-ul li:last-child { margin-bottom: 0; }
+    p.desc { margin-bottom: 2.5px; color: var(--ink); }
+    ul.pts { padding-left: 13px; margin: 1.5px 0; }
+    ul.pts li { margin-bottom: 2px; color: var(--ink); }
+    ul.pts li:last-child { margin-bottom: 0; }
 
-    .ex-box {
-      background: var(--tint);
-      border-left: 2px solid var(--accent);
-      padding: 2.5px 5px; margin: 2.5px 0;
+    .ex {
+      margin-top: 2.5px;
+      padding-left: 7px;
+      border-left: 1.5px solid #9ca3af;
+      color: #1f2937;
       font-size: 0.96em;
     }
-    .trap {
+    .note {
       margin-top: 2px;
+      color: var(--muted);
       font-size: 0.94em;
-      color: var(--ink-soft);
-      border-top: 0.5px dashed var(--rule);
-      padding-top: 2px;
     }
+
     code {
       font-family: "JetBrains Mono", Consolas, monospace;
-      font-size: 0.91em; background: #f1f5f9;
-      padding: 0 2px; border-radius: 2px; color: #0f172a;
+      font-size: 0.9em;
+      color: #111827;
     }
     .katex { font-size: 1.0em !important; }
+
     .page-footer {
-      border-top: 0.75px solid var(--rule); padding-top: 2px; margin-top: 3px;
+      border-top: 0.75px solid var(--rule); padding-top: 2.5px; margin-top: 4px;
       display: flex; justify-content: space-between;
       font-size: 0.82em; color: var(--muted); flex-shrink: 0;
     }
     .a4-cutoff-marker {
       display: none; position: absolute; left: 0; right: 0; bottom: 0;
-      background: rgba(185, 28, 28, 0.92); color: #fff; text-align: center;
-      font-size: 10px; font-weight: 700; padding: 2px 6px; z-index: 50;
+      background: #991b1b; color: #fff; text-align: center;
+      font-size: 10px; font-weight: 600; padding: 2px 6px; z-index: 50;
     }
     .a4-page.is-overflow .a4-cutoff-marker { display: block; }
     .a4-page.is-overflow { outline: 2px solid #dc2626; }
@@ -151,10 +145,10 @@
 
   <div class="control-bar">
     <div class="cb-group">
-      <span class="cb-title">Prediksi 14 Soal UAS Analgor (Bahasa Simpel — Siap Salin A4)</span>
+      <span class="cb-title">Catatan Prediksi UAS Analgor (A4)</span>
       <button type="button" class="tab-btn active" id="btn-view-all" onclick="setView('all')">Semua (2 Hal)</button>
-      <button type="button" class="tab-btn" id="btn-view-p1" onclick="setView('p1')">Halaman 1</button>
-      <button type="button" class="tab-btn" id="btn-view-p2" onclick="setView('p2')">Halaman 2</button>
+      <button type="button" class="tab-btn" id="btn-view-p1" onclick="setView('p1')">Hal 1</button>
+      <button type="button" class="tab-btn" id="btn-view-p2" onclick="setView('p2')">Hal 2</button>
     </div>
     <div class="cb-group">
       <span>Hal 1:</span>
@@ -170,286 +164,213 @@
     <div class="cb-group">
       <span class="gauge-pill" id="gauge-p1">Hal 1: ...</span>
       <span class="gauge-pill" id="gauge-p2">Hal 2: ...</span>
-      <button type="button" class="cb-btn primary" onclick="window.print()">Print / Save PDF A4</button>
+      <button type="button" class="cb-btn primary" onclick="window.print()">Print / Save PDF</button>
     </div>
   </div>
 
   <!-- ===================== HALAMAN 1 ===================== -->
   <section class="a4-page" id="page-1">
     <header class="page-header">
-      <span class="ph-title">Prediksi Soal UAS Analisis Algoritme — Edisi Gampang Disalin</span>
-      <span class="ph-meta">Hal 1/2 · Prediksi #1–#7 (DnC &amp; Dynamic Programming)</span>
+      <span class="ph-title">Analisis Algoritme — Prediksi Soal UAS</span>
+      <span class="ph-meta">Hal 1/2 · DnC &amp; Dynamic Programming</span>
     </header>
 
     <div class="cols-2" id="grid-p1">
       <div class="col">
-        <!-- PREDIKSI 1 -->
         <article class="card" data-card-id="1">
-          <div class="card-title">Prediksi #1 · Master Theorem (Cari Big-Theta Rekurensi)</div>
-          <div><span class="sub-lbl">Bentuk soal:</span> Dikasih $T(n)=aT(n/b)+f(n)$, disuruh cari kompleksitasnya.</div>
-          <ul class="dense-ul">
-            <li><strong>Step 1:</strong> Hitung pangkat pembanding $c = \log_b a$, jadi punya $n^c$.</li>
-            <li><strong>Step 2:</strong> Bandingkan $n^c$ dengan $f(n)$:
-              <br>• $n^c$ <strong>lebih besar</strong> → jawaban $\Theta(n^c)$.
-              <br>• <strong>Sama kuat</strong> → jawaban $\Theta(n^c \log n)$.
-              <br>• $f(n)$ <strong>lebih besar</strong> → jawaban $\Theta(f(n))$ (cek $a\,f(n/b) < f(n)$).</li>
+          <div class="card-title">1. Master Theorem</div>
+          <p class="desc">Dari $T(n) = a\,T(n/b) + f(n)$, hitung $n^{\log_b a}$ lalu bandingkan sama $f(n)$:</p>
+          <ul class="pts">
+            <li>$n^{\log_b a}$ lebih besar $\to \Theta(n^{\log_b a})$</li>
+            <li>Sama kuat $\to \Theta(n^{\log_b a}\log n)$</li>
+            <li>$f(n)$ lebih besar (dan $a\,f(n/b) < f(n)$) $\to \Theta(f(n))$</li>
           </ul>
-          <div class="ex-box">
-            <strong>Contekan Langsung:</strong>
+          <div class="ex">
             $T(n/2)+1 \to \Theta(\log n)$ · $2T(n/2)+1 \to \Theta(n)$ · $2T(n/2)+n \to \Theta(n\log n)$ · $4T(n/2)+n \to \Theta(n^2)$ · $2T(n/2)+n^2 \to \Theta(n^2)$ · $7T(n/2)+n^2 \to \Theta(n^{2.807})$.
           </div>
-          <div class="trap"><strong>Jebakan:</strong> Kalau $f(n)$ negatif (mis. $-n^2$) atau $a$ bukan angka tetap, Master Theorem <strong>tidak bisa dipakai</strong>.</div>
+          <div class="note">Tidak berlaku kalau $f(n)$ negatif atau $a$ bukan konstanta.</div>
         </article>
 
-        <!-- PREDIKSI 2 -->
         <article class="card" data-card-id="2">
-          <div class="card-title">Prediksi #2 · 1 Putaran Quick Sort (Lomuto) &amp; Beda QS vs MS</div>
-          <div><span class="sub-lbl">Bentuk soal:</span> Dikasih array, suruh cari susunan setelah 1x partisi pivot paling kanan.</div>
-          <ul class="dense-ul">
-            <li><strong>Cara super gampang (tanpa bingung indeks):</strong>
-              <br>1. Ambil angka paling kanan sebagai <strong>pivot</strong>.
-              <br>2. Kumpulkan semua angka $\le$ pivot ke kiri (urut sesuai munculnya).
-              <br>3. Taruh <strong>pivot</strong> persis di kanannya.
-              <br>4. Sisanya (yang $>$ pivot) taruh di kanan.</li>
+          <div class="card-title">2. Partisi Quick Sort (Lomuto) &amp; Beda QS vs MS</div>
+          <p class="desc">Ambil angka paling kanan jadi pivot. Kumpulkan angka $\le$ pivot ke kiri sesuai urutan munculnya, taruh pivot tepat di kanannya, sisanya di kanan.</p>
+          <div class="ex">
+            <code>[37, 19, 45, 23, 15, 21, 27]</code>, pivot 27<br>
+            $\le 27$: <code>19, 23, 15, 21</code> $\to$ hasil: <code>[19, 23, 15, 21, 27, 37, 45]</code>.
+          </div>
+          <ul class="pts">
+            <li><strong>Quick Sort:</strong> in-place, tidak stable, beban berat di <strong>Divide</strong>, worst $O(n^2)$ pas data sudah urut.</li>
+            <li><strong>Merge Sort:</strong> butuh array bantu $O(n)$, stable, beban berat di <strong>Combine</strong>, selalu $O(n\log n)$.</li>
+            <li>Kalau pivot = kuartil 3 ($Q_3$), bagian kiri isi 75% data (lebih banyak dari kanan).</li>
           </ul>
-          <div class="ex-box">
-            <strong>Contoh Asli:</strong> <code>[37, 19, 45, 23, 15, 21, 27]</code>, pivot = <code>27</code>.<br>
-            Yang $\le 27$: <code>19, 23, 15, 21</code> → hasil: <strong><code>[19, 23, 15, 21, 27, 37, 45]</code></strong>.
-          </div>
-          <div class="trap"><strong>Jebakan Wajib Hafal:</strong>
-            QS = <strong>in-place</strong>, <strong>unstable</strong>, kerja berat di <strong>Divide</strong>, worst $O(n^2)$ pas data udah urut.
-            MS = <strong>tidak in-place</strong>, <strong>stable</strong>, kerja berat di <strong>Combine</strong>.
-            Pivot Q3 → partisi kiri <strong>lebih banyak (75%)</strong>, bukan lebih sedikit!
-          </div>
         </article>
 
-        <!-- PREDIKSI 3 -->
         <article class="card" data-card-id="3">
-          <div class="card-title">Prediksi #3 · Min-Max DnC &amp; Soal Konsep DnC</div>
-          <div><span class="sub-lbl">Bentuk soal:</span> Berapa perbandingan Min-Max DnC, atau kenapa Strassen lebih cepat.</div>
-          <ul class="dense-ul">
-            <li><strong>Min-Max DnC:</strong> Bagi 2 terus sampai sisa 1 (0 banding) atau 2 angka (1 banding). Pas gabung, bandingkan min dgn min &amp; max dgn max (2 banding).
-              <br>Rumus jumlah banding = $\mathbf{\frac{3n}{2}-2}$. (Contoh $n=8 \to 12-2 = \mathbf{10}$, naif $2n-2=14$).</li>
-            <li><strong>Strassen:</strong> Kali submatriks dikurangi dari 8 jadi <strong>7</strong> → $O(n^{2.807})$.</li>
-            <li><strong>Closest Pair:</strong> Strip lebar $2d$, cukup cek maks <strong>7 titik</strong> → $O(n\log n)$.</li>
-            <li><strong>Hitung Inversi:</strong> Pakai modifikasi <strong>Merge Sort</strong> → $O(n\log n)$.</li>
+          <div class="card-title">3. Min-Max, Strassen, Closest Pair, Inversi</div>
+          <ul class="pts">
+            <li><strong>Min-Max DnC:</strong> bagi dua terus sampai 1 angka (0 banding) atau 2 angka (1 banding); gabung pakai 2 banding. Total perbandingan $= \frac{3n}{2}-2$ ($n=8 \to 10$, naif $2n-2=14$). Rekurensi $T(n)=2T(n/2)+2=\Theta(n)$.</li>
+            <li><strong>Strassen:</strong> perkalian submatriks turun dari 8 jadi 7 $\to O(n^{\log_2 7}) \approx O(n^{2.807})$.</li>
+            <li><strong>Closest Pair:</strong> strip selebar $2d$, cukup cek maks 7 titik berikutnya $\to O(n\log n)$.</li>
+            <li><strong>Hitung Inversi:</strong> pakai modifikasi Merge Sort $\to O(n\log n)$.</li>
+            <li><strong>Memoization</strong> dipakai di DP (submasalah berulang), bukan DnC.</li>
           </ul>
-          <div class="trap"><strong>Jebakan:</strong> <strong>Memoization</strong> itu punya <strong>DP</strong>, BUKAN Divide &amp; Conquer!</div>
         </article>
 
-        <!-- PREDIKSI 4 -->
         <article class="card" data-card-id="4">
-          <div class="card-title">Prediksi #4 · DP 0/1 Knapsack (Cari Profit Maks &amp; Item Terpilih)</div>
-          <div><span class="sub-lbl">Bentuk soal:</span> Dikasih daftar barang (bobot $w$, profit $p$) &amp; kapasitas $W$, suruh cari profit maks &amp; barang apa aja yg diambil.</div>
-          <ul class="dense-ul">
-            <li><strong>Cara isi sel $V[i, w]$:</strong>
-              <br>• Kalau barang gak muat ($w_i > w$) → <strong>salin angka tepat di atasnya</strong>.
-              <br>• Kalau muat → pilih yg paling besar antara: <strong>angka di atas</strong> vs <strong>($p_i$ + angka di baris atas geser kiri $w_i$ kolom)</strong>.</li>
-            <li><strong>Cara tahu barang yg diambil (Traceback):</strong> Mulai dari pojok kanan bawah. Kalau angkanya <strong>sama dgn atasnya</strong> → SKIP (naik). Kalau <strong>beda</strong> → AMBIL barang itu, lalu naik 1 baris &amp; geser kiri $w_i$ kolom.</li>
+          <div class="card-title">4. DP — 0/1 Knapsack</div>
+          <p class="desc">Isi tabel $V[i,w]$ baris per baris:</p>
+          <ul class="pts">
+            <li>Kalau $w_i > w$ (tidak muat): salin angka tepat di atasnya, $V[i-1,w]$.</li>
+            <li>Kalau muat: $\max(V[i-1,w],\; p_i + V[i-1, w-w_i])$.</li>
+            <li><strong>Cari barang terpilih:</strong> mulai dari pojok kanan bawah. Kalau sama dengan atasnya berarti tidak diambil (naik 1 baris). Kalau beda berarti diambil, naik 1 baris dan geser kiri $w_i$ kolom.</li>
           </ul>
-          <div class="ex-box">
-            <strong>Contoh Asli ($W=9$):</strong> B1(3,10), B2(2,12), B3(5,8). Total bobot $10>9$. Cek pasang: B1+B2 (w=5, p=<strong>22</strong>), B2+B3 (w=7, p=20), B1+B3 (w=8, p=18) → ambil <strong>B1 &amp; B2 (22)</strong>.
+          <div class="ex">
+            $W=9$; B1$(3,10)$, B2$(2,12)$, B3$(5,8)$. Total bobot $10>9$.<br>
+            B1+B2 = bobot 5, profit <strong>22</strong> (terbesar). B2+B3 = 20, B1+B3 = 18.
           </div>
-          <div class="trap"><strong>Trik Cepat Exam IPB:</strong> Kalau cuma 3–4 barang, langsung cek kombinasi bobot $\le W$ buat ngecek ulang jawaban tabelmu!</div>
         </article>
       </div>
 
       <div class="col">
-        <!-- PREDIKSI 5 -->
         <article class="card" data-card-id="5">
-          <div class="card-title">Prediksi #5 · DP Matrix Chain Multiplication (Sering 3 Soal Beruntun!)</div>
-          <div><span class="sub-lbl">Bentuk soal:</span> Dikasih 4 matriks $A, B, C, D$, ditanya: (1) biaya $C\times D$, (2) biaya termurah total, (3) urutan kurungnya.</div>
-          <ul class="dense-ul">
-            <li><strong>Rumus dasar:</strong> Kali matriks $(a\times b)$ dgn $(b\times c)$ biayanya <strong>$a \times b \times c$</strong>.</li>
-            <li><strong>Tulis dulu daftar dimensi $p$:</strong> misal $A(7\times 10), B(10\times 5), C(5\times 8), D(8\times 20)$ → $p = [7, 10, 5, 8, 20]$ ($p_0$ sampai $p_4$).</li>
-            <li><strong>Hitung bertahap dari 2 matriks → 3 matriks → 4 matriks:</strong>
-              <br>$m[i,j] = \min\big(\text{kiri } m[i,k] + \text{kanan } m[k+1,j] + p_{i-1}\cdot p_k\cdot p_j\big)$.</li>
-          </ul>
-          <div class="ex-box">
-            <strong>Contoh Asli ($p=[7,10,5,8,20]$):</strong><br>
-            • 2 matriks: $AB = 7\cdot 10\cdot 5 = 350$;\; $BC = 10\cdot 5\cdot 8 = 400$;\; $CD = 5\cdot 8\cdot 20 = \mathbf{800}$.<br>
-            • 3 matriks:
-              <br>&nbsp;&nbsp;$ABC$: $\min(A(BC)=0{+}400{+}7\cdot 10\cdot 8=960,\; (AB)C=350{+}0{+}7\cdot 5\cdot 8=\mathbf{630}) = \mathbf{630}$.
-              <br>&nbsp;&nbsp;$BCD$: $\min(B(CD)=0{+}800{+}10\cdot 5\cdot 20=\mathbf{1800},\; (BC)D=400{+}0{+}10\cdot 8\cdot 20=2000) = \mathbf{1800}$.<br>
-            • 4 matriks ($ABCD$):
-              <br>&nbsp;&nbsp;$k=1$: $0 + 1800 + 7\cdot 10\cdot 20 = 3200$
-              <br>&nbsp;&nbsp;$k=2$: $350 + 800 + 7\cdot 5\cdot 20 = 1850$
-              <br>&nbsp;&nbsp;$k=3$: $630 + 0 + 7\cdot 8\cdot 20 = \mathbf{1750}$ → kurung: <strong><code>((AB)C)D</code></strong>!
+          <div class="card-title">5. DP — Matrix Chain Multiplication</div>
+          <p class="desc">Kali matriks $(a\times b)$ dan $(b\times c)$ butuh $a\cdot b\cdot c$ perkalian skalar. Tulis dimensi berurutan $p_0, p_1, \dots, p_n$, lalu hitung bertahap dari rantai panjang 2, 3, sampai $n$:</p>
+          <p class="desc">$m[i,j] = \min_{i\le k < j}\big(m[i,k] + m[k+1,j] + p_{i-1}p_k p_j\big)$</p>
+          <div class="ex">
+            $A(7\times 10), B(10\times 5), C(5\times 8), D(8\times 20) \Rightarrow p=[7,10,5,8,20]$:<br>
+            $AB = 7\cdot 10\cdot 5 = 350$, $BC = 10\cdot 5\cdot 8 = 400$, $CD = 5\cdot 8\cdot 20 = 800$.<br>
+            $ABC = \min(0{+}400{+}7\cdot 10\cdot 8 = 960,\; 350{+}0{+}7\cdot 5\cdot 8 = \mathbf{630}) = 630$.<br>
+            $BCD = \min(0{+}800{+}10\cdot 5\cdot 20 = \mathbf{1800},\; 400{+}0{+}10\cdot 8\cdot 20 = 2000) = 1800$.<br>
+            $ABCD$: $k{=}1 \to 0{+}1800{+}1400=3200$; $k{=}2 \to 350{+}800{+}700=1850$; $k{=}3 \to 630{+}0{+}1120 = \mathbf{1750}$.<br>
+            Urutan kurung: <code>((AB)C)D</code>.
           </div>
-          <div class="trap"><strong>Trik No Kalkulator:</strong> Kalikan angka yg jadi puluhan/ratusan dulu ($5\times 8=40$, baru $\times 20 = 800$).</div>
+          <div class="note">Biar gampang tanpa kalkulator, kalikan dulu dua angka yang hasilnya puluhan/ratusan (misal $5\times 8 = 40$, baru $\times 20 = 800$).</div>
         </article>
 
-        <!-- PREDIKSI 6 -->
         <article class="card" data-card-id="6">
-          <div class="card-title">Prediksi #6 · DP Tabel LCS (Isi Sel Kosong `a,b,c,d` &amp; String)</div>
-          <div><span class="sub-lbl">Bentuk soal:</span> Dikasih tabel LCS yang 4 kotaknya diganti huruf `a, b, c, d`, ditanya nilai `a,b,c,d` dan string LCS-nya.</div>
-          <ul class="dense-ul">
-            <li><strong>Aturan isi kotak (2 detik!):</strong>
-              <br>• Kalau huruf baris <strong>SAMA</strong> dgn huruf kolom → <strong>kotak kiri-atas + 1</strong> (tulis panah $\nwarrow$).
-              <br>• Kalau huruf <strong>BEDA</strong> → ambil yang <strong>paling besar antara atas atau kiri</strong>.</li>
-            <li><strong>Cara baca string LCS:</strong> Mulai dari pojok kanan bawah. Ikuti arah asal angka: <strong>catat huruf HANYA pas huruf baris = huruf kolom</strong> (loncat diagonal $\nwarrow$), lalu baca dari atas ke bawah.</li>
+          <div class="card-title">6. DP — Tabel LCS</div>
+          <p class="desc">Bandingkan huruf baris $x_i$ dengan huruf kolom $y_j$:</p>
+          <ul class="pts">
+            <li>Huruf <strong>sama</strong>: kotak kiri-atas $+ 1$ (arah $\nwarrow$).</li>
+            <li>Huruf <strong>beda</strong>: $\max(\text{atas}, \text{kiri})$.</li>
+            <li>Baca string dari pojok kanan bawah: tulis huruf hanya waktu posisi huruf baris = kolom (gerak $\nwarrow$), lalu baca dari awal.</li>
           </ul>
-          <div class="ex-box">
-            <strong>Contoh Asli:</strong> <code>ATGCTGTC</code> vs <code>AAGGTC</code> → huruf yg cocok berurutan: <strong><code>AGGTC</code></strong> (panjang <strong>5</strong>). Cek 4 kotak pojok: <code>a=4, b=4, c=4, d=5</code>.
+          <div class="ex">
+            <code>ATGCTGTC</code> vs <code>AAGGTC</code> $\to$ LCS = <code>AGGTC</code> (panjang 5). Empat kotak pojok bawah: <code>a=4, b=4, c=4, d=5</code>.
           </div>
-          <div class="trap"><strong>Ingat:</strong> Subsequence itu boleh loncat-loncat, yang penting <strong>urutannya tidak terbalik</strong>.</div>
         </article>
 
-        <!-- PREDIKSI 7 -->
         <article class="card" data-card-id="7">
-          <div class="card-title">Prediksi #7 · DP Rod Cutting (Potong Besi Harga Maksimum)</div>
-          <div><span class="sub-lbl">Bentuk soal:</span> Dikasih tabel harga potongan panjang $1..n$, ditanya harga maks &amp; cara potongnya.</div>
-          <ul class="dense-ul">
-            <li><strong>Cara hitung dari $n=1$ naik pelan-pelan:</strong>
-              <br>$r[n] = \max(\text{jual utuh } p_n,\; p_1+r[n-1],\; p_2+r[n-2], \dots)$.</li>
-          </ul>
-          <div class="ex-box">
-            <strong>Contoh Asli:</strong> Harga panjang 1..6 = <code>[20, 30, 70, 75, 80, 100]</code>.<br>
-            • $r[1]=20$ (1) · $r[2]=\max(30, 20+20)=40$ (1+1) · $r[3]=70$ (3)<br>
-            • $r[4]=\max(75, 20+70=90)=90$ (1+3)<br>
-            • $r[5]=\max(80, 20+90=\mathbf{110}, 30+70=100) = \mathbf{110}$ (potong <strong>1, 1, 3</strong>)<br>
-            • $r[6]=\max(100, 20+110=130, 70+70=\mathbf{140}) = \mathbf{140}$ (potong <strong>3, 3</strong>).
+          <div class="card-title">7. DP — Rod Cutting</div>
+          <p class="desc">Hitung harga maks dari panjang 1 naik sampai $n$:</p>
+          <p class="desc">$r[n] = \max(p_n,\; p_1+r[n-1],\; p_2+r[n-2], \dots)$</p>
+          <div class="ex">
+            Harga panjang 1..6 = <code>[20, 30, 70, 75, 80, 100]</code>:<br>
+            $r[1]=20$ (1) · $r[2]=40$ (1+1) · $r[3]=70$ (3) · $r[4]=90$ (1+3)<br>
+            $r[5] = \max(80, 20{+}90, 30{+}70) = \mathbf{110}$ (potong 1, 1, 3)<br>
+            $r[6] = \max(100, 20{+}110, 70{+}70) = \mathbf{140}$ (potong 3, 3).
           </div>
-          <div class="trap"><strong>Trik Cepat:</strong> Cari potongan yg harga per meternya paling tinggi (di sini panjang 3 = 70 → 23.3/m, panjang 1 = 20/m), lalu gabungkan!</div>
         </article>
       </div>
     </div>
 
     <footer class="page-footer">
-      <span>Prediksi Soal UAS Analgor (KOM1303) · Bahasa Simpel Siap Salin A4</span>
+      <span>KOM1303 Analisis Algoritme</span>
       <span>Halaman 1</span>
     </footer>
-    <div class="a4-cutoff-marker">Melebihi batas A4! Kecilkan font Hal 1 (A-).</div>
+    <div class="a4-cutoff-marker">Konten lewat batas A4. Kecilkan font Hal 1 (A-).</div>
   </section>
 
   <!-- ===================== HALAMAN 2 ===================== -->
   <section class="a4-page" id="page-2">
     <header class="page-header">
-      <span class="ph-title">Prediksi Soal UAS Analisis Algoritme — Edisi Gampang Disalin</span>
-      <span class="ph-meta">Hal 2/2 · Prediksi #8–#14 (Greedy, Backtracking, Graf, P vs NP)</span>
+      <span class="ph-title">Analisis Algoritme — Prediksi Soal UAS</span>
+      <span class="ph-meta">Hal 2/2 · Greedy, Backtracking, Graf, P vs NP</span>
     </header>
 
     <div class="cols-2" id="grid-p2">
       <div class="col">
-        <!-- PREDIKSI 8 -->
         <article class="card" data-card-id="1">
-          <div class="card-title">Prediksi #8 · Greedy Coin Change &amp; Activity Selection</div>
-          <div><span class="sub-lbl">Bentuk soal:</span> Cari jumlah koin paling sedikit, atau jumlah aktivitas maksimal tanpa bentrok.</div>
-          <ul class="dense-ul">
-            <li><strong>Coin Change:</strong> Ubah semua ke satuan terkecil dulu, lalu bagi mulai dari koin terbesar.
-              <br><em>Contoh 1:</em> $\$7.23$ dgn `{$5, $1, 25c, 10c, 1c}` → $500(1) + 100(2) + 10(2) + 1(3) = \mathbf{8}$ koin.
-              <br><em>Contoh 2:</em> 2017 Knut (`493, 29, 1`) → $4\times 493 + 1\times 29 + 16\times 1 = \mathbf{21}$ koin.</li>
-            <li><strong>Activity Selection:</strong>
-              <br>1. <strong>Urutkan dari waktu SELESAI ($f$) paling awal!</strong>
-              <br>2. Ambil yang pertama, lalu ambil berikutnya yg <code>start &gt;= finish</code> sebelumnya.</li>
+          <div class="card-title">8. Greedy — Coin Change &amp; Activity Selection</div>
+          <ul class="pts">
+            <li><strong>Coin Change:</strong> samakan ke satuan terkecil dulu, lalu bagi dari pecahan terbesar.</li>
+            <li>Greedy bisa gagal di koin non-kanonik, misal koin <code>{1, 3, 4}</code> untuk target 6: Greedy kasih <code>4+1+1</code> (3 koin), padahal DP <code>3+3</code> (2 koin).</li>
+            <li><strong>Activity Selection:</strong> urutkan dari <strong>waktu selesai ($f_i$) paling awal</strong>. Ambil yang pertama, lalu ambil berikutnya yang $s_j \ge f_{\text{terakhir}}$. Jangan urutkan dari start time atau durasi.</li>
           </ul>
-          <div class="trap"><strong>Jebakan:</strong> Coin Change Greedy <strong>GAGAL</strong> di koin aneh mis. <code>{1, 3, 4}</code> target 6 (Greedy 4+1+1 = 3 koin, padahal DP 3+3 = 2 koin). Activity Selection <strong>jangan</strong> urut pakai start time atau durasi!</div>
-        </article>
-
-        <!-- PREDIKSI 9 -->
-        <article class="card" data-card-id="2">
-          <div class="card-title">Prediksi #9 · Greedy Fractional Knapsack &amp; Huffman Code</div>
-          <div><span class="sub-lbl">Bentuk soal:</span> Barang boleh dipecah, cari profit paling besar; atau bikin pohon Huffman.</div>
-          <ul class="dense-ul">
-            <li><strong>Fractional Knapsack:</strong>
-              <br>1. Hitung nilai per kg ($p/w$) tiap barang. Urutkan dari <strong>terbesar</strong>.
-              <br>2. Masukkan penuh selama masih muat. Barang terakhir yg gak muat penuh, ambil pecahannya: $\frac{\text{sisa kapasitas}}{w_i} \times p_i$.</li>
-            <li><strong>Huffman Code:</strong> Terus gabungkan <strong>2 huruf dengan frekuensi paling kecil</strong> jadi 1 cabang (kiri <code>0</code>, kanan <code>1</code>). Huruf paling sering muncul dapat kode paling pendek.</li>
-          </ul>
-          <div class="ex-box">
-            <strong>Contoh Asli ($W=15$):</strong> B4(5kg, 17rb → 3.4rb/kg), B2(6kg, 7.5rb → 1.25rb/kg), B3(8kg, 9rb → 1.125rb/kg). Ambil B4(5kg: 17rb) + B2(6kg: 7.5rb) + sisa 4/8 dari B3 (4.5rb) = <strong>29.000</strong>.
+          <div class="ex">
+            $\$7.23$ dgn <code>{500, 100, 25, 10, 1}</code> sen $\to 1(500)+2(100)+2(10)+3(1) = 8$ koin.<br>
+            2017 Knut (1G=493, 1S=29, 1K=1) $\to 4\text{G} + 1\text{S} + 16\text{K} = 21$ koin.
           </div>
-          <div class="trap"><strong>Jebakan:</strong> Fractional Knapsack = <strong>Greedy</strong> (bukan Backtracking!). 0/1 Knapsack = <strong>DP / Backtracking</strong> (Greedy gagal).</div>
         </article>
 
-        <!-- PREDIKSI 10 -->
+        <article class="card" data-card-id="2">
+          <div class="card-title">9. Greedy — Fractional Knapsack &amp; Huffman</div>
+          <ul class="pts">
+            <li><strong>Fractional Knapsack:</strong> hitung rasio $p_i/w_i$, urutkan dari terbesar. Ambil penuh selama muat; barang terakhir yang tidak muat penuh ambil pecahannya: $\frac{\text{sisa}}{w_i}\times p_i$.</li>
+            <li>Fractional Knapsack pakai <strong>Greedy</strong> (bukan Backtracking). 0/1 Knapsack pakai DP/Backtracking.</li>
+            <li><strong>Huffman Code:</strong> gabungkan terus 2 karakter dengan frekuensi terkecil (kiri <code>0</code>, kanan <code>1</code>). Karakter paling sering dapat kode paling pendek, sifatnya prefix-free.</li>
+          </ul>
+          <div class="ex">
+            $W=15$: B4$(5, 17\text{rb}, r{=}3.4\text{rb})$, B2$(6, 7.5\text{rb}, r{=}1.25\text{rb})$, B3$(8, 9\text{rb}, r{=}1.125\text{rb})$. Ambil B4 (5kg: 17rb) + B2 (6kg: 7.5rb) + $\frac{4}{8}$ dari B3 (4.5rb) $= \mathbf{29.000}$.
+          </div>
+        </article>
+
         <article class="card" data-card-id="3">
-          <div class="card-title">Prediksi #10 · Backtracking: Pseudocode `solve(Node n)` &amp; Konsep</div>
-          <div><span class="sub-lbl">Bentuk soal:</span> Dikasih kode `solve(Node n)`, ditanya arti baris tertentu + konsep Backtracking.</div>
-          <ul class="dense-ul">
-            <li><code>if the leaf is a goal node, return true</code> → <strong>cek apakah daun itu solusi yang dicari</strong>; kalau bukan, return <code>false</code> (mundur/backtrack).</li>
-            <li><code>if solve(c) succeeds, return true</code> → <strong>panggilan rekursif DFS</strong> untuk telusuri tiap anak sampai solusi ketemu.</li>
-            <li><strong>Kapan cocok?</strong> Saat banyak pilihan tapi <strong>tidak punya info cukup</strong> mana yang terbaik.</li>
-            <li><strong>Labirin / Maze:</strong> pakai <strong>Search Tree + DFS</strong>.</li>
-            <li><strong>Sudoku = Graph Coloring:</strong> kotak = simpul, sebaris/sekolom/seblok = sisi, <strong>angka (1–9) = warna</strong>.</li>
-            <li><strong>N-Queens:</strong> bentrok kalau kolom sama atau diagonal sama ($|r_1-r_2| = |c_1-c_2|$). $N=4$ ada <strong>2 solusi</strong>.</li>
+          <div class="card-title">10. Backtracking — Pseudocode &amp; Konsep</div>
+          <ul class="pts">
+            <li><code>if the leaf is a goal node, return true</code>: cek apakah simpul daun itu solusi; kalau bukan, return <code>false</code> supaya mundur (backtrack).</li>
+            <li><code>if solve(c) succeeds, return true</code>: rekursif DFS menelusuri tiap anak sampai solusi ketemu.</li>
+            <li>Dipakai waktu pilihan banyak tapi belum cukup info untuk memilih. Labirin pakai <strong>search tree + DFS</strong>.</li>
+            <li><strong>Sudoku (Graph Coloring):</strong> kotak = simpul, sebaris/sekolom/seblok = sisi, <strong>angka = warna</strong>.</li>
+            <li><strong>N-Queens:</strong> bentrok kalau kolom sama atau $|r_1-r_2| = |c_1-c_2|$. Untuk $N=4$ ada 2 solusi.</li>
           </ul>
         </article>
 
-        <!-- PREDIKSI 11 -->
         <article class="card" data-card-id="4">
-          <div class="card-title">Prediksi #11 · Backtracking 0/1 Knapsack (Bounding Function `GreedyRK`)</div>
-          <div><span class="sub-lbl">Bentuk soal:</span> Dikasih barang &amp; kapasitas $W$, hitung batas atas $B$ buat pruning (gaya Bang Syafiq).</div>
-          <ul class="dense-ul">
-            <li><strong>Step 1:</strong> WAJIB urutkan barang dari rasio $V/W$ <strong>terbesar ke terkecil</strong>.</li>
-            <li><strong>Step 2:</strong> Di tiap cabang, hitung $B = \text{Profit sekarang} + \text{Fractional sisa kapasitas}$.</li>
-            <li><strong>Step 3 (Pruning / Potong Cabang):</strong> Stop telusuri cabang kalau:
-              <br>• Bobot sudah lewat $W$, ATAU
-              <br>• Nilai $B \le \text{MaxProfit}$ (rekor terbaik yang sudah ketemu).</li>
+          <div class="card-title">11. Backtracking 0/1 Knapsack (Bounding Function)</div>
+          <ul class="pts">
+            <li>Urutkan barang berdasarkan rasio $V_i/W_i$ menurun dulu.</li>
+            <li>Hitung batas atas $B = \text{Profit sekarang} + \text{GreedyRK}(\text{sisa kapasitas})$ (isi sisa kapasitas secara fractional).</li>
+            <li>Pangkas cabang (prune) kalau bobot $> W$ atau $B \le \text{MaxProfit}$.</li>
           </ul>
-          <div class="ex-box">
-            <strong>Contoh Bang Syafiq ($W=11$):</strong> Urut $V/W$: B(3,12), E(5,10), D(3,5), A(4,6), C(7,8).
-            Ambil B+E+D → bobot $3+5+3=11$, profit <strong>27</strong>. Cabang skip B cuma punya $B = 10+5+\frac{3}{4}(6) = 19.5 \le 27$ → langsung <strong>PRUNE!</strong>
+          <div class="ex">
+            $W=11$, urut $V/W$: B$(3,12)$, E$(5,10)$, D$(3,5)$, A$(4,6)$, C$(7,8)$.<br>
+            B+E+D pas bobot 11, profit <strong>27</strong>. Cabang tanpa B: $B = 10+5+\frac{3}{4}(6) = 19.5 \le 27 \to$ prune.
           </div>
         </article>
       </div>
 
       <div class="col">
-        <!-- PREDIKSI 12 -->
         <article class="card" data-card-id="5">
-          <div class="card-title">Prediksi #12 · Graf MST: Kruskal vs Prim (Sering 3–4 Soal Beruntun!)</div>
-          <div><span class="sub-lbl">Bentuk soal:</span> Dikasih gambar graf berbobot, ditanya: (1) total bobot MST, (2) sisi yg bikin siklus, (3) jumlah sisi MST.</div>
-          <ul class="dense-ul">
-            <li><strong>Cara cepat cari MST (Kruskal):</strong>
-              <br>1. Tulis semua sisi dari bobot <strong>paling kecil ke besar</strong>.
-              <br>2. Ambil satu per satu; <strong>TOLAK</strong> kalau bikin lingkaran tertutup (<em>cycle</em>).
-              <br>3. Berhenti begitu jumlah sisi terpilih sudah pas <strong>$V - 1$</strong>!</li>
-            <li><strong>Beda Kruskal vs Prim (Wajib Hafal):</strong>
-              <br>• <strong>Kruskal:</strong> urut sisi, solusi sementara berupa <strong>forest</strong> (banyak pohon terpisah), cocok graf jarang (<em>sparse</em>).
-              <br>• <strong>Prim:</strong> mulai dari 1 titik, solusi sementara selalu <strong>1 pohon tunggal</strong>, cocok graf padat (<em>dense</em>).</li>
+          <div class="card-title">12. Graf — MST (Kruskal &amp; Prim)</div>
+          <ul class="pts">
+            <li><strong>Kruskal:</strong> urutkan semua sisi dari bobot terkecil, ambil kalau tidak bikin siklus (cycle). Solusi sementara berupa <strong>forest</strong>, cocok untuk graf jarang (sparse), $O(E\log E)$.</li>
+            <li><strong>Prim:</strong> mulai dari 1 titik, pilih sisi termurah yang keluar dari pohon. Solusi sementara selalu <strong>1 pohon</strong>, cocok untuk graf padat (dense), $O(E\log V)$.</li>
+            <li>MST selalu punya tepat <strong>$V-1$ sisi</strong> (misal 8 titik $\to$ 7 sisi).</li>
+            <li>Graf lengkap $K_n$: jumlah sisi $= \frac{n(n-1)}{2}$ ($K_5=10$), jumlah spanning tree $= n^{n-2}$ ($K_5=5^3=125$).</li>
           </ul>
-          <div class="ex-box">
-            <strong>Rumus Cepat Graf Lengkap $K_n$ (Langganan Keluar!):</strong><br>
-            • Jumlah sisi MST = <strong>$V - 1$</strong> (8 titik → 7 sisi).<br>
-            • Jumlah sisi total $K_n$ = <strong>$\frac{n(n-1)}{2}$</strong> ($K_5 = 10$ sisi).<br>
-            • Jumlah spanning tree $K_n$ = <strong>$n^{n-2}$</strong> ($K_5 = 5^3 = \mathbf{125}$).
-          </div>
         </article>
 
-        <!-- PREDIKSI 13 -->
         <article class="card" data-card-id="6">
-          <div class="card-title">Prediksi #13 · Graf Shortest Path (Dijkstra, Bellman-Ford, Floyd-Warshall)</div>
-          <div><span class="sub-lbl">Bentuk soal:</span> Pilih algoritma yang cocok, bedakan tekniknya, atau update jarak terpendek.</div>
-          <ul class="dense-ul">
-            <li><strong>Dijkstra (1 titik asal → semua titik):</strong>
-              <br>• Pakai teknik <strong>Greedy</strong>. Pilih titik terdekat yg belum dikunci, lalu update tetangganya.
-              <br>• <strong>SYARAT MUTLAK: Bobot TIDAK BOLEH NEGATIF!</strong></li>
-            <li><strong>Bellman-Ford (1 titik asal → semua titik):</strong>
-              <br>• Relaksasi semua sisi sebanyak $V-1$ kali ($O(VE)$).
-              <br>• <strong>BISA bobot negatif</strong> &amp; bisa deteksi siklus negatif.</li>
-            <li><strong>Floyd-Warshall (SEMUA pasangan titik):</strong>
-              <br>• Pakai teknik <strong>Dynamic Programming</strong>, kompleksitas <strong>$O(V^3)$</strong>.
-              <br>• Rumus: <code>D[i][j] = min(D[i][j], D[i][k] + D[k][j])</code>.
-              <br>• <strong>Loop <code>k</code> (titik perantara) WAJIB paling luar!</strong></li>
+          <div class="card-title">13. Graf — Shortest Path</div>
+          <ul class="pts">
+            <li><strong>Dijkstra (SSSP, Greedy):</strong> pilih titik belum final dengan jarak terkecil, update tetangganya. <strong>Tidak boleh ada bobot negatif.</strong></li>
+            <li><strong>Bellman-Ford (SSSP):</strong> relaksasi semua sisi $V-1$ kali ($O(VE)$). Bisa bobot negatif dan deteksi siklus negatif.</li>
+            <li><strong>Floyd-Warshall (APSP, DP):</strong> semua pasangan titik, $O(V^3)$, rumus $D[i,j] = \min(D[i,j],\; D[i,k]+D[k,j])$. Loop perantara <strong>$k$ wajib paling luar</strong>. Saat iterasi $k$, baris $k$ dan kolom $k$ tetap.</li>
           </ul>
-          <div class="trap"><strong>Trik Manual Floyd-Warshall:</strong> Pas giliran $k$, baris $k$ dan kolom $k$ tidak berubah. Cukup cek: jalur lewat $k$ lebih pendek nggak dari angka sekarang?</div>
         </article>
 
-        <!-- PREDIKSI 14 -->
         <article class="card" data-card-id="7">
-          <div class="card-title">Prediksi #14 · P vs NP (Contekan Kilat Buat 1–5 Soal Bonus)</div>
-          <div><span class="sub-lbl">Bentuk soal:</span> PG pendek / Benar-Salah (gak perlu hitung, tinggal baca contekan ini!).</div>
-          <ul class="dense-ul">
-            <li><strong>Urutan mudah → sulit:</strong> <strong><code>P → NP → NP-Complete → NP-Hard</code></strong>.</li>
-            <li><strong>P:</strong> bisa <strong>dicari</strong> &amp; <strong>dicek</strong> solusinya dlm waktu polinomial.</li>
-            <li><strong>NP:</strong> singkatan <strong>Nondeterministic Polynomial</strong> (BUKAN Non-Polynomial!) — solusinya bisa <strong>diverifikasi</strong> dlm waktu polinomial.</li>
-            <li><strong>Syarat $X$ adalah NP-Complete (2 syarat):</strong>
-              <br>(1) $X \in \text{NP}$, dan (2) semua masalah di NP bisa direduksi polinomial ke $X$ ($A \le_p X$, <strong>jangan terbalik!</strong>).</li>
-            <li><strong>Reduksi <code>HCP ≤p TSP</code>:</strong> beri bobot <strong>1</strong> untuk setiap sisi graf, lalu cari tur TSP dgn total bobot <strong>$\le n$</strong>.</li>
-            <li><strong>Algoritma Non-Deterministik:</strong> ada perintah <code>Pilih(1,n)</code> + <code>Sukses/Gagal</code> (contoh <code>Search(A,x)</code> → <strong>TRUE</strong>).</li>
+          <div class="card-title">14. P vs NP &amp; Catatan Hitung Manual</div>
+          <ul class="pts">
+            <li>Urutan mudah ke sulit: <strong>P $\to$ NP $\to$ NP-Complete $\to$ NP-Hard</strong>.</li>
+            <li><strong>P:</strong> solusi bisa dicari dan diverifikasi polinomial.</li>
+            <li><strong>NP:</strong> Nondeterministic Polynomial (bukan Non-Polynomial) — solusi bisa diverifikasi polinomial.</li>
+            <li><strong>Syarat $X$ NP-Complete:</strong> $X \in \text{NP}$ dan semua masalah di NP bisa direduksi polinomial ke $X$ ($A \le_p X$, arahnya jangan terbalik).</li>
+            <li><strong>Reduksi HCP $\le_p$ TSP:</strong> setiap sisi graf diberi bobot 1, lalu cari tur TSP dengan total bobot $\le n$.</li>
+            <li><code>Search(A, x)</code> dengan <code>Pilih(1,n)</code> + <code>Sukses/Gagal</code> = algoritma non-deterministik (True).</li>
           </ul>
-          <div class="ex-box">
-            <strong>Contekan Pangkat 2 (No Kalkulator):</strong>
+          <div class="ex">
             $2^5{=}32$ · $2^6{=}64$ · $2^7{=}128$ · $2^8{=}256$ · $2^9{=}512$ · $2^{10}{=}1024$ · $\log_2 3 \approx 1.58$ · $\log_2 7 \approx 2.81$.
           </div>
         </article>
@@ -457,10 +378,10 @@
     </div>
 
     <footer class="page-footer">
-      <span>Prediksi Soal UAS Analgor (KOM1303) · Bahasa Simpel Siap Salin A4</span>
+      <span>KOM1303 Analisis Algoritme</span>
       <span>Halaman 2</span>
     </footer>
-    <div class="a4-cutoff-marker">Melebihi batas A4! Kecilkan font Hal 2 (A-).</div>
+    <div class="a4-cutoff-marker">Konten lewat batas A4. Kecilkan font Hal 2 (A-).</div>
   </section>
 
   <script>
