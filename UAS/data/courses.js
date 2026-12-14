@@ -38,7 +38,7 @@ window.UAS_COURSES = [
     accent: '#0ea5e9',
     accentSoft: 'rgba(14, 165, 233, 0.14)',
     status: 'ready',
-    examInfo: '5 Paket Simulasi Tertulis (120 mnt · +UAS 2025) · 50 Soal Cepat · Cheat Sheet A4 Siap',
+    examInfo: '6 Paket Simulasi Tertulis (120 mnt · +Top 5 Prediksi & UAS 2025) · 50 Soal Cepat · Cheat Sheet A4 Siap',
     repoUrl: 'https://class.ipb.ac.id/course/view.php?id=797',
     repoLabel: 'LMS CLASS-IPB',
     a4CheatsheetUrl: 'cheatsheet-a4/citsit-a4-ai-uas.html',
