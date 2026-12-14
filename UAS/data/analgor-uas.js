@@ -1352,6 +1352,854 @@ window.UAS_DATA_STORE.analgor = {
           ]
         }
       ]
+    },
+    {
+      "id": "analgor-uas-p4",
+      "title": "Paket 4: Prediksi Final Exam IPB (40 Soal · 120 Menit)",
+      "subtitle": "Prediksi Paling Besar Kemungkinan Keluar • Bab 8–13 • Tanpa Kalkulator",
+      "durationSec": 7200,
+      "questions": [
+        {
+          "id": 1,
+          "type": "pg",
+          "bab": "08",
+          "points": 2,
+          "q": "Diketahui relasi rekurensi `T(n) = 4T(n/2) + n / log n`. Dengan Master Theorem, kompleksitas asimptotik `T(n)` adalah ...",
+          "options": [
+            "Theta(n)",
+            "Theta(n log n)",
+            "Theta(n^2)",
+            "Tidak dapat diselesaikan dengan Master Theorem"
+          ],
+          "answer": 2,
+          "explain": "Diperoleh a = 4, b = 2 sehingga n^(log_2 4) = n^2. Karena f(n) = n / log n tumbuh jauh lebih lambat secara polinomial dibanding n^2 (yaitu O(n^(2 - epsilon)) untuk epsilon = 1), maka masuk Kasus 1 Master Theorem: T(n) = Theta(n^2).",
+          "optionExplain": [
+            "Salah. Pangkat pembanding dari rekursi adalah n^(log_2 4) = n^2, bukan n.",
+            "Salah. Kasus 2 baru berlaku jika f(n) seorde dengan n^2, padahal f(n) = n / log n jauh lebih kecil.",
+            "Benar. Perbedaan antara n^2 dan n / log n bersifat polinomial (lebih dari faktor n^1), sehingga Kasus 1 berlaku penuh: Theta(n^2).",
+            "Salah (jebakan!). Master Theorem hanya gagal jika gap-nya BUKAN polinomial (seperti pada 2T(n/2) + n/log n), sedangkan di sini n^2 vs n/log n punya gap polinomial."
+          ]
+        },
+        {
+          "id": 2,
+          "type": "pg",
+          "bab": "08",
+          "points": 2,
+          "q": "Diketahui relasi rekurensi `T(n) = 2T(n/2) + n log n`. Menggunakan perluasan Kasus 2 Master Theorem, solusi asimptotik `T(n)` adalah ...",
+          "options": [
+            "Theta(n log n)",
+            "Theta(n log^2 n)",
+            "Theta(n^2)",
+            "Theta(n^2 log n)"
+          ],
+          "answer": 1,
+          "explain": "Nilai a = 2, b = 2 menghasilkan n^(log_2 2) = n. Di sini f(n) = n log n = Theta(n^1 * log^1 n), sehingga masuk Kasus 2 (extended) dengan k = 1. Hasilnya Theta(n^(log_b a) * log^(k+1) n) = Theta(n log^2 n).",
+          "optionExplain": [
+            "Salah. Theta(n log n) terjadi jika f(n) = Theta(n) (k = 0), bukan f(n) = n log n.",
+            "Benar. Pada Kasus 2 extended dengan k = 1, pangkat log bertambah 1 menjadi Theta(n log^2 n).",
+            "Salah. f(n) = n log n tidak lebih besar secara polinomial dari n, sehingga tidak menjadi n^2.",
+            "Salah. Pangkat n dari n^(log_2 2) adalah 1, bukan 2."
+          ]
+        },
+        {
+          "id": 3,
+          "type": "pg",
+          "bab": "08",
+          "points": 2,
+          "q": "Manakah di antara relasi rekurensi berikut yang TIDAK DAPAT diselesaikan dengan Master Theorem standar?",
+          "options": [
+            "T(n) = 3T(n/3) + n/2",
+            "T(n) = 7T(n/3) + n^2",
+            "T(n) = 64T(n/8) - n^2 log n",
+            "T(n) = 6T(n/3) + n^3 log n"
+          ],
+          "answer": 2,
+          "explain": "Master Theorem mensyaratkan f(n) positif secara asimptotik. Pada T(n) = 64T(n/8) - n^2 log n, suku f(n) = -n^2 log n bernilai negatif sehingga Master Theorem tidak berlaku.",
+          "optionExplain": [
+            "Salah. Bisa diselesaikan dengan Kasus 2: n^(log_3 3) = n dan f(n) = Theta(n) -> Theta(n log n).",
+            "Salah. Bisa diselesaikan dengan Kasus 3: log_3 7 ≈ 1.77 < 2 -> Theta(n^2).",
+            "Benar. Fungsi f(n) = -n^2 log n bernilai negatif, melanggar syarat Master Theorem.",
+            "Salah. Bisa diselesaikan dengan Kasus 3: log_3 6 ≈ 1.63 < 3 -> Theta(n^3 log n)."
+          ]
+        },
+        {
+          "id": 4,
+          "type": "pg",
+          "bab": "08",
+          "points": 3,
+          "q": "Diberikan array `[42, 18, 51, 25, 14, 33, 28]`. Jika dilakukan 1 putaran partisi Quick Sort (skema Lomuto) dengan elemen paling kanan (`28`) sebagai pivot, susunan array tepat setelah partisi adalah ...",
+          "options": [
+            "[18, 25, 14, 28, 51, 33, 42]",
+            "[14, 18, 25, 28, 33, 42, 51]",
+            "[18, 25, 14, 28, 42, 33, 51]",
+            "[28, 18, 25, 14, 42, 51, 33]"
+          ],
+          "answer": 0,
+          "explain": "Trace Lomuto (pivot = 28, i = -1): j=1 (18<=28 -> swap A[0],A[1]: [18,42,51,25,14,33,28]); j=3 (25<=28 -> swap A[1],A[3]: [18,25,51,42,14,33,28]); j=4 (14<=28 -> swap A[2],A[4]: [18,25,14,42,51,33,28]). Terakhir swap A[3]=42 dengan pivot A[6]=28 -> [18, 25, 14, 28, 51, 33, 42].",
+          "optionExplain": [
+            "Benar. Elemen <= 28 terkumpul di kiri (18, 25, 14), diikuti pivot 28 di indeks 3, lalu elemen kanan 51, 33, 42 hasil pertukaran Lomuto.",
+            "Salah. Satu putaran partisi tidak langsung mengurutkan subarray kiri maupun kanan.",
+            "Salah. Di akhir loop Lomuto, A[3]=42 ditukar dengan pivot A[6]=28 sehingga 42 pindah ke paling kanan (indeks 6), bukan tetap di indeks 4.",
+            "Salah. Pivot 28 diletakkan pada posisi pemisah i+1 = 3, bukan di indeks 0."
+          ]
+        },
+        {
+          "id": 5,
+          "type": "pg",
+          "bab": "08",
+          "points": 2,
+          "q": "Manakah pernyataan yang BENAR mengenai perbandingan Quick Sort (standar) dan Merge Sort?",
+          "options": [
+            "Merge Sort bersifat in-place dengan beban terbesar di tahap Divide",
+            "Quick Sort bersifat in-place dengan beban terbesar di tahap Divide, sedangkan Merge Sort bersifat stable dengan beban terbesar di tahap Combine",
+            "Jika pivot Quick Sort dipilih tepat di kuartil ke-3 (Q3), maka partisi kiri lebih sedikit dibanding partisi kanan",
+            "Worst-case Merge Sort adalah O(n^2) saat array sudah terurut menaik"
+          ],
+          "answer": 1,
+          "explain": "Quick Sort melakukan partisi langsung di dalam array (in-place) dengan pekerjaan O(n) pada tahap Divide (partition). Merge Sort butuh array bantu O(n), bersifat stable, dan pekerjaan O(n) ada pada tahap Combine (merge).",
+          "optionExplain": [
+            "Salah. Terbalik: Merge Sort tidak in-place (butuh O(n)) dan bebannya ada di tahap Combine (merge).",
+            "Benar. Semua sifat Quick Sort dan Merge Sort pada opsi ini tepat.",
+            "Salah. Q3 berarti 75% data <= pivot, sehingga partisi kiri justru lebih banyak (75% vs 25%).",
+            "Salah. Merge Sort selalu Theta(n log n) bahkan pada worst-case; O(n^2) saat terurut adalah worst-case Quick Sort."
+          ]
+        },
+        {
+          "id": 6,
+          "type": "pg",
+          "bab": "08",
+          "points": 3,
+          "q": "Jumlah perbandingan eksak untuk mencari nilai minimum dan maksimum sekaligus pada array berukuran `n = 16` menggunakan algoritma Divide and Conquer (`MinMax`) adalah ...",
+          "options": [
+            "16 perbandingan",
+            "22 perbandingan",
+            "30 perbandingan",
+            "32 perbandingan"
+          ],
+          "answer": 1,
+          "explain": "Rumus eksak jumlah perbandingan MinMax Divide & Conquer untuk n = 2^k adalah (3n/2) - 2. Untuk n = 16: (3 * 16 / 2) - 2 = 24 - 2 = 22 perbandingan (lebih hemat dibanding metode naif 2n - 2 = 30).",
+          "optionExplain": [
+            "Salah. 16 perbandingan terlalu kecil untuk mencari min dan max sekaligus.",
+            "Benar. (3 * 16 / 2) - 2 = 24 - 2 = 22 perbandingan.",
+            "Salah. 30 = 2n - 2 adalah jumlah perbandingan algoritma iteratif biasa (tanpa Divide & Conquer).",
+            "Salah. 32 = 2n bahkan lebih boros dari metode iteratif naif."
+          ]
+        },
+        {
+          "id": 7,
+          "type": "pg",
+          "bab": "08",
+          "points": 2,
+          "q": "Semua pernyataan berikut mengenai perbedaan Divide & Conquer (DnC) dan Dynamic Programming (DP) adalah BENAR, KECUALI ...",
+          "options": [
+            "Submasalah pada DnC bersifat independen (tidak saling tumpang tindih)",
+            "DP menyelesaikan submasalah yang saling tumpang tindih (overlapping subproblems)",
+            "Teknik memoization sering diterapkan pada algoritma Divide & Conquer standar seperti Merge Sort",
+            "Algoritma Strassen dan Closest Pair termasuk paradigma Divide & Conquer"
+          ],
+          "answer": 2,
+          "explain": "Memoization digunakan pada Dynamic Programming (Top-Down) untuk menyimpan hasil submasalah yang dipanggil berulang kali. Pada DnC seperti Merge Sort, setiap subarray unik dan tidak pernah dihitung ulang sehingga memoization tidak berguna.",
+          "optionExplain": [
+            "Salah (pernyataan benar). Ciri utama DnC memang submasalah yang saling bebas.",
+            "Salah (pernyataan benar). Overlapping subproblems adalah syarat utama DP.",
+            "Benar (pernyataan salah/KECUALI). Memoization adalah ciri DP, bukan Divide & Conquer.",
+            "Salah (pernyataan benar). Strassen O(n^2.807) dan Closest Pair O(n log n) keduanya algoritma DnC klasik."
+          ]
+        },
+        {
+          "id": 8,
+          "type": "pg",
+          "bab": "09",
+          "points": 3,
+          "q": "[Kasus 0/1 Knapsack — No. 8–9] Kapasitas tas maksimum `W = 10 kg` dengan 4 item: Item 1 `(w=4, p=14)`, Item 2 `(w=3, p=11)`, Item 3 `(w=5, p=18)`, Item 4 `(w=2, p=7)`. Profit maksimum yang dapat diperoleh adalah ...",
+          "options": [
+            "32",
+            "34",
+            "36",
+            "39"
+          ],
+          "answer": 2,
+          "explain": "Cek kombinasi dengan total bobot <= 10: Item 2+3+4 memiliki bobot 3+5+2 = 10 kg dengan profit 11+18+7 = 36. Kombinasi lain: Item 1+3 (w=9, p=32), Item 1+2+4 (w=9, p=32). Jadi profit maksimum = 36.",
+          "optionExplain": [
+            "Salah. 32 adalah profit dari Item 1 + Item 3 (bobot 9) atau Item 1 + Item 2 + Item 4 (bobot 9), masih bisa lebih besar.",
+            "Salah. Tidak ada kombinasi layak berprofit 34 yang mengalahkan 36.",
+            "Benar. Item 2 (3,11) + Item 3 (5,18) + Item 4 (2,7) tepat berbobot 10 kg dengan profit 36.",
+            "Salah. Untuk mencapai 39 (misal Item 1+2+3 = 43) bobotnya melebihi kapasitas 10 kg."
+          ]
+        },
+        {
+          "id": 9,
+          "type": "pg",
+          "bab": "09",
+          "points": 3,
+          "q": "[Kasus 0/1 Knapsack — Lanjutan] Berdasarkan tabel DP pada soal sebelumnya (`W = 10 kg`), kombinasi item yang terpilih saat proses traceback adalah ...",
+          "options": [
+            "Item 1 dan Item 3",
+            "Item 1, Item 2, dan Item 4",
+            "Item 2, Item 3, dan Item 4",
+            "Item 1, Item 3, dan Item 4"
+          ],
+          "answer": 2,
+          "explain": "Dari sel akhir V[4,10] = 36 != V[3,10] = 32 -> ambil Item 4 (w=2, p=7, sisa w=8). Lalu V[3,8] = 29 != V[2,8] = 25 -> ambil Item 3 (w=5, p=18, sisa w=3). Lalu V[2,3] = 11 != V[1,3] = 0 -> ambil Item 2 (w=3, p=11, sisa 0). Terpilih: Item 2, 3, dan 4.",
+          "optionExplain": [
+            "Salah. Item 1 + Item 3 bobotnya 9 kg tetapi profit hanya 32.",
+            "Salah. Item 1 + Item 2 + Item 4 bobotnya 9 kg tetapi profit hanya 32.",
+            "Benar. Item 2 + Item 3 + Item 4 memberi bobot pas 10 kg dan profit maksimum 36.",
+            "Salah. Total bobot Item 1 + Item 3 + Item 4 adalah 4 + 5 + 2 = 11 kg > 10 kg (tidak muat)."
+          ]
+        },
+        {
+          "id": 10,
+          "type": "pg",
+          "bab": "09",
+          "points": 2,
+          "q": "[Kasus Matrix Chain Multiplication — No. 10–12] Diketahui 4 matriks `A(5 x 10)`, `B(10 x 3)`, `C(3 x 12)`, dan `D(12 x 5)`. Berapakah jumlah perkalian skalar untuk menghitung `B x C`?",
+          "options": [
+            "150",
+            "180",
+            "360",
+            "600"
+          ],
+          "answer": 2,
+          "explain": "Matriks B berukuran 10 x 3 dan C berukuran 3 x 12. Biaya perkalian dua matriks (a x b) dan (b x c) adalah a * b * c = 10 * 3 * 12 = 360 perkalian skalar.",
+          "optionExplain": [
+            "Salah. 150 = 5 * 10 * 3 adalah biaya perkalian A x B, bukan B x C.",
+            "Salah. 180 = 3 * 12 * 5 adalah biaya perkalian C x D, bukan B x C.",
+            "Benar. Biaya B x C = 10 * 3 * 12 = 360.",
+            "Salah. 600 adalah 5 * 10 * 12, bukan dimensi B x C."
+          ]
+        },
+        {
+          "id": 11,
+          "type": "pg",
+          "bab": "09",
+          "points": 3,
+          "q": "[Kasus MCM — Lanjutan] Dengan vektor dimensi `p = [5, 10, 3, 12, 5]`, berapakah biaya perkalian skalar MINIMUM total `m[1,4]` untuk mengalikan `A x B x C x D`?",
+          "options": [
+            "330",
+            "405",
+            "580",
+            "630"
+          ],
+          "answer": 1,
+          "explain": "Panjang 2: m[1,2]=150, m[2,3]=360, m[3,4]=180. Panjang 3: m[1,3]=min(0+360+600, 150+0+180)=330 (k=2); m[2,4]=min(0+180+150, 360+0+600)=330 (k=2). Panjang 4: m[1,4]=min(k=1: 0+330+5*10*5=580; k=2: 150+180+5*3*5=405; k=3: 330+0+5*12*5=630) = 405.",
+          "optionExplain": [
+            "Salah. 330 adalah nilai m[1,3] atau m[2,4] (hanya 3 matriks), belum mengalikan matriks ke-4.",
+            "Benar. Titik potong k=2 menghasilkan 150 + 180 + (5 * 3 * 5) = 330 + 75 = 405.",
+            "Salah. 580 adalah biaya untuk titik potong k=1 yaitu A(B(CD)), masih lebih mahal dari 405.",
+            "Salah. 630 adalah biaya untuk titik potong k=3 yaitu ((AB)C)D, paling mahal."
+          ]
+        },
+        {
+          "id": 12,
+          "type": "pg",
+          "bab": "09",
+          "points": 2,
+          "q": "[Kasus MCM — Lanjutan] Urutan asosiasi kurung yang menghasilkan biaya termurah `405` pada rantai matriks `A, B, C, D` di atas adalah ...",
+          "options": [
+            "(A(B(CD)))",
+            "((AB)(CD))",
+            "(((AB)C)D)",
+            "(A((BC)D))"
+          ],
+          "answer": 1,
+          "explain": "Nilai minimum m[1,4] = 405 dicapai pada titik potong k = 2, yang membagi rantai menjadi subrantai kiri (A B) berukuran 5x3 dan subrantai kanan (C D) berukuran 3x5, sehingga kurung optimalnya adalah ((AB)(CD)).",
+          "optionExplain": [
+            "Salah. A(B(CD)) berasal dari k=1 dengan biaya 580.",
+            "Benar. k=2 membagi menjadi (AB) dan (CD) dengan total biaya 150 + 180 + 75 = 405.",
+            "Salah. ((AB)C)D berasal dari k=3 dengan biaya 630.",
+            "Salah. A((BC)D) memakan biaya 360 + 600 + 250 = 1210 (sangat mahal)."
+          ]
+        },
+        {
+          "id": 13,
+          "type": "pg",
+          "bab": "09",
+          "points": 3,
+          "q": "[Kasus LCS — No. 13–14] Diberikan dua string `X = \"AGGTAB\"` dan `Y = \"GXTXAYB\"`. Panjang Longest Common Subsequence (LCS) dari kedua string tersebut adalah ...",
+          "options": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "answer": 1,
+          "explain": "Dengan mengisi tabel DP LCS (huruf sama = diagonal + 1, beda = max atas/kiri), karakter yang cocok secara berurutan adalah G, T, A, B sehingga panjang LCS adalah 4.",
+          "optionExplain": [
+            "Salah. Panjang 3 belum optimal karena masih ada 4 karakter berurutan yang cocok (G, T, A, B).",
+            "Benar. Subsequence terpanjang yang sama adalah GTAB dengan panjang 4.",
+            "Salah. Tidak mungkin panjang 5 karena huruf A pertama di X dan G kedua di X tidak bisa keduanya muncul bersama G, T, A, B dalam urutan Y.",
+            "Salah. X sendiri panjangnya 6 dan mengandung huruf \"A\" di depan G serta \"GG\" yang tidak ada secara berurutan di Y."
+          ]
+        },
+        {
+          "id": 14,
+          "type": "pg",
+          "bab": "09",
+          "points": 2,
+          "q": "[Kasus LCS — Lanjutan] String LCS yang diperoleh dari hasil traceback tabel DP `X = \"AGGTAB\"` dan `Y = \"GXTXAYB\"` adalah ...",
+          "options": [
+            "AGTB",
+            "GTAB",
+            "GGAB",
+            "GTAX"
+          ],
+          "answer": 1,
+          "explain": "Saat traceback dari sel pojok kanan bawah c[6,7] = 4, huruf dicatat hanya ketika x_i == y_j (panah diagonal). Huruf yang cocok berurutan dari kiri ke kanan adalah G, T, A, B -> \"GTAB\".",
+          "optionExplain": [
+            "Salah. Di string Y = \"GXTXAYB\", huruf A muncul SETELAH G dan T, bukan sebelum G.",
+            "Benar. G-T-A-B muncul berurutan baik di \"AGGTAB\" maupun di \"GXTXAYB\".",
+            "Salah. String Y hanya memiliki satu huruf G, tidak mungkin ada \"GG\".",
+            "Salah. Huruf X tidak ada di string \"AGGTAB\"."
+          ]
+        },
+        {
+          "id": 15,
+          "type": "pg",
+          "bab": "09",
+          "points": 3,
+          "q": "Pada masalah Rod Cutting, diketahui harga jual batang besi panjang 1 sampai 6 meter adalah `[15, 40, 55, 70, 90, 105]` (ribu rupiah). Harga jual maksimum untuk besi panjang `6 meter` dan cara pemotongannya adalah ...",
+          "options": [
+            "105 ribu (tanpa dipotong: 6m)",
+            "110 ribu (potong 3m + 3m)",
+            "120 ribu (potong 2m + 2m + 2m)",
+            "115 ribu (potong 2m + 4m)"
+          ],
+          "answer": 2,
+          "explain": "Hitung DP: r[1]=15, r[2]=40, r[3]=55, r[4]=max(70, 40+40)=80 (2+2), r[5]=max(90, 40+55)=95 (2+3), r[6]=max(105, 15+95=110, 40+80=120, 55+55=110) = 120 ribu dengan potongan 2m + 2m + 2m.",
+          "optionExplain": [
+            "Salah. Jual utuh 6m hanya dapat 105 ribu, kalah dari dipotong.",
+            "Salah. Potong 3m + 3m menghasilkan 55 + 55 = 110 ribu, masih kalah dari 120 ribu.",
+            "Benar. Harga per meter tertinggi ada di panjang 2m (20rb/m), sehingga 2m + 2m + 2m = 40 + 40 + 40 = 120 ribu.",
+            "Salah. 2m + 4m = 40 + 70 = 110 ribu (bukan 115 ribu) dan masih kalah dari 120 ribu."
+          ]
+        },
+        {
+          "id": 16,
+          "type": "pg",
+          "bab": "09",
+          "points": 2,
+          "q": "Pada masalah Coin Change dengan himpunan koin `{1, 3, 4}` untuk menukar nilai `6`, perbandingan hasil algoritma Greedy dan Dynamic Programming adalah ...",
+          "options": [
+            "Greedy menghasilkan 2 koin dan DP menghasilkan 2 koin",
+            "Greedy menghasilkan 3 koin (4+1+1), sedangkan DP menghasilkan 2 koin (3+3)",
+            "Greedy menghasilkan 2 koin (3+3), sedangkan DP menghasilkan 3 koin (4+1+1)",
+            "Keduanya gagal menemukan solusi untuk nilai 6"
+          ],
+          "answer": 1,
+          "explain": "Sistem koin {1, 3, 4} bersifat non-kanonik. Greedy langsung mengambil koin terbesar <= 6 yaitu 4, tersisa 2 sehingga ambil 1+1 (total 3 koin). DP memeriksa semua submasalah dan menemukan solusi optimal 3+3 (2 koin).",
+          "optionExplain": [
+            "Salah. Greedy selalu mengambil koin 4 terlebih dahulu, sehingga tidak bisa mendapatkan 2 koin.",
+            "Benar. Ini counterexample klasik yang membuktikan Greedy tidak selalu optimal untuk Coin Change non-kanonik.",
+            "Salah. Terbalik: DP yang pasti menemukan solusi optimal 2 koin (3+3).",
+            "Salah. Keduanya menghasilkan solusi valid bernilai 6, hanya saja Greedy tidak optimal."
+          ]
+        },
+        {
+          "id": 17,
+          "type": "pg",
+          "bab": "10",
+          "points": 3,
+          "q": "Diketahui mata uang kanonik: `1 Emas = 10 Perak`, `1 Perak = 25 Perunggu`. Dengan algoritma Greedy, jumlah koin minimum untuk menukar `783 Perunggu` adalah ...",
+          "options": [
+            "10 koin",
+            "12 koin",
+            "14 koin",
+            "16 koin"
+          ],
+          "answer": 1,
+          "explain": "Konversi ke Perunggu: 1 Emas = 10 * 25 = 250 Perunggu, 1 Perak = 25, 1 Perunggu = 1. Bagi dari terbesar: floor(783 / 250) = 3 Emas (750), sisa 33. Lalu floor(33 / 25) = 1 Perak (25), sisa 8 Perunggu. Total koin = 3 + 1 + 8 = 12 koin.",
+          "optionExplain": [
+            "Salah. 10 koin tidak cukup untuk menyusun sisa 8 Perunggu setelah 3 Emas dan 1 Perak.",
+            "Benar. 3 Emas (750) + 1 Perak (25) + 8 Perunggu (8) = 783, total 3 + 1 + 8 = 12 koin.",
+            "Salah. 14 koin terlalu banyak; cek ulang pembagian 783 / 250 = 3 sisa 33.",
+            "Salah. 16 koin tidak optimal."
+          ]
+        },
+        {
+          "id": 18,
+          "type": "pg",
+          "bab": "10",
+          "points": 2,
+          "q": "Pada sistem koin `{1, 5, 6}` dengan target nilai `10`, berapakah selisih jumlah koin antara hasil algoritma Greedy dan solusi optimal Dynamic Programming?",
+          "options": [
+            "0 koin (sama-sama optimal)",
+            "1 koin",
+            "2 koin",
+            "3 koin"
+          ],
+          "answer": 3,
+          "explain": "Greedy mengambil koin 6 terlebih dahulu, lalu sisa 4 diisi 1+1+1+1 -> total 5 koin. DP mengambil 5 + 5 -> total 2 koin. Selisihnya = 5 - 2 = 3 koin.",
+          "optionExplain": [
+            "Salah. {1, 5, 6} adalah sistem non-kanonik sehingga Greedy tidak optimal.",
+            "Salah. Greedy butuh 5 koin (6+1+1+1+1) dan DP butuh 2 koin (5+5), selisihnya bukan 1.",
+            "Salah. 5 - 2 = 3, bukan 2.",
+            "Benar. Greedy = 5 koin, DP = 2 koin, selisihnya 3 koin."
+          ]
+        },
+        {
+          "id": 19,
+          "type": "pg",
+          "bab": "10",
+          "points": 3,
+          "q": "Diberikan 7 aktivitas dengan waktu `(start, finish)`: `A(1,4)`, `B(3,5)`, `C(0,6)`, `D(5,7)`, `E(3,9)`, `F(5,9)`, `G(6,10)`, `H(8,11)`. Jika aktivitas boleh bersinggungan (`start >= finish` sebelumnya), jumlah maksimum aktivitas yang dapat dipilih adalah ...",
+          "options": [
+            "2 aktivitas",
+            "3 aktivitas",
+            "4 aktivitas",
+            "5 aktivitas"
+          ],
+          "answer": 1,
+          "explain": "Urutkan berdasarkan finish time (sudah terurut): ambil A(1,4). Berikutnya yang start >= 4 adalah D(5,7). Berikutnya yang start >= 7 adalah H(8,11). Total = 3 aktivitas (A, D, H).",
+          "optionExplain": [
+            "Salah. Masih bisa memilih 3 aktivitas tanpa bentrok (A, D, H).",
+            "Benar. A(1,4) -> D(5,7) -> H(8,11) menghasilkan 3 aktivitas maksimum.",
+            "Salah. Tidak ada 4 aktivitas yang tidak tumpang tindih pada rentang 0..11 dari daftar tersebut.",
+            "Salah. Mustahil memilih 5 aktivitas dari daftar tersebut tanpa bentrok."
+          ]
+        },
+        {
+          "id": 20,
+          "type": "pg",
+          "bab": "10",
+          "points": 2,
+          "q": "Pada Activity Selection Problem, mengapa memilih aktivitas berdasarkan \"durasi paling singkat\" TIDAK selalu menghasilkan solusi optimal?",
+          "options": [
+            "Karena kompleksitas pengurutannya menjadi O(n^2)",
+            "Karena aktivitas berdurasi singkat bisa berada tepat di tengah sehingga memblokir dua aktivitas lain yang lebih menguntungkan",
+            "Karena aktivitas berdurasi singkat selalu dimulai paling akhir",
+            "Karena algoritma Greedy tidak boleh menggunakan pengurutan"
+          ],
+          "answer": 1,
+          "explain": "Contoh counterexample: A(1,5), B(4,6), C(5,9). B berdurasi paling singkat (2 jam), tetapi jika B dipilih maka A dan C keduanya terblokir (hanya dapat 1 aktivitas), padahal memilih A dan C memberi 2 aktivitas.",
+          "optionExplain": [
+            "Salah. Pengurutan berdasarkan durasi tetap O(n log n), masalahnya ada pada kebenaran (optimality), bukan kecepatan.",
+            "Benar. Counterexample A(1,5), B(4,6), C(5,9) membuktikan memilih durasi terpendek (B) memblokir A dan C.",
+            "Salah. Aktivitas singkat bisa berada di awal, tengah, maupun akhir.",
+            "Salah. Hampir semua algoritma Greedy (termasuk Activity Selection by finish time) justru diawali dengan pengurutan."
+          ]
+        },
+        {
+          "id": 21,
+          "type": "pg",
+          "bab": "10",
+          "points": 3,
+          "q": "Pada Fractional Knapsack dengan kapasitas `W = 20 kg`, tersedia 4 barang: A `(w=6, p=30)`, B `(w=10, p=40)`, C `(w=8, p=48)`, D `(w=5, p=15)`. Profit maksimum yang dapat diperoleh adalah ...",
+          "options": [
+            "96",
+            "102",
+            "106",
+            "118"
+          ],
+          "answer": 1,
+          "explain": "Hitung rasio p/w: C = 48/8 = 6, A = 30/6 = 5, B = 40/10 = 4, D = 15/5 = 3. Ambil C penuh (8 kg, p=48, sisa 12), ambil A penuh (6 kg, p=30, sisa 6), ambil 6/10 dari B (p = 6/10 * 40 = 24). Total = 48 + 30 + 24 = 102.",
+          "optionExplain": [
+            "Salah. 96 terlalu rendah; pastikan rasio C (6) dan A (5) diambil penuh terlebih dahulu.",
+            "Benar. C penuh (48) + A penuh (30) + 6/10 dari B (24) = 102.",
+            "Salah. Cek pecahan B: sisa kapasitas 20 - 8 - 6 = 6 kg, sehingga profit pecahan B = 6 * 4 = 24 (total 102, bukan 106).",
+            "Salah. 118 adalah total profit A+B+C yang bobotnya 24 kg > 20 kg."
+          ]
+        },
+        {
+          "id": 22,
+          "type": "pg",
+          "bab": "10",
+          "points": 3,
+          "q": "Pada Huffman Coding dengan frekuensi 6 huruf: `a:5, b:9, c:12, d:13, e:16, f:45`. Berapakah panjang kode (jumlah bit) untuk huruf `f` dan sifat utama kode Huffman?",
+          "options": [
+            "1 bit, bersifat prefix-free (tidak ada kode yang menjadi awalan kode lain)",
+            "2 bit, bersifat fixed-length (semua huruf panjang bit sama)",
+            "3 bit, bersifat prefix-free",
+            "1 bit, tetapi boleh ada kode yang menjadi awalan kode lain"
+          ],
+          "answer": 0,
+          "explain": "Urutan gabung Huffman: (5+9=14), (12+13=25), (14+16=30), (25+30=55), terakhir (45+55=100). Karena f(45) baru digabung di langkah terakhir tepat di bawah root, panjang kode f adalah 1 bit. Kode Huffman selalu prefix-free.",
+          "optionExplain": [
+            "Benar. f(45) langsung menjadi satu cabang dari akar pohon Huffman (panjang 1 bit) dan semua kode berada di daun sehingga prefix-free.",
+            "Salah. Huffman menghasilkan variable-length code (bukan fixed-length), dan panjang f hanya 1 bit.",
+            "Salah. 3 bit adalah panjang kode untuk c, d, atau e, bukan f yang frekuensinya hampir separuh total.",
+            "Salah. Sifat terpenting Huffman adalah prefix-free agar dekode tidak ambigu."
+          ]
+        },
+        {
+          "id": 23,
+          "type": "pg",
+          "bab": "10",
+          "points": 2,
+          "q": "Pada Job Sequencing with Deadlines (tiap job butuh 1 unit waktu), terdapat 4 job: `J1(deadline=2, profit=100)`, `J2(deadline=1, profit=19)`, `J3(deadline=2, profit=27)`, `J4(deadline=1, profit=25)`. Profit maksimumnya adalah ...",
+          "options": [
+            "119",
+            "125",
+            "127",
+            "152"
+          ],
+          "answer": 2,
+          "explain": "Urutkan berdasarkan profit terbesar: J1(100, d=2), J3(27, d=2), J4(25, d=1), J2(19, d=1). Slot tersedia hanya t=1 dan t=2 (maks deadline=2). Taruh J1 di slot t=2 (p=100), lalu taruh J3 di slot t=1 (p=27). Semua slot penuh. Total = 100 + 27 = 127.",
+          "optionExplain": [
+            "Salah. 119 = J1 + J2, kalah dari J1 + J3 (127).",
+            "Salah. 125 = J1 + J4, masih kalah dari J1 + J3 (127).",
+            "Benar. J3 ditaruh di slot 1 dan J1 di slot 2, keduanya memenuhi deadline <= 2 dengan total profit 127.",
+            "Salah. Maksimum deadline adalah 2, sehingga maksimal hanya 2 job yang dapat dikerjakan (bukan 3)."
+          ]
+        },
+        {
+          "id": 24,
+          "type": "pg",
+          "bab": "11",
+          "points": 2,
+          "q": "Pada pseudocode umum Backtracking `boolean solve(Node n)`, instruksi `if the leaf is a goal node, return true` berfungsi untuk ...",
+          "options": [
+            "Mengurutkan seluruh anak dari simpul n sebelum ditelusuri",
+            "Memeriksa apakah simpul daun yang dikunjungi merupakan solusi tujuan yang dicari",
+            "Melakukan pemanggilan rekursif ke seluruh simpul anak",
+            "Menghapus simpul induk dari pohon pencarian"
+          ],
+          "answer": 1,
+          "explain": "Saat pencarian mencapai simpul daun (leaf node), base case memeriksa apakah simpul tersebut adalah goal node (solusi yang dicari). Jika ya, kembalikan true; jika tidak, kembalikan false untuk memicu backtrack.",
+          "optionExplain": [
+            "Salah. Tidak ada proses pengurutan anak pada baris base case tersebut.",
+            "Benar. Baris ini mengecek apakah simpul daun memenuhi syarat solusi (goal node).",
+            "Salah. Pemanggilan rekursif ada pada baris `if solve(c) succeeds, return true`.",
+            "Salah. Backtracking hanya mundur (return false), tidak menghapus simpul induk."
+          ]
+        },
+        {
+          "id": 25,
+          "type": "pg",
+          "bab": "11",
+          "points": 2,
+          "q": "Masih pada pseudocode `boolean solve(Node n)`, apa yang terjadi ketika baris `for each child c of n { if solve(c) succeeds, return true }` selesai tanpa ada satu pun anak yang berhasil, lalu mencapai baris `return false`?",
+          "options": [
+            "Program langsung berhenti dengan menyatakan solusi ditemukan",
+            "Sub-pohon berakar di n tidak memiliki solusi, sehingga pencarian mundur (backtrack) ke simpul induk dari n",
+            "Pencarian otomatis beralih dari DFS menjadi BFS",
+            "Semua anak dari n akan diuji ulang dari awal secara acak"
+          ],
+          "answer": 1,
+          "explain": "Jika seluruh anak c dari n mengembalikan false, artinya tidak ada lintasan menuju goal dari n. Mengembalikan false membuat pemanggil (parent dari n) lanjut mencoba cabang anak lainnya (backtrack).",
+          "optionExplain": [
+            "Salah. Return false menandakan kegagalan cabang, bukan keberhasilan.",
+            "Benar. Return false memicu backtrack ke induk n untuk mencoba alternatif cabang berikutnya.",
+            "Salah. Backtracking tetap menggunakan DFS, tidak berubah ke BFS.",
+            "Salah. Cabang yang sudah gagal tidak diuji ulang."
+          ]
+        },
+        {
+          "id": 26,
+          "type": "pg",
+          "bab": "11",
+          "points": 2,
+          "q": "Kondisi kapan teknik Backtracking paling sesuai diterapkan, dan bagaimana representasi pemecahan masalah labirin (maze) dengan Backtracking?",
+          "options": [
+            "Saat informasi lengkap tersedia; representasi menggunakan priority queue + BFS",
+            "Saat dihadapkan pada banyak pilihan tanpa informasi cukup untuk memilih; representasi menggunakan search tree + DFS",
+            "Saat submasalah saling tumpang tindih; representasi menggunakan tabel 2D",
+            "Saat masalah selalu bisa dibagi dua sama besar; representasi menggunakan Master Theorem"
+          ],
+          "answer": 1,
+          "explain": "Sesuai materi UAS Analgor, Backtracking tepat dipakai ketika kita menghadapi banyak pilihan tetapi tidak punya informasi cukup mana yang langsung menuju solusi, dan labirin dimodelkan sebagai search tree yang ditelusuri secara Depth-First Search (DFS).",
+          "optionExplain": [
+            "Salah. Jika informasi lokal cukup untuk langsung memilih optimal, kita pakai Greedy (bukan Backtracking).",
+            "Benar. Backtracking dipakai saat pilihan banyak tanpa info cukup, dan menggunakan search tree + DFS.",
+            "Salah. Overlapping subproblems + tabel 2D adalah ciri Dynamic Programming.",
+            "Salah. Pembagian dua sama besar adalah ciri Divide & Conquer."
+          ]
+        },
+        {
+          "id": 27,
+          "type": "pg",
+          "bab": "11",
+          "points": 2,
+          "q": "Semua masalah berikut tepat diselesaikan dengan pendekatan Backtracking, KECUALI ...",
+          "options": [
+            "N-Queens Problem",
+            "Sudoku / Graph Coloring",
+            "Fractional Knapsack",
+            "0/1 Knapsack & Subset Sum"
+          ],
+          "answer": 2,
+          "explain": "Fractional Knapsack dapat diselesaikan secara optimal dan jauh lebih efisien dalam O(n log n) menggunakan algoritma Greedy (urutkan rasio p/w), sehingga tidak perlu Backtracking.",
+          "optionExplain": [
+            "Salah. N-Queens adalah contoh klasik Backtracking.",
+            "Salah. Sudoku dan Graph Coloring adalah masalah pemenuhan kendala klasik untuk Backtracking.",
+            "Benar (KECUALI). Fractional Knapsack diselesaikan optimal dengan Greedy, bukan Backtracking.",
+            "Salah. 0/1 Knapsack (dengan bounding function) dan Subset Sum adalah masalah kombinatorial yang cocok dengan Backtracking."
+          ]
+        },
+        {
+          "id": 28,
+          "type": "pg",
+          "bab": "11",
+          "points": 2,
+          "q": "Jika permainan Sudoku dimodelkan sebagai masalah Graph Coloring menggunakan Backtracking, maka \"simpul (vertex)\", \"sisi (edge)\", dan \"warna (color)\" berturut-turut merepresentasikan ...",
+          "options": [
+            "Angka, kotak, dan ketetanggaan",
+            "Kotak (81 sel), ketetanggaan (sebaris/sekolom/seblok 3x3), dan angka (1–9)",
+            "Blok 3x3, angka, dan baris",
+            "Ketetanggaan, angka, dan kotak"
+          ],
+          "answer": 1,
+          "explain": "Dalam Graph Coloring untuk Sudoku: setiap sel papan (81 kotak) adalah simpul; dua simpul dihubungkan sisi jika berada pada baris, kolom, atau blok 3x3 yang sama (tidak boleh sama); dan angka 1–9 adalah warna yang diisikan ke tiap simpul.",
+          "optionExplain": [
+            "Salah. Terbalik: angka bukan simpul, melainkan warna.",
+            "Benar. Simpul = kotak, sisi = ketetanggaan, warna = angka (1–9).",
+            "Salah. Simpulnya adalah tiap kotak (81), bukan 9 blok.",
+            "Salah. Urutan pemetaan tidak tepat."
+          ]
+        },
+        {
+          "id": 29,
+          "type": "pg",
+          "bab": "11",
+          "points": 2,
+          "q": "Pada masalah N-Queens, berapa banyak solusi valid untuk `N = 4` dan `N = 3` berturut-turut?",
+          "options": [
+            "1 solusi dan 1 solusi",
+            "2 solusi dan 0 solusi",
+            "4 solusi dan 1 solusi",
+            "2 solusi dan 2 solusi"
+          ],
+          "answer": 1,
+          "explain": "Untuk N = 4 terdapat tepat 2 solusi valid yaitu posisi kolom (2, 4, 1, 3) dan cerminannya (3, 1, 4, 2). Untuk N = 2 dan N = 3 tidak ada solusi yang mungkin (0 solusi).",
+          "optionExplain": [
+            "Salah. N = 4 punya 2 solusi simetris, sedangkan N = 3 tidak memiliki solusi sama sekali.",
+            "Benar. N = 4 memiliki 2 solusi dan N = 3 memiliki 0 solusi.",
+            "Salah. Tidak ada solusi untuk N = 3 dan hanya 2 solusi untuk N = 4.",
+            "Salah. N = 3 mustahil menempatkan 3 ratu tanpa saling menyerang."
+          ]
+        },
+        {
+          "id": 30,
+          "type": "pg",
+          "bab": "11",
+          "points": 3,
+          "q": "Pada Backtracking 0/1 Knapsack dengan Bounding Function `B = CurrProfit + GreedyRK(i+1, W - CurrW)` (gaya latihan Bang Syafiq), diketahui `W = 10` dan 4 item sudah terurut rasio `V/W` menurun: `A(w=4, v=24)`, `B(w=3, v=15)`, `C(w=5, v=20)`, `D(w=2, v=6)`. Berapakah nilai batas atas `B` pada simpul akar (root)?",
+          "options": [
+            "39",
+            "45",
+            "51",
+            "59"
+          ],
+          "answer": 2,
+          "explain": "Di root (CurrW=0, CurrP=0), GreedyRK mengisi kapasitas 10 kg secara fractional sesuai urutan V/W: ambil A penuh (4 kg, v=24, sisa 6), ambil B penuh (3 kg, v=15, sisa 3), lalu ambil 3/5 dari C (3/5 * 20 = 12). Jadi B_root = 24 + 15 + 12 = 51.",
+          "optionExplain": [
+            "Salah. 39 hanya menghitung A + B (7 kg) tanpa memanfaatkan sisa 3 kg secara fractional dari item C.",
+            "Salah. 45 = A + B + D (bobot 9 kg), padahal GreedyRK harus memakai item urutan berikutnya yaitu C (rasio 4 > rasio D yaitu 3).",
+            "Benar. 24 + 15 + (3/5 * 20) = 39 + 12 = 51.",
+            "Salah. 59 = A + B + C utuh yang bobotnya 12 kg > 10 kg."
+          ]
+        },
+        {
+          "id": 31,
+          "type": "pg",
+          "bab": "11",
+          "points": 2,
+          "q": "Kapan sebuah simpul pada Backtracking 0/1 Knapsack dengan Bounding Function HARUS dipangkas (pruned), dan apa beda utamanya dengan Branch & Bound?",
+          "options": [
+            "Prune jika CurrW <= W; Backtracking memakai BFS sedangkan Branch & Bound memakai DFS",
+            "Prune jika CurrW > W (infeasible) atau B <= MaxProfit; Backtracking berbasis DFS sedangkan Branch & Bound umumnya berbasis BFS / Best-First untuk optimasi",
+            "Prune jika B > MaxProfit; keduanya selalu mengeksplorasi seluruh 2^n simpul tanpa pemangkasan",
+            "Prune hanya dilakukan di simpul daun; keduanya tidak memerlukan pengurutan rasio V/W"
+          ],
+          "answer": 1,
+          "explain": "Cabang dipangkas jika kapasitas terlampaui (CurrW > W) atau batas atas profitnya tidak mungkin melampaui rekor terbaik saat ini (B <= MaxProfit). Backtracking menelusuri pohon secara DFS, sedangkan Branch & Bound khusus optimasi umumnya memakai BFS atau Best-First Search (prioritas bound tertinggi).",
+          "optionExplain": [
+            "Salah. CurrW <= W justru berarti masih layak (feasible), dan DFS/BFS-nya terbalik.",
+            "Benar. Aturan pruning dan perbedaan traversal Backtracking vs Branch & Bound tepat.",
+            "Salah. Jika B > MaxProfit cabang justru MASIH menjanjikan dan harus ditelusuri, bukan dipangkas.",
+            "Salah. Pruning dilakukan di simpul internal untuk menghindari penelusuran sub-pohon, dan rasio V/W wajib terurut menurun."
+          ]
+        },
+        {
+          "id": 32,
+          "type": "pg",
+          "bab": "12",
+          "points": 3,
+          "q": "[Kasus Graf MST — No. 32–34] Diberikan graf tak berarah terhubung dengan 7 simpul (`A–G`) dan 10 sisi berbobot: `F-G(1)`, `A-B(2)`, `C-E(2)`, `B-C(3)`, `E-F(3)`, `A-D(4)`, `D-F(4)`, `B-D(5)`, `D-E(6)`, `E-G(7)`. Total bobot Minimum Spanning Tree (MST) graf tersebut adalah ...",
+          "options": [
+            "13",
+            "15",
+            "17",
+            "19"
+          ],
+          "answer": 1,
+          "explain": "Jalankan Kruskal (urut bobot kecil): ambil F-G(1), A-B(2), C-E(2), B-C(3), E-F(3), A-D(4). Sudah terkumpul 6 sisi (7 - 1 = 6) tanpa siklus dan semua 7 simpul terhubung. Total bobot = 1 + 2 + 2 + 3 + 3 + 4 = 15.",
+          "optionExplain": [
+            "Salah. 13 hanya menjumlahkan 5 sisi (1+2+2+3+3=11 belum termasuk simpul D).",
+            "Benar. 6 sisi terpilih: FG(1) + AB(2) + CE(2) + BC(3) + EF(3) + AD(4) = 15.",
+            "Salah. 17 terlalu besar karena mengganti sisi A-D(4) atau lainnya dengan sisi lebih mahal.",
+            "Salah. 19 memasukkan sisi yang tidak optimal atau berlebih."
+          ]
+        },
+        {
+          "id": 33,
+          "type": "pg",
+          "bab": "12",
+          "points": 3,
+          "q": "[Kasus Graf MST — Lanjutan] Manakah seluruh sisi yang DITOLAK oleh algoritma Kruskal pada graf 7 simpul di atas karena akan membentuk siklus (cycle)?",
+          "options": [
+            "A-D, B-D, dan D-E",
+            "D-F, B-D, D-E, dan E-G",
+            "B-C, E-F, dan E-G",
+            "A-D, D-F, dan E-G"
+          ],
+          "answer": 1,
+          "explain": "Setelah 6 sisi MST (FG, AB, CE, BC, EF, AD) diterima, seluruh simpul A–G sudah terhubung dalam satu pohon. Keempat sisi sisanya yaitu D-F(4), B-D(5), D-E(6), dan E-G(7) semuanya membentuk siklus jika ditambahkan.",
+          "optionExplain": [
+            "Salah. A-D(4) diterima sebagai sisi ke-6 untuk menghubungkan simpul D ke pohon.",
+            "Benar. Keempat sisi (D-F, B-D, D-E, E-G) menghubungkan simpul yang sudah satu komponen sehingga membentuk siklus.",
+            "Salah. B-C(3) dan E-F(3) adalah bagian dari MST (diterima).",
+            "Salah. A-D(4) diterima (atau jika D-F diterima duluan maka A-D ditolak, tetapi jumlah sisi ditolak harus 4 yaitu 10 - 6 = 4 sisi)."
+          ]
+        },
+        {
+          "id": 34,
+          "type": "pg",
+          "bab": "12",
+          "points": 2,
+          "q": "[Kasus Graf MST — Lanjutan] Berapakah jumlah sisi yang pasti terbentuk pada MST graf 7 simpul di atas, dan berapa jumlah spanning tree berbeda pada complete graph `K_5`?",
+          "options": [
+            "6 sisi dan 125 spanning tree",
+            "7 sisi dan 125 spanning tree",
+            "6 sisi dan 25 spanning tree",
+            "10 sisi dan 120 spanning tree"
+          ],
+          "answer": 0,
+          "explain": "MST dari graf terhubung dengan V simpul selalu memiliki tepat V - 1 sisi (7 - 1 = 6 sisi). Menurut Rumus Cayley, jumlah spanning tree pada graf lengkap K_n adalah n^(n-2), sehingga untuk K_5 = 5^(5-2) = 5^3 = 125.",
+          "optionExplain": [
+            "Benar. V - 1 = 6 sisi dan Cayley K_5 = 5^3 = 125.",
+            "Salah. 7 sisi pada 7 simpul pasti mengandung minimal satu siklus (bukan tree).",
+            "Salah. 25 = 5^2, padahal Rumus Cayley adalah n^(n-2) = 5^3 = 125.",
+            "Salah. 10 adalah total sisi graf awal, dan 120 = 5! bukan rumus jumlah spanning tree."
+          ]
+        },
+        {
+          "id": 35,
+          "type": "pg",
+          "bab": "12",
+          "points": 2,
+          "q": "Manakah pernyataan yang TEPAT membedakan algoritma Kruskal dan algoritma Prim?",
+          "options": [
+            "Solusi parsial Kruskal berupa satu pohon tunggal, sedangkan Prim berupa forest",
+            "Solusi parsial Kruskal berupa forest (kumpulan pohon terpisah yang menyatu), sedangkan Prim selalu menumbuhkan satu pohon tunggal dari satu simpul awal",
+            "Kruskal cocok untuk graf padat (dense), sedangkan Prim cocok untuk graf jarang (sparse)",
+            "Kruskal memakai Dynamic Programming, sedangkan Prim memakai Greedy"
+          ],
+          "answer": 1,
+          "explain": "Kruskal memilih sisi termurah secara global sehingga solusi sementaranya membentuk forest (banyak pohon terpisah) hingga menyatu menjadi satu MST, dan cocok untuk graf sparse O(E log E). Prim menumbuhkan satu pohon tunggal dari satu titik awal dan cocok untuk graf dense.",
+          "optionExplain": [
+            "Salah. Terbalik: Kruskal yang berupa forest dan Prim yang berupa satu pohon tunggal.",
+            "Benar. Ciri khas Kruskal (forest, edge-based) dan Prim (single tree, vertex-based) tepat.",
+            "Salah. Terbalik: Kruskal lebih unggul di graf sparse, Prim (dengan array/matriks O(V^2)) unggul di graf dense.",
+            "Salah. Baik Kruskal maupun Prim sama-sama menggunakan paradigma Greedy."
+          ]
+        },
+        {
+          "id": 36,
+          "type": "pg",
+          "bab": "12",
+          "points": 3,
+          "q": "Diberikan graf berarah berbobot positif: `A->B(4)`, `A->C(2)`, `C->B(1)`, `C->D(5)`, `B->D(3)`. Menggunakan algoritma Dijkstra dari simpul asal `A`, jarak terpendek ke simpul `B` dan `D` berturut-turut adalah ...",
+          "options": [
+            "4 dan 7",
+            "3 dan 7",
+            "3 dan 6",
+            "4 dan 6"
+          ],
+          "answer": 2,
+          "explain": "Iterasi 1: kunci A(0) -> d[B]=4, d[C]=2. Iterasi 2: pilih terkecil C(2) -> relaksasi C->B: d[B]=min(4, 2+1)=3; C->D: d[D]=2+5=7. Iterasi 3: pilih terkecil B(3) -> relaksasi B->D: d[D]=min(7, 3+3)=6. Jadi d[B]=3 dan d[D]=6.",
+          "optionExplain": [
+            "Salah. Jalur langsung A->B(4) dan A->C->D(7) belum memanfaatkan jalur lebih pendek lewat C->B(1) dan B->D(3).",
+            "Salah. Setelah d[B] turun menjadi 3, relaksasi B->D menurunkan d[D] dari 7 menjadi 3+3 = 6.",
+            "Benar. A->C->B = 2+1 = 3, dan A->C->B->D = 2+1+3 = 6.",
+            "Salah. d[B] bukan 4 karena A->C->B = 3 lebih pendek."
+          ]
+        },
+        {
+          "id": 37,
+          "type": "pg",
+          "bab": "12",
+          "points": 2,
+          "q": "Mengapa algoritma Dijkstra gagal pada graf `A->B(2), A->C(5), C->B(-10)` dan algoritma apa yang harus digunakan sebagai penggantinya?",
+          "options": [
+            "Karena ada siklus; ganti dengan Kruskal",
+            "Karena Dijkstra langsung mengunci simpul B dengan jarak 2 dan tidak pernah memperbaruinya lagi meskipun A->C->B = -5; ganti dengan Bellman-Ford (O(VE))",
+            "Karena graf berarah; ganti dengan Prim",
+            "Karena bobot 5 terlalu besar; ganti dengan BFS"
+          ],
+          "answer": 1,
+          "explain": "Dijkstra bersifat Greedy: ia memilih B(2) lebih dulu daripada C(5) lalu mengunci B sebagai final, sehingga tidak melihat jalur A->C->B = 5 + (-10) = -5. Untuk graf dengan bobot sisi negatif, gunakan Bellman-Ford yang merelaksasi seluruh sisi V - 1 kali dalam O(VE).",
+          "optionExplain": [
+            "Salah. Graf tersebut bahkan tidak punya siklus, dan Kruskal adalah algoritma MST bukan Shortest Path.",
+            "Benar. Dijkstra mengunci B=2 secara prematur; Bellman-Ford menangani bobot negatif dengan tepat.",
+            "Salah. Dijkstra memang bekerja di graf berarah, dan Prim adalah untuk MST.",
+            "Salah. BFS hanya untuk graf tak berbobot."
+          ]
+        },
+        {
+          "id": 38,
+          "type": "pg",
+          "bab": "12",
+          "points": 2,
+          "q": "Algoritma Floyd-Warshall untuk All-Pairs Shortest Path (`O(V^3)`) menggunakan teknik ..., urutan loop wajib ..., dan jika diketahui `D[1,2]=3`, `D[2,3]=2`, `D[1,3]=8` maka pada iterasi `k = 2` nilai `D[1,3]` menjadi ...",
+          "options": [
+            "Greedy; loop i terluar; 8",
+            "Dynamic Programming; loop k (perantara) terluar; 5",
+            "Divide & Conquer; loop j terluar; 5",
+            "Backtracking; loop k terdalam; 6"
+          ],
+          "answer": 1,
+          "explain": "Floyd-Warshall menggunakan Dynamic Programming dengan rumus D^(k)[i,j] = min(D^(k-1)[i,j], D^(k-1)[i,k] + D^(k-1)[k,j]). Loop perantara k WAJIB paling luar. Untuk k=2: D[1,3] = min(8, 3 + 2) = 5.",
+          "optionExplain": [
+            "Salah. Floyd-Warshall memakai DP (bukan Greedy), loop k harus terluar, dan min(8, 3+2) = 5.",
+            "Benar. DP, loop k paling luar, dan D[1,3] ter-update menjadi 5.",
+            "Salah. Bukan Divide & Conquer dan loop j bukan di luar.",
+            "Salah. Bukan Backtracking dan loop k di dalam akan membuat hasil salah."
+          ]
+        },
+        {
+          "id": 39,
+          "type": "pg",
+          "bab": "13",
+          "points": 2,
+          "q": "Manakah urutan kelas persoalan dari yang paling mudah hingga paling sulit, beserta dua syarat tepat agar persoalan `X` disebut **NP-Complete**?",
+          "options": [
+            "P, NP, NP-Hard, NP-Complete; syarat: X in P dan X <=_p A",
+            "P, NP, NP-Complete, NP-Hard; syarat: X in NP dan semua masalah di NP dapat direduksi polinomial ke X (A <=_p X)",
+            "NP, P, NP-Complete, NP-Hard; syarat: X tidak dapat diselesaikan polinomial",
+            "P, NP-Complete, NP, NP-Hard; syarat: X in NP dan X <=_p SAT"
+          ],
+          "answer": 1,
+          "explain": "Urutan tingkat kesulitan dari mudah ke sulit adalah P -> NP -> NP-Complete -> NP-Hard. Syarat X adalah NP-Complete: (1) X berada di NP (bisa diverifikasi polinomial), dan (2) X adalah NP-Hard (setiap masalah di NP tereduksi polinomial ke X, cukup tunjukkan A <=_p X dari NPC yang sudah dikenal).",
+          "optionExplain": [
+            "Salah. NP-Hard minimal sesulit (atau lebih sulit dari) NP-Complete, dan arah reduksi X <=_p A terbalik.",
+            "Benar. Urutan P -> NP -> NP-Complete -> NP-Hard serta kedua syarat NP-Complete tepat.",
+            "Salah. P adalah himpunan bagian dari NP (P subseteq NP), jadi P lebih mudah/kecil dari NP.",
+            "Salah. Arah reduksi X <=_p SAT terbalik (harus SAT <=_p X) dan urutan NP-Complete/NP keliru."
+          ]
+        },
+        {
+          "id": 40,
+          "type": "pg",
+          "bab": "13",
+          "points": 2,
+          "q": "Pada reduksi polinomial `HCP <=_p TSP` (Hamiltonian Circuit ke Traveling Salesman), cara transformasi yang benar adalah ..., dan status algoritma `Search(A, x)` yang memakai `k = Pilih(1, n)` lalu `Sukses()/Gagal()` adalah ...",
+          "options": [
+            "Beri bobot 0 tiap sisi, cari tur <= n; BUKAN algoritma non-deterministik",
+            "Beri bobot 1 pada tiap sisi graf (tak ada sisi = tak hingga) lalu cari tur TSP dengan total bobot <= n; TERMASUK algoritma non-deterministik (True)",
+            "Beri bobot acak tiap sisi, cari tur >= n; TERMASUK algoritma non-deterministik",
+            "Hapus semua sisi graf; algoritma deterministik O(1)"
+          ],
+          "answer": 1,
+          "explain": "Reduksi HCP <=_p TSP memberi bobot 1 pada setiap sisi yang ada di graf G (dan >1 atau tak hingga jika tidak ada sisi), lalu mencari tur TSP berbiaya <= n (jumlah simpul). Sementara Search(A,x) dengan Pilih(1,n) + Sukses/Gagal adalah contoh klasik algoritma non-deterministik (tahap guessing + verifying).",
+          "optionExplain": [
+            "Salah. Bobotnya 1 (bukan 0) dan Search(A,x) dengan Pilih(1,n) adalah True (non-deterministik).",
+            "Benar. Transformasi HCP <=_p TSP dan klasifikasi algoritma non-deterministik keduanya tepat.",
+            "Salah. Bobot harus seragam 1 dengan batas <= n, bukan acak >= n.",
+            "Salah. Menghapus sisi merusak struktur graf dan operasi Pilih(1,n) bersifat non-deterministik."
+          ]
+        }
+      ]
     }
   ],
   "drills": [],
