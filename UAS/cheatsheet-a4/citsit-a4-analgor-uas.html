@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheat Sheet A4 (2 Halaman) — UAS Analisis Algoritme (KOM1303)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="triggerKaTeX()"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    :root {
+      --scale-p1: 1.00;
+      --scale-p2: 1.00;
+      --base-p1: 10.1px;
+      --base-p2: 11.0px;
+      --ink: #111827;
+      --ink-soft: #374151;
+      --muted: #6b7280;
+      --rule: #d1d5db;
+      --rule-strong: #1f2937;
+      --tint: #f8fafc;
+      --tint-head: #f1f5f9;
+      --accent: #047857;
+    }
+    body {
+      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #e2e8f0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* CONTROL BAR (HIDDEN ON PRINT) */
+    .control-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: #111827;
+      color: #f3f4f6;
+      padding: 7px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      border-bottom: 1px solid #374151;
+    }
+    .cb-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cb-title {
+      font-weight: 700;
+      font-size: 12px;
+      color: #f9fafb;
+    }
+    .tab-btn, .cb-btn {
+      background: #1f2937;
+      color: #e5e7eb;
+      border: 1px solid #374151;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #f9fafb; border-color: #f9fafb; color: #111827; }
+    .cb-btn.primary { background: #059669; border-color: #059669; color: #fff; }
+    .gauge-pill {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: #064e3b;
+      color: #d1fae5;
+      border: 1px solid #059669;
+    }
+    .gauge-pill.warn { background: #78350f; color: #fef3c7; border-color: #d97706; }
+    .gauge-pill.overflow { background: #7f1d1d; color: #fee2e2; border-color: #dc2626; }
+
+    /* TRUE PHYSICAL A4 SHEET (210mm x 297mm) */
+    #metric-ruler-a4 {
+      position: fixed;
+      top: 0;
+      left: -9999px;
+      width: 210mm;
+      height: 297mm;
+      pointer-events: none;
+    }
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      max-height: 297mm;
+      margin: 12px auto;
+      background: #ffffff;
+      padding: 5mm 5.5mm 4mm;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    #page-1 { font-size: calc(var(--base-p1) * var(--scale-p1)); line-height: 1.24; }
+    #page-2 { font-size: calc(var(--base-p2) * var(--scale-p2)); line-height: 1.24; }
+
+    .soal-q code, code { overflow-wrap: anywhere; }
+
+    @media print {
+      body { background: #fff; }
+      .control-bar, .a4-cutoff-marker { display: none !important; }
+      .a4-page {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        break-after: page;
+        display: flex !important;
+      }
+      .a4-page:last-of-type { page-break-after: auto; break-after: auto; }
+    }
+
+    /* CLEAN ACADEMIC MASTHEAD */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1.5px solid var(--rule-strong);
+      padding-bottom: 2.5px;
+      margin-bottom: 4.5px;
+      flex-shrink: 0;
+    }
+    .ph-title {
+      font-size: 1.22em;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .ph-meta {
+      font-size: 0.88em;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* 3-COLUMN GRID */
+    .cols-3 {
+      display: flex;
+      gap: 2.6mm;
+      flex: 1 1 auto;
+      align-items: flex-start;
+      min-height: 0;
+    }
+    .col {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5px;
+    }
+
+    /* SECTION BLOCKS */
+    .card {
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 0.5px solid var(--rule);
+      padding: 2.5px 1px 3.5px;
+      background: #ffffff;
+    }
+    .card-title {
+      font-size: 1.04em;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2.5px;
+      letter-spacing: -0.01em;
+    }
+    .card-title.note-head {
+      color: var(--ink);
+    }
+
+    .dense-ul {
+      padding-left: 10px;
+      margin: 0;
+    }
+    .dense-ul li {
+      margin-bottom: 1.8px;
+      color: var(--ink);
+    }
+    .dense-ul li:last-child { margin-bottom: 0; }
+
+    /* CALLOUTS */
+    .formula-box {
+      background: var(--tint);
+      border-left: 2px solid var(--accent);
+      border-top: 0.5px solid var(--rule);
+      border-right: 0.5px solid var(--rule);
+      border-bottom: 0.5px solid var(--rule);
+      padding: 2.5px 4.5px;
+      margin: 2.5px 0;
+    }
+    .soal-q {
+      background: var(--tint);
+      border-left: 2px solid var(--rule-strong);
+      padding: 2.5px 4.5px;
+      margin-bottom: 2.5px;
+      color: var(--ink);
+      font-size: 0.96em;
+    }
+    .note-box {
+      background: var(--tint);
+      border: 0.5px solid var(--rule);
+      padding: 3px 5px;
+      margin-top: 2px;
+    }
+    .note-list {
+      padding-left: 11px;
+      margin: 0;
+    }
+    .note-list li {
+      margin-bottom: 1.4px;
+      color: var(--ink-soft);
+    }
+
+    /* BOOKTABS-STYLE TABLES */
+    table.mini-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2.5px 0;
+      font-size: 0.93em;
+    }
+    table.mini-tbl th {
+      background: var(--tint-head);
+      color: var(--ink);
+      font-weight: 700;
+      text-align: left;
+      padding: 2px 3.5px;
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 0.75px solid var(--rule-strong);
+    }
+    table.mini-tbl td {
+      padding: 1.8px 3.5px;
+      border-bottom: 0.5px solid #e5e7eb;
+      vertical-align: top;
+      color: var(--ink);
+    }
+    table.mini-tbl tr:last-child td {
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    code {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.91em;
+      background: #f1f5f9;
+      padding: 0 2px;
+      border-radius: 2px;
+      color: #0f172a;
+    }
+    pre.code-mini {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.86em;
+      background: #f8fafc;
+      border: 0.5px solid var(--rule);
+      padding: 2.5px 4px;
+      margin: 2px 0;
+      white-space: pre-wrap;
+      line-height: 1.22;
+    }
+
+    .katex { font-size: 1.01em !important; }
+    .katex-display { margin: 2px 0 !important; }
+
+    .page-footer {
+      border-top: 0.75px solid var(--rule);
+      padding-top: 2px;
+      margin-top: 3px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82em;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .a4-cutoff-marker {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(185, 28, 28, 0.92);
+      color: #fff;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      z-index: 50;
+    }
+    .a4-page.is-overflow .a4-cutoff-marker { display: block; }
+    .a4-page.is-overflow { outline: 2px solid #dc2626; }
+  </style>
+</head>
+<body>
+  <div id="metric-ruler-a4"></div>
+
+  <div class="control-bar">
+    <div class="cb-group">
+      <span class="cb-title">UAS Analisis Algoritme (KOM1303) · Pertemuan 8–13 · Exam IPB (No Kalkulator)</span>
+      <button type="button" class="tab-btn active" id="btn-view-all" onclick="setView('all')">Semua (2 Hal)</button>
+      <button type="button" class="tab-btn" id="btn-view-p1" onclick="setView('p1')">Halaman 1</button>
+      <button type="button" class="tab-btn" id="btn-view-p2" onclick="setView('p2')">Halaman 2</button>
+    </div>
+    <div class="cb-group">
+      <span>Hal 1:</span>
+      <button type="button" class="cb-btn" onclick="adjScale(1, -0.04)">A-</button>
+      <span id="lbl-s1" style="min-width:34px;text-align:center;font-weight:700;">100%</span>
+      <button type="button" class="cb-btn" onclick="adjScale(1, 0.04)">A+</button>
+      <span style="margin-left:6px;">Hal 2:</span>
+      <button type="button" class="cb-btn" onclick="adjScale(2, -0.04)">A-</button>
+      <span id="lbl-s2" style="min-width:34px;text-align:center;font-weight:700;">100%</span>
+      <button type="button" class="cb-btn" onclick="adjScale(2, 0.04)">A+</button>
+      <button type="button" class="cb-btn" onclick="resetScale()">Reset</button>
+    </div>
+    <div class="cb-group">
+      <span class="gauge-pill" id="gauge-p1">Hal 1: ...</span>
+      <span class="gauge-pill" id="gauge-p2">Hal 2: ...</span>
+      <button type="button" class="cb-btn primary" onclick="window.print()">Print / Save PDF A4</button>
+    </div>
+  </div>
+
+  <!-- ===================== HALAMAN 1 ===================== -->
+  <section class="a4-page" id="page-1">
+    <header class="page-header">
+      <span class="ph-title">UAS Analisis Algoritme (KOM1303) — Cheat Sheet A4</span>
+      <span class="ph-meta">Hal 1/2 · Divide &amp; Conquer · Dynamic Programming · Greedy</span>
+    </header>
+
+    <div class="cols-3" id="grid-p1">
+      <div class="col">
+        <!-- CARD 1: MASTER THEOREM -->
+        <article class="card" data-card-id="1">
+          <div class="card-title">1. Divide &amp; Conquer — Master Theorem</div>
+          <div class="formula-box">
+            $T(n) = a\,T(n/b) + f(n)$ &nbsp;($a \ge 1, b > 1$), bandingkan $f(n)$ dgn $n^{\log_b a}$:
+          </div>
+          <ul class="dense-ul">
+            <li><strong>Kasus 1</strong> ($n^{\log_b a}$ lebih besar secara polinomial, $f(n) = O(n^{\log_b a - \epsilon})$):<br>
+              $\Rightarrow T(n) = \Theta(n^{\log_b a})$</li>
+            <li><strong>Kasus 2</strong> (seimbang, $f(n) = \Theta(n^{\log_b a} \log^k n)$, umum $k=0$):<br>
+              $\Rightarrow T(n) = \Theta(n^{\log_b a} \log^{k+1} n)$</li>
+            <li><strong>Kasus 3</strong> ($f(n)$ lebih besar secara polinomial, $f(n)=\Omega(n^{\log_b a + \epsilon})$ <strong>dan</strong> syarat regular $a\,f(n/b) \le c\,f(n)$, $c<1$):<br>
+              $\Rightarrow T(n) = \Theta(f(n))$</li>
+          </ul>
+          <table class="mini-tbl">
+            <thead><tr><th>Rekurensi</th><th>$n^{\log_b a}$</th><th>Kasus</th><th>Hasil</th></tr></thead>
+            <tbody>
+              <tr><td>$T(n/2)+1$ (BinSearch)</td><td>$n^0=1$</td><td>K2</td><td>$\Theta(\log n)$</td></tr>
+              <tr><td>$2T(n/2)+1$ (MinMax)</td><td>$n^1$</td><td>K1</td><td>$\Theta(n)$</td></tr>
+              <tr><td>$2T(n/2)+n$ (MergeSort)</td><td>$n^1$</td><td>K2</td><td>$\Theta(n\log n)$</td></tr>
+              <tr><td>$4T(n/2)+n$</td><td>$n^2$</td><td>K1</td><td>$\Theta(n^2)$</td></tr>
+              <tr><td>$2T(n/2)+n^2$</td><td>$n^1$</td><td>K3</td><td>$\Theta(n^2)$</td></tr>
+              <tr><td>$7T(n/2)+n^2$ (Strassen)</td><td>$n^{2.807}$</td><td>K1</td><td>$\Theta(n^{2.807})$</td></tr>
+            </tbody>
+          </table>
+          <div class="note-box">
+            <strong>Kapan Master Theorem gagal?</strong> Jika $a$ bukan konstanta (mis. $2^n T(n/2)$), atau gap $f(n)$ dgn $n^{\log_b a}$ hanya faktor $\log n$ (mis. $2T(n/2) + n/\log n$ → gagal Kasus 1).
+          </div>
+        </article>
+
+        <!-- CARD 2: MERGE SORT VS QUICK SORT -->
+        <article class="card" data-card-id="2">
+          <div class="card-title">2. Merge Sort vs Quick Sort (Langganan Exam IPB)</div>
+          <table class="mini-tbl">
+            <thead><tr><th>Aspek</th><th>Merge Sort</th><th>Quick Sort</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Beban utama</strong></td><td><strong>Combine</strong> (merge)</td><td><strong>Divide</strong> (partition)</td></tr>
+              <tr><td><strong>In-place?</strong></td><td>Tidak (butuh $O(n)$)</td><td><strong>Ya</strong> (stack $O(\log n)$)</td></tr>
+              <tr><td><strong>Stable?</strong></td><td><strong>Ya</strong> (standar)</td><td>Tidak (standar)</td></tr>
+              <tr><td><strong>Best / Avg</strong></td><td>$\Theta(n\log n)$</td><td>$\Theta(n\log n)$</td></tr>
+              <tr><td><strong>Worst Case</strong></td><td>$\Theta(n\log n)$</td><td>$\Theta(n^2)$ (pivot ujung pd array terurut!)</td></tr>
+            </tbody>
+          </table>
+          <div class="soal-q">
+            <strong>Trace 1x Partisi Lomuto (pivot = elemen terakhir):</strong><br>
+            Set <code>i = -1</code>. Untuk <code>j = 0..n-2</code>: jika <code>A[j] &lt;= pivot</code>, naikkan <code>i++</code> lalu <code>swap(A[i], A[j])</code>. Selesai loop: <code>swap(A[i+1], pivot)</code>.<br>
+            <em>Contoh:</em> <code>[37,19,45,23,15,21,27]</code>, pivot=<code>27</code> → elemen $\le 27$ masuk urut ke kiri: <code>[19,23,15,21, <strong>27</strong>, 37,45]</code>.
+          </div>
+          <ul class="dense-ul">
+            <li><strong>Jebakan Pivot Q3:</strong> Kuartil 3 berarti 75% data $\le$ pivot → partisi kiri <strong>lebih banyak</strong> (75% vs 25%), bukan lebih sedikit!</li>
+          </ul>
+        </article>
+
+        <!-- CARD 3: DNC KLASIK -->
+        <article class="card" data-card-id="3">
+          <div class="card-title">3. Masalah Klasik Divide &amp; Conquer</div>
+          <ul class="dense-ul">
+            <li><strong>Min-Max Simultan:</strong> Bagi 2 di tengah. Base: $n=1$ (0 cmp), $n=2$ (1 cmp). Combine: 2 cmp ($\min(\min_1,\min_2)$, $\max(\max_1,\max_2)$). Total eksak: $\mathbf{\frac{3n}{2}-2}$ perbandingan (naif $2n-2$). Rekurensi $T(n)=2T(n/2)+2=\Theta(n)$.</li>
+            <li><strong>Strassen Matriks:</strong> Kurangi perkalian submatriks dari 8 jadi <strong>7</strong> → $T(n)=7T(n/2)+\Theta(n^2) = \Theta(n^{\log_2 7}) \approx \Theta(n^{2.807})$.</li>
+            <li><strong>Closest Pair of Points:</strong> Urutkan $x$, bagi 2, ambil $d=\min(d_L, d_R)$, cek titik di strip lebar $2d$ (cukup cek maks <strong>7 titik</strong> berikutnya per titik) → $O(n\log n)$.</li>
+            <li><strong>Fast Exponentiation ($a^b$):</strong> Jika $b$ genap: $(a^{b/2})^2$; ganjil: $a \cdot (a^{(b-1)/2})^2$ → $O(\log b)$.</li>
+            <li><strong>Count Inversions ($i<j, A[i]>A[j]$):</strong> Modifikasi Merge Sort; saat ambil elemen kanan $R[j] < L[i]$, tambah <code>mid - i + 1</code> → $O(n\log n)$.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="col">
+        <!-- CARD 4: DP PRINSIP & 0/1 KNAPSACK -->
+        <article class="card" data-card-id="4">
+          <div class="card-title">4. Dynamic Programming — 0/1 Knapsack</div>
+          <ul class="dense-ul">
+            <li><strong>Syarat DP:</strong> <em>Optimal Substructure</em> + <em>Overlapping Subproblems</em>.</li>
+            <li><strong>Bottom-Up</strong> (tabulasi iteratif, isi tabel dari kecil ke besar) vs <strong>Top-Down</strong> (rekursi + <em>memoization</em>).</li>
+          </ul>
+          <div class="formula-box">
+            $V[i,w] = \begin{cases} 0, & i=0 \text{ atau } w=0 \\ V[i-1,w], & w_i > w \\ \max(V[i-1,w],\; p_i + V[i-1, w-w_i]), & w_i \le w \end{cases}$
+          </div>
+          <ul class="dense-ul">
+            <li><strong>Kompleksitas:</strong> $O(nW)$ (<em>pseudo-polynomial</em> terhadap ukuran input biner $W$).</li>
+            <li><strong>Cara Traceback Cepat:</strong> Mulai dari pojok kanan bawah $V[n,W]$.
+              <br>• Jika $V[i,w] == V[i-1,w]$ → item $i$ <strong>TIDAK</strong> diambil, naik ke $(i-1, w)$.
+              <br>• Jika $V[i,w] \ne V[i-1,w]$ → item $i$ <strong>DIAMBIL</strong>, geser ke $(i-1, w - w_i)$.</li>
+          </ul>
+          <div class="soal-q">
+            <strong>Contoh UAS 2022 ($W=9$):</strong> Item1 $(w=3,p=10)$, Item2 $(2,12)$, Item3 $(5,8)$.<br>
+            $V[2,5]=\max(10, 12+10)=22$. $V[3,9]=\max(22, 8+V[2,4]=8+12=20)=\mathbf{22}$.<br>
+            Traceback: $V[3,9]=V[2,9]$ (skip 3) → ambil <strong>Item 2 &amp; Item 1</strong> (bobot 5, profit 22).
+          </div>
+        </article>
+
+        <!-- CARD 5: MATRIX CHAIN MULTIPLICATION -->
+        <article class="card" data-card-id="5">
+          <div class="card-title">5. DP — Matrix Chain Multiplication (MCM)</div>
+          <ul class="dense-ul">
+            <li>Kali matriks $(a\times b)$ dgn $(b\times c)$ butuh <strong>$a\cdot b\cdot c$</strong> perkalian skalar.</li>
+            <li>Rantai $A_1 \dots A_n$ punya vektor dimensi $p_0, p_1, \dots, p_n$ di mana $A_i$ berukuran $p_{i-1} \times p_i$.</li>
+          </ul>
+          <div class="formula-box">
+            $m[i,i]=0$, &nbsp; $m[i,j] = \min_{i \le k < j} \big(m[i,k] + m[k+1,j] + p_{i-1}p_k p_j\big)$
+          </div>
+          <ul class="dense-ul">
+            <li><strong>Urutan isi:</strong> Diagonal per diagonal berdasarkan panjang rantai $l = 2, 3, \dots, n$. Kompleksitas: <strong>$O(n^3)$</strong>, ruang $O(n^2)$.</li>
+          </ul>
+          <div class="soal-q">
+            <strong>Contoh UAS 2022:</strong> $A_1(10\times 5), A_2(5\times 8), A_3(8\times 2), A_4(2\times 4) \Rightarrow p=[10,5,8,2,4]$.<br>
+            • $l=2$: $m[1,2]=10\cdot 5\cdot 8=400$;\; $m[2,3]=5\cdot 8\cdot 2=80$;\; $m[3,4]=8\cdot 2\cdot 4=64$.<br>
+            • $m[1,3]=\min(k{=}1: 0{+}80{+}10\cdot 5\cdot 2=\mathbf{180},\; k{=}2: 400{+}0{+}10\cdot 8\cdot 2=560)=\mathbf{180}$.<br>
+            • $m[2,4]=\min(k{=}2: 0{+}64{+}5\cdot 8\cdot 4=224,\; k{=}3: 80{+}0{+}5\cdot 2\cdot 4=\mathbf{120})=\mathbf{120}$.<br>
+            • $m[1,4]=\min(k{=}1: 320,\; k{=}2: 784,\; k{=}3: 180{+}0{+}10\cdot 2\cdot 4=\mathbf{260})=\mathbf{260}$.
+          </div>
+        </article>
+
+        <!-- CARD 6: LCS & COIN CHANGE DP -->
+        <article class="card" data-card-id="6">
+          <div class="card-title">6. DP — LCS &amp; Coin Change DP</div>
+          <div class="formula-box">
+            <strong>LCS ($X_m, Y_n$):</strong><br>
+            $c[i,j] = \begin{cases} 0, & i=0 \lor j=0 \\ c[i-1,j-1]+1, & x_i = y_j \text{ (panah }\nwarrow\text{)} \\ \max(c[i-1,j],\; c[i,j-1]), & x_i \ne y_j \end{cases}$
+          </div>
+          <ul class="dense-ul">
+            <li>Waktu &amp; ruang LCS: $O(mn)$. Traceback dari $c[m,n]$: catat huruf <strong>hanya saat panah diagonal $\nwarrow$</strong> ($x_i = y_j$), lalu balik urutannya.</li>
+            <li><strong>Coin Change DP (min koin):</strong> $dp[0]=0$, $dp[v] = 1 + \min_{c \le v} dp[v-c]$. Dipakai jika sistem koin <strong>non-kanonik</strong> (saat Greedy gagal).</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="col">
+        <!-- CARD 7: GREEDY PRINSIP, COIN CHANGE & ACTIVITY -->
+        <article class="card" data-card-id="7">
+          <div class="card-title">7. Greedy — Prinsip, Coin Change &amp; Activity Selection</div>
+          <ul class="dense-ul">
+            <li><strong>Prinsip:</strong> Ambil pilihan terbaik lokal saat ini tanpa menengok ulang (tanpa backtrack).</li>
+            <li><strong>Syarat Optimal:</strong> (1) <em>Greedy Choice Property</em> + (2) <em>Optimal Substructure</em>.</li>
+          </ul>
+          <div class="formula-box">
+            <strong>Activity Selection (Maks Aktivitas Tak Bentrok):</strong><br>
+            1. <strong>Urutkan berdasarkan waktu SELESAI ($f_i$) paling awal!</strong><br>
+            2. Ambil aktivitas pertama; lanjut ambil aktivitas berikutnya yg $s_j \ge f_{\text{terakhir}}$. Waktu: $O(n\log n)$.
+          </div>
+          <ul class="dense-ul">
+            <li><strong>Jebakan Activity Selection:</strong> Urut berdasarkan <em>start time</em> terkecil atau <em>durasi terpendek</em> <strong>TIDAK</strong> menjamin optimal! Wajib <em>finish time</em> terkecil.</li>
+            <li><strong>Coin Change Greedy:</strong> Ambil koin terbesar $\le$ sisa.
+              <br>• <strong>Optimal</strong> di sistem kanonik (mis. UAS 2022: 1 Galleon = $17\times 29 = 493$, 1 Sickle = 29, 1 Knut = 1; tukar $2017 = 4\times 493 + 1\times 29 + 16\times 1 = 21$ koin).
+              <br>• <strong>GAGAL</strong> di non-kanonik! Contoh: koin $\{1, 3, 4\}$, target $6$ → Greedy beri $4+1+1$ (3 koin), padahal DP $3+3$ (2 koin).</li>
+          </ul>
+        </article>
+
+        <!-- CARD 8: FRACTIONAL KNAPSACK & HUFFMAN -->
+        <article class="card" data-card-id="8">
+          <div class="card-title">8. Greedy — Fractional Knapsack &amp; Huffman Code</div>
+          <div class="formula-box">
+            <strong>Fractional Knapsack (Barang Boleh Dipecah):</strong><br>
+            1. Hitung rasio <strong>$r_i = \text{Profit}_i / \text{Bobot}_i$</strong> tiap barang.<br>
+            2. Urutkan dari rasio $r_i$ <strong>terbesar ke terkecil</strong>.<br>
+            3. Ambil penuh selama muat; barang terakhir yg tidak muat penuh ambil sebagian: $\frac{W_{\text{sisa}}}{w_i} \times p_i$.
+          </div>
+          <ul class="dense-ul">
+            <li><strong>Perbandingan Krusial:</strong>
+              <br>• <strong>Fractional Knapsack</strong> → <strong>Greedy optimal</strong> ($O(n\log n)$).
+              <br>• <strong>0/1 Knapsack</strong> → Greedy <strong>GAGAL</strong> (harus DP $O(nW)$ atau Backtracking).</li>
+            <li><strong>Huffman Coding (Kompresi Teks):</strong>
+              <br>1. Buat simpul untuk tiap karakter dgn frekuensinya (min-heap).
+              <br>2. Ulangi $n-1$ kali: ambil <strong>2 simpul frekuensi terkecil</strong>, gabungkan jadi parent dgn bobot $f_1+f_2$, masukkan lagi ke heap.
+              <br>3. Cabang kiri = <code>0</code>, kanan = <code>1</code>. Karakter paling sering dapat kode <strong>terpendek</strong>.
+              <br>4. Sifat: <em>Prefix-free code</em> (tidak ada kode yang jadi awalan kode lain), kompleksitas $O(n\log n)$.</li>
+          </ul>
+        </article>
+
+        <!-- CARD 9: KAPAN PAKAI PARADIGMA APA -->
+        <article class="card" data-card-id="9">
+          <div class="card-title note-head">9. Peta Cepat: Pilih Paradigma yang Tepat</div>
+          <table class="mini-tbl">
+            <thead><tr><th>Paradigma</th><th>Ciri Masalah</th><th>Contoh Wajib</th></tr></thead>
+            <tbody>
+              <tr><td><strong>DnC</strong></td><td>Submasalah <strong>independen</strong> (tidak tumpang tindih)</td><td>Merge/Quick Sort, BinSearch, MinMax, Strassen, Closest Pair</td></tr>
+              <tr><td><strong>DP</strong></td><td>Submasalah <strong>tumpang tindih</strong> + optimal substructure</td><td>0/1 Knapsack, MCM, LCS, Floyd-Warshall, Coin non-kanonik</td></tr>
+              <tr><td><strong>Greedy</strong></td><td>Pilihan lokal terbaik langsung optimal global</td><td>Activity Sel., Fractional Knapsack, Huffman, Prim, Kruskal, Dijkstra</td></tr>
+              <tr><td><strong>Backtrack</strong></td><td>Eksplorasi ruang solusi + <strong>pruning</strong> kendala</td><td>N-Queens, Subset Sum, 0/1 Knapsack Bound, Graph Coloring</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>KOM1303 Analisis Algoritme · Cheat Sheet A4 (No Kalkulator)</span>
+      <span>Halaman 1</span>
+    </footer>
+    <div class="a4-cutoff-marker">Konten melebihi batas A4 (297 mm). Kecilkan font Hal 1 (A-).</div>
+  </section>
+
+  <!-- ===================== HALAMAN 2 ===================== -->
+  <section class="a4-page" id="page-2">
+    <header class="page-header">
+      <span class="ph-title">UAS Analisis Algoritme (KOM1303) — Cheat Sheet A4</span>
+      <span class="ph-meta">Hal 2/2 · Backtracking · Algoritma Graf · P vs NP · Bantu No Kalkulator</span>
+    </header>
+
+    <div class="cols-3" id="grid-p2">
+      <div class="col">
+        <!-- CARD 1: BACKTRACKING PSEUDOCODE -->
+        <article class="card" data-card-id="1">
+          <div class="card-title">10. Backtracking — Konsep &amp; Pseudocode Wajib</div>
+          <pre class="code-mini">(1) boolean solve(Node n) {
+(2)   if n is a leaf node {
+(3)     if the leaf is a goal node, return true
+(4)     else return false
+(5)   } else {
+(6)     for each child c of n {
+(7)       if solve(c) succeeds, return true
+(8)     }
+(9)     return false
+(10)  }
+}</pre>
+          <ul class="dense-ul">
+            <li><strong>Arti Baris (Sering Keluar B/S Exam IPB):</strong>
+              <br>• Baris (2)-(4): <strong>Base case</strong>. Jika daun = tujuan → <code>true</code>; bukan tujuan (jalan buntu) → <code>false</code> (picu <em>backtrack</em>).
+              <br>• Baris (6)-(7): Telusuri anak secara <strong>DFS</strong>; begitu 1 anak berhasil, langsung kembalikan <code>true</code> ke atas.
+              <br>• Baris (9): Semua anak gagal → kembalikan <code>false</code> (mundur ke induk).</li>
+            <li><strong>Ruang Solusi:</strong> Subset/0-1 Knapsack = $2^n$; Permutasi = $n!$; N-Queens = $n^n$ (naif) / $n!$ (baris unik).</li>
+            <li><strong>N-Queens:</strong> Konflik jika kolom sama ($c_1=c_2$) atau diagonal sama ($|r_1-r_2|=|c_1-c_2|$). Untuk $N=4$ ada <strong>2 solusi</strong>; $N=2,3$ tidak ada solusi.</li>
+            <li><strong>Backtracking vs Branch &amp; Bound:</strong> Backtracking pakai <strong>DFS</strong> (cari solusi layak / semua solusi); Branch &amp; Bound untuk <strong>optimasi</strong> (umumnya BFS / Best-First + fungsi batas).</li>
+          </ul>
+        </article>
+
+        <!-- CARD 2: BACKTRACKING 0/1 KNAPSACK BOUNDING FUNCTION -->
+        <article class="card" data-card-id="2">
+          <div class="card-title">11. Backtracking 0/1 Knapsack — Bounding Function</div>
+          <div class="formula-box">
+            <strong>Urutkan item berdasarkan rasio $V_i/W_i$ MENURUN dulu!</strong><br>
+            $B = \text{CurrProfit} + \text{GreedyRK}(i+1,\; W - \text{CurrW})$
+          </div>
+          <ul class="dense-ul">
+            <li><strong>Arti $\text{GreedyRK}$:</strong> Isi sisa kapasitas ($W - \text{CurrW}$) memakai item berikutnya secara <strong>fractional</strong> (boleh dipecah) untuk mendapat <em>upper bound</em> (potensi profit maksimal) dari cabang itu.</li>
+            <li><strong>Aturan Pruning (Pangkas Cabang):</strong>
+              <br>1. $\text{CurrW} > W$ → <strong>Infeasible</strong> (pangkas langsung!).
+              <br>2. $B \le \text{MaxProfit}$ (solusi terbaik yang sudah ditemukan) → <strong>Prune</strong> (tidak mungkin mengalahkan rekor!).</li>
+          </ul>
+          <div class="soal-q">
+            <strong>Contoh Bang Syafiq ($W=11$):</strong> 5 item diurut $V/W$: B$(3,12, r{=}4)$, E$(5,10, r{=}2)$, D$(3,5, r{=}1.67)$, A$(4,6, r{=}1.5)$, C$(7,8, r{=}1.14)$.<br>
+            • Root ($W=11$): $B = 12+10+5 = \mathbf{27}$ (pas $3+5+3=11$).<br>
+            • Ambil B, E, D → $\text{CurrW}=11, \text{CurrP}=27 \Rightarrow \text{MaxProfit}=\mathbf{27}$.<br>
+            • Cabang lain (mis. skip B): $B = 10+5+(3/4)\cdot 6 = 19.5 \le 27$ → <strong>PRUNE!</strong><br>
+            • Hasil: <strong>B, E, D</strong> (profit 27, bobot 11).
+          </div>
+        </article>
+      </div>
+
+      <div class="col">
+        <!-- CARD 3: GRAF MST (KRUSKAL & PRIM) -->
+        <article class="card" data-card-id="3">
+          <div class="card-title">12. Algoritma Graf — MST (Kruskal vs Prim)</div>
+          <ul class="dense-ul">
+            <li><strong>MST (Minimum Spanning Tree):</strong> Pohon merentang yang menghubungkan semua $V$ simpul dgn total bobot minimum. Jumlah sisi <strong>selalu tepat $V-1$</strong>, tanpa siklus.</li>
+            <li><strong>Fakta Graf Lengkap $K_n$:</strong>
+              <br>• Jumlah sisi = $\mathbf{\frac{n(n-1)}{2}}$ (mis. $K_5 = 10$ sisi).
+              <br>• Jumlah spanning tree (Cayley) = $\mathbf{n^{n-2}}$ (mis. $K_5 = 5^3 = 125$).</li>
+          </ul>
+          <table class="mini-tbl">
+            <thead><tr><th>Aspek</th><th>Kruskal (Edge-based)</th><th>Prim (Vertex-based)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Cara kerja</strong></td><td>Urut semua sisi termurah; ambil jika <strong>tidak bikin siklus</strong> (DSU)</td><td>Mulai 1 simpul; pilih sisi termurah yg keluar dari pohon saat ini</td></tr>
+              <tr><td><strong>Struktur</strong></td><td>Forest → menyatu jadi 1 pohon</td><td>Selalu 1 pohon tunggal tumbuh</td></tr>
+              <tr><td><strong>Kompleksitas</strong></td><td>$O(E\log E)$</td><td>$O(E\log V)$ (heap) / $O(V^2)$</td></tr>
+              <tr><td><strong>Cocok untuk</strong></td><td>Graf jarang (<em>sparse</em>)</td><td>Graf padat (<em>dense</em>)</td></tr>
+            </tbody>
+          </table>
+          <div class="note-box">
+            <strong>Ingat:</strong> Jika semua bobot sisi unik (berbeda), MST-nya <strong>tunggal</strong> (Kruskal &amp; Prim pasti hasilkan total bobot sama!).
+          </div>
+        </article>
+
+        <!-- CARD 4: SHORTEST PATH -->
+        <article class="card" data-card-id="4">
+          <div class="card-title">13. Graf — Dijkstra, Bellman-Ford, Floyd-Warshall</div>
+          <ul class="dense-ul">
+            <li><strong>Dijkstra (SSSP · Greedy):</strong>
+              <br>1. Set $d[\text{src}]=0$, lainnya $\infty$.
+              <br>2. Pilih simpul belum final dgn $d[u]$ terkecil → tandai final.
+              <br>3. Relaksasi tetangga $v$: jika $d[u]+w(u,v) < d[v]$, update $d[v]$.
+              <br>• Kompleksitas: $O((V+E)\log V)$ / $O(V^2)$.
+              <br>• <strong>SYARAT MUTLAK: Bobot TIDAK BOLEH NEGATIF ($w \ge 0$)!</strong></li>
+            <li><strong>Bellman-Ford (SSSP):</strong>
+              <br>• Relaksasi semua $E$ sisi sebanyak <strong>$V-1$ kali</strong> → $O(VE)$.
+              <br>• <strong>Bisa bobot negatif</strong> &amp; cek <em>negative cycle</em> (jika iterasi ke-$V$ masih ada $d[v]$ yg mengecil).</li>
+            <li><strong>Floyd-Warshall (APSP · DP):</strong>
+              <br>• Cari jarak terpendek <strong>semua pasangan</strong> $(i, j)$.</li>
+          </ul>
+          <div class="formula-box">
+            $D^{(k)}[i,j] = \min\big(D^{(k-1)}[i,j],\; D^{(k-1)}[i,k] + D^{(k-1)}[k,j]\big)$
+          </div>
+          <ul class="dense-ul">
+            <li><strong>Jebakan:</strong> Loop simpul perantara <strong><code>k</code> wajib di paling luar</strong> (<code>for k → for i → for j</code>). Kompleksitas <strong>$O(V^3)$</strong>, ruang $O(V^2)$.</li>
+            <li><strong>Trik cepat manual:</strong> Saat iterasi $k$, baris $k$, kolom $k$, dan diagonal utama <strong>tidak berubah</strong>! Cek sel $(i,j)$ hanya jika $D[i,k] \ne \infty$ dan $D[k,j] \ne \infty$.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="col">
+        <!-- CARD 5: P VS NP MINI -->
+        <article class="card" data-card-id="5">
+          <div class="card-title">14. P vs NP (Ringkas Anti-Kecele Exam IPB)</div>
+          <ul class="dense-ul">
+            <li><strong>Decision Problem:</strong> Jawaban hanya YA / TIDAK (basis kelas P/NP).</li>
+            <li><strong>Kelas P:</strong> Dapat <strong>diselesaikan</strong> dalam waktu polinomial $O(n^k)$ oleh mesin deterministik.</li>
+            <li><strong>Kelas NP:</strong> <em>Nondeterministic Polynomial</em> (<strong>BUKAN</strong> Non-Polynomial!) — solusi kandidat dapat <strong>diverifikasi</strong> dalam waktu polinomial. Berlaku $P \subseteq NP$.</li>
+            <li><strong>Nondeterministic Algorithm:</strong> Punya 3 fungsi khusus: <code>Choice(S)</code> (pilih sembarang), <code>Success()</code>, <code>Failure()</code>. Contoh: <code>Search(A, x)</code> pilih indeks $j = \text{Choice}(1..n)$, cek $A[j]==x$ → selesai $O(1)$.</li>
+            <li><strong>Reduksi Polinomial ($A \le_p B$):</strong> Ubah input $A$ jadi input $B$ dalam waktu polinomial; artinya <strong>$B$ minimal sesulit $A$</strong>.</li>
+            <li><strong>NP-Hard:</strong> Semua masalah NP bisa direduksi ke $X$ ($X$ tak harus di NP).</li>
+            <li><strong>NP-Complete (NPC):</strong> $X \in \text{NP}$ <strong>DAN</strong> $X \in \text{NP-Hard}$.</li>
+            <li><strong>Cara bukti $B$ adalah NPC:</strong> (1) $B \in \text{NP}$, (2) pilih NPC lama $A$ lalu reduksi <strong>$A \le_p B$</strong> (<strong>JANGAN terbalik!</strong>).</li>
+          </ul>
+          <div class="formula-box">
+            <strong>Rantai Reduksi Klasik (Bang Syafiq):</strong><br>
+            <code>GSAT → 3SAT → CLIQUE → VERTEX-COVER → HAM-CYCLE → TSP</code><br>
+            (dan <code>3SAT → SUBSET-SUM</code>; <code>CLIQUE ↔ VERTEX-COVER</code> via komplemen graf $\bar{G}$: $k$-clique di $G \iff (|V|-k)$-vertex cover di $\bar{G}$).
+          </div>
+        </article>
+
+        <!-- CARD 6: BANTU NO KALKULATOR -->
+        <article class="card" data-card-id="6">
+          <div class="card-title note-head">15. Kotak Bantu "NO KALKULATOR"</div>
+          <table class="mini-tbl">
+            <thead><tr><th>$k$</th><th>$2^k$</th><th>$k$</th><th>$2^k$</th><th>Nilai Log Penting</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>1</td><td>8</td><td>256</td><td>$\log_2 2 = 1$</td></tr>
+              <tr><td>1</td><td>2</td><td>9</td><td>512</td><td>$\log_2 3 \approx 1.585$</td></tr>
+              <tr><td>2</td><td>4</td><td>10</td><td>1024</td><td>$\log_2 4 = 2$</td></tr>
+              <tr><td>3</td><td>8</td><td>11</td><td>2048</td><td>$\log_2 5 \approx 2.322$</td></tr>
+              <tr><td>4</td><td>16</td><td>12</td><td>4096</td><td>$\log_2 6 \approx 2.585$</td></tr>
+              <tr><td>5</td><td>32</td><td>13</td><td>8192</td><td>$\log_2 7 \approx \mathbf{2.807}$</td></tr>
+              <tr><td>6</td><td>64</td><td>14</td><td>16384</td><td>$\log_2 8 = 3$</td></tr>
+              <tr><td>7</td><td>128</td><td>15</td><td>32768</td><td>$\log_2 9 \approx 3.170$</td></tr>
+            </tbody>
+          </table>
+          <ul class="dense-ul">
+            <li><strong>Trik Fractional Knapsack tanpa bagi desimal:</strong> Bandingkan rasio $p_1/w_1$ vs $p_2/w_2$ pakai <strong>kali silang</strong> ($p_1 w_2$ vs $p_2 w_1$) — jauh lebih cepat &amp; bebas salah koma!</li>
+            <li><strong>Trik Perkalian 3 Angka MCM ($p_{i-1}\cdot p_k\cdot p_j$):</strong> Kalikan 2 angka yang menghasilkan kelipatan 10/100 dulu (mis. $5\times 8\times 2 = 40\times 2 = 80$, atau $10\times 5\times 2 = 10\times 10 = 100$).</li>
+            <li><strong>Cek Cepat Total Bobot Knapsack:</strong> Jumlahkan semua $w_i$; jika $\sum w_i \le W$, ambil semua! Kalau $> W$, cek apakah kombinasi 2–3 item rasio tertinggi pas di $W$.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>KOM1303 Analisis Algoritme · Cheat Sheet A4 (No Kalkulator)</span>
+      <span>Halaman 2</span>
+    </footer>
+    <div class="a4-cutoff-marker">Konten melebihi batas A4 (297 mm). Kecilkan font Hal 2 (A-).</div>
+  </section>
+
+  <script>
+    let s1 = 1.00;
+    let s2 = 1.00;
+    const initialCards = { p1: [], p2: [] };
+
+    function captureInitialOrder() {
+      ['p1', 'p2'].forEach(k => {
+        const grid = document.getElementById('grid-' + k);
+        const cards = Array.from(grid.querySelectorAll('.card'));
+        cards.sort((a, b) => Number(a.dataset.cardId) - Number(b.dataset.cardId));
+        initialCards[k] = cards;
+      });
+    }
+
+    function balanceGrid(pageKey) {
+      const grid = document.getElementById('grid-' + pageKey);
+      if (!grid) return;
+      const cols = Array.from(grid.querySelectorAll('.col'));
+      const cards = initialCards[pageKey];
+      if (!cards || cards.length === 0) return;
+
+      const heights = cards.map(c => c.getBoundingClientRect().height || 80);
+
+      let bestSplit = [Math.ceil(cards.length / 3), Math.ceil((2 * cards.length) / 3)];
+      let bestMax = Infinity;
+
+      for (let i = 1; i < cards.length - 1; i++) {
+        for (let j = i + 1; j < cards.length; j++) {
+          const h1 = heights.slice(0, i).reduce((a, b) => a + b, 0);
+          const h2 = heights.slice(i, j).reduce((a, b) => a + b, 0);
+          const h3 = heights.slice(j).reduce((a, b) => a + b, 0);
+          const mx = Math.max(h1, h2, h3);
+          const spread = mx - Math.min(h1, h2, h3);
+          const score = mx + spread * 0.15;
+          if (score < bestMax) {
+            bestMax = score;
+            bestSplit = [i, j];
+          }
+        }
+      }
+
+      cols.forEach(c => (c.innerHTML = ''));
+      cards.slice(0, bestSplit[0]).forEach(c => cols[0].appendChild(c));
+      cards.slice(bestSplit[0], bestSplit[1]).forEach(c => cols[1].appendChild(c));
+      cards.slice(bestSplit[1]).forEach(c => cols[2].appendChild(c));
+    }
+
+    function measurePage(pageNum) {
+      const page = document.getElementById('page-' + pageNum);
+      const grid = document.getElementById('grid-p' + pageNum);
+      const gauge = document.getElementById('gauge-p' + pageNum);
+      if (!page || !grid || !gauge) return;
+
+      const rulerH = document.getElementById('metric-ruler-a4').getBoundingClientRect().height || 1122.5;
+      const headerH = page.querySelector('.page-header').getBoundingClientRect().height;
+      const footerH = page.querySelector('.page-footer').getBoundingClientRect().height;
+      const style = window.getComputedStyle(page);
+      const padV = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      const availH = rulerH - padV - headerH - footerH - 12;
+
+      const cols = Array.from(grid.querySelectorAll('.col'));
+      const maxColH = Math.max(...cols.map(c => c.scrollHeight));
+      const pct = Math.round((maxColH / availH) * 100);
+
+      gauge.classList.remove('warn', 'overflow');
+      page.classList.remove('is-overflow');
+      if (pct > 100) {
+        gauge.textContent = `Hal ${pageNum}: ${pct}% Lebih`;
+        gauge.classList.add('overflow');
+        page.classList.add('is-overflow');
+      } else if (pct >= 96) {
+        gauge.textContent = `Hal ${pageNum}: ${pct}% Penuh`;
+        gauge.classList.add('warn');
+      } else {
+        gauge.textContent = `Hal ${pageNum}: ${pct}% Pas A4`;
+      }
+    }
+
+    function updateLayout() {
+      document.documentElement.style.setProperty('--scale-p1', s1.toFixed(2));
+      document.documentElement.style.setProperty('--scale-p2', s2.toFixed(2));
+      document.getElementById('lbl-s1').textContent = Math.round(s1 * 100) + '%';
+      document.getElementById('lbl-s2').textContent = Math.round(s2 * 100) + '%';
+      requestAnimationFrame(() => {
+        balanceGrid('p1');
+        balanceGrid('p2');
+        requestAnimationFrame(() => {
+          measurePage(1);
+          measurePage(2);
+        });
+      });
+    }
+
+    function adjScale(pageNum, delta) {
+      if (pageNum === 1) s1 = Math.max(0.72, Math.min(1.36, s1 + delta));
+      else s2 = Math.max(0.72, Math.min(1.36, s2 + delta));
+      updateLayout();
+    }
+
+    function resetScale() {
+      s1 = 1.00;
+      s2 = 1.00;
+      updateLayout();
+    }
+
+    function setView(mode) {
+      const p1 = document.getElementById('page-1');
+      const p2 = document.getElementById('page-2');
+      p1.style.display = (mode === 'all' || mode === 'p1') ? 'flex' : 'none';
+      p2.style.display = (mode === 'all' || mode === 'p2') ? 'flex' : 'none';
+      ['all', 'p1', 'p2'].forEach(m => {
+        document.getElementById('btn-view-' + m).classList.toggle('active', m === mode);
+      });
+    }
+
+    function triggerKaTeX() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      captureInitialOrder();
+      updateLayout();
+    }
+
+    window.addEventListener('load', () => {
+      if (initialCards.p1.length === 0) {
+        captureInitialOrder();
+        updateLayout();
+      }
+    });
+  </script>
+</body>
+</html>
