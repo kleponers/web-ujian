@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cheat Sheet A4 UAS KDJK (KOM1314) — Anti-PG &amp; Esai</title>
+  <title>Cheat Sheet A4 UAS KDJK (KOM1314) — Bahasa Awam</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="triggerKaTeX()"></script>
@@ -13,8 +13,8 @@
     :root {
       --scale-p1: 1.00;
       --scale-p2: 1.00;
-      --base-p1: 11.2px;
-      --base-p2: 11.8px;
+      --base-p1: 10.6px;
+      --base-p2: 11.0px;
       --ink: #111827;
       --muted: #4b5563;
       --rule: #d1d5db;
@@ -153,7 +153,7 @@
 
   <div class="control-bar">
     <div class="cb-group">
-      <span class="cb-title">Cheat Sheet A4 UAS KDJK (KOM1314) · P9–P15 (Anti-PG &amp; Esai)</span>
+      <span class="cb-title">Cheat Sheet A4 UAS KDJK (KOM1314) · P9–P15 (Bahasa Awam)</span>
       <button type="button" class="tab-btn active" id="btn-view-all" onclick="setView('all')">Semua (2 Hal)</button>
       <button type="button" class="tab-btn" id="btn-view-p1" onclick="setView('p1')">Hal 1</button>
       <button type="button" class="tab-btn" id="btn-view-p2" onclick="setView('p2')">Hal 2</button>
@@ -186,158 +186,157 @@
     <div class="cols-3" id="grid-p1">
       <div class="col">
         <article class="card" data-card-id="1">
-          <div class="card-title">1. P9 — Packet Switching (Datagram vs VC)</div>
+          <div class="card-title">1. P9 — Cara Kirim Paket (Datagram vs VC)</div>
           <ul class="pts">
-            <li><strong>Store-and-Forward:</strong> router terima 1 paket utuh dulu, cek error, baru kirim ke hop berikutnya. Delay total $K$ hop (tanpa antri): $T = (K+P-1)\frac{L}{R}$ (pipelining $P$ paket).</li>
-            <li><strong>Datagram (IP):</strong> connectionless, tidak perlu setup jalur, tiap paket bawa alamat tujuan lengkap, bisa lewat jalur beda &amp; datang tidak urut.</li>
-            <li><strong>Virtual Circuit (ATM/MPLS):</strong> connection-oriented, ada fase <strong>setup → transfer → teardown</strong>, pakai label <strong>VCI</strong> (ganti di tiap hop), paket datang berurutan.</li>
-            <li><strong>ATM Cell:</strong> ukuran tetap <strong>53 byte</strong> (5 byte header + 48 byte payload).</li>
+            <li><strong>Store-and-Forward:</strong> router terima 1 paket penuh dulu, cek rusak/nggak, baru diteruskan. Waktu kirim $P$ paket lewat $K$ hop (kabel): $T = (K+P-1)\frac{L}{R}$ ($L$ = ukuran bit, $R$ = kecepatan bps).</li>
+            <li><strong>Datagram (IP):</strong> kirim langsung tanpa bikin jalur dulu (<em>connectionless</em>). Tiap paket bawa alamat tujuan lengkap, bisa lewat jalan beda &amp; sampai nggak urut.</li>
+            <li><strong>Virtual Circuit (ATM/MPLS):</strong> bikin jalur dulu sebelum kirim (<strong>setup → kirim → tutup</strong> / <em>connection-oriented</em>). Paket cuma bawa nomor jalur singkat (<strong>VCI</strong>) yg diganti tiap router, pasti sampai urut.</li>
+            <li><strong>ATM Cell:</strong> ukuran selalu pas <strong>53 byte</strong> (5 byte header + 48 byte isi).</li>
           </ul>
           <div class="qa">
-            <div class="q">Q: Kenapa header paket Virtual Circuit lebih kecil dari Datagram?</div>
-            <div class="a"><strong>Jawab:</strong> VC cuma bawa nomor label lokal (VCI), sedangkan Datagram harus bawa alamat IP asal &amp; tujuan lengkap di setiap paket.</div>
+            <div class="q">Q: Kenapa header Virtual Circuit lebih kecil dari Datagram?</div>
+            <div class="a"><strong>Jawab:</strong> VC cuma bawa nomor jalur singkat (VCI), kalau Datagram harus nulis alamat IP pengirim &amp; penerima lengkap di tiap paket.</div>
           </div>
         </article>
 
         <article class="card" data-card-id="2">
-          <div class="card-title">2. P9 — Routing: Dijkstra vs Bellman-Ford</div>
+          <div class="card-title">2. P9 — Cari Jalan Tercepat (Dijkstra vs Bellman-Ford)</div>
           <ul class="pts">
-            <li><strong>Dijkstra (Link-State / OSPF):</strong> router tahu peta seluruh jaringan. Pilih titik belum dikunci dengan jarak terkecil, lalu update tetangganya. <strong>Tidak boleh bobot minus.</strong></li>
-            <li><strong>Bellman-Ford (Distance Vector / RIP):</strong> router cuma tukar tabel jarak dgn tetangga langsung: $D_x(y) = \min_v \{c(x,v) + D_v(y)\}$. Rentan <em>count-to-infinity</em> (diatasi dgn <em>split horizon</em> &amp; <em>poison reverse</em>).</li>
-            <li><strong>Flooding:</strong> kirim ke semua port kecuali port masuk; dicegah muter terus pakai <strong>TTL / hop count</strong>.</li>
+            <li><strong>Dijkstra (Link-State / OSPF):</strong> router tahu peta semua jalan. Pilih titik terdekat yg belum dikunci, lalu cek apakah lewat situ bikin jalan ke tetangga lebih dekat. <strong>Nggak boleh ada bobot minus.</strong></li>
+            <li><strong>Bellman-Ford (Distance Vector / RIP):</strong> router nggak punya peta utuh, cuma tanya jarak ke tetangga sebelah: $D_x(y) = \min_v \{c(x,v) + D_v(y)\}$. Rawan rute muter (<em>count-to-infinity</em>) $\to$ dicegah pakai <em>split horizon</em> (jangan lapor balik ke sumber rute) &amp; <em>poison reverse</em> (lapor jarak tak hingga).</li>
+            <li><strong>Flooding:</strong> kirim paket ke semua arah kecuali jalan masuk; biar nggak muter selamanya, tiap loncatan kurangi <strong>TTL</strong>.</li>
           </ul>
           <div class="qa">
             <div class="q">Q: Cari jarak terpendek dari A: <code>A-B(4), A-C(2), C-B(1), C-D(5), B-D(3)</code>.</div>
-            <div class="a"><strong>Jawab:</strong> Kunci A(0) $\to$ B=4, C=2. Kunci C(2) $\to$ B jadi $\min(4,2+1)=3$, D=7. Kunci B(3) $\to$ D jadi $\min(7,3+3)=\mathbf{6}$. Hasil: <code>A=0, C=2, B=3, D=6</code>.</div>
+            <div class="a"><strong>Jawab:</strong> Kunci A(0) $\to$ B=4, C=2. Kunci C(2) $\to$ lewat C ke B jadi $2+1=3$ (lebih dekat dari 4), ke D jadi 7. Kunci B(3) $\to$ lewat B ke D jadi $3+3=\mathbf{6}$. Hasil: <code>A=0, C=2, B=3, D=6</code>.</div>
           </div>
         </article>
 
         <article class="card" data-card-id="3">
-          <div class="card-title">3. P10 — IPv4 Classful &amp; Private IP</div>
+          <div class="card-title">3. P10 — IPv4 Classful &amp; IP Privat</div>
           <table class="t">
-            <thead><tr><th>Kls</th><th>Oktet 1</th><th>Prefix</th><th>Default Mask</th><th>Host/Net</th></tr></thead>
+            <thead><tr><th>Kls</th><th>Angka Depan</th><th>Prefix</th><th>Mask Default</th><th>Host</th></tr></thead>
             <tbody>
               <tr><td>A</td><td>1–126</td><td>/8</td><td>255.0.0.0</td><td>$2^{24}-2$</td></tr>
               <tr><td>B</td><td>128–191</td><td>/16</td><td>255.255.0.0</td><td>$2^{16}-2$</td></tr>
               <tr><td>C</td><td>192–223</td><td>/24</td><td>255.255.255.0</td><td>$2^8-2=254$</td></tr>
-              <tr><td>D/E</td><td>224–239 / 240+</td><td>—</td><td>Multicast / Riset</td><td>—</td></tr>
+              <tr><td>D/E</td><td>224–239 / 240+</td><td>—</td><td>Tidak ada</td><td>Multicast/Riset</td></tr>
             </tbody>
           </table>
           <ul class="pts">
-            <li><strong>Cara isi tabel Classful (4 langkah):</strong> (1) Cek <strong>oktet 1</strong> buat Kelas. (2) Mask: A=<code>255.0.0.0</code>, B=<code>255.255.0.0</code>, C=<code>255.255.255.0</code>; D &amp; E = <strong>Tidak ada / Tidak berlaku</strong>. (3) <strong>Net ID:</strong> angka di posisi <code>255</code> tetap, sisanya ganti <code>0</code>. (4) <strong>Broadcast:</strong> posisi <code>255</code> tetap, sisanya ganti <code>255</code> (host: Net+1 s.d. Broadcast-1).</li>
-            <li><strong>Loopback:</strong> <code>127.0.0.0/8</code>. <strong>Private IP (RFC 1918):</strong> <code>10.0.0.0/8</code>, <code>172.16–31.x.x</code> (<code>/12</code>), <code>192.168.0.0/16</code>. <strong>NAT/PAT:</strong> ubah IP private jadi public (PAT pakai port).</li>
+            <li><strong>Isi tabel Classful (4 langkah):</strong> (1) Lihat <strong>angka paling depan</strong> buat Kelas. (2) Mask: A 1×<code>255</code>, B 2×<code>255</code>, C 3×<code>255</code>; D &amp; E tulis <strong>Tidak ada / Tidak berlaku</strong>. (3) <strong>Net ID:</strong> angka di posisi <code>255</code> tetap, sisanya ganti <code>0</code>. (4) <strong>Broadcast:</strong> posisi <code>255</code> tetap, sisanya ganti <code>255</code> (host = Net+1 s.d. Bcast-1).</li>
+            <li><strong>Loopback:</strong> <code>127.0.0.0/8</code> (buat tes komputer sendiri). <strong>IP Privat (cuma buat jaringan lokal, tak jalan di internet):</strong> <code>10.x.x.x</code>, <code>172.16–31.x.x</code>, <code>192.168.x.x</code>. <strong>NAT/PAT:</strong> ubah IP privat jadi IP publik biar bisa internetan bareng.</li>
           </ul>
           <div class="qa">
-            <div class="q">Q: <code>172.18.25.100</code> (B) &amp; <code>224.10.20.30</code> (D) — Mask, Net ID, Broadcast?</div>
-            <div class="a"><strong>Jawab:</strong> (1) B $\to$ <code>255.255.0.0</code>, Net <code>172.18.0.0</code>, Bcast <code>172.18.255.255</code>. (2) D $\to$ Mask <strong>Tidak ada</strong>, Net &amp; Bcast <strong>Tidak berlaku</strong>.</div>
+            <div class="q">Q: <code>172.18.25.100</code> (B) &amp; <code>224.10.20.30</code> (D) — Mask, Net, Bcast?</div>
+            <div class="a"><strong>Jawab:</strong> (1) B $\to$ <code>255.255.0.0</code>, Net <code>172.18.0.0</code>, Bcast <code>172.18.255.255</code>. (2) D $\to$ <strong>Tidak ada</strong> &amp; <strong>Tidak berlaku</strong>.</div>
           </div>
         </article>
       </div>
 
       <div class="col">
         <article class="card" data-card-id="4">
-          <div class="card-title">4. P10–11 — Subnetting IPv4 CIDR / VLSM</div>
-          <p class="desc">Prefix <code>/n</code>: bit host $h = 32 - n$. Total IP $= 2^h$, host bisa dipakai $= 2^h - 2$ (kurang Network ID &amp; Broadcast). <strong>Block size</strong> di oktet ke-4 $= 256 - \text{mask}$.</p>
+          <div class="card-title">4. P10–11 — Subnetting IPv4 (CIDR &amp; VLSM)</div>
+          <p class="desc">Prefix <code>/n</code> artinya sisa bit host $h = 32 - n$. Total IP $= 2^h$, yg bisa dipakai komputer $= 2^h - 2$ (dipotong 2 buat Net ID di awal &amp; Broadcast di akhir). <strong>Ukuran blok</strong> di angka terakhir $= 256 - \text{mask}$.</p>
           <table class="t">
-            <thead><tr><th>Prefix</th><th>Mask (.x)</th><th>Blok</th><th>Host</th><th>Prefix</th><th>Mask (.x)</th><th>Blok</th><th>Host</th></tr></thead>
+            <thead><tr><th>/n</th><th>Mask (.x)</th><th>Blok</th><th>Host</th><th>/n</th><th>Mask (.x)</th><th>Blok</th><th>Host</th></tr></thead>
             <tbody>
               <tr><td>/24</td><td>.0</td><td>256</td><td>254</td><td>/28</td><td>.240</td><td>16</td><td>14</td></tr>
               <tr><td>/25</td><td>.128</td><td>128</td><td>126</td><td>/29</td><td>.248</td><td>8</td><td>6</td></tr>
               <tr><td>/26</td><td>.192</td><td>64</td><td>62</td><td>/30</td><td>.252</td><td>4</td><td>2</td></tr>
-              <tr><td>/27</td><td>.224</td><td>32</td><td>30</td><td>/32</td><td>.255</td><td>1</td><td>host</td></tr>
+              <tr><td>/27</td><td>.224</td><td>32</td><td>30</td><td>/32</td><td>.255</td><td>1</td><td>1 IP</td></tr>
             </tbody>
           </table>
           <div class="qa">
-            <div class="q">Q1: Cari Network ID, Broadcast, &amp; range host dari <code>192.168.10.75/26</code>.</div>
-            <div class="a"><strong>Jawab:</strong> <code>/26</code> blok = 64 (kelipatan: 0, 64, 128, 192). Angka 75 masuk blok 64–127. Net ID = <strong><code>192.168.10.64</code></strong>, Broadcast = <strong><code>.127</code></strong>, Host = <strong><code>.65–.126</code></strong> (62 host).</div>
+            <div class="q">Q1: Cari Net ID, Broadcast, &amp; host dari <code>192.168.10.75/26</code>.</div>
+            <div class="a"><strong>Jawab:</strong> <code>/26</code> ukurannya 64 (kelipatan: 0, 64, 128, 192). Angka 75 masuk kotak 64–127. Jadi Net ID = <strong><code>.64</code></strong>, Broadcast = <strong><code>.127</code></strong>, Host = <strong><code>.65–.126</code></strong> (62 host).</div>
           </div>
           <div class="qa">
-            <div class="q">Q2 (VLSM): Bagi <code>192.168.1.0/24</code> untuk 60 host, 25 host, &amp; 10 host.</div>
-            <div class="a"><strong>Jawab:</strong> Urut dari terbesar! 60 host butuh blok 64 (<code>/26</code>): <code>.0–.63</code>. 25 host butuh blok 32 (<code>/27</code>): <code>.64–.95</code>. 10 host butuh blok 16 (<code>/28</code>): <code>.96–.111</code>.</div>
+            <div class="q">Q2 (VLSM): Bagi <code>192.168.1.0/24</code> buat 60, 25, &amp; 10 komputer.</div>
+            <div class="a"><strong>Jawab:</strong> Wajib mulai dari yg paling banyak! 60 butuh blok 64 (<code>/26</code>): <code>.0–.63</code>. 25 butuh blok 32 (<code>/27</code>): <code>.64–.95</code>. 10 butuh blok 16 (<code>/28</code>): <code>.96–.111</code>.</div>
           </div>
         </article>
 
         <article class="card" data-card-id="5">
-          <div class="card-title">5. P10–11 — IPv4 Header, Fragmentasi, ARP, ICMP</div>
+          <div class="card-title">5. P10–11 — Header IPv4, Pecah Paket (MTU), ARP, ICMP</div>
           <ul class="pts">
-            <li><strong>Header IPv4:</strong> min <strong>20 byte</strong> (maks 60 byte jika ada Options). Field penting: <code>IHL</code> (×4 byte), <code>Total Length</code>, <code>TTL</code> (turun 1 tiap router, 0 $\to$ buang + kirim ICMP Time Exceeded), <code>Protocol</code> (1=ICMP, 6=TCP, 17=UDP).</li>
-            <li><strong>Fragmentasi (MTU):</strong> Payload maks per fragmen = kelipatan <strong>8 byte</strong> terbesar $\le (\text{MTU} - 20)$. <code>Offset = byte awal / 8</code>. Flag <code>MF=1</code> kecuali fragmen terakhir (<code>MF=0</code>).</li>
-            <li><strong>ARP:</strong> tahu IP, cari MAC (request broadcast, reply unicast). <strong>ICMP:</strong> pesan error &amp; cek konektivitas (<code>ping</code> = Echo Request/Reply; <code>traceroute</code> pakai TTL 1, 2, 3...).</li>
+            <li><strong>Header IPv4:</strong> minimal <strong>20 byte</strong> (maks 60). <code>TTL</code> = sisa nyawa paket (turun 1 tiap router; kalau 0 paket dibuang + kirim pesan <em>ICMP Time Exceeded</em>). <code>Protocol</code>: 1=ICMP, 6=TCP, 17=UDP.</li>
+            <li><strong>Pecah Paket (Fragmentasi):</strong> kalau paket kegedean buat lewat kabel (lewat <strong>MTU</strong>), dipecah. Isi tiap potongan wajib kelipatan <strong>8 byte</strong> $\le (\text{MTU}-20)$. <code>Offset = byte awal / 8</code>. <code>MF=1</code> artinya masih ada lanjutannya, <code>MF=0</code> potongan terakhir.</li>
+            <li><strong>ARP:</strong> tahu IP, mau cari alamat fisik MAC di LAN (tanya ke semua/broadcast, dijawab langsung/unicast). <strong>ICMP:</strong> lapor error &amp; cek koneksi (<code>ping</code>, <code>traceroute</code>).</li>
           </ul>
           <div class="qa">
-            <div class="q">Q: Paket IP 4000 byte (header 20, payload 3980) lewat link MTU 1500 byte. Pecah fragmennya!</div>
-            <div class="a"><strong>Jawab:</strong> Maks payload = $\lfloor 1480/8 \rfloor \times 8 = \mathbf{1480}$ byte.<br>
-            • F1: payload 1480 (len 1500), Offset=<code>0</code>, MF=<code>1</code>.<br>
-            • F2: payload 1480 (len 1500), Offset=$1480/8=\mathbf{185}$, MF=<code>1</code>.<br>
-            • F3: sisa $3980-2960=\mathbf{1020}$ (len 1040), Offset=$2960/8=\mathbf{370}$, MF=<code>0</code>.</div>
+            <div class="q">Q: Paket 4000 byte (header 20, isi 3980) lewat kabel MTU 1500 byte. Pecah!</div>
+            <div class="a"><strong>Jawab:</strong> Maks isi per potongan = kelipatan 8 $\le 1480 \Rightarrow \mathbf{1480}$ byte.<br>
+            • P1: isi 1480 (total 1500), Offset=<code>0</code>, MF=<code>1</code>.<br>
+            • P2: isi 1480 (total 1500), Offset=$1480/8=\mathbf{185}$, MF=<code>1</code>.<br>
+            • P3: sisa $3980-2960=\mathbf{1020}$ (total 1040), Offset=$2960/8=\mathbf{370}$, MF=<code>0</code>.</div>
           </div>
         </article>
 
         <article class="card" data-card-id="6">
-          <div class="card-title">6. P11–12 — IPv6 (128-bit)</div>
+          <div class="card-title">6. P11–12 — IPv6 (Alamat Baru 128-bit)</div>
           <ul class="pts">
-            <li>Panjang <strong>128 bit</strong> = 8 blok × 4 hex. Header tetap <strong>40 byte</strong> (tidak ada checksum &amp; tidak ada fragmentasi di router, lebih cepat).</li>
-            <li><strong>Cara singkat IPv6:</strong> (1) hapus nol di depan tiap blok (<code>00ab → ab</code>, <code>0000 → 0</code>); (2) ganti deretan blok nol terpanjang dgn <code>::</code> (<strong>hanya boleh 1x</strong>).</li>
-            <li>Alamat penting: <code>::1</code> (loopback), <code>fe80::/10</code> (link-local), <code>2000::/3</code> (global unicast), <code>ff00::/8</code> (multicast; IPv6 <strong>tidak punya broadcast</strong>).</li>
+            <li>Panjang <strong>128 bit</strong> (8 kotak × 4 huruf hex). Header selalu <strong>40 byte</strong> (tanpa checksum &amp; router <strong>tidak memecah paket</strong> biar lebih cepat).</li>
+            <li><strong>Cara singkat IPv6:</strong> (1) hapus nol di depan tiap kotak (<code>00ab→ab</code>, nol di belakang JANGAN dihapus!); (2) ganti deretan kotak nol terpanjang jadi <code>::</code> (<strong>cuma boleh 1 kali</strong>).</li>
+            <li>Alamat penting: <code>::1</code> (loopback), <code>fe80::/10</code> (lokal/link-local), <code>ff00::/8</code> (multicast; IPv6 <strong>tidak punya broadcast</strong>).</li>
           </ul>
           <div class="qa">
             <div class="q">Q: Singkatkan <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code>.</div>
-            <div class="a"><strong>Jawab:</strong> Hapus nol depan + ganti 3 blok 0 dgn <code>::</code> $\to$ <strong><code>2001:db8::ff00:42:8329</code></strong>.</div>
+            <div class="a"><strong>Jawab:</strong> Buang nol depan + ganti 3 kotak nol jadi <code>::</code> $\to$ <strong><code>2001:db8::ff00:42:8329</code></strong>.</div>
           </div>
         </article>
       </div>
 
       <div class="col">
         <article class="card" data-card-id="7">
-          <div class="card-title">7. P11 — TCP vs UDP &amp; 3-Way Handshake</div>
+          <div class="card-title">7. P11 — TCP vs UDP &amp; Salaman (3-Way Handshake)</div>
           <table class="t">
-            <thead><tr><th>Aspek</th><th>TCP</th><th>UDP</th></tr></thead>
+            <thead><tr><th>Beda</th><th>TCP (Aman &amp; Urut)</th><th>UDP (Cepat, Tanpa Cek)</th></tr></thead>
             <tbody>
-              <tr><td>Koneksi</td><td>Connection-oriented</td><td>Connectionless</td></tr>
+              <tr><td>Koneksi</td><td>Kenalan dulu (Handshake)</td><td>Langsung kirim saja</td></tr>
               <tr><td>Header</td><td>Min <strong>20 byte</strong></td><td>Tetap <strong>8 byte</strong></td></tr>
-              <tr><td>Andal / Urut</td><td>Ya (ACK, retransmisi)</td><td>Tidak (best-effort)</td></tr>
-              <tr><td>Flow &amp; Cong.</td><td>Ya (rwnd &amp; cwnd)</td><td>Tidak ada</td></tr>
-              <tr><td>Contoh</td><td>HTTP, HTTPS, FTP, SMTP, SSH</td><td>DNS, DHCP, SNMP, VoIP, Video</td></tr>
+              <tr><td>Kalau hilang</td><td>Kirim ulang (pakai ACK)</td><td>Biarkan saja</td></tr>
+              <tr><td>Contoh</td><td>Web (HTTP/S), FTP, Email, SSH</td><td>DNS, DHCP, Telepon/VoIP, Video</td></tr>
             </tbody>
           </table>
           <ul class="pts">
-            <li><strong>3-Way Handshake:</strong> (1) Client kirim <code>SYN, seq=x</code> $\to$ (2) Server balas <code>SYN-ACK, seq=y, ack=x+1</code> $\to$ (3) Client kirim <code>ACK, seq=x+1, ack=y+1</code>. Putus koneksi pakai 4-way (<code>FIN</code>).</li>
-            <li><strong>Flow Control</strong> (agar penerima tidak kewalahan): pakai <code>rwnd</code> (advertised window).</li>
+            <li><strong>Salaman 3 Langkah (3-Way Handshake):</strong> (1) Client: <code>SYN, seq=x</code> $\to$ (2) Server: <code>SYN-ACK, seq=y, ack=x+1</code> $\to$ (3) Client: <code>ACK, seq=x+1, ack=y+1</code>. Putus koneksi pakai 4 langkah (<code>FIN</code>).</li>
+            <li><strong>Flow Control</strong> (biar penerima nggak kebanjiran): pakai jendela penerima <code>rwnd</code>.</li>
           </ul>
           <div class="qa">
-            <div class="q">Q: Client kirim <code>seq=100</code>, data 200 byte. Berapa nomor <code>ack</code> dari Server?</div>
-            <div class="a"><strong>Jawab:</strong> <code>ack = seq + panjang data = 100 + 200 = 300</code> (byte berikutnya yg ditunggu).</div>
+            <div class="q">Q: Client kirim <code>seq=100</code>, isi 200 byte. Berapa nomor <code>ack</code> balasan Server?</div>
+            <div class="a"><strong>Jawab:</strong> <code>ack = seq + ukuran isi = 100 + 200 = 300</code> (minta byte ke-300 berikutnya).</div>
           </div>
         </article>
 
         <article class="card" data-card-id="8">
-          <div class="card-title">8. P11 — TCP Congestion Control (Wajib!)</div>
+          <div class="card-title">8. P11 — Kontrol Macet TCP (Congestion Control)</div>
           <ul class="pts">
-            <li><strong>Slow Start:</strong> mulai <code>cwnd = 1 MSS</code>, naik <strong>eksponensial</strong> (×2 tiap RTT: 1, 2, 4, 8...) sampai menyentuh <code>ssthresh</code>.</li>
-            <li><strong>Congestion Avoidance (AIMD):</strong> saat <code>cwnd &gt;= ssthresh</code>, naik <strong>linear</strong> (+1 MSS tiap RTT).</li>
-            <li><strong>Jika terjadi TIMEOUT (parah):</strong> <code>ssthresh = cwnd / 2</code>, lalu <code>cwnd</code> <strong>jatuh ke 1 MSS</strong> (ulang Slow Start!).</li>
-            <li><strong>Jika terjadi 3 Duplicate ACK (Fast Retransmit / Reno):</strong> <code>ssthresh = cwnd / 2</code>, lalu <code>cwnd = ssthresh</code> (langsung Congestion Avoidance, tidak jatuh ke 1).</li>
+            <li><strong>Slow Start:</strong> mulai kirim <code>cwnd = 1</code>, naik <strong>2× lipat</strong> tiap putaran (1, 2, 4, 8...) sampai kena batas <code>ssthresh</code>.</li>
+            <li><strong>Congestion Avoidance (AIMD):</strong> lewat <code>ssthresh</code>, naik pelan <strong>+1</strong> tiap putaran.</li>
+            <li><strong>Kalau TIMEOUT (macet parah):</strong> <code>ssthresh</code> jadi <strong>setengahnya</strong>, dan <code>cwnd</code> <strong>jatuh balik ke 1</strong> (ulang dari awal).</li>
+            <li><strong>Kalau 3 Dup ACK (macet ringan / Reno):</strong> <code>ssthresh</code> jadi <strong>setengahnya</strong>, dan <code>cwnd</code> ikut jadi setengah (nggak jatuh ke 1).</li>
           </ul>
           <div class="qa">
-            <div class="q">Q: <code>cwnd = 16 MSS</code> lalu terjadi <strong>Timeout</strong> vs <strong>3 Dup ACK</strong>. Berapa <code>ssthresh</code> &amp; <code>cwnd</code> barunya?</div>
-            <div class="a"><strong>Jawab:</strong> Timeout $\to$ <code>ssthresh = 8</code>, <code>cwnd = 1</code>. 3 Dup ACK (Reno) $\to$ <code>ssthresh = 8</code>, <code>cwnd = 8</code>.</div>
+            <div class="q">Q: <code>cwnd = 16</code> lalu kena <strong>Timeout</strong> vs <strong>3 Dup ACK</strong>. Jadi berapa?</div>
+            <div class="a"><strong>Jawab:</strong> Timeout $\to$ <code>ssthresh=8, cwnd=1</code>. 3 Dup ACK $\to$ <code>ssthresh=8, cwnd=8</code>.</div>
           </div>
         </article>
 
         <article class="card" data-card-id="9">
           <div class="card-title">9. P12 — DHCP, Mobile IP &amp; Aplikasi Internet</div>
           <ul class="pts">
-            <li><strong>DHCP (UDP 67/68 — DORA):</strong> <strong>D</strong>iscover (broadcast) $\to$ <strong>O</strong>ffer $\to$ <strong>R</strong>equest (broadcast) $\to$ <strong>A</strong>CK. Kasih IP dinamis + mask + gateway + DNS.</li>
-            <li><strong>Mobile IP:</strong> punya <em>Home Address</em> (tetap) &amp; <em>Care-of-Address</em> (sementara di jaringan tamu). <em>Home Agent</em> terowongkan paket ke <em>Foreign Agent</em> (triangle routing).</li>
-            <li><strong>Port Wajib Hafal:</strong> FTP <code>20/21</code>, SSH <code>22</code>, Telnet <code>23</code>, SMTP <code>25</code>, DNS <code>53</code>, DHCP <code>67/68</code>, HTTP <code>80</code>, POP3 <code>110</code>, IMAP <code>143</code>, SNMP <code>161/162</code>, HTTPS <code>443</code>.</li>
-            <li><strong>DNS:</strong> terjemahkan domain ke IP (A=IPv4, AAAA=IPv6, MX=mail, CNAME=alias, NS=nameserver). <strong>HTTP:</strong> stateless (pakai cookie buat sesi), persistent vs non-persistent.</li>
+            <li><strong>DHCP (bagi IP otomatis, UDP 67/68 — DORA):</strong> <strong>D</strong>iscover (cari server) $\to$ <strong>O</strong>ffer (ditawari IP) $\to$ <strong>R</strong>equest (minta IP itu) $\to$ <strong>A</strong>CK (resmi dikasih).</li>
+            <li><strong>Mobile IP:</strong> HP pindah jaringan tapi IP asal (<em>Home Address</em>) tetap; dapat alamat sementara (<em>Care-of-Address</em>). <em>Home Agent</em> teruskan paket ke lokasi baru.</li>
+            <li><strong>Nomor Port Wajib:</strong> FTP <code>20/21</code>, SSH <code>22</code>, Telnet <code>23</code>, SMTP (kirim email) <code>25</code>, DNS <code>53</code>, DHCP <code>67/68</code>, HTTP <code>80</code>, POP3 <code>110</code>, IMAP <code>143</code>, SNMP <code>161/162</code>, HTTPS <code>443</code>.</li>
+            <li><strong>DNS (buku telepon domain→IP):</strong> <code>A</code>=IPv4, <code>AAAA</code>=IPv6, <code>MX</code>=email, <code>CNAME</code>=alias. <strong>HTTP:</strong> tidak ingat pengguna (<em>stateless</em>), makanya pakai cookie.</li>
           </ul>
         </article>
       </div>
     </div>
 
     <footer class="page-footer">
-      <span>KOM1314 KDJK · Cheat Sheet A4 (Anti-PG &amp; Esai)</span>
+      <span>KOM1314 KDJK · Cheat Sheet A4 (Bahasa Awam — Anti-PG &amp; Esai)</span>
       <span>Halaman 1</span>
     </footer>
     <div class="a4-cutoff-marker">Konten lewat batas A4. Kecilkan font Hal 1 (A-).</div>
@@ -353,114 +352,114 @@
     <div class="cols-3" id="grid-p2">
       <div class="col">
         <article class="card" data-card-id="1">
-          <div class="card-title">10. P12 — Teknik Routing (RIP, OSPF, BGP)</div>
+          <div class="card-title">10. P12 — Protokol Routing (RIP, OSPF, BGP)</div>
           <table class="t">
-            <thead><tr><th>Protokol</th><th>Tipe</th><th>Algoritma</th><th>Metrik</th><th>Skala</th></tr></thead>
+            <thead><tr><th>Protokol</th><th>Wilayah</th><th>Cara</th><th>Patokan</th><th>Skala</th></tr></thead>
             <tbody>
-              <tr><td><strong>RIPv2</strong></td><td>IGP</td><td>Distance Vector</td><td>Hop (maks <strong>15</strong>)</td><td>Kecil</td></tr>
-              <tr><td><strong>OSPF</strong></td><td>IGP</td><td>Link-State (Dijkstra)</td><td>Cost ($10^8/\text{BW}$)</td><td>Besar</td></tr>
-              <tr><td><strong>BGP</strong></td><td><strong>EGP</strong></td><td>Path Vector</td><td>AS-Path / Policy</td><td>Antar-AS</td></tr>
+              <tr><td><strong>RIPv2</strong></td><td>Dalam AS (IGP)</td><td>Distance Vector</td><td>Hop (maks <strong>15</strong>)</td><td>Kecil</td></tr>
+              <tr><td><strong>OSPF</strong></td><td>Dalam AS (IGP)</td><td>Link-State (Dijkstra)</td><td>Cost ($10^8/\text{BW}$)</td><td>Besar</td></tr>
+              <tr><td><strong>BGP</strong></td><td><strong>Antar-AS (EGP)</strong></td><td>Path Vector</td><td>AS-Path / Aturan</td><td>Internet</td></tr>
             </tbody>
           </table>
           <ul class="pts">
-            <li><strong>RIPv2</strong> pakai UDP 520, dukung VLSM/CIDR, kirim update tiap 30 detik (hop 16 = unreachable).</li>
-            <li><strong>OSPF</strong> langsung di atas IP (protokol 89), pakai <em>Area 0</em> (backbone), cepat konvergen.</li>
-            <li><strong>BGP</strong> pakai TCP 179, satu-satunya protokol <strong>antar-AS</strong> (eBGP antar-AS, iBGP dalam-AS).</li>
-            <li><strong>Longest Prefix Match:</strong> kalau 2 rute cocok di routing table, router pilih prefix <code>/n</code> <strong>paling panjang</strong> (paling spesifik).</li>
+            <li><strong>RIPv2:</strong> pakai UDP 520, bisa CIDR, lapor tiap 30 dtk (16 hop = dianggap putus).</li>
+            <li><strong>OSPF:</strong> punya pusat <em>Area 0</em> (backbone), paling cepat beradaptasi saat kabel putus.</li>
+            <li><strong>BGP:</strong> pakai TCP 179, satu-satunya penghubung antar ISP/jaringan besar (AS).</li>
+            <li><strong>Longest Prefix Match:</strong> kalau 2 rute sama-sama cocok, router pilih <code>/n</code> yg <strong>paling besar</strong> (paling spesifik).</li>
           </ul>
           <div class="qa">
-            <div class="q">Q: Tujuan <code>10.1.2.5</code> cocok dgn <code>10.1.0.0/16</code> dan <code>10.1.2.0/24</code>. Mana yg dipilih router?</div>
-            <div class="a"><strong>Jawab:</strong> <strong><code>10.1.2.0/24</code></strong> karena prefix <code>/24</code> lebih panjang (Longest Prefix Match).</div>
+            <div class="q">Q: Tujuan <code>10.1.2.5</code> cocok dgn <code>10.1.0.0/16</code> &amp; <code>10.1.2.0/24</code>. Pilih mana?</div>
+            <div class="a"><strong>Jawab:</strong> Pilih <strong><code>10.1.2.0/24</code></strong> karena <code>/24</code> lebih panjang (lebih spesifik).</div>
           </div>
         </article>
 
         <article class="card" data-card-id="2">
-          <div class="card-title">11. P13 — Arsitektur Lanjut: Overlay, MPLS, RSVP, VPN</div>
+          <div class="card-title">11. P13 — Jaringan Lanjut (Overlay, MPLS, RSVP, VPN)</div>
           <ul class="pts">
-            <li><strong>Overlay Network:</strong> jaringan virtual di atas jaringan fisik (IP) tanpa ubah router inti (contoh: VPN, P2P, CDN).</li>
-            <li><strong>MPLS (Layer 2.5):</strong> sisipkan header <strong>32-bit label</strong> di antara L2 &amp; L3. Router tepi (<strong>LER</strong>) pasang/lepas label (push/pop); router inti (<strong>LSR</strong>) cuma tukar label (swap) $\to$ forwarding sangat cepat + bisa Traffic Engineering.</li>
-            <li><strong>RSVP (Resource Reservation Protocol):</strong> protokol pensinyalan untuk <strong>IntServ</strong>. Pengirim kirim <code>PATH</code> ke penerima, penerima balas <code>RESV</code> untuk pesan bandwidth di tiap router.</li>
-            <li><strong>VPN:</strong> buat jalur aman (<em>tunneling</em> + enkripsi) melewati internet publik. Jenis: <em>Site-to-Site</em> (antar kantor) &amp; <em>Remote-Access</em> (laptop ke kantor). Protokol: IPsec, SSL/TLS, WireGuard.</li>
+            <li><strong>Overlay Network:</strong> bikin jaringan virtual numpang di atas internet yg sudah ada tanpa bongkar router inti (contoh: VPN, P2P, CDN).</li>
+            <li><strong>MPLS (Layer 2.5):</strong> tempel stiker/label <strong>32-bit</strong> di antara L2 &amp; L3. Router pinggir (<strong>LER</strong>) pasang/lepas label; router inti (<strong>LSR</strong>) cukup baca &amp; tukar label tanpa baca alamat IP panjang $\to$ super cepat.</li>
+            <li><strong>RSVP:</strong> buat pesan/booking bandwidth jalur (dipakai di IntServ). Pengirim kirim <code>PATH</code> (cek jalan), penerima balas <code>RESV</code> (booking bandwidth balik ke pengirim).</li>
+            <li><strong>VPN:</strong> bikin terowongan rahasia (<em>tunneling</em> + enkripsi) lewat internet umum biar aman seperti jaringan kantor sendiri (Site-to-Site antar kantor, Remote-Access untuk laptop).</li>
           </ul>
           <div class="qa">
-            <div class="q">Q: Kenapa MPLS disebut Layer 2.5 dan apa tugas LER vs LSR?</div>
-            <div class="a"><strong>Jawab:</strong> Label MPLS ditaruh antara header L2 (Ethernet) dan L3 (IP). <strong>LER</strong> (edge) pasang/lepas label, <strong>LSR</strong> (core) tinggal tukar label tanpa baca tabel IP panjang.</div>
+            <div class="q">Q: Kenapa MPLS disebut Layer 2.5 dan apa beda LER vs LSR?</div>
+            <div class="a"><strong>Jawab:</strong> Labelnya diselipkan antara L2 (Ethernet) &amp; L3 (IP). <strong>LER</strong> (pinggir) pasang/lepas label, <strong>LSR</strong> (tengah) cuma tukar label biar cepat.</div>
           </div>
         </article>
       </div>
 
       <div class="col">
         <article class="card" data-card-id="3">
-          <div class="card-title">12. P14 — Kriptografi &amp; Hitungan RSA</div>
+          <div class="card-title">12. P14 — Kriptografi &amp; Cara Hitung RSA</div>
           <ul class="pts">
-            <li><strong>CIA Triad:</strong> <strong>C</strong>onfidentiality (enkripsi), <strong>I</strong>ntegrity (hash/MAC), <strong>A</strong>vailability (anti-DoS). Plus Authentication &amp; Non-repudiation (tanda tangan digital).</li>
-            <li><strong>Simetris (1 kunci sama):</strong> cepat, cocok data besar (AES, DES, 3DES). Masalah: distribusi kunci.</li>
-            <li><strong>Asimetris (Public &amp; Private Key):</strong> lambat, cocok tukar kunci &amp; tanda tangan (RSA, ECC, Diffie-Hellman).
-              <br>• <strong>Rahasia (Enkripsi):</strong> kunci pakai <strong>Public Key penerima</strong>, buka pakai Private Key penerima.
-              <br>• <strong>Digital Signature:</strong> hash pesan lalu enkripsi pakai <strong>Private Key pengirim</strong>, cek pakai Public Key pengirim.</li>
-            <li><strong>Hash (SHA-256, MD5):</strong> satu arah, panjang tetap, berubah total kalau 1 bit berubah.</li>
+            <li><strong>3 Pilar Keamanan (CIA):</strong> <strong>C</strong>onfidentiality (rahasia/enkripsi), <strong>I</strong>ntegrity (isi utuh tak diubah/hash), <strong>A</strong>vailability (server tetap hidup/anti-DoS).</li>
+            <li><strong>Simetris (1 kunci sama):</strong> cepat buat data besar (AES, DES), tapi susah bagi kuncinya.</li>
+            <li><strong>Asimetris (2 kunci: Publik &amp; Privat):</strong> lambat, buat tukar kunci &amp; tanda tangan (RSA, ECC).
+              <br>• Mau kirim <strong>rahasia</strong>: kunci pakai <strong>Publik penerima</strong>, buka pakai Privat penerima.
+              <br>• Mau bikin <strong>tanda tangan digital</strong>: kunci hash pakai <strong>Privat pengirim</strong>, cek pakai Publik pengirim.</li>
+            <li><strong>Hash (SHA-256, MD5):</strong> sidik jari data (1 arah, tak bisa dibalik, berubah 1 huruf hasilnya beda total).</li>
           </ul>
           <div class="qa">
-            <div class="q">Q (Esai RSA): Diketahui $p=3, q=11, e=7$, pesan $M=2$. Cari kunci publik, privat $d$, ciphertext $C$, &amp; dekripsi balik!</div>
+            <div class="q">Q (Hitung RSA): $p=3, q=11, e=7$, pesan $M=2$. Cari $n, \phi(n), d$, sandi $C$, &amp; buka balik!</div>
             <div class="a"><strong>Jawab:</strong><br>
             1. $n = p\cdot q = 3\cdot 11 = \mathbf{33}$;\; $\phi(n) = (p-1)(q-1) = 2\cdot 10 = \mathbf{20}$.<br>
-            2. Cari $d$: $e\cdot d \equiv 1 \pmod{20} \Rightarrow 7\cdot 3 = 21 \equiv 1 \pmod{20} \Rightarrow \mathbf{d = 3}$.<br>
-            3. Publik $(e,n)=(7,33)$, Privat $(d,n)=(3,33)$.<br>
-            4. Enkripsi: $C = M^e \bmod n = 2^7 \bmod 33 = 128 \bmod 33 = \mathbf{29}$.<br>
-            5. Dekripsi: $M = C^d \bmod n = 29^3 \bmod 33 = (-4)^3 \bmod 33 = -64 \bmod 33 = \mathbf{2}$.</div>
+            2. Cari $d$ biar $e\cdot d$ dibagi 20 sisa 1: $7\cdot 3 = 21$ (sisa 1) $\Rightarrow \mathbf{d = 3}$.<br>
+            3. Kunci Publik $(7,33)$, Kunci Privat $(3,33)$.<br>
+            4. Kunci pesan: $C = M^e \bmod n = 2^7 \bmod 33 = 128 \bmod 33 = \mathbf{29}$.<br>
+            5. Buka balik: $M = C^d \bmod n = 29^3 \bmod 33 = (-4)^3 \bmod 33 = -64 \bmod 33 = \mathbf{2}$.</div>
           </div>
         </article>
 
         <article class="card" data-card-id="4">
           <div class="card-title">13. P14 — Protokol Sekuriti (IPsec, TLS, Firewall)</div>
           <ul class="pts">
-            <li><strong>IPsec (Layer 3 / Network):</strong>
-              <br>• <strong>AH (Authentication Header):</strong> integritas &amp; autentikasi saja (<strong>tanpa enkripsi</strong>).
-              <br>• <strong>ESP (Encapsulating Security Payload):</strong> <strong>enkripsi</strong> + autentikasi + integritas.
-              <br>• <strong>Transport Mode:</strong> enkripsi payload saja (host-to-host). <strong>Tunnel Mode:</strong> enkripsi seluruh paket IP + header baru (VPN gateway-to-gateway).</li>
-            <li><strong>SSL / TLS (Layer Transport/App, HTTPS):</strong> handshake pakai <strong>asimetris</strong> (cek sertifikat CA + tukar session key), lalu kirim data pakai <strong>simetris</strong> (biar cepat).</li>
-            <li><strong>Firewall:</strong> Packet Filter (stateless, cek IP/port), Stateful (pantau status koneksi TCP), Application Proxy (cek isi HTTP/app), IDS (deteksi) vs IPS (deteksi + blokir).</li>
-            <li><strong>Serangan:</strong> DoS/DDoS (banjiri trafik), SYN Flood (SYN tanpa ACK), MITM (sadap tengah), ARP Spoofing, Phishing.</li>
+            <li><strong>IPsec (pengaman di Layer 3 / IP):</strong>
+              <br>• <strong>AH:</strong> cuma cek keaslian &amp; keutuhan (<strong>TIDAK mengenkripsi</strong> isi).
+              <br>• <strong>ESP:</strong> <strong>mengenkripsi isi</strong> + cek keaslian &amp; keutuhan.
+              <br>• <strong>Transport Mode:</strong> bungkus isinya aja (PC ke PC). <strong>Tunnel Mode:</strong> bungkus seluruh paket IP + kasih amplop IP baru (untuk VPN antar kantor).</li>
+            <li><strong>SSL / TLS (gembok HTTPS):</strong> pas kenalan pakai <strong>asimetris</strong> (cek sertifikat + tukar kunci rahasia), pas kirim data web pakai <strong>simetris</strong> biar ngebut.</li>
+            <li><strong>Firewall:</strong> satpam jaringan (cek IP/port). <strong>IDS</strong> = cuma kasih alarm kalau ada maling (pasif); <strong>IPS</strong> = kasih alarm sekaligus langsung blokir (aktif).</li>
+            <li><strong>Serangan umum:</strong> DoS/DDoS (bikin server tumbang), SYN Flood (banjiri <code>SYN</code> tanpa <code>ACK</code>), MITM (nguping di tengah), ARP Spoofing, Phishing.</li>
           </ul>
         </article>
       </div>
 
       <div class="col">
         <article class="card" data-card-id="5">
-          <div class="card-title">14. P15 — QoS, Traffic Shaping &amp; Manajemen Jaringan</div>
+          <div class="card-title">14. P15 — QoS (Kualitas Jaringan) &amp; SNMP</div>
           <ul class="pts">
-            <li><strong>4 Parameter QoS:</strong> Bandwidth (throughput), Delay (latensi), <strong>Jitter</strong> (variasi delay — krusial buat VoIP/video), Packet Loss.</li>
-            <li><strong>IntServ (RSVP):</strong> pesan resource <strong>per-aliran (per-flow)</strong>, jaminan ketat tapi <strong>tidak scalable</strong> di internet besar.</li>
-            <li><strong>DiffServ (DSCP 6-bit):</strong> kelompokkan trafik per-kelas (EF=VoIP, AF, Best-Effort), <strong>scalable</strong>, tanpa setup jalur.</li>
-            <li><strong>Traffic Shaping:</strong>
-              <br>• <strong>Leaky Bucket:</strong> keluarkan paket dengan laju <strong>konstan</strong> (anti-burst), kalau penuh paket dibuang.
-              <br>• <strong>Token Bucket:</strong> kumpul token laju $r$ (kapasitas ember $B$), <strong>boleh burst</strong> selama masih ada token. Laju burst maks $M$ selama $t$: $B + r\cdot t = M\cdot t \Rightarrow t = \frac{B}{M - r}$.</li>
-            <li><strong>SNMP (UDP 161/162):</strong> kelola perangkat jaringan (Manager, Agent, <strong>MIB</strong> = database info, <code>GET/SET</code> port 161, <code>TRAP</code> alert port 162).</li>
+            <li><strong>4 Ukuran QoS:</strong> Bandwidth (lebar jalan), Delay (lama sampai), <strong>Jitter</strong> (delay naik-turun — bikin telepon/video putus-putus), Packet Loss (paket hilang).</li>
+            <li><strong>IntServ (RSVP):</strong> booking jalur khusus <strong>per pengguna/aliran</strong> (pasti lancar, tapi berat kalau dipakai internet luas).</li>
+            <li><strong>DiffServ (DSCP 6-bit):</strong> bagi jadi jalur VIP &amp; biasa <strong>per kelas</strong> (ringan &amp; cocok buat internet luas).</li>
+            <li><strong>Atur Kecepatan Trafik (Shaping):</strong>
+              <br>• <strong>Leaky Bucket:</strong> keluarin paket dengan kecepatan <strong>tetap/rata</strong> (nggak boleh ngebut).
+              <br>• <strong>Token Bucket:</strong> <strong>boleh ngebut (burst)</strong> sebentar selama tabungan token di ember ($B$) masih ada. Lama ngebut maks: $t = \frac{B}{M - r}$ ($M$=kecepatan maks, $r$=laju isi token).</li>
+            <li><strong>SNMP (pantau router, UDP 161/162):</strong> Manager (bos), Agent (perangkat), <strong>MIB</strong> (buku catatan status). <code>GET/SET</code> (port 161), <code>TRAP</code> = laporan darurat otomatis (port 162).</li>
           </ul>
           <div class="qa">
-            <div class="q">Q: Token bucket $B=1\text{ MB}$, isi $r=2\text{ MB/s}$, output maks $M=10\text{ MB/s}$. Berapa lama burst maks?</div>
+            <div class="q">Q: Token bucket $B=1\text{ MB}$, isi $r=2\text{ MB/s}$, ngebut maks $M=10\text{ MB/s}$. Lama ngebut?</div>
             <div class="a"><strong>Jawab:</strong> $t = \frac{B}{M-r} = \frac{1}{10-2} = \frac{1}{8} = \mathbf{0.125\text{ detik}}$.</div>
           </div>
         </article>
 
         <article class="card" data-card-id="6">
-          <div class="card-title">15. P15 — Sistem Antrian M/M/1 &amp; Little's Law (Wajib!)</div>
-          <p class="desc">Kedatangan Poisson laju $\lambda$ (paket/dtk), layanan eksponensial laju $\mu$ (paket/dtk). Syarat stabil: <strong>$\rho = \frac{\lambda}{\mu} < 1$</strong>.</p>
+          <div class="card-title">15. P15 — Antrian M/M/1 &amp; Little's Law (Wajib!)</div>
+          <p class="desc">$\lambda$ = paket datang per detik, $\mu$ = paket yg bisa dilayani router per detik. Syarat nggak macet/jebol: <strong>$\rho = \frac{\lambda}{\mu} < 1$</strong>.</p>
           <table class="t">
-            <thead><tr><th>Metrik</th><th>Rumus M/M/1</th></tr></thead>
+            <thead><tr><th>Yg Ditanya</th><th>Rumus Langsung</th></tr></thead>
             <tbody>
-              <tr><td>Utilisasi (sibuk) / Menganggur</td><td>$\rho = \frac{\lambda}{\mu}$ &nbsp;/&nbsp; $P_0 = 1 - \rho$</td></tr>
-              <tr><td>Prob. ada $n$ paket di sistem</td><td>$P_n = (1-\rho)\rho^n$</td></tr>
+              <tr><td>Kesibukan router ($\rho$) / Nganggur ($P_0$)</td><td>$\rho = \frac{\lambda}{\mu}$ &nbsp;/&nbsp; $P_0 = 1 - \rho$</td></tr>
+              <tr><td>Peluang ada tepat $n$ paket</td><td>$P_n = (1-\rho)\rho^n$</td></tr>
               <tr><td>Rata-rata paket di sistem ($L$)</td><td>$L = \frac{\rho}{1-\rho} = \frac{\lambda}{\mu-\lambda}$</td></tr>
-              <tr><td>Rata-rata paket di antrian ($L_q$)</td><td>$L_q = \frac{\rho^2}{1-\rho} = L - \rho$</td></tr>
-              <tr><td>Waktu total di sistem ($W$)</td><td>$W = \frac{1}{\mu - \lambda} = \frac{L}{\lambda}$ (Little)</td></tr>
-              <tr><td>Waktu tunggu di antrian ($W_q$)</td><td>$W_q = W - \frac{1}{\mu} = \frac{\rho}{\mu - \lambda}$</td></tr>
+              <tr><td>Rata-rata paket ngantri aja ($L_q$)</td><td>$L_q = \frac{\rho^2}{1-\rho} = L - \rho$</td></tr>
+              <tr><td>Lama total di sistem ($W$)</td><td>$W = \frac{1}{\mu - \lambda} = \frac{L}{\lambda}$ (Little)</td></tr>
+              <tr><td>Lama nunggu antrian aja ($W_q$)</td><td>$W_q = W - \frac{1}{\mu} = \frac{\rho}{\mu - \lambda}$</td></tr>
             </tbody>
           </table>
           <div class="qa">
-            <div class="q">Q (Esai M/M/1): Router terima $\lambda = 80$ paket/dtk, kapasitas layanan $\mu = 100$ paket/dtk. Hitung $\rho, L, W, W_q$!</div>
+            <div class="q">Q (Hitung M/M/1): Paket datang $\lambda=80$/dtk, dilayani $\mu=100$/dtk. Cari $\rho, L, W, W_q$!</div>
             <div class="a"><strong>Jawab:</strong><br>
-            • $\rho = \frac{80}{100} = \mathbf{0.8}$ (sibuk 80%, idle 20%).<br>
+            • $\rho = \frac{80}{100} = \mathbf{0.8}$ (sibuk 80%, nganggur 20%).<br>
             • $L = \frac{0.8}{1-0.8} = \frac{0.8}{0.2} = \mathbf{4\text{ paket}}$.<br>
             • $W = \frac{1}{100-80} = \frac{1}{20} = \mathbf{0.05\text{ dtk}}$ (50 ms). Cek Little: $\lambda W = 80\times 0.05 = 4$.<br>
             • $W_q = 0.05 - \frac{1}{100} = 0.05 - 0.01 = \mathbf{0.04\text{ dtk}}$ (40 ms).</div>
@@ -470,7 +469,7 @@
     </div>
 
     <footer class="page-footer">
-      <span>KOM1314 KDJK · Cheat Sheet A4 (Anti-PG &amp; Esai)</span>
+      <span>KOM1314 KDJK · Cheat Sheet A4 (Bahasa Awam — Anti-PG &amp; Esai)</span>
       <span>Halaman 2</span>
     </footer>
     <div class="a4-cutoff-marker">Konten lewat batas A4. Kecilkan font Hal 2 (A-).</div>
