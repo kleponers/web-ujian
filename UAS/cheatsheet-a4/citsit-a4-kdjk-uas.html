@@ -224,10 +224,13 @@
             </tbody>
           </table>
           <ul class="pts">
-            <li><strong>Loopback:</strong> <code>127.0.0.0/8</code> (<code>127.0.0.1</code> = localhost).</li>
-            <li><strong>Private IP (RFC 1918, tidak dirutekan di internet):</strong> <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code> (172.16–172.31), <code>192.168.0.0/16</code>.</li>
-            <li><strong>NAT:</strong> ubah IP private jadi IP public (PAT pakai nomor port biar banyak device share 1 IP public).</li>
+            <li><strong>Cara isi tabel Classful (4 langkah):</strong> (1) Cek <strong>oktet 1</strong> buat Kelas. (2) Mask: A=<code>255.0.0.0</code>, B=<code>255.255.0.0</code>, C=<code>255.255.255.0</code>; D &amp; E = <strong>Tidak ada / Tidak berlaku</strong>. (3) <strong>Net ID:</strong> angka di posisi <code>255</code> tetap, sisanya ganti <code>0</code>. (4) <strong>Broadcast:</strong> posisi <code>255</code> tetap, sisanya ganti <code>255</code> (host: Net+1 s.d. Broadcast-1).</li>
+            <li><strong>Loopback:</strong> <code>127.0.0.0/8</code>. <strong>Private IP (RFC 1918):</strong> <code>10.0.0.0/8</code>, <code>172.16–31.x.x</code> (<code>/12</code>), <code>192.168.0.0/16</code>. <strong>NAT/PAT:</strong> ubah IP private jadi public (PAT pakai port).</li>
           </ul>
+          <div class="qa">
+            <div class="q">Q: <code>172.18.25.100</code> (B) &amp; <code>224.10.20.30</code> (D) — Mask, Net ID, Broadcast?</div>
+            <div class="a"><strong>Jawab:</strong> (1) B $\to$ <code>255.255.0.0</code>, Net <code>172.18.0.0</code>, Bcast <code>172.18.255.255</code>. (2) D $\to$ Mask <strong>Tidak ada</strong>, Net &amp; Bcast <strong>Tidak berlaku</strong>.</div>
+          </div>
         </article>
       </div>
 
