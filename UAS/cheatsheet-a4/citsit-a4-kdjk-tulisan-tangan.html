@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cheat Sheet A4 UAS KDJK — Pensil Polos di HVS</title>
+  <title>Cheat Sheet A4 UAS KDJK — Tulisan Tangan Pensil Natural</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Kalam:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="triggerKaTeX()"></script>
@@ -16,8 +16,8 @@
     :root {
       --scale-p1: 1.00;
       --scale-p2: 1.00;
-      --base-p1: 10.3px;
-      --base-p2: 10.7px;
+      --base-p1: 11.1px;
+      --base-p2: 11.4px;
       --ink: #111827;
       --muted: #4b5563;
       --rule: #d1d5db;
@@ -150,85 +150,96 @@
     .a4-page.is-overflow .a4-cutoff-marker { display: block; }
     .a4-page.is-overflow { outline: 2px solid #dc2626; }
 
-    /* === PURE GRAPHITE PENCIL ON PLAIN WHITE HVS (NO BOLD, NO BORDERS, NO DOTS) === */
+    /* === ORGANIC HUMAN PENCIL HANDWRITING ON PLAIN HVS === */
     body {
-      font-family: "Kalam", "Segoe Print", cursive, sans-serif;
+      font-family: "Caveat", "Segoe Print", cursive, sans-serif;
       font-weight: 400;
-      color: #464b54;
+      color: #444952;
       background: #e5e5e5;
     }
     .a4-page {
       background: #ffffff !important;
       background-image: none !important;
-      padding: 5.5mm 6mm 5mm;
+      padding: 6mm 6.5mm 5mm;
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
     }
     #page-1, #page-2 {
-      line-height: 1.2;
-      letter-spacing: 0.015em;
+      line-height: 1.07;
+      letter-spacing: 0.01em;
+      word-spacing: 0.04em;
     }
     *, strong, b, th, code, .card-title, .qa .q, .katex .mathbf {
       font-weight: 400 !important;
     }
+    .cols-3 {
+      gap: 3.5mm;
+    }
+    .col:nth-child(1) { flex: 0.98 1 0; padding-top: 2px; }
+    .col:nth-child(2) { flex: 1.05 1 0; padding-top: 0px; }
+    .col:nth-child(3) { flex: 0.97 1 0; padding-top: 4px; }
     .col {
       gap: 5px;
     }
     .card {
       border: none !important;
-      padding: 0 0 3px;
+      padding: 0 0 2.5px;
+      transform-origin: left top;
     }
     .card-title {
-      font-family: "Caveat", "Kalam", cursive;
-      font-size: 1.32em;
-      color: #363b42;
+      font-family: "Caveat", cursive;
+      font-size: 1.24em;
+      color: #31353d;
       border: none !important;
-      margin-bottom: 1.5px;
+      margin-bottom: 1px;
+      letter-spacing: 0.015em;
     }
     p.desc, ul.pts li {
-      color: #494e57;
+      color: #474c56;
     }
     ul.pts {
       list-style-type: none;
-      padding-left: 7px;
+      padding-left: 8px;
     }
     ul.pts li::before {
       content: "- ";
-      margin-left: -7px;
-      color: #5c626d;
+      margin-left: -8px;
+      color: #5b616c;
     }
     code {
-      font-family: "Kalam", cursive;
-      font-size: 0.98em;
-      color: #434851;
+      font-family: "Caveat", cursive;
+      font-size: 1.02em;
+      color: #3e434c;
       background: transparent !important;
       padding: 0;
     }
     pre {
-      font-family: "Kalam", cursive !important;
-      color: #454a53 !important;
+      font-family: "Caveat", cursive !important;
+      font-size: 0.96em !important;
+      color: #424750 !important;
       border: none !important;
       background: transparent !important;
       padding: 1px 0 1px 6px !important;
+      line-height: 1.06 !important;
     }
     .qa {
       border: none !important;
       background: transparent !important;
-      padding: 1px 0 1px 6px;
+      padding: 1px 0 1px 5px;
       margin-top: 2px;
     }
     .qa .q, .qa .a {
-      color: #454a53;
+      color: #434851;
     }
     table.t {
       background: transparent !important;
-      font-size: 0.92em;
+      font-size: 0.95em;
       margin: 2px 0;
     }
     table.t th, table.t td, table.t tr:last-child td {
       border: none !important;
       background: transparent !important;
-      color: #474c55;
-      padding: 0.8px 3px 0.8px 0;
+      color: #444952;
+      padding: 0.4px 3px 0.4px 0;
     }
     .katex,
     .katex .mathnormal,
@@ -243,11 +254,11 @@
     .katex .text,
     .katex .textrm,
     .katex .mathbf {
-      font-family: "Kalam", cursive !important;
+      font-family: "Caveat", cursive !important;
       font-style: normal !important;
       font-weight: 400 !important;
       font-size: 0.98em !important;
-      color: #454a53 !important;
+      color: #434851 !important;
     }
     .katex .frac-line {
       border-bottom-color: #555b66 !important;
@@ -260,7 +271,7 @@
 
   <div class="control-bar">
     <div class="cb-group">
-      <span class="cb-title">Cheat Sheet A4 UAS KDJK · Pensil Polos di HVS</span>
+      <span class="cb-title">Cheat Sheet A4 UAS KDJK · Pensil Natural di HVS</span>
       <button type="button" class="tab-btn active" id="btn-view-all" onclick="setView('all')">Semua (2 Hal)</button>
       <button type="button" class="tab-btn" id="btn-view-p1" onclick="setView('p1')">Hal 1</button>
       <button type="button" class="tab-btn" id="btn-view-p2" onclick="setView('p2')">Hal 2</button>
@@ -697,11 +708,33 @@ Bcast : 172. 18.255.255  (bawah 0 → 255)</pre>
       }
       captureInitialOrder();
       updateLayout();
+      applyHumanJitter();
     }
 
     window.addEventListener('load', () => {
       if (initialCards.p1.length === 0) { captureInitialOrder(); updateLayout(); }
     });
+
+    function applyHumanJitter() {
+      let seed = 4217;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+      document.querySelectorAll('.card').forEach(card => {
+        const rot = ((rand() - 0.5) * 1.4).toFixed(2);
+        const tx = ((rand() - 0.5) * 5).toFixed(1);
+        card.style.transform = 'translateX(' + tx + 'px) rotate(' + rot + 'deg)';
+      });
+      document.querySelectorAll('.card-title, .pts li, p.desc, .qa, pre').forEach(el => {
+        const rot = ((rand() - 0.5) * 0.9).toFixed(2);
+        const tx = ((rand() - 0.5) * 3.5).toFixed(1);
+        const op = (0.85 + rand() * 0.15).toFixed(2);
+        el.style.transform = 'translateX(' + tx + 'px) rotate(' + rot + 'deg)';
+        el.style.opacity = op;
+      });
+    }
+
   </script>
 </body>
 </html>
