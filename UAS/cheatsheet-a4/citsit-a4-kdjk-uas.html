@@ -13,7 +13,7 @@
     :root {
       --scale-p1: 1.00;
       --scale-p2: 1.00;
-      --base-p1: 10.4px;
+      --base-p1: 10.1px;
       --base-p2: 12.6px;
       --ink: #111827;
       --muted: #4b5563;
@@ -221,7 +221,7 @@
         <article class="card" data-card-id="3">
           <div class="card-title">3. P10 — IPv4 Classful &amp; IP Privat</div>
           <table class="t">
-            <thead><tr><th>Kls</th><th>Oktet 1</th><th>Mask Default</th><th>Network Addr</th><th>Broadcast Addr</th></tr></thead>
+            <thead><tr><th>Kls</th><th>Angka 1</th><th>Mask Default</th><th>Network Addr</th><th>Broadcast Addr</th></tr></thead>
             <tbody>
               <tr><td>A</td><td>1–126</td><td>255.0.0.0</td><td><code>X.0.0.0</code></td><td><code>X.255.255.255</code></td></tr>
               <tr><td>B</td><td>128–191</td><td>255.255.0.0</td><td><code>X.Y.0.0</code></td><td><code>X.Y.255.255</code></td></tr>
@@ -231,18 +231,20 @@
             </tbody>
           </table>
           <ul class="pts">
-            <li><strong>Step 1 (Cari Kelas):</strong> lihat <strong>angka paling depan</strong> (1–126=A, 128–191=B, 192–223=C, 224–239=D, 240–255=E).</li>
-            <li><strong>Step 2 (Isi Mask):</strong> A = 1×<code>255</code>, B = 2×<code>255</code>, C = 3×<code>255</code>. Kalau D/E langsung tulis <strong>Tidak ada</strong> &amp; <strong>Tidak berlaku</strong> (selesai).</li>
-            <li><strong>Step 3 (Network Address):</strong> angka di posisi <code>255</code> <strong>TETAP</strong>, sisanya ganti <strong><code>0</code></strong> semua.</li>
-            <li><strong>Step 4 (Broadcast Address):</strong> angka di posisi <code>255</code> <strong>TETAP</strong>, sisanya ganti <strong><code>255</code></strong> semua. (Host usable = Net+1 s.d. Bcast-1).</li>
-            <li><strong>Loopback:</strong> <code>127.x.x.x</code>. <strong>IP Privat:</strong> <code>10.x.x.x</code>, <code>172.16–31.x.x</code>, <code>192.168.x.x</code>. <strong>NAT/PAT:</strong> ubah IP privat jadi 1 IP publik (PAT bedakan tiap device pakai port).</li>
+            <li><strong>Step 1 (Kelas):</strong> cek <strong>angka paling depan</strong> (tabel di atas). Kalau D/E langsung tulis <strong>Tidak ada / Tidak berlaku</strong>.</li>
+            <li><strong>Step 2 (Sejajarkan IP &amp; Mask):</strong>
+              <br>• Bawahnya <code>255</code> $\to$ <strong>SALIN PERSIS</strong> angkanya (jangan diubah).
+              <br>• Bawahnya <code>0</code> $\to$ ganti <strong><code>0</code></strong> (Network) atau ganti <strong><code>255</code></strong> (Broadcast).</li>
+            <li><strong>Loopback:</strong> <code>127.x.x.x</code>. <strong>IP Privat:</strong> <code>10.x.x.x</code>, <code>172.16–31.x.x</code>, <code>192.168.x.x</code>. <strong>NAT/PAT:</strong> ubah IP privat jadi 1 IP publik (PAT pakai port).</li>
           </ul>
           <div class="qa">
-            <div class="q">Contoh 4 Kelas (A, B, C, D):</div>
-            <div class="a">• <code>10.25.30.40</code> (A) $\to$ <code>255.0.0.0</code>, Net <code>10.0.0.0</code>, Bcast <code>10.255.255.255</code>.<br>
-            • <code>172.18.25.100</code> (B) $\to$ <code>255.255.0.0</code>, Net <code>172.18.0.0</code>, Bcast <code>172.18.255.255</code>.<br>
-            • <code>192.168.10.50</code> (C) $\to$ <code>255.255.255.0</code>, Net <code>192.168.10.0</code>, Bcast <code>192.168.10.255</code>.<br>
-            • <code>224.10.20.30</code> (D) $\to$ Mask <strong>Tidak ada</strong>, Net &amp; Bcast <strong>Tidak berlaku</strong>.</div>
+            <div class="q">Contoh Sejajar Kelas B (<code>172.18.25.100</code>, Mask <code>255.255.0.0</code>):</div>
+            <div class="a"><code>IP&nbsp;&nbsp;&nbsp;: 172 . 18 . &nbsp;25 . 100</code><br>
+            <code>Mask : 255 . 255 . &nbsp;0 . &nbsp;&nbsp;0</code><br>
+            <code>Net&nbsp;&nbsp;: <strong>172 . 18</strong> . &nbsp;&nbsp;<strong>0 . &nbsp;&nbsp;0</strong></code> (bawah 255 salin, bawah 0 $\to$ 0)<br>
+            <code>Bcast: <strong>172 . 18</strong> . <strong>255 . 255</strong></code> (bawah 255 salin, bawah 0 $\to$ 255)<br>
+            • Kelas A (<code>10.25.30.40</code>): <code>10.0.0.0</code> &amp; <code>10.255.255.255</code>.<br>
+            • Kelas C (<code>192.168.10.50</code>): <code>192.168.10.0</code> &amp; <code>192.168.10.255</code>.</div>
           </div>
         </article>
       </div>
