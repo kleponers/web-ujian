@@ -221,8 +221,14 @@
             <li><strong>Step 2 — Isi Default Subnet Mask:</strong><br>
               <strong>A</strong> = <code>255.0.0.0</code> (1×255) · <strong>B</strong> = <code>255.255.0.0</code> (2×255) · <strong>C</strong> = <code>255.255.255.0</code> (3×255).<br>
               Kalau <strong>D atau E</strong>: langsung tulis Mask = <strong>Tidak ada</strong>, Network &amp; Broadcast = <strong>Tidak berlaku</strong> (selesai!).</li>
-            <li><strong>Step 3 — Isi Network Address:</strong> sejajarkan IP &amp; Mask. Angka yg bawahnya <code>255</code> <strong>SALIN PERSIS</strong>; yg bawahnya <code>0</code> <strong>GANTI JADI <code>0</code></strong>.</li>
-            <li><strong>Step 4 — Isi Broadcast Address:</strong> sejajarkan IP &amp; Mask. Angka yg bawahnya <code>255</code> <strong>SALIN PERSIS</strong>; yg bawahnya <code>0</code> <strong>GANTI JADI <code>255</code></strong>.</li>
+            <li><strong>Step 3 — Isi Network Address:</strong> sejajarkan IP &amp; Mask. Angka yg bawahnya <code>255</code> <strong>SALIN</strong>; yg bawahnya <code>0</code> <strong>ganti <code>0</code></strong>:<br>
+              • A: <code>10.25.30.40</code> (<code>255.0.0.0</code>) $\to$ <code>10</code> tetap, belakang jadi <code>0</code> $\to$ <strong><code>10.0.0.0</code></strong><br>
+              • B: <code>172.18.25.100</code> (<code>255.255.0.0</code>) $\to$ <code>172.18</code> tetap $\to$ <strong><code>172.18.0.0</code></strong><br>
+              • C: <code>192.168.10.50</code> (<code>255.255.255.0</code>) $\to$ <code>192.168.10</code> tetap $\to$ <strong><code>192.168.10.0</code></strong></li>
+            <li><strong>Step 4 — Isi Broadcast Address:</strong> sejajarkan IP &amp; Mask. Angka yg bawahnya <code>255</code> <strong>SALIN</strong>; yg bawahnya <code>0</code> <strong>ganti <code>255</code></strong>:<br>
+              • A: <code>10.25.30.40</code> $\to$ <code>10</code> tetap, belakang jadi <code>255</code> $\to$ <strong><code>10.255.255.255</code></strong><br>
+              • B: <code>172.18.25.100</code> $\to$ <code>172.18</code> tetap $\to$ <strong><code>172.18.255.255</code></strong><br>
+              • C: <code>192.168.10.50</code> $\to$ <code>192.168.10</code> tetap $\to$ <strong><code>192.168.10.255</code></strong></li>
           </ul>
           <pre style="font-family:Consolas,monospace;font-size:0.84em;line-height:1.18;margin:2px 0;padding-left:4px;border-left:1.2px solid #9ca3af;white-space:pre-wrap;">Contoh Kelas B (2 angka depan tetap):
 IP    : 172. 18. 25.100
