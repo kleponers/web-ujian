@@ -13,7 +13,7 @@
     :root {
       --scale-p1: 1.00;
       --scale-p2: 1.00;
-      --base-p1: 11.4px;
+      --base-p1: 10.8px;
       --base-p2: 12.6px;
       --ink: #111827;
       --muted: #4b5563;
@@ -230,9 +230,19 @@
             </tbody>
           </table>
           <ul class="pts">
-            <li><strong>Aturan gampang:</strong> angka di posisi <code>255</code> <strong>TETAP</strong>; posisi <code>0</code> ganti <code>0</code> (Net ID) atau <code>255</code> (Broadcast). Host = Net+1 s.d. Bcast-1.</li>
-            <li><strong>Loopback:</strong> <code>127.x.x.x</code>. <strong>IP Privat (lokal aja):</strong> <code>10.x.x.x</code>, <code>172.16–31.x.x</code>, <code>192.168.x.x</code>. <strong>NAT/PAT:</strong> ubah IP privat jadi 1 IP publik (PAT bedakan tiap laptop pakai nomor port).</li>
+            <li><strong>Step 1 (Cari Kelas):</strong> lihat <strong>angka paling depan</strong> (1–126=A, 128–191=B, 192–223=C, 224–239=D, 240–255=E).</li>
+            <li><strong>Step 2 (Isi Mask):</strong> A = 1×<code>255</code>, B = 2×<code>255</code>, C = 3×<code>255</code>. Kalau D/E langsung tulis <strong>Tidak ada</strong> &amp; <strong>Tidak berlaku</strong> (selesai).</li>
+            <li><strong>Step 3 (Network Address):</strong> angka di posisi <code>255</code> <strong>TETAP</strong>, sisanya ganti <strong><code>0</code></strong> semua.</li>
+            <li><strong>Step 4 (Broadcast Address):</strong> angka di posisi <code>255</code> <strong>TETAP</strong>, sisanya ganti <strong><code>255</code></strong> semua. (Host usable = Net+1 s.d. Bcast-1).</li>
+            <li><strong>Loopback:</strong> <code>127.x.x.x</code>. <strong>IP Privat:</strong> <code>10.x.x.x</code>, <code>172.16–31.x.x</code>, <code>192.168.x.x</code>. <strong>NAT/PAT:</strong> ubah IP privat jadi 1 IP publik (PAT bedakan tiap device pakai port).</li>
           </ul>
+          <div class="qa">
+            <div class="q">Contoh 4 Kelas (A, B, C, D):</div>
+            <div class="a">• <code>10.25.30.40</code> (A) $\to$ <code>255.0.0.0</code>, Net <code>10.0.0.0</code>, Bcast <code>10.255.255.255</code>.<br>
+            • <code>172.18.25.100</code> (B) $\to$ <code>255.255.0.0</code>, Net <code>172.18.0.0</code>, Bcast <code>172.18.255.255</code>.<br>
+            • <code>192.168.10.50</code> (C) $\to$ <code>255.255.255.0</code>, Net <code>192.168.10.0</code>, Bcast <code>192.168.10.255</code>.<br>
+            • <code>224.10.20.30</code> (D) $\to$ Mask <strong>Tidak ada</strong>, Net &amp; Bcast <strong>Tidak berlaku</strong>.</div>
+          </div>
         </article>
       </div>
 
