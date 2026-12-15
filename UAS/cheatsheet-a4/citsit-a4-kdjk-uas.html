@@ -178,11 +178,6 @@
 
   <!-- ===================== HALAMAN 1 ===================== -->
   <section class="a4-page" id="page-1">
-    <header class="page-header">
-      <span class="ph-title">UAS KDJK (KOM1314) — Cheat Sheet A4</span>
-      <span class="ph-meta">Hal 1/2 · P9 Packet Switching · P10–11 IPv4/CIDR/IPv6 · TCP/UDP</span>
-    </header>
-
     <div class="cols-3" id="grid-p1">
       <div class="col">
         <article class="card" data-card-id="1">
@@ -330,20 +325,11 @@ Bcast : 172 .  18 . 255 . 255   (bawah 0 → 255)</pre>
       </div>
     </div>
 
-    <footer class="page-footer">
-      <span>KOM1314 KDJK · Cheat Sheet A4 Final (Anti-Bingung)</span>
-      <span>Halaman 1</span>
-    </footer>
     <div class="a4-cutoff-marker">Konten lewat batas A4. Kecilkan font Hal 1 (A-).</div>
   </section>
 
   <!-- ===================== HALAMAN 2 ===================== -->
   <section class="a4-page" id="page-2">
-    <header class="page-header">
-      <span class="ph-title">UAS KDJK (KOM1314) — Cheat Sheet A4</span>
-      <span class="ph-meta">Hal 2/2 · P11–12 TCP Cong., Apps &amp; Routing · P13 MPLS/VPN · P14 RSA/Sekuriti · P15 QoS &amp; M/M/1</span>
-    </header>
-
     <div class="cols-3" id="grid-p2">
       <div class="col">
         <article class="card" data-card-id="1">
@@ -479,10 +465,6 @@ Bcast : 172 .  18 . 255 . 255   (bawah 0 → 255)</pre>
       </div>
     </div>
 
-    <footer class="page-footer">
-      <span>KOM1314 KDJK · Cheat Sheet A4 Final (Anti-Bingung)</span>
-      <span>Halaman 2</span>
-    </footer>
     <div class="a4-cutoff-marker">Konten lewat batas A4. Kecilkan font Hal 2 (A-).</div>
   </section>
 
@@ -536,8 +518,10 @@ Bcast : 172 .  18 . 255 . 255   (bawah 0 → 255)</pre>
       if (!page || !grid || !gauge) return;
 
       const rulerH = document.getElementById('metric-ruler-a4').getBoundingClientRect().height || 1122.5;
-      const headerH = page.querySelector('.page-header').getBoundingClientRect().height;
-      const footerH = page.querySelector('.page-footer').getBoundingClientRect().height;
+      const headerEl = page.querySelector('.page-header');
+      const footerEl = page.querySelector('.page-footer');
+      const headerH = headerEl ? headerEl.getBoundingClientRect().height : 0;
+      const footerH = footerEl ? footerEl.getBoundingClientRect().height : 0;
       const style = window.getComputedStyle(page);
       const padV = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
       const availH = rulerH - padV - headerH - footerH - 12;
