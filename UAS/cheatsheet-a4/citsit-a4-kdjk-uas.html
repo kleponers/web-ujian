@@ -13,8 +13,8 @@
     :root {
       --scale-p1: 1.00;
       --scale-p2: 1.00;
-      --base-p1: 10.0px;
-      --base-p2: 10.0px;
+      --base-p1: 11.0px;
+      --base-p2: 11.0px;
       --ink: #111827;
       --muted: #4b5563;
       --rule: #d1d5db;
@@ -180,7 +180,7 @@
   <section class="a4-page" id="page-1">
     <header class="page-header">
       <span class="ph-title">UAS KDJK (KOM1314) — Cheat Sheet A4</span>
-      <span class="ph-meta">Hal 1/2 · P9 Packet Switching &amp; Delay · P10–11 IPv4/CIDR/IPv6 · TCP/UDP</span>
+      <span class="ph-meta">Hal 1/2 · P9 Packet Switching · P10–11 IPv4/CIDR/IPv6 · TCP/UDP</span>
     </header>
 
     <div class="cols-3" id="grid-p1">
@@ -327,8 +327,26 @@ Bcast : 172 .  18 . 255 . 255   (bawah 0 → 255)</pre>
             <div class="a"><strong>Jawab:</strong> <code>ack = seq awal + ukuran isi = 1200 + 450 = 1650</code>.</div>
           </div>
         </article>
+      </div>
+    </div>
 
-        <article class="card" data-card-id="8">
+    <footer class="page-footer">
+      <span>KOM1314 KDJK · Cheat Sheet A4 Final (Anti-Bingung)</span>
+      <span>Halaman 1</span>
+    </footer>
+    <div class="a4-cutoff-marker">Konten lewat batas A4. Kecilkan font Hal 1 (A-).</div>
+  </section>
+
+  <!-- ===================== HALAMAN 2 ===================== -->
+  <section class="a4-page" id="page-2">
+    <header class="page-header">
+      <span class="ph-title">UAS KDJK (KOM1314) — Cheat Sheet A4</span>
+      <span class="ph-meta">Hal 2/2 · P11–12 TCP Cong., Apps &amp; Routing · P13 MPLS/VPN · P14 RSA/Sekuriti · P15 QoS &amp; M/M/1</span>
+    </header>
+
+    <div class="cols-3" id="grid-p2">
+      <div class="col">
+        <article class="card" data-card-id="1">
           <div class="card-title">8. P11 — TCP Congestion Control (Trace RTT!)</div>
           <ul class="pts">
             <li><strong>Slow Start:</strong> mulai <code>cwnd=1</code>, tiap RTT <strong>dikali 2</strong> sampai kena batas <code>ssthresh</code>.</li>
@@ -344,7 +362,7 @@ Bcast : 172 .  18 . 255 . 255   (bawah 0 → 255)</pre>
           </div>
         </article>
 
-        <article class="card" data-card-id="9">
+        <article class="card" data-card-id="2">
           <div class="card-title">9. P12 — DHCP, Mobile IP, HTTP, Email, DNS</div>
           <ul class="pts">
             <li><strong>DHCP (UDP 67/68 — DORA):</strong> <strong>D</strong>iscover $\to$ <strong>O</strong>ffer $\to$ <strong>R</strong>equest $\to$ <strong>A</strong>CK.</li>
@@ -354,26 +372,8 @@ Bcast : 172 .  18 . 255 . 255   (bawah 0 → 255)</pre>
             <li><strong>DNS:</strong> <code>A</code>=IPv4, <code>AAAA</code>=IPv6, <code>MX</code>=email, <code>CNAME</code>=alias. <strong>Port:</strong> FTP <code>20/21</code>, SSH <code>22</code>, Telnet <code>23</code>, DNS <code>53</code>, HTTP <code>80</code>, SNMP <code>161/162</code>, HTTPS <code>443</code>.</li>
           </ul>
         </article>
-      </div>
-    </div>
 
-    <footer class="page-footer">
-      <span>KOM1314 KDJK · Cheat Sheet A4 Final (Anti-Bingung)</span>
-      <span>Halaman 1</span>
-    </footer>
-    <div class="a4-cutoff-marker">Konten lewat batas A4. Kecilkan font Hal 1 (A-).</div>
-  </section>
-
-  <!-- ===================== HALAMAN 2 ===================== -->
-  <section class="a4-page" id="page-2">
-    <header class="page-header">
-      <span class="ph-title">UAS KDJK (KOM1314) — Cheat Sheet A4</span>
-      <span class="ph-meta">Hal 2/2 · P12 Routing · P13 MPLS/VPN · P14 RSA/DH/Sekuriti · P15 QoS &amp; M/M/1</span>
-    </header>
-
-    <div class="cols-3" id="grid-p2">
-      <div class="col">
-        <article class="card" data-card-id="1">
+        <article class="card" data-card-id="3">
           <div class="card-title">10. P12 — Protokol Routing (RIP, OSPF, BGP)</div>
           <table class="t">
             <thead><tr><th>Protokol</th><th>Wilayah</th><th>Cara</th><th>Patokan</th><th>Port</th></tr></thead>
@@ -393,7 +393,7 @@ Bcast : 172 .  18 . 255 . 255   (bawah 0 → 255)</pre>
           </div>
         </article>
 
-        <article class="card" data-card-id="2">
+        <article class="card" data-card-id="4">
           <div class="card-title">11. P13 — Overlay, MPLS, RSVP, VPN</div>
           <ul class="pts">
             <li><strong>Overlay Network:</strong> bikin jaringan virtual di atas internet yg sudah ada tanpa bongkar router inti (VPN, P2P, CDN).</li>
@@ -405,7 +405,7 @@ Bcast : 172 .  18 . 255 . 255   (bawah 0 → 255)</pre>
       </div>
 
       <div class="col">
-        <article class="card" data-card-id="3">
+        <article class="card" data-card-id="5">
           <div class="card-title">12. P14 — Kriptografi, RSA &amp; Diffie-Hellman</div>
           <ul class="pts">
             <li><strong>CIA:</strong> <strong>C</strong>onfidentiality (enkripsi), <strong>I</strong>ntegrity (hash/utuh), <strong>A</strong>vailability (anti-DoS).</li>
@@ -428,7 +428,7 @@ Bcast : 172 .  18 . 255 . 255   (bawah 0 → 255)</pre>
           </div>
         </article>
 
-        <article class="card" data-card-id="4">
+        <article class="card" data-card-id="6">
           <div class="card-title">13. P14 — IPsec, TLS, Firewall, IDS/IPS</div>
           <ul class="pts">
             <li><strong>IPsec (Layer 3):</strong> <strong>AH</strong> = cek keaslian saja (<strong>tanpa enkripsi</strong>); <strong>ESP</strong> = <strong>enkripsi</strong> + keaslian. <strong>Transport Mode</strong> = enkripsi isi aja (PC-PC); <strong>Tunnel Mode</strong> = bungkus seluruh paket IP + amplop IP baru (VPN).</li>
@@ -439,7 +439,7 @@ Bcast : 172 .  18 . 255 . 255   (bawah 0 → 255)</pre>
       </div>
 
       <div class="col">
-        <article class="card" data-card-id="5">
+        <article class="card" data-card-id="7">
           <div class="card-title">14. P15 — QoS, Bucket Shaping &amp; SNMP</div>
           <ul class="pts">
             <li><strong>4 Ukuran QoS:</strong> Bandwidth, Delay, <strong>Jitter</strong> (delay naik-turun, krusial buat VoIP/video), Packet Loss.</li>
@@ -453,7 +453,7 @@ Bcast : 172 .  18 . 255 . 255   (bawah 0 → 255)</pre>
           </div>
         </article>
 
-        <article class="card" data-card-id="6">
+        <article class="card" data-card-id="8">
           <div class="card-title">15. P15 — Antrian M/M/1 &amp; Little's Law</div>
           <p class="desc">$\lambda$ = paket datang/dtk, $\mu$ = kapasitas layanan/dtk. Syarat stabil (nggak jebol): <strong>$\rho = \frac{\lambda}{\mu} < 1$</strong>.</p>
           <table class="t">
