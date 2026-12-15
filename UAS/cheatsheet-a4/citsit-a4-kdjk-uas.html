@@ -13,7 +13,7 @@
     :root {
       --scale-p1: 1.00;
       --scale-p2: 1.00;
-      --base-p1: 10.8px;
+      --base-p1: 10.4px;
       --base-p2: 12.6px;
       --ink: #111827;
       --muted: #4b5563;
@@ -221,12 +221,13 @@
         <article class="card" data-card-id="3">
           <div class="card-title">3. P10 — IPv4 Classful &amp; IP Privat</div>
           <table class="t">
-            <thead><tr><th>Kls</th><th>Angka 1</th><th>Mask Default</th><th>Net ID / Broadcast</th></tr></thead>
+            <thead><tr><th>Kls</th><th>Oktet 1</th><th>Mask Default</th><th>Network Addr</th><th>Broadcast Addr</th></tr></thead>
             <tbody>
-              <tr><td>A</td><td>1–126</td><td>255.0.0.0 (/8)</td><td><code>X.0.0.0</code> / <code>X.255.255.255</code></td></tr>
-              <tr><td>B</td><td>128–191</td><td>255.255.0.0 (/16)</td><td><code>X.Y.0.0</code> / <code>X.Y.255.255</code></td></tr>
-              <tr><td>C</td><td>192–223</td><td>255.255.255.0 (/24)</td><td><code>X.Y.Z.0</code> / <code>X.Y.Z.255</code></td></tr>
-              <tr><td>D/E</td><td>224–239 / 240+</td><td><strong>Tidak ada</strong></td><td><strong>Tidak berlaku</strong> (Multicast/Riset)</td></tr>
+              <tr><td>A</td><td>1–126</td><td>255.0.0.0</td><td><code>X.0.0.0</code></td><td><code>X.255.255.255</code></td></tr>
+              <tr><td>B</td><td>128–191</td><td>255.255.0.0</td><td><code>X.Y.0.0</code></td><td><code>X.Y.255.255</code></td></tr>
+              <tr><td>C</td><td>192–223</td><td>255.255.255.0</td><td><code>X.Y.Z.0</code></td><td><code>X.Y.Z.255</code></td></tr>
+              <tr><td>D</td><td>224–239</td><td>Tidak ada</td><td>Tidak berlaku</td><td>Tidak berlaku</td></tr>
+              <tr><td>E</td><td>240–255</td><td>Tidak ada</td><td>Tidak berlaku</td><td>Tidak berlaku</td></tr>
             </tbody>
           </table>
           <ul class="pts">
