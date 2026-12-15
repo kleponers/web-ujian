@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cheat Sheet A4 UAS KDJK — Pensil di Kertas HVS</title>
+  <title>Cheat Sheet A4 UAS KDJK — Pensil Polos di HVS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Kalam:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="triggerKaTeX()"></script>
@@ -16,8 +16,8 @@
     :root {
       --scale-p1: 1.00;
       --scale-p2: 1.00;
-      --base-p1: 10.2px;
-      --base-p2: 10.6px;
+      --base-p1: 10.3px;
+      --base-p2: 10.7px;
       --ink: #111827;
       --muted: #4b5563;
       --rule: #d1d5db;
@@ -150,94 +150,89 @@
     .a4-page.is-overflow .a4-cutoff-marker { display: block; }
     .a4-page.is-overflow { outline: 2px solid #dc2626; }
 
-    /* === AUTHENTIC GRAPHITE PENCIL ON PLAIN WHITE HVS PAPER === */
+    /* === PURE GRAPHITE PENCIL ON PLAIN WHITE HVS (NO BOLD, NO BORDERS, NO DOTS) === */
     body {
       font-family: "Kalam", "Segoe Print", cursive, sans-serif;
-      color: #3d424b;
-      background: #d8d6d0;
+      font-weight: 400;
+      color: #464b54;
+      background: #e5e5e5;
     }
     .a4-page {
-      background-color: #fcfcfa;
-      background-image: radial-gradient(rgba(100, 105, 115, 0.035) 1px, transparent 0);
-      background-size: 4px 4px;
-      padding: 5mm 5.5mm 4.5mm;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.22);
+      background: #ffffff !important;
+      background-image: none !important;
+      padding: 5.5mm 6mm 5mm;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
     }
     #page-1, #page-2 {
-      line-height: 1.18;
-      letter-spacing: 0.012em;
+      line-height: 1.2;
+      letter-spacing: 0.015em;
+    }
+    *, strong, b, th, code, .card-title, .qa .q, .katex .mathbf {
+      font-weight: 400 !important;
+    }
+    .col {
+      gap: 5px;
     }
     .card {
-      border-bottom: 0.9px solid rgba(75, 82, 92, 0.35);
+      border: none !important;
       padding: 0 0 3px;
     }
     .card-title {
       font-family: "Caveat", "Kalam", cursive;
       font-size: 1.32em;
-      font-weight: 700;
-      color: #2c3037;
-      border-bottom: 1.2px solid rgba(55, 62, 72, 0.55);
-      display: inline-block;
-      padding: 0 3px 0 0;
-      margin-bottom: 2px;
-      text-shadow: 0 0 0.4px rgba(44, 48, 55, 0.35);
+      color: #363b42;
+      border: none !important;
+      margin-bottom: 1.5px;
     }
     p.desc, ul.pts li {
-      color: #414650;
-      text-shadow: 0 0 0.35px rgba(65, 70, 80, 0.25);
+      color: #494e57;
     }
-    strong {
-      color: #292d34;
-      font-weight: 700;
+    ul.pts {
+      list-style-type: none;
+      padding-left: 7px;
+    }
+    ul.pts li::before {
+      content: "- ";
+      margin-left: -7px;
+      color: #5c626d;
     }
     code {
       font-family: "Kalam", cursive;
-      font-size: 0.96em;
-      color: #323740;
-      font-weight: 700;
-      background: transparent;
+      font-size: 0.98em;
+      color: #434851;
+      background: transparent !important;
       padding: 0;
     }
     pre {
       font-family: "Kalam", cursive !important;
-      color: #353a43 !important;
-      border-left: 1.4px solid rgba(75, 82, 92, 0.5) !important;
+      color: #454a53 !important;
+      border: none !important;
       background: transparent !important;
-      padding: 1px 4px !important;
+      padding: 1px 0 1px 6px !important;
     }
     .qa {
-      border-left: 1.5px solid rgba(65, 72, 82, 0.55);
-      background: transparent;
-      padding: 1px 2px 1px 5px;
+      border: none !important;
+      background: transparent !important;
+      padding: 1px 0 1px 6px;
       margin-top: 2px;
     }
-    .qa .q {
-      color: #2b2f36;
-      font-weight: 700;
-    }
-    .qa .a {
-      color: #434852;
+    .qa .q, .qa .a {
+      color: #454a53;
     }
     table.t {
-      background: transparent;
-      font-size: 0.9em;
+      background: transparent !important;
+      font-size: 0.92em;
+      margin: 2px 0;
     }
-    table.t th {
-      color: #2c3037;
-      border-top: 1px solid rgba(55, 62, 72, 0.65);
-      border-bottom: 0.9px solid rgba(55, 62, 72, 0.65);
-      background: rgba(148, 155, 165, 0.08);
-    }
-    table.t td {
-      color: #414650;
-      border-bottom: 0.6px solid rgba(90, 98, 110, 0.32);
-    }
-    table.t tr:last-child td {
-      border-bottom: 1px solid rgba(55, 62, 72, 0.65);
+    table.t th, table.t td, table.t tr:last-child td {
+      border: none !important;
+      background: transparent !important;
+      color: #474c55;
+      padding: 0.8px 3px 0.8px 0;
     }
     .katex {
       font-size: 0.96em !important;
-      color: #353a43;
+      color: #454a53;
     }
 
   </style>
@@ -247,7 +242,7 @@
 
   <div class="control-bar">
     <div class="cb-group">
-      <span class="cb-title">Cheat Sheet A4 UAS KDJK · Pensil di Kertas HVS</span>
+      <span class="cb-title">Cheat Sheet A4 UAS KDJK · Pensil Polos di HVS</span>
       <button type="button" class="tab-btn active" id="btn-view-all" onclick="setView('all')">Semua (2 Hal)</button>
       <button type="button" class="tab-btn" id="btn-view-p1" onclick="setView('p1')">Hal 1</button>
       <button type="button" class="tab-btn" id="btn-view-p2" onclick="setView('p2')">Hal 2</button>
