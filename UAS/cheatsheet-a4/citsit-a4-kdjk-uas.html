@@ -405,7 +405,7 @@ Bcast : 172. 18.255.255  (bawah 0 → 255)</pre>
           <div class="qa">
             <div class="q">Q1 (RSA): $p=3, q=11, e=7$, pesan $M=2$. Cari $n, \phi, d, C$, &amp; dekripsi!</div>
             <div class="a"><strong>Langkah:</strong><br>
-            1. $n = 3\times 11 = \mathbf{33}$;\; $\phi(n) = (3-1)(11-1) = 2\times 10 = \mathbf{20}$.<br>
+            1. $n = 3\times 11 = \mathbf{33}$; &nbsp;$\phi(n) = (3-1)(11-1) = 2\times 10 = \mathbf{20}$.<br>
             2. Cari $d$ biar $7d$ dibagi 20 sisa 1: coba $d=3 \to 7\times 3 = 21 = 1(20)+\mathbf{1} \Rightarrow \mathbf{d=3}$.<br>
             3. Enkripsi $C = M^e \bmod n = 2^7 \bmod 33 = 128 \bmod 33$. Karena $3\times 33 = 99$, maka $128 - 99 = \mathbf{29}$.<br>
             4. Dekripsi $M = 29^3 \bmod 33$. Trik biar kecil: $29 - 33 = -4$, jadi $(-4)^3 = -64$. Tambah kelipatan 33 ($2\times 33 = 66$): $-64 + 66 = \mathbf{2}$!</div>
