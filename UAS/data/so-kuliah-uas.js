@@ -1623,6 +1623,825 @@ window.UAS_DATA_STORE.so_kuliah = {
           }
         }
       ]
+    },
+    {
+      "id": "so-kuliah-p4",
+      "title": "Paket 4: Simulasi Realistis UAS SO (35 Soal · 100 Menit · 5 Tipe Resmi)",
+      "subtitle": "Persis Kisi-Kisi KOM1313 • PG + PG Multi-Jawaban (Penalti!) + Menjodohkan + Mengurutkan + Isian + 2 Soal Panjang (8–10 mnt)",
+      "durationSec": 6000,
+      "questions": [
+        {
+          "id": 1,
+          "type": "pg",
+          "bab": "08",
+          "points": 2,
+          "estMin": "~1 mnt",
+          "q": "Sebuah proses memiliki `base = 120000` dan `limit = 45000`. Jika proses mencoba mengakses alamat fisik `165000`, apa yang terjadi?",
+          "options": [
+            "Terjadi trap addressing error karena batas atas eksklusif (< base + limit = 165000)",
+            "Akses berhasil karena 165000 tepat sama dengan base + limit",
+            "MMU otomatis menambah limit register menjadi 45001",
+            "OS memindahkan proses ke swap space tanpa error"
+          ],
+          "answer": 0,
+          "explain": "Syarat proteksi memori adalah `base <= alamat < base + limit`. Karena `120000 + 45000 = 165000` bersifat eksklusif, alamat legal maksimal adalah `164999`, sehingga `165000` memicu trap addressing error.",
+          "optionExplain": [
+            "Benar: batas atas `< base + limit` berarti 165000 sudah di luar area legal.",
+            "Salah: 165000 adalah byte ke-45001 (indeks mulai 0).",
+            "Salah: MMU tidak boleh memperbesar limit tanpa izin OS.",
+            "Salah: pelanggaran memori langsung memicu trap/segfault."
+          ]
+        },
+        {
+          "id": 2,
+          "type": "pg",
+          "bab": "08",
+          "points": 2,
+          "estMin": "~1 mnt",
+          "q": "Perbedaan utama antara **Dynamic Loading** dan **Dynamic Linking** adalah ...",
+          "options": [
+            "Dynamic loading memuat rutin/fungsi ke RAM hanya saat dipanggil; dynamic linking menunda penautan library bersama (.dll/.so) sampai runtime dengan bantuan stub",
+            "Dynamic loading khusus untuk Windows, sedangkan dynamic linking khusus untuk Linux",
+            "Dynamic loading membutuhkan MMU, sedangkan dynamic linking hanya bisa dilakukan saat compile time",
+            "Dynamic linking menyalin seluruh kode library ke dalam file executable agar ukuran file makin besar"
+          ],
+          "answer": 0,
+          "explain": "Dynamic loading = hemat RAM karena rutin jarang dipakai (misal error handler) hanya dimuat jika dipanggil. Dynamic linking = beberapa proses berbagi 1 salinan library bersama di memori via *stub* saat runtime.",
+          "optionExplain": [
+            "Benar: definisi akurat keduanya sesuai Bab Main Memory.",
+            "Salah: keduanya ada di Windows maupun Linux.",
+            "Salah: dynamic linking terjadi saat runtime, bukan compile time.",
+            "Salah: menyalin library ke executable adalah *static linking*."
+          ]
+        },
+        {
+          "id": 3,
+          "type": "pg",
+          "bab": "09",
+          "points": 2,
+          "estMin": "~1 mnt",
+          "q": "Fenomena **Belady's Anomaly** (jumlah *page fault* justru meningkat ketika jumlah frame RAM ditambah) dapat terjadi pada algoritma penggantian halaman ...",
+          "options": [
+            "FIFO",
+            "LRU",
+            "OPT (Optimal)",
+            "Semua algoritma berbasis stack"
+          ],
+          "answer": 0,
+          "explain": "FIFO bukan *stack algorithm*, sehingga pada reference string tertentu (misal `1,2,3,4,1,2,5,1,2,3,4,5`), 3 frame memberi 9 fault sedangkan 4 frame justru memberi 10 fault. LRU dan OPT bebas Belady's Anomaly.",
+          "optionExplain": [
+            "Benar: FIFO terkenal rentan terhadap Belady's Anomaly.",
+            "Salah: LRU adalah stack algorithm sehingga bebas Belady.",
+            "Salah: OPT adalah stack algorithm sehingga bebas Belady.",
+            "Salah: sifat stack justru menjamin bebas Belady's Anomaly."
+          ]
+        },
+        {
+          "id": 4,
+          "type": "pg",
+          "bab": "09",
+          "points": 2,
+          "estMin": "~1 mnt",
+          "q": "Indikator utama sistem sedang mengalami **thrashing** pada memori virtual adalah ...",
+          "options": [
+            "Utilisasi CPU anjlok drastis sementara aktivitas paging I/O disk melonjak sangat tinggi",
+            "Utilisasi CPU 100% dan tidak ada page fault sama sekali",
+            "Semua frame RAM dalam keadaan kosong dan tidak terpakai",
+            "TLB hit ratio mencapai 99,9%"
+          ],
+          "answer": 0,
+          "explain": "Saat thrashing, total working set melebihi frame tersedia ($\\sum WSS_i > m$), sehingga proses lebih banyak menghabiskan waktu untuk paging daripada eksekusi instruksi di CPU.",
+          "optionExplain": [
+            "Benar: ciri khas thrashing adalah CPU menganggur menunggu paging disk terus-menerus.",
+            "Salah: jika 0 page fault maka performa memori optimal.",
+            "Salah: thrashing terjadi karena RAM justru kekurangan frame bebas.",
+            "Salah: TLB hit tinggi menandakan akses memori cepat."
+          ]
+        },
+        {
+          "id": 5,
+          "type": "pg",
+          "bab": "10",
+          "points": 2,
+          "estMin": "~1 mnt",
+          "q": "Pada media **NVM / SSD (NAND Flash)**, mengapa data tidak bisa langsung ditimpa (*overwrite*) di tempat yang sama seperti pada HDD?",
+          "options": [
+            "Karena NAND flash ditulis per halaman (page), tetapi hanya bisa dihapus per blok (block) yang jauh lebih besar sebelum ditulis ulang",
+            "Karena SSD memiliki lengan mekanis yang harus kembali ke silinder 0",
+            "Karena SSD tidak mendukung akses acak (random access)",
+            "Karena SSD hanya bisa ditulis sekali seumur hidup (read-only)"
+          ],
+          "answer": 0,
+          "explain": "Karakteristik dasar NAND Flash: tulis = per *page* (misal 4 KB), hapus = per *block* (puluhan/ratusan page). Itulah sebabnya FTL butuh *garbage collection*, *wear leveling*, dan perintah `TRIM`.",
+          "optionExplain": [
+            "Benar: asimetri unit tulis (page) vs hapus (block) adalah sifat kunci NAND flash.",
+            "Salah: SSD tidak punya komponen mekanis.",
+            "Salah: SSD sangat cepat di random access.",
+            "Salah: SSD bisa ditulis berkali-kali meski ada batas siklus tulis (wear leveling)."
+          ]
+        },
+        {
+          "id": 6,
+          "type": "pg",
+          "bab": "10",
+          "points": 2,
+          "estMin": "~1 mnt",
+          "q": "Sebuah server database butuh performa baca/tulis tinggi sekaligus tahan kerusakan minimal 1 disk di setiap pasangan mirror. Level RAID mana yang menggabungkan **mirroring dulu baru striping**?",
+          "options": [
+            "RAID 10 (1+0)",
+            "RAID 0",
+            "RAID 5",
+            "RAID 6"
+          ],
+          "answer": 0,
+          "explain": "RAID 10 (RAID 1+0) membuat pasangan mirror (RAID 1) terlebih dahulu lalu men-stripe data di atas pasangan mirror tersebut (minimal 4 disk). Cepat dan sangat andal untuk database.",
+          "optionExplain": [
+            "Benar: RAID 10 = mirror + stripe.",
+            "Salah: RAID 0 tidak punya redundansi.",
+            "Salah: RAID 5 pakai single parity, bukan mirror.",
+            "Salah: RAID 6 pakai dual parity, bukan mirror."
+          ]
+        },
+        {
+          "id": 7,
+          "type": "pg",
+          "bab": "11",
+          "points": 2,
+          "estMin": "~1 mnt",
+          "q": "Agar beberapa pengguna dapat berbagi akses ke file yang sama tanpa menimbulkan *infinite loop* saat penelusuran direktori, struktur direktori yang tepat adalah ...",
+          "options": [
+            "Acyclic-Graph Directory",
+            "Single-Level Directory",
+            "Two-Level Directory",
+            "General Graph Directory tanpa garbage collection"
+          ],
+          "answer": 0,
+          "explain": "Acyclic-Graph Directory memperbolehkan berbagi file/subdirektori (via hard link/symlink) sambil melarang siklus (cycle) agar traversal tidak terjebak loop tak hingga.",
+          "optionExplain": [
+            "Benar: acyclic-graph mendukung file sharing sekaligus bebas siklus.",
+            "Salah: single-level tidak punya folder dan rawan bentrok nama.",
+            "Salah: two-level memisahkan user sehingga sulit berbagi file.",
+            "Salah: general graph mengizinkan siklus sehingga rawan infinite loop."
+          ]
+        },
+        {
+          "id": 8,
+          "type": "pg",
+          "bab": "11",
+          "points": 2,
+          "estMin": "~1 mnt",
+          "q": "Pada **UNIX consistency semantics**, jika Proses A menulis data baru ke file yang juga sedang dibuka oleh Proses B, kapan perubahan tersebut terlihat oleh Proses B?",
+          "options": [
+            "Langsung terlihat segera setelah operasi write selesai",
+            "Baru terlihat setelah Proses A menutup (close) file dan Proses B membuka ulang",
+            "Baru terlihat setelah komputer di-restart",
+            "Tidak pernah terlihat karena file otomatis dikunci permanen"
+          ],
+          "answer": 0,
+          "explain": "UNIX semantics menjamin perubahan oleh satu proses langsung terlihat oleh proses lain yang membuka file yang sama. (Sebaliknya, Session semantics seperti AFS baru terlihat setelah `close()`).",
+          "optionExplain": [
+            "Benar: ciri khas UNIX semantics adalah visibilitas instan.",
+            "Salah: itu adalah Session semantics (AFS).",
+            "Salah: tidak perlu restart.",
+            "Salah: UNIX default memakai advisory locking, bukan kunci permanen."
+          ]
+        },
+        {
+          "id": 9,
+          "type": "pg",
+          "bab": "12",
+          "points": 2,
+          "estMin": "~1 mnt",
+          "q": "Apa fungsi utama **Unified Buffer Cache** pada sistem operasi modern?",
+          "options": [
+            "Menggunakan satu cache halaman bersama untuk memory-mapped I/O dan sistem file agar tidak terjadi double caching di RAM",
+            "Menghapus seluruh cache disk agar data langsung ditulis ke HDD",
+            "Menggantikan peran tabel FAT di flashdisk",
+            "Menyimpan salinan password user dalam bentuk plaintext"
+          ],
+          "answer": 0,
+          "explain": "Tanpa unified buffer cache, file yang diakses lewat `read()` dan `mmap()` bisa tersimpan dua kali di RAM (*double caching*) dan berisiko tidak konsisten.",
+          "optionExplain": [
+            "Benar: satu page cache terpadu menghindari pemborosan RAM dan inkonsistensi data.",
+            "Salah: justru memanfaatkan cache secara efisien.",
+            "Salah: bukan pengganti tabel alokasi disk.",
+            "Salah: tidak ada kaitan dengan password."
+          ]
+        },
+        {
+          "id": 10,
+          "type": "pg",
+          "bab": "13",
+          "points": 2,
+          "estMin": "~1 mnt",
+          "q": "Seorang penyerang menyisipkan dirinya secara diam-diam di antara komunikasi klien dan server untuk menyadap serta memodifikasi pesan tanpa disadari kedua pihak. Serangan ini disebut ...",
+          "options": [
+            "Man-in-the-Middle (MITM)",
+            "Denial of Service (DoS)",
+            "Buffer Overflow",
+            "Ransomware"
+          ],
+          "answer": 0,
+          "explain": "MITM mencegat dan memanipulasi lalu lintas di tengah jalur komunikasi. Pertahanan utamanya adalah enkripsi TLS + verifikasi **sertifikat digital** yang ditandatangani CA terpercaya.",
+          "optionExplain": [
+            "Benar: definisi klasik Man-in-the-Middle.",
+            "Salah: DoS membanjiri layanan agar tidak bisa diakses.",
+            "Salah: buffer overflow menimpa memori stack program.",
+            "Salah: ransomware mengenkripsi file korban untuk tebusan."
+          ]
+        },
+        {
+          "id": 11,
+          "type": "pg",
+          "bab": "14",
+          "points": 2,
+          "estMin": "~1 mnt",
+          "q": "Manfaat utama **decoupling** (pemisahan OS/aplikasi dari perangkat keras fisik) pada virtualisasi adalah ...",
+          "options": [
+            "VM dikemas sebagai kumpulan file independen sehingga mudah dipindahkan (vMotion), dicadangkan (snapshot), dan dikonsolidasi ke berbagai host fisik tanpa reinstall OS",
+            "VM hanya bisa berjalan pada satu merek motherboard yang sama persis",
+            "Satu server fisik hanya boleh menjalankan maksimal satu VM",
+            "Menghapus kebutuhan akan hypervisor dan storage"
+          ],
+          "answer": 0,
+          "explain": "Decoupling memutus ketergantungan OS tamu pada hardware fisik tertentu: seluruh VM hanyalah kumpulan file (konfigurasi, virtual disk, BIOS, snapshot) sehingga portabel dan mudah dikonsolidasi.",
+          "optionExplain": [
+            "Benar: decoupling adalah fondasi portabilitas, konsolidasi, dan live migration VM.",
+            "Salah: justru kebalikannya—melepas ketergantungan merek hardware.",
+            "Salah: virtualisasi memungkinkan konsolidasi banyak VM dalam 1 host.",
+            "Salah: hypervisor tetap dibutuhkan sebagai perantara."
+          ]
+        },
+        {
+          "id": 12,
+          "type": "pg",
+          "bab": "14",
+          "points": 2,
+          "estMin": "~1 mnt",
+          "q": "Manakah yang merupakan **Hypervisor Tipe 1 (*bare-metal*)** yang berjalan langsung di atas perangkat keras fisik server?",
+          "options": [
+            "VMware ESXi dan Microsoft Hyper-V / Xen",
+            "Oracle VirtualBox di atas Windows",
+            "VMware Workstation di atas Ubuntu Desktop",
+            "Parallels Desktop di atas macOS"
+          ],
+          "answer": 0,
+          "explain": "Hypervisor Tipe 1 (bare-metal) seperti VMware ESXi, Xen, dan Hyper-V langsung mengontrol hardware tanpa Host OS. VirtualBox, VMware Workstation, dan Parallels adalah Tipe 2 (*hosted*).",
+          "optionExplain": [
+            "Benar: ESXi/Xen/Hyper-V adalah contoh klasik Tipe 1.",
+            "Salah: VirtualBox adalah Tipe 2 (hosted).",
+            "Salah: VMware Workstation adalah Tipe 2 (hosted).",
+            "Salah: Parallels Desktop adalah Tipe 2 (hosted)."
+          ]
+        },
+        {
+          "id": 13,
+          "type": "multi",
+          "bab": "08",
+          "points": 3,
+          "estMin": "~2–3 mnt",
+          "q": "Pilih **SEMUA** pernyataan yang **BENAR** mengenai dampak ukuran *page* dan struktur *page table* pada manajemen memori:",
+          "options": [
+            "Memperbesar ukuran page akan memperkecil ukuran page table, tetapi cenderung meningkatkan fragmentasi internal",
+            "Inverted Page Table menyimpan satu entri per frame memori fisik sehingga hemat RAM, tetapi mempersulit shared memory",
+            "Memperbesar ukuran page akan menghilangkan seluruh fragmentasi internal secara total",
+            "Hierarchical (multi-level) page table membantu menghemat ruang RAM karena bagian page table yang tidak dipakai tidak perlu dialokasikan"
+          ],
+          "answers": [
+            0,
+            1,
+            3
+          ],
+          "explain": "A benar (page besar = jumlah entri sedikit, tapi sisa di halaman terakhir rata-rata setengah ukuran page makin besar). B benar (1 entri per frame fisik). C salah (justru memperbesar fragmentasi internal). D benar (multi-level paging hanya mengalokasikan sub-tabel yang dipakai)."
+        },
+        {
+          "id": 14,
+          "type": "multi",
+          "bab": "09",
+          "points": 3,
+          "estMin": "~2–3 mnt",
+          "q": "Pilih **SEMUA** pernyataan yang **BENAR** mengenai Virtual Memory & Alokasi Memori Kernel:",
+          "options": [
+            "Global page replacement dapat menghasilkan throughput sistem lebih tinggi, tetapi satu proses yang rakus bisa memicu thrashing pada proses lain",
+            "Slab Allocator mengalokasikan objek kernel dari cache berukuran tetap sehingga praktis bebas fragmentasi internal dan alokasinya sangat cepat",
+            "Buddy System sepenuhnya bebas dari fragmentasi internal karena selalu mengalokasikan ukuran tepat sesuai permintaan",
+            "Pada Second-Chance (Clock) replacement, halaman dengan reference bit = 1 diberi kesempatan kedua (bit di-reset jadi 0) sebelum digeser"
+          ],
+          "answers": [
+            0,
+            1,
+            3
+          ],
+          "explain": "A, B, dan D benar. C salah karena Buddy System membulatkan permintaan ke pangkat dua ($2^k$) terdekat (misal minta 35 KB diberi 64 KB -> sisa 29 KB fragmentasi internal!)."
+        },
+        {
+          "id": 15,
+          "type": "multi",
+          "bab": "13",
+          "points": 3,
+          "estMin": "~2–3 mnt",
+          "q": "Pilih **SEMUA** pernyataan yang **BENAR** mengenai Kriptografi, Hash, dan Autentikasi:",
+          "options": [
+            "Untuk mengirim pesan rahasia dengan kriptografi asimetris, pengirim mengenkripsi menggunakan PUBLIC KEY penerima",
+            "Untuk membuat tanda tangan digital (digital signature), pengirim mengenkripsi hash pesan menggunakan PRIVATE KEY pengirim",
+            "Penambahan salt acak unik per pengguna sebelum hashing mencegah dua password sama memiliki hash identik dan menggagalkan rainbow table",
+            "Autentikasi dua faktor (2FA) cukup dicapai dengan meminta pengguna mengetik dua password yang berbeda sekaligus"
+          ],
+          "answers": [
+            0,
+            1,
+            2
+          ],
+          "explain": "A, B, dan C benar. D salah karena dua password tetap berasal dari 1 kategori faktor yang sama (*something you know*); 2FA wajib menggabungkan 2 kategori berbeda (misal password + OTP HP / biometrik)."
+        },
+        {
+          "id": 16,
+          "type": "multi",
+          "bab": "14",
+          "points": 3,
+          "estMin": "~2–3 mnt",
+          "q": "Pilih **SEMUA** pernyataan yang **BENAR** mengenai pengelolaan CPU & Memori pada Virtualization (P14):",
+          "options": [
+            "Memory oversubscription memungkinkan total alokasi RAM semua VM melebihi RAM fisik host karena tidak semua VM memakai 100% RAM secara bersamaan",
+            "Memory reservation menjamin jumlah RAM fisik minimum yang pasti tersedia untuk VM kritis meskipun host sedang padat",
+            "Memberi jumlah vCPU jauh melebihi kebutuhan nyata (over-provisioning) pasca konversi P2V selalu membuat VM berjalan makin cepat tanpa efek samping",
+            "Rightsizing pasca konversi P2V menyesuaikan vCPU dan RAM sesuai beban aktual agar konsolidasi efisien dan tidak menimbulkan antrean jadwal CPU (CPU ready time)"
+          ],
+          "answers": [
+            0,
+            1,
+            3
+          ],
+          "explain": "A, B, dan D benar. C salah karena memberi vCPU berlebih justru menyulitkan hypervisor menjadwalkan semua vCPU secara serentak (*co-scheduling / CPU ready time*) sehingga performa bisa turun."
+        },
+        {
+          "id": 17,
+          "type": "match",
+          "bab": "14",
+          "points": 4,
+          "estMin": "~2–3 mnt",
+          "q": "Jodohkan setiap komponen virtualisasi (**Four Food Groups & Klaster VM**) di sebelah kiri dengan fungsi yang paling tepat di sebelah kanan:",
+          "pairs": [
+            {
+              "left": "vNIC",
+              "right": "Antarmuka kartu jaringan virtual di dalam Guest VM"
+            },
+            {
+              "left": "vSwitch",
+              "right": "Switch virtual di hypervisor yang menghubungkan antar-VM dan ke uplink fisik"
+            },
+            {
+              "left": "vSCSI",
+              "right": "Pengontrol penyimpanan virtual yang menghubungkan VM ke virtual disk"
+            },
+            {
+              "left": "DRS (Distributed Resource Scheduler)",
+              "right": "Penyeimbang beban CPU/RAM otomatis lintas host klaster menggunakan vMotion"
+            }
+          ],
+          "choices": [
+            "Pengontrol penyimpanan virtual yang menghubungkan VM ke virtual disk",
+            "Penyeimbang beban CPU/RAM otomatis lintas host klaster menggunakan vMotion",
+            "Antarmuka kartu jaringan virtual di dalam Guest VM",
+            "Switch virtual di hypervisor yang menghubungkan antar-VM dan ke uplink fisik"
+          ],
+          "explain": "Jalur jaringan VM: `Guest OS -> vNIC -> vSwitch (VLAN) -> Uplink fisik`. Jalur storage VM: `Guest OS -> vSCSI -> Virtual Disk -> Shared Storage`. DRS otomatis memindahkan VM via vMotion saat beban host tidak seimbang."
+        },
+        {
+          "id": 18,
+          "type": "match",
+          "bab": "12",
+          "points": 4,
+          "estMin": "~2–3 mnt",
+          "q": "Jodohkan metode alokasi / fitur **File System Implementation** berikut dengan karakteristik atau risikonya yang tepat:",
+          "pairs": [
+            {
+              "left": "Contiguous Allocation",
+              "right": "Akses direct sangat cepat, tetapi rawan fragmentasi eksternal & file sulit membesar"
+            },
+            {
+              "left": "Linked Allocation (tanpa FAT)",
+              "right": "Bebas fragmentasi eksternal, tetapi random access lambat & 1 pointer rusak memutus sisa file"
+            },
+            {
+              "left": "Indexed Allocation",
+              "right": "Menyimpan semua nomor blok file di satu index block sehingga mendukung direct access tanpa frag eksternal"
+            },
+            {
+              "left": "Journaling File System",
+              "right": "Mencatat transaksi metadata ke log lebih dulu agar pemulihan pasca-crash cepat dan konsisten"
+            }
+          ],
+          "choices": [
+            "Mencatat transaksi metadata ke log lebih dulu agar pemulihan pasca-crash cepat dan konsisten",
+            "Akses direct sangat cepat, tetapi rawan fragmentasi eksternal & file sulit membesar",
+            "Menyimpan semua nomor blok file di satu index block sehingga mendukung direct access tanpa frag eksternal",
+            "Bebas fragmentasi eksternal, tetapi random access lambat & 1 pointer rusak memutus sisa file"
+          ],
+          "explain": "Contiguous cepat tapi fragmentasi eksternal; Linked biasa rawan putus pointer & lambat random access; Indexed kumpulkan semua pointer di 1 index block; Journaling catat transaksi metadata ke log untuk recovery cepat."
+        },
+        {
+          "id": 19,
+          "type": "match",
+          "bab": "13",
+          "points": 4,
+          "estMin": "~2–3 mnt",
+          "q": "Jodohkan jenis ancaman keamanan (**Security & Protection**) berikut dengan mekanisme serangannya:",
+          "pairs": [
+            {
+              "left": "Trojan Horse",
+              "right": "Program berbahaya yang menyamar sebagai aplikasi sah agar dijalankan korban"
+            },
+            {
+              "left": "Buffer Overflow",
+              "right": "Menulis data melebihi kapasitas array di stack untuk menimpa return address"
+            },
+            {
+              "left": "Ransomware",
+              "right": "Mengenkripsi file korban lalu meminta tebusan untuk kunci dekripsi"
+            },
+            {
+              "left": "Port Scanning",
+              "right": "Memindai port TCP/UDP terbuka pada target untuk memetakan layanan rentan"
+            }
+          ],
+          "choices": [
+            "Mengenkripsi file korban lalu meminta tebusan untuk kunci dekripsi",
+            "Memindai port TCP/UDP terbuka pada target untuk memetakan layanan rentan",
+            "Program berbahaya yang menyamar sebagai aplikasi sah agar dijalankan korban",
+            "Menulis data melebihi kapasitas array di stack untuk menimpa return address"
+          ],
+          "explain": "Keempat ancaman ini wajib dibedakan di P13: Trojan menyamar, Buffer Overflow menimpa return address di stack, Ransomware mengenkripsi file untuk tebusan, Port Scanning memetakan port terbuka."
+        },
+        {
+          "id": 20,
+          "type": "order",
+          "bab": "08",
+          "points": 3,
+          "estMin": "~2–3 mnt",
+          "q": "[Lintas Pertemuan] Urutkan mekanisme **translasi alamat paging dengan TLB saat terjadi TLB miss** dari langkah pertama hingga terakhir:",
+          "steps": [
+            "CPU menghasilkan alamat logis (p, d) lalu mencari nomor halaman p di TLB (tidak ditemukan / miss).",
+            "MMU mengakses Page Table di memori utama menggunakan indeks p untuk memperoleh nomor frame f.",
+            "Pasangan (p, f) dimasukkan ke dalam TLB untuk mempercepat akses berikutnya.",
+            "Nomor frame f digabung dengan offset d untuk mengakses data pada alamat fisik di memori utama."
+          ],
+          "initialOrder": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "correctOrder": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "explain": "Saat TLB miss: cek TLB (miss) -> ambil frame f dari Page Table di RAM -> perbarui TLB dengan (p, f) -> gabungkan (f, d) dan akses data di RAM."
+        },
+        {
+          "id": 21,
+          "type": "order",
+          "bab": "09",
+          "points": 3,
+          "estMin": "~2–3 mnt",
+          "q": "[Lintas Pertemuan] Urutkan langkah **penanganan Page Fault** pada *demand paging* dari awal hingga instruksi selesai:",
+          "steps": [
+            "CPU mengakses halaman dengan bit valid-invalid = i (invalid) sehingga memicu trap ke sistem operasi.",
+            "OS memeriksa tabel internal PCB untuk memastikan alamat legal (hanya belum ada di RAM).",
+            "OS mencari frame kosong dan membaca halaman yang diminta dari backing store (disk) ke frame tersebut.",
+            "OS memperbarui Page Table (bit menjadi v + nomor frame) lalu me-restart instruksi yang terhenti."
+          ],
+          "initialOrder": [
+            3,
+            1,
+            0,
+            2
+          ],
+          "correctOrder": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "explain": "Urutan baku Silberschatz: bit invalid picu trap -> cek tabel internal legal/ilegal -> cari frame kosong & baca dari disk -> update page table jadi valid & restart instruksi."
+        },
+        {
+          "id": 22,
+          "type": "order",
+          "bab": "12",
+          "points": 3,
+          "estMin": "~2–3 mnt",
+          "q": "[Lintas Pertemuan] Urutkan alur **operasi file `open()` diikuti `read()`** pada sistem file:",
+          "steps": [
+            "Aplikasi memanggil open(nama_file), lalu OS mencari nama file di struktur direktori untuk menemukan FCB/inode.",
+            "OS menyalin FCB ke system-wide open-file table dan membuat entri baru di per-process open-file table.",
+            "OS mengembalikan file descriptor (fd) sebagai indeks tabel ke proses pemanggil.",
+            "Saat aplikasi memanggil read(fd), OS langsung menelusuri pointer via fd menuju blok data tanpa mencari di direktori lagi."
+          ],
+          "initialOrder": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "correctOrder": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "explain": "open() mencari direktori sekali saja -> memuat FCB ke tabel open-file -> mengembalikan fd -> read(fd) langsung akses blok data lewat fd."
+        },
+        {
+          "id": 23,
+          "type": "order",
+          "bab": "14",
+          "points": 3,
+          "estMin": "~2–3 mnt",
+          "q": "[Lintas Pertemuan] Urutkan tahapan **Live Migration (vMotion)** dari Host A ke Host B tanpa downtime terasa:",
+          "steps": [
+            "Verifikasi prasyarat (shared storage, jaringan vSwitch & CPU kompatibel) lalu mulai pre-copy isi RAM VM ke Host B saat VM tetap berjalan di Host A.",
+            "Lacak halaman RAM yang berubah (dirty pages) dan kirim ulang secara iteratif hingga sisa perubahan sangat kecil.",
+            "Jeda singkat (quiesce/stun) VM di Host A, kirim sisa dirty pages terakhir beserta status CPU/register ke Host B.",
+            "Lanjutkan (resume) eksekusi VM di Host B, perbarui jaringan (ARP/switch), lalu bebaskan memori VM di Host A."
+          ],
+          "initialOrder": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "correctOrder": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "explain": "Pre-copy vMotion: cek prasyarat & salin awal RAM sambil jalan -> salin iteratif dirty pages -> stun singkat kirim sisa state terakhir -> resume di Host B & bersihkan Host A."
+        },
+        {
+          "id": 24,
+          "type": "pg",
+          "bab": "14",
+          "points": 3,
+          "estMin": "~2–3 mnt",
+          "q": "Admin ingin melakukan maintenance Host A dengan memindahkan VM yang sedang aktif ke Host B memakai **vMotion**, tetapi migrasi **GAGAL**. Setelah dicek, file virtual disk VM ternyata masih tersimpan di **local hard disk Host A** (bukan shared storage). Apa penyebab kegagalan dan solusi paling tepat?",
+          "options": [
+            "vMotion standar mensyaratkan shared storage yang dapat diakses Host A & Host B agar virtual disk tidak perlu ikut dipindahkan; pindahkan virtual disk ke shared storage (Storage vMotion) terlebih dahulu",
+            "Host A kekurangan jumlah vNIC sehingga harus menambah 4 vNIC ke VM",
+            "Hypervisor Tipe 1 tidak mendukung pemindahan VM yang sedang menyala",
+            "Solusinya adalah menurunkan memory reservation VM menjadi 0 MB"
+          ],
+          "answer": 0,
+          "explain": "Prasyarat utama vMotion standar adalah kedua host mengakses *shared storage* yang sama (SAN/NAS) + kompatibilitas jaringan (vSwitch/VLAN) & CPU. Jika file masih di disk lokal, harus dipindahkan ke shared storage dulu.",
+          "optionExplain": [
+            "Benar: shared storage adalah prasyarat kunci vMotion agar hanya live state RAM/CPU yang ditransfer.",
+            "Salah: masalahnya ada di lokasi storage lokal, bukan jumlah vNIC.",
+            "Salah: justru Hypervisor Tipe 1 adalah platform utama vMotion.",
+            "Salah: memory reservation bukan penyebab kegagalan akses disk lintas host."
+          ]
+        },
+        {
+          "id": 25,
+          "type": "pg",
+          "bab": "13",
+          "points": 2,
+          "estMin": "~2–3 mnt",
+          "q": "Perhatikan potongan kode C berikut pada layanan login server:\nApa jenis kerentanan keamanan yang ada pada fungsi tersebut dan cara memperbaikinya?",
+          "code": "void check_user(char *input) {\n  char buf[16];\n  strcpy(buf, input); // input panjang 64 byte dari jaringan\n}",
+          "options": [
+            "Stack Buffer Overflow — ganti strcpy dengan fungsi berbatas ukuran seperti strncpy/snprintf dan validasi panjang input",
+            "SQL Injection — aktifkan HTTPS pada port 443",
+            "Phishing — tambahkan salt pada password",
+            "Ransomware — gunakan RAID 6 pada server"
+          ],
+          "answer": 0,
+          "explain": "`strcpy()` tidak mengecek panjang `input` terhadap kapasitas `buf[16]`. Input 64 byte akan meluap di stack dan dapat menimpa *return address* (Stack Buffer Overflow). Solusinya gunakan fungsi berbatas panjang (`strncpy`/`strlcpy`) serta proteksi stack canary/ASLR/NX.",
+          "optionExplain": [
+            "Benar: contoh klasik Stack Buffer Overflow akibat `strcpy` tanpa batas panjang.",
+            "Salah: tidak ada query SQL di potongan kode tersebut.",
+            "Salah: phishing menargetkan manusia, bukan bug memori C.",
+            "Salah: RAID 6 adalah redundansi disk, bukan perbaikan bug kode."
+          ]
+        },
+        {
+          "id": 26,
+          "type": "isian",
+          "bab": "08",
+          "points": 2,
+          "estMin": "~2–3 mnt",
+          "q": "Sistem paging memiliki ukuran halaman `4096 byte`. Page table proses: `0->4 (v)`, `1->8 (v)`, `2->6 (v)`, `3->9 (i)`. Berapakah **alamat fisik** (dalam byte) untuk alamat logis `10500`? *(Bilangan bulat tanpa satuan)*",
+          "accepted": [
+            "26884",
+            "26.884",
+            "26,884"
+          ],
+          "displayAnswer": "26884",
+          "explain": "Step 1: $p = \\lfloor 10500 / 4096 \\rfloor = 2$, offset $d = 10500 - (2 \\times 4096) = 10500 - 8192 = 2308$. Step 2: halaman 2 berstatus `v` (valid) di frame `6`. Step 3: fisik $= 6 \\times 4096 + 2308 = 24576 + 2308 = 26884$.",
+          "wrongTraps": [
+            "24576: lupa menambahkan offset d = 2308.",
+            "8192: salah memakai p = 2 sebagai frame."
+          ]
+        },
+        {
+          "id": 27,
+          "type": "isian",
+          "bab": "08",
+          "points": 2,
+          "estMin": "~2 mnt",
+          "q": "Waktu akses memori utama `120 ns`, TLB hit ratio `90%`. Dengan konvensi resmi UAS (waktu cek TLB diabaikan = 0, TLB miss butuh 1 akses memori tambahan), berapakah **EAT** dalam nanodetik? *(Bilangan bulat tanpa satuan)*",
+          "accepted": [
+            "132"
+          ],
+          "displayAnswer": "132",
+          "explain": "$\\text{EAT} = (2 - \\alpha) \\cdot t = (2 - 0.90) \\times 120 = 1.10 \\times 120 = 132$.",
+          "wrongTraps": [
+            "108: salah menghitung 0.9 * 120 saja.",
+            "228: salah menukar alpha dan (1-alpha)."
+          ]
+        },
+        {
+          "id": 28,
+          "type": "isian",
+          "bab": "09",
+          "points": 2,
+          "estMin": "~2 mnt",
+          "q": "Tersedia `80 frame` bebas untuk 3 proses: `P1 = 30 halaman`, `P2 = 90 halaman`, `P3 = 60 halaman`. Dengan **Proportional Allocation** (konvensi resmi: bulatkan ke bawah), berapa frame yang diterima **P1**? *(Bilangan bulat tanpa satuan)*",
+          "accepted": [
+            "13"
+          ],
+          "displayAnswer": "13",
+          "explain": "Total $S = 30 + 90 + 60 = 180$. Alokasi $P_1 = \\lfloor \\frac{30}{180} \\times 80 \\rfloor = \\lfloor \\frac{1}{6} \\times 80 \\rfloor = \\lfloor 13.33 \\rfloor = 13$.",
+          "wrongTraps": [
+            "14: salah membulatkan ke atas.",
+            "26: itu hasil Equal Allocation floor(80/3)."
+          ]
+        },
+        {
+          "id": 29,
+          "type": "isian",
+          "bab": "09",
+          "points": 2,
+          "estMin": "~1–2 mnt",
+          "q": "Kernel mengalokasikan memori menggunakan **Buddy System** dari segmen awal `256 KB`. Jika sebuah modul kernel meminta `35 KB`, berapakah **ukuran blok (dalam KB)** yang benar-benar diberikan? *(Bilangan bulat tanpa satuan)*",
+          "accepted": [
+            "64"
+          ],
+          "displayAnswer": "64",
+          "explain": "Buddy system hanya memberi ukuran kelipatan pangkat 2 ($2^k$). Pangkat 2 terkecil yang $\\ge 35$ adalah $2^6 = 64$ KB (sisa 29 KB menjadi fragmentasi internal).",
+          "wrongTraps": [
+            "32: tidak cukup untuk menampung 35 KB.",
+            "35: Buddy System tidak bisa memberi ukuran sembarang."
+          ]
+        },
+        {
+          "id": 30,
+          "type": "isian",
+          "bab": "11",
+          "points": 2,
+          "estMin": "~1–2 mnt",
+          "q": "Sebuah file di Linux memiliki izin akses simbolik `-rw-r-x--x`. Tuliskan **mode akses oktal** 3 digit untuk file tersebut! *(Bilangan bulat tanpa satuan)*",
+          "accepted": [
+            "651"
+          ],
+          "displayAnswer": "651",
+          "explain": "Pecah per 3 bit (`r=4, w=2, x=1`): User `rw-` = $4+2=6$; Group `r-x` = $4+1=5$; Others `--x` = $1$. Gabungan: `651`.",
+          "wrongTraps": [
+            "751: salah mengira user punya x.",
+            "654: salah mengira x = 4."
+          ]
+        },
+        {
+          "id": 31,
+          "type": "isian",
+          "bab": "12",
+          "points": 2,
+          "estMin": "~2 mnt",
+          "q": "Pada sistem file **FAT**, sebuah file mulai di blok `3`. Isi tabel FAT: `FAT[3]=8`, `FAT[8]=1`, `FAT[1]=6`, `FAT[6]=11`, `FAT[11]=EOF`. Berapakah **nomor blok ke-4** dari file tersebut? *(Bilangan bulat tanpa satuan)*",
+          "accepted": [
+            "6"
+          ],
+          "displayAnswer": "6",
+          "explain": "Telusuri rantai dari blok awal: blok ke-1 = `3`, blok ke-2 = `8`, blok ke-3 = `1`, blok ke-4 = `6`, blok ke-5 = `11` (`EOF`). Jadi blok ke-4 adalah `6`.",
+          "wrongTraps": [
+            "11: itu blok ke-5 (blok terakhir).",
+            "1: itu blok ke-3."
+          ]
+        },
+        {
+          "id": 32,
+          "type": "isian",
+          "bab": "12",
+          "points": 2,
+          "estMin": "~2 mnt",
+          "q": "Manajemen ruang kosong memakai **Bit Vector** (konvensi resmi: `bit 1 = blok kosong`, `bit 0 = terisi`, indeks mulai `0` dari kiri). Jika isi bit vector adalah `00010110`, berapakah **nomor blok kosong pertama**? *(Bilangan bulat tanpa satuan)*",
+          "accepted": [
+            "3"
+          ],
+          "displayAnswer": "3",
+          "explain": "Indeks 0=`0` (isi), 1=`0` (isi), 2=`0` (isi), 3=`1` (kosong pertama!). Jawabannya `3`.",
+          "wrongTraps": [
+            "0: salah mengira bit 0 = kosong.",
+            "4: salah menghitung indeks mulai dari 1."
+          ]
+        },
+        {
+          "id": 33,
+          "type": "isian",
+          "bab": "12",
+          "points": 2,
+          "estMin": "~2–3 mnt",
+          "q": "Sebuah disk berkapasitas `512 GB` ($2^{39}$ byte) menggunakan ukuran blok `4 KB` ($2^{12}$ byte). Berapakah ukuran **Bit Vector** (dalam **MB**, di mana $1\\text{ MB} = 2^{20}$ byte) yang diperlukan untuk mencatat seluruh blok disk? *(Bilangan bulat tanpa satuan)*",
+          "accepted": [
+            "16"
+          ],
+          "displayAnswer": "16",
+          "explain": "Step 1: Jumlah blok $= 2^{39} / 2^{12} = 2^{27}$ blok $= 2^{27}$ bit. Step 2: Ubah ke byte $= 2^{27} / 8 = 2^{27} / 2^3 = 2^{24}$ byte. Step 3: Ubah ke MB $= 2^{24} / 2^{20} = 2^4 = 16$ MB.",
+          "wrongTraps": [
+            "128: lupa membagi 8 (masih dalam Megabit, bukan Megabyte!)."
+          ]
+        },
+        {
+          "id": 34,
+          "type": "multi_isian",
+          "bab": "09",
+          "points": 9,
+          "estMin": "~8–10 mnt",
+          "q": "**[SOAL PANJANG — PAGE REPLACEMENT]** Diberikan *reference string* sepanjang 15 akses:\n`2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2, 1, 4, 3`\ndengan **`3 frame`** yang awalnya kosong. Mengikuti konvensi resmi UAS (**page fault saat frame masih kosong ikut dihitung**), hitung jumlah total **page fault** untuk ketiga algoritma berikut:",
+          "fields": [
+            {
+              "key": "fifo",
+              "label": "1) FIFO (jumlah page fault)",
+              "accepted": [
+                "12"
+              ],
+              "display": "12"
+            },
+            {
+              "key": "lru",
+              "label": "2) LRU (jumlah page fault)",
+              "accepted": [
+                "10"
+              ],
+              "display": "10"
+            },
+            {
+              "key": "opt",
+              "label": "3) OPT / Optimal (jumlah page fault)",
+              "accepted": [
+                "8"
+              ],
+              "display": "8"
+            }
+          ],
+          "explain": "Trace lengkap 15 akses (3 frame kosong di awal): FIFO = **12 fault** (buang yg paling duluan masuk, HIT tidak reset umur), LRU = **10 fault** (tengok ke KIRI, buang yg paling lama tak dipakai), OPT = **8 fault** (tengok ke KANAN, buang yg paling lama muncul lagi / tak muncul lagi)."
+        },
+        {
+          "id": 35,
+          "type": "multi_isian",
+          "bab": "10",
+          "points": 10,
+          "estMin": "~8–10 mnt",
+          "q": "**[SOAL PANJANG — PENJADWALAN DISK]** Sebuah HDD memiliki silinder `0` hingga `199`. Head awalnya berada di silinder **`60`** dan sedang bergerak **NAIK (menuju 199)**. Antrean permintaan silinder:\n`82, 170, 43, 140, 24, 16, 190, 95`\nMengikuti konvensi resmi UAS (**SCAN bergerak sampai silinder ujung 199 sebelum berbalik; LOOK berbalik di permintaan terjauh 190**), hitung **total perpindahan silinder** untuk keempat algoritma berikut:",
+          "fields": [
+            {
+              "key": "fcfs",
+              "label": "1) FCFS (total silinder)",
+              "accepted": [
+                "727"
+              ],
+              "display": "727"
+            },
+            {
+              "key": "sstf",
+              "label": "2) SSTF (total silinder)",
+              "accepted": [
+                "218"
+              ],
+              "display": "218"
+            },
+            {
+              "key": "scan",
+              "label": "3) SCAN arah naik ke 199 (total silinder)",
+              "accepted": [
+                "322"
+              ],
+              "display": "322"
+            },
+            {
+              "key": "look",
+              "label": "4) LOOK arah naik balik di 190 (total silinder)",
+              "accepted": [
+                "304"
+              ],
+              "display": "304"
+            }
+          ],
+          "explain": "Urutkan dulu: `16, 24, 43, [60], 82, 95, 140, 170, 190` (ujung 0..199). • **FCFS:** `|82-60|+|170-82|+|43-170|+|140-43|+|24-140|+|16-24|+|190-16|+|95-190| = 22+88+127+97+116+8+174+95 = 727`. • **SSTF:** `60->43(17)->24(19)->16(8)->82(66)->95(13)->140(45)->170(30)->190(20) = 218`. • **SCAN naik (mentok 199):** `(199-60) + (199-16) = 139 + 183 = 322`. • **LOOK naik (balik 190):** `(190-60) + (190-16) = 130 + 174 = 304`."
+        }
+      ]
     }
   ],
   "drills": [],

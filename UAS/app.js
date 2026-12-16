@@ -47,12 +47,45 @@
   }
   function typeLabel(t) {
     if (t === 'pg') return 'Pilihan Ganda';
+    if (t === 'multi') return 'PG Multi-Jawaban';
+    if (t === 'match') return 'Menjodohkan';
+    if (t === 'order') return 'Mengurutkan';
+    if (t === 'multi_isian') return 'Isian Panjang (Multi-Angka)';
     if (t === 'bs') return 'Benar / Salah';
-    if (t === 'isian') return 'Isian Command';
+    if (t === 'isian') return 'Isian Angka / Singkat';
     return 'Tebak Output';
   }
+  function isQuestionAnswered(q, val) {
+    if (val === undefined || val === null) return false;
+    if (q.type === 'multi') return Array.isArray(val) && val.length > 0;
+    if (q.type === 'match') return typeof val === 'object' && Object.values(val).some(v => v !== '');
+    if (q.type === 'order') return Array.isArray(val) && val.length === q.steps.length;
+    if (q.type === 'multi_isian') return typeof val === 'object' && Object.values(val).some(v => String(v || '').trim() !== '');
+    return String(val).trim() !== '';
+  }
+  function formatKeyDisplay(q) {
+    const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+    if (q.type === 'pg') return letters[q.answer] + '. ' + q.options[q.answer];
+    if (q.type === 'bs') return q.answer ? 'Benar' : 'Salah';
+    if (q.type === 'multi') return q.answers.map(i => letters[i]).join(', ');
+    if (q.type === 'match') return q.pairs.map(p => p.left + ' = ' + p.right).join(' | ');
+    if (q.type === 'order') return q.correctOrder.map((idx, pos) => (pos + 1) + ') ' + q.steps[idx]).join(' -> ');
+    if (q.type === 'multi_isian') return q.fields.map(f => f.label + ': ' + f.display).join(' | ');
+    return q.displayAnswer;
+  }
+  function formatUserDisplay(q, userAns, empty) {
+    if (empty) return '(Tidak dijawab)';
+    const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+    if (q.type === 'pg') return letters[userAns] + '. ' + q.options[userAns];
+    if (q.type === 'bs') return userAns ? 'Benar' : 'Salah';
+    if (q.type === 'multi') return Array.isArray(userAns) && userAns.length ? userAns.slice().sort((a, b) => a - b).map(i => letters[i]).join(', ') : '(Kosong)';
+    if (q.type === 'match') return q.pairs.map((p, i) => p.left + ' = ' + ((userAns && userAns[i]) || '—')).join(' | ');
+    if (q.type === 'order') return Array.isArray(userAns) ? userAns.map((idx, pos) => (pos + 1) + ') ' + q.steps[idx]).join(' -> ') : '(Belum diurutkan)';
+    if (q.type === 'multi_isian') return q.fields.map(f => f.label + ': ' + ((userAns && userAns[f.key]) || '—')).join(' | ');
+    return String(userAns);
+  }
   function gradeQuestion(q, userAns) {
-    if (userAns === undefined || userAns === null || String(userAns).trim() === '') {
+    if (!isQuestionAnswered(q, userAns)) {
       return { isCorrect: false, earned: 0, empty: true };
     }
     if (q.type === 'pg') {
@@ -62,6 +95,47 @@
     if (q.type === 'bs') {
       const ok = Boolean(userAns) === Boolean(q.answer);
       return { isCorrect: ok, earned: ok ? q.points : 0 };
+    }
+    if (q.type === 'multi') {
+      const picked = new Set(Array.isArray(userAns) ? userAns.map(Number) : []);
+      const truth = new Set(q.answers.map(Number));
+      let right = 0, wrong = 0;
+      picked.forEach(v => { if (truth.has(v)) right++; else wrong++; });
+      const ratio = Math.max(0, (right - wrong) / truth.size);
+      const earned = Math.round(ratio * q.points * 10) / 10;
+      const ok = right === truth.size && wrong === 0;
+      return { isCorrect: ok, earned, partial: !ok && earned > 0 };
+    }
+    if (q.type === 'match') {
+      let hits = 0;
+      q.pairs.forEach((p, i) => { if (userAns && userAns[i] === p.right) hits++; });
+      const earned = Math.round((hits / q.pairs.length) * q.points * 10) / 10;
+      const ok = hits === q.pairs.length;
+      return { isCorrect: ok, earned, partial: !ok && earned > 0 };
+    }
+    if (q.type === 'order') {
+      const arr = Array.isArray(userAns) ? userAns : q.initialOrder;
+      const corr = q.correctOrder;
+      const corrPairs = new Set();
+      for (let i = 0; i < corr.length - 1; i++) corrPairs.add(corr[i] + '-' + corr[i + 1]);
+      let hits = 0;
+      for (let i = 0; i < arr.length - 1; i++) {
+        if (corrPairs.has(arr[i] + '-' + arr[i + 1])) hits++;
+      }
+      const totalPairs = Math.max(1, corr.length - 1);
+      const earned = Math.round((hits / totalPairs) * q.points * 10) / 10;
+      const ok = hits === totalPairs && arr[0] === corr[0];
+      return { isCorrect: ok, earned, partial: !ok && earned > 0, pairHits: hits, totalPairs };
+    }
+    if (q.type === 'multi_isian') {
+      let hits = 0;
+      q.fields.forEach(f => {
+        const u = normalizeAns((userAns && userAns[f.key]) || '').toLowerCase();
+        if (u && f.accepted.some(acc => normalizeAns(acc).toLowerCase() === u)) hits++;
+      });
+      const earned = Math.round((hits / q.fields.length) * q.points * 10) / 10;
+      const ok = hits === q.fields.length;
+      return { isCorrect: ok, earned, partial: !ok && earned > 0, fieldHits: hits };
     }
     const normUser = normalizeAns(userAns);
     if (q.accepted && q.accepted.length > 0) {
@@ -928,13 +1002,12 @@
   }
 
   function renderExplainBlock(q, grade, curAns) {
-    const keyDisplay = q.type === 'pg' ? ['A', 'B', 'C', 'D', 'E', 'F'][q.answer] + '. ' + q.options[q.answer]
-      : q.type === 'bs' ? (q.answer ? 'Benar' : 'Salah')
-      : q.displayAnswer;
+    const keyDisplay = formatKeyDisplay(q);
+    const statusText = grade.isCorrect ? 'Benar Sempurna' : (grade.partial ? 'Benar Sebagian (Nilai Parsial)' : 'Kurang Tepat');
     return `
       <div class="explain-box ${grade.isCorrect ? 'ok' : 'bad'}">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <strong>${grade.isCorrect ? 'Benar' : 'Kurang Tepat'}</strong>
+          <strong>${statusText}</strong>
           <span style="font-size:0.82rem; font-weight:700;">Poin ${grade.earned}/${q.points}</span>
         </div>
         <div style="margin-top:6px;"><strong>Kunci:</strong> <code>${esc(keyDisplay).replace(/\n/g, ' / ')}</code></div>
@@ -948,7 +1021,7 @@
     const { pkg, mode, idx, answers, flagged, checked, timeLeft } = state.exam;
     const q = pkg.questions[idx];
     const total = pkg.questions.length;
-    const answeredCount = Object.keys(answers).filter(k => answers[k] !== '' && answers[k] !== undefined).length;
+    const answeredCount = pkg.questions.filter(item => isQuestionAnswered(item, answers[item.id])).length;
     const pct = Math.round(((idx + 1) / total) * 100);
     const isChecked = Boolean(checked[q.id]);
     const curAns = answers[q.id];
@@ -970,6 +1043,73 @@
           <span>${fmtCode(opt)}</span>
         </button>`;
       }).join('') + '</div>';
+    } else if (q.type === 'multi') {
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+      const picked = new Set(Array.isArray(curAns) ? curAns.map(Number) : []);
+      const truth = new Set(q.answers.map(Number));
+      inputHtml = `<div class="q-hint-banner">Pilih SEMUA pernyataan yang benar (bisa lebih dari 1). Opsi salah mengurangi nilai! Lalu klik <strong>Cek Jawaban</strong>.</div>`
+        + '<div class="opt-list">' + q.options.map((opt, i) => {
+          let cls = 'opt-btn';
+          const isSel = picked.has(i);
+          if (isChecked) {
+            if (truth.has(i)) cls += ' correct';
+            else if (isSel) cls += ' wrong';
+          } else if (isSel) {
+            cls += ' selected';
+          }
+          return `<button type="button" class="${cls}" onclick="uasToggleMulti(${q.id}, ${i})">
+            <span class="opt-letter">${isSel ? '✓' : letters[i]}</span>
+            <span>${fmtCode(opt)}</span>
+          </button>`;
+        }).join('') + '</div>';
+    } else if (q.type === 'match') {
+      const curMap = (curAns && typeof curAns === 'object') ? curAns : {};
+      inputHtml = `<div class="q-hint-banner">Pasangkan setiap komponen di kiri dengan fungsi/pasangan yang tepat di kanan.</div>`
+        + '<div class="match-grid">' + q.pairs.map((p, i) => {
+          const val = curMap[i] || '';
+          let cls = 'match-row';
+          if (isChecked) cls += (val === p.right ? ' correct' : ' wrong');
+          const opts = ['<option value="">-- Pilih pasangan --</option>'].concat(
+            q.choices.map(c => `<option value="${esc(c)}" ${val === c ? 'selected' : ''}>${esc(c)}</option>`)
+          ).join('');
+          return `<div class="${cls}">
+            <div class="match-left">${fmtCode(p.left)}</div>
+            <select class="match-select" onchange="uasSelectMatch(${q.id}, ${i}, this.value)">${opts}</select>
+          </div>`;
+        }).join('') + '</div>';
+    } else if (q.type === 'order') {
+      const orderArr = Array.isArray(curAns) ? curAns : q.initialOrder.slice();
+      inputHtml = `<div class="q-hint-banner">Urutkan langkah dari <strong>1 (paling awal)</strong> sampai <strong>${orderArr.length} (paling akhir)</strong> pakai tombol ▲ / ▼. Nilai parsial per pasangan berdampingan yang benar.</div>`
+        + '<div class="order-list">' + orderArr.map((stepIdx, pos) => {
+          let cls = 'order-item';
+          if (isChecked) cls += (q.correctOrder[pos] === stepIdx ? ' correct' : ' wrong');
+          return `<div class="${cls}">
+            <span class="order-pos">${pos + 1}</span>
+            <span class="order-text">${fmtCode(q.steps[stepIdx])}</span>
+            <div class="order-btns">
+              <button type="button" class="order-btn" ${pos === 0 ? 'disabled' : ''} onclick="uasMoveOrder(${q.id}, ${pos}, -1)" title="Naik">▲</button>
+              <button type="button" class="order-btn" ${pos === orderArr.length - 1 ? 'disabled' : ''} onclick="uasMoveOrder(${q.id}, ${pos}, 1)" title="Turun">▼</button>
+            </div>
+          </div>`;
+        }).join('') + '</div>';
+    } else if (q.type === 'multi_isian') {
+      const curMap = (curAns && typeof curAns === 'object') ? curAns : {};
+      inputHtml = `<div class="q-hint-banner">Soal hitungan panjang (${esc(q.estMin || '8–10 mnt')}). Isi <strong>bilangan bulat tanpa satuan</strong> di setiap kotak.</div>`
+        + '<div class="multi-isian-grid">' + q.fields.map(f => {
+          const val = curMap[f.key] || '';
+          let cls = 'mi-row';
+          if (isChecked) {
+            const ok = f.accepted.some(acc => normalizeAns(acc).toLowerCase() === normalizeAns(val).toLowerCase());
+            cls += ok ? ' correct' : ' wrong';
+          }
+          return `<div class="${cls}">
+            <label class="mi-label">${fmtCode(f.label)}</label>
+            <input type="text" inputmode="numeric" class="mi-input" value="${esc(val)}"
+              placeholder="Angka bulat..."
+              oninput="uasInputMultiIsian(${q.id}, '${esc(f.key)}', this.value)"
+              onkeydown="if(event.key==='Enter') uasCheckCurrent()" />
+          </div>`;
+        }).join('') + '</div>';
     } else if (q.type === 'bs') {
       const opts = [{ val: true, lbl: 'Benar' }, { val: false, lbl: 'Salah' }];
       inputHtml = '<div class="opt-list">' + opts.map((o, i) => {
@@ -1008,11 +1148,13 @@
       else if (checked[item.id]) {
         const g = gradeQuestion(item, answers[item.id]);
         cls += g.isCorrect ? ' rev-ok' : ' rev-bad';
-      } else if (answers[item.id] !== undefined && String(answers[item.id]).trim() !== '') {
+      } else if (isQuestionAnswered(item, answers[item.id])) {
         cls += ' answered';
       }
       return `<button type="button" class="${cls}" onclick="uasJumpTo(${i})">${i + 1}</button>`;
     }).join('');
+
+    const timeCls = q.estMin ? (q.estMin.includes('8') || q.estMin.includes('10') ? 'time-long' : (q.estMin.includes('2') || q.estMin.includes('3') ? 'time-med' : 'time-fast')) : '';
 
     return `
       <div class="exam-layout">
@@ -1021,6 +1163,7 @@
             <div class="q-meta">
               <span class="chip accent">Soal ${idx + 1} / ${total}</span>
               <span class="chip">${typeLabel(q.type)}</span>
+              ${q.estMin ? `<span class="chip ${timeCls}">⏱ ${esc(q.estMin)}</span>` : ''}
               <span class="chip">Bab ${esc(q.bab)}</span>
               <span class="chip">${q.points} Poin</span>
             </div>
@@ -1036,7 +1179,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:22px; flex-wrap:wrap; gap:10px;">
             <button type="button" class="btn btn-ghost btn-sm" ${idx === 0 ? 'disabled' : ''} onclick="uasJumpTo(${idx - 1})">&larr; Sebelumnya</button>
             <div class="btn-row">
-              ${(q.type === 'isian' || q.type === 'output' || !isChecked) ? `<button type="button" class="btn btn-ghost btn-sm" onclick="uasCheckCurrent()">Cek Jawaban</button>` : ''}
+              ${(q.type !== 'pg' && q.type !== 'bs' || !isChecked) ? `<button type="button" class="btn btn-ghost btn-sm" onclick="uasCheckCurrent()">Cek Jawaban</button>` : ''}
               ${idx < total - 1
                 ? `<button type="button" class="btn btn-primary btn-sm" onclick="uasJumpTo(${idx + 1})">Berikutnya &rarr;</button>`
                 : `<button type="button" class="btn btn-primary btn-sm" onclick="uasFinishExam(false)">Kumpulkan</button>`
@@ -1083,6 +1226,41 @@
   window.uasInputText = function (qId, val) {
     if (!state.exam) return;
     state.exam.answers[qId] = val;
+  };
+  window.uasToggleMulti = function (qId, optIdx) {
+    if (!state.exam) return;
+    const cur = Array.isArray(state.exam.answers[qId]) ? state.exam.answers[qId].slice() : [];
+    const pos = cur.indexOf(optIdx);
+    if (pos >= 0) cur.splice(pos, 1); else cur.push(optIdx);
+    state.exam.answers[qId] = cur;
+    delete state.exam.checked[qId];
+    render();
+  };
+  window.uasSelectMatch = function (qId, pairIdx, val) {
+    if (!state.exam) return;
+    const cur = (state.exam.answers[qId] && typeof state.exam.answers[qId] === 'object') ? Object.assign({}, state.exam.answers[qId]) : {};
+    cur[pairIdx] = val;
+    state.exam.answers[qId] = cur;
+    delete state.exam.checked[qId];
+    render();
+  };
+  window.uasMoveOrder = function (qId, pos, delta) {
+    if (!state.exam) return;
+    const q = state.exam.pkg.questions.find(item => item.id === qId);
+    if (!q) return;
+    const arr = Array.isArray(state.exam.answers[qId]) ? state.exam.answers[qId].slice() : q.initialOrder.slice();
+    const target = pos + delta;
+    if (target < 0 || target >= arr.length) return;
+    const tmp = arr[pos]; arr[pos] = arr[target]; arr[target] = tmp;
+    state.exam.answers[qId] = arr;
+    delete state.exam.checked[qId];
+    render();
+  };
+  window.uasInputMultiIsian = function (qId, fieldKey, val) {
+    if (!state.exam) return;
+    const cur = (state.exam.answers[qId] && typeof state.exam.answers[qId] === 'object') ? Object.assign({}, state.exam.answers[qId]) : {};
+    cur[fieldKey] = val;
+    state.exam.answers[qId] = cur;
   };
   window.uasCheckCurrent = function () {
     if (!state.exam) return;
@@ -1160,13 +1338,8 @@
     const filtered = r.details.filter(d => r.filter === 'all' ? true : (r.filter === 'ok' ? d.isCorrect : !d.isCorrect));
     const itemsHtml = filtered.map(d => {
       const q = d.q;
-      const userStr = d.empty ? '(Tidak dijawab)'
-        : q.type === 'pg' ? ['A', 'B', 'C', 'D', 'E', 'F'][d.userAns] + '. ' + q.options[d.userAns]
-        : q.type === 'bs' ? (d.userAns ? 'Benar' : 'Salah')
-        : String(d.userAns);
-      const keyStr = q.type === 'pg' ? ['A', 'B', 'C', 'D', 'E', 'F'][q.answer] + '. ' + q.options[q.answer]
-        : q.type === 'bs' ? (q.answer ? 'Benar' : 'Salah')
-        : q.displayAnswer;
+      const userStr = formatUserDisplay(q, d.userAns, d.empty);
+      const keyStr = formatKeyDisplay(q);
       return `
         <div class="review-item ${d.isCorrect ? 'ok' : 'bad'}">
           <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; font-size:0.86rem;">
