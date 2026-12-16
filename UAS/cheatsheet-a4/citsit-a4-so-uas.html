@@ -13,8 +13,8 @@
     :root {
       --scale-p1: 1.00;
       --scale-p2: 1.00;
-      --base-p1: 11.4px;
-      --base-p2: 11.4px;
+      --base-p1: 10.6px;
+      --base-p2: 10.6px;
       --ink: #111827;
       --muted: #4b5563;
       --rule: #d1d5db;
@@ -62,8 +62,8 @@
       position: relative; overflow: hidden;
       display: flex; flex-direction: column;
     }
-    #page-1 { font-size: calc(var(--base-p1) * var(--scale-p1)); line-height: 1.24; }
-    #page-2 { font-size: calc(var(--base-p2) * var(--scale-p2)); line-height: 1.24; }
+    #page-1 { font-size: calc(var(--base-p1) * var(--scale-p1)); line-height: 1.21; }
+    #page-2 { font-size: calc(var(--base-p2) * var(--scale-p2)); line-height: 1.21; }
 
     @media print {
       body { background: #fff; }
@@ -185,10 +185,10 @@
             <li><strong>Base &amp; Limit:</strong> alamat valid jika $\text{base} \le \text{addr} < \text{base}+\text{limit}$ (MMU translasi logis $\to$ fisik saat <em>execution time</em>).</li>
             <li><strong>Address Binding:</strong> Compile (kode absolut), Load (relocatable), Execution (butuh MMU). <strong>Dynamic Loading:</strong> muat fungsi pas dipanggil. <strong>Dynamic Linking:</strong> tautkan library (<code>.dll/.so</code>) saat runtime.</li>
             <li><strong>Pilih Hole (Contiguous):</strong> <strong>First-Fit</strong> (lubang pertama yg muat), <strong>Best-Fit</strong> (lubang terkecil yg muat), <strong>Worst-Fit</strong> (lubang terbesar). Contiguous kena <strong>fragmentasi eksternal</strong> (diatasi <em>compaction</em>); Paging kena <strong>fragmentasi internal</strong> (sisa di page terakhir).</li>
-            <li><strong>Translasi Alamat Paging:</strong> ukuran page $= P = 2^n$ byte.<br>
-              • Nomor page $p = \lfloor \text{logis} / P \rfloor$, offset $d = \text{logis} \bmod P$.<br>
-              • Cek valid-invalid bit di Page Table: kalau <strong>invalid (i)</strong> $\to$ <strong>tidak ada di memori</strong> (trap/page fault)!<br>
-              • Kalau <strong>valid (v)</strong> $\to$ ambil frame $f$, <strong>alamat fisik $= f \times P + d$</strong>.</li>
+            <li><strong>Translasi Alamat Paging (Step-by-Step, ukuran page $= P$):</strong><br>
+              <strong>Step 1:</strong> Bagi alamat logis dgn $P$ di kalkulator $\to$ angka bulat di depan koma = <strong>nomor page ($p$)</strong>; lalu hitung sisa <strong>offset $d = \text{logis} - (p \times P)$</strong>.<br>
+              <strong>Step 2:</strong> Lihat tabel halaman di baris $p$. Jika bit = <strong><code>i</code> (invalid)</strong> $\to$ STOP, jawab <strong>tidak ada di memori / page fault</strong>!<br>
+              <strong>Step 3:</strong> Jika bit = <strong><code>v</code> (valid)</strong>, ambil nomor frame $f$, lalu hitung <strong>alamat fisik $= f \times P + d$</strong>.</li>
             <li><strong>Page Size:</strong> page besar $\to$ page table kecil tapi fragmentasi internal besar. <strong>Page Table:</strong> Hierarchical (bertingkat, hemat ruang), Hashed ($>32$-bit), Inverted (1 entri per frame fisik, hemat RAM tapi cari lambat).</li>
           </ul>
           <div class="qa">
@@ -208,12 +208,19 @@
           <div class="card-title">2. P9 — Virtual Memory &amp; Page Replacement</div>
           <ul class="pts">
             <li><strong>Demand Paging:</strong> muat page ke RAM cuma pas diminta (<em>lazy swapper</em>).</li>
-            <li><strong>Aturan Ganti Page (saat frame penuh):</strong><br>
-              • <strong>FIFO:</strong> buang yg <strong>paling lama masuk</strong> (kena <strong>Belady's Anomaly</strong>: frame nambah, page fault malah naik!).<br>
-              • <strong>OPT (Optimal):</strong> buang yg <strong>paling lama lagi nggak dipakai</strong> di masa depan (terbaik, nggak kena Belady).<br>
-              • <strong>LRU:</strong> buang yg <strong>paling lama nggak dipakai</strong> ke belakang (nggak kena Belady). Aproksimasi LRU: <em>Second-Chance (Clock)</em> pakai reference bit.</li>
-            <li><strong>EAT Demand Paging:</strong> $\text{EAT} = (1-p)\cdot ma + p\cdot t_{\text{pf}}$ ($p$ = page-fault rate, $ma$ = memory access, $t_{\text{pf}}$ = page fault service time).<br>
-              Batas $p$ jika degradasi maks $D$: $(1-p)ma + p\cdot t_{\text{pf}} \le (1+D)ma \Rightarrow p \le \frac{D\cdot ma}{t_{\text{pf}} - ma}$.</li>
+            <li><strong>Cara Ngerjain Page Replacement (Soal 8–10 Mnt, Anti-Salah!):</strong><br>
+              <strong>Step 1:</strong> Buat tabel (baris = jumlah frame, awalnya kosong). Tiap angka baru masuk ke slot kosong = <strong>Fault (F)</strong> <em>(WAJIB ikut dihitung!)</em>.<br>
+              <strong>Step 2:</strong> Jika angka sudah ada di frame = <strong>HIT (H)</strong> (isi frame tetap, bukan fault).<br>
+              <strong>Step 3:</strong> Jika belum ada &amp; frame penuh = <strong>Fault (F)</strong>, pilih 1 korban:<br>
+              • <strong>FIFO:</strong> buang yg <strong>paling duluan masuk</strong> (HIT tidak mereset umur! Rawan <em>Belady's Anomaly</em>: frame nambah, fault malah naik).<br>
+              • <strong>LRU:</strong> tengok ke <strong>KIRI</strong> (ke belakang) dari posisi sekarang; angka di frame yg <strong>paling jauh di kiri</strong> dibuang! <em>(HIT menggeser ke terbaru; bebas Belady)</em>.<br>
+              • <strong>OPT:</strong> tengok ke <strong>KANAN</strong> (ke depan); angka di frame yg <strong>tak muncul lagi</strong> / <strong>paling jauh di kanan</strong> dibuang! <em>(terbaik, bebas Belady)</em>.<br>
+              • <strong>Second-Chance (Clock):</strong> FIFO + bit <code>R</code>; jika korban <code>R=1</code> ubah jadi <code>0</code> &amp; lewati, buang yg <code>R=0</code>.<br>
+              <strong>Step 4:</strong> Hitung total tanda <strong>F</strong> dari kolom pertama sampai terakhir!</li>
+            <li><strong>EAT Demand Paging &amp; Batas $p$ (Step-by-Step):</strong><br>
+              <strong>Step 1:</strong> Samakan satuan dulu ($1\text{ ms} = 10^6\text{ ns}$).<br>
+              <strong>Step 2:</strong> $\text{EAT} = (1-p)\cdot ma + p\cdot t_{\text{pf}} = ma + p\cdot(t_{\text{pf}} - ma)$.<br>
+              <strong>Step 3:</strong> Agar degradasi maks $D$ (mis. $10\%=0.1$): <strong>$p \le \frac{D\cdot ma}{t_{\text{pf}} - ma}$</strong>.</li>
           </ul>
           <div class="qa">
             <div class="q">Q (Page Fault): String <code>7,0,1,2,0,3,0,4</code>, 3 frame kosong. Hitung fault FIFO, LRU, OPT!</div>
@@ -249,20 +256,29 @@
           <div class="card-title">4. P10 — Mass Storage, Disk Scheduling &amp; RAID</div>
           <ul class="pts">
             <li><strong>HDD vs NVM (SSD/NAND Flash):</strong> HDD punya piringan &amp; head mekanis (waktu terbesar = <strong>seek time</strong> + rotational latency). NVM tidak ada mekanik (seek=0), tulis per <em>page</em> tapi <strong>hapus per <em>block</em></strong> (pakai FTL, wear leveling, garbage collection). Penjadwalan NVM cukup <strong>FCFS / NOOP</strong> (nggak perlu SCAN!).</li>
-            <li><strong>Penjadwalan Disk (silinder 0..199):</strong><br>
-              • <strong>FCFS:</strong> layani persis sesuai urutan antrian.<br>
-              • <strong>SSTF:</strong> selalu pilih permintaan <strong>terdekat</strong> dari posisi head sekarang (rawan starvation).<br>
-              • <strong>SCAN (Elevator):</strong> sapu ke satu arah <strong>sampai ujung (0 atau 199)</strong>, baru berbalik.<br>
-              • <strong>C-SCAN:</strong> sapu ke ujung (199), lompat balik ke 0 (tanpa layani saat balik), sapu lagi (waktu tunggu lebih adil).<br>
-              • <strong>LOOK / C-LOOK:</strong> sama seperti SCAN/C-SCAN tapi <strong>berbalik di permintaan terjauh</strong> (nggak ke ujung).</li>
+            <li><strong>Penjadwalan Disk (Soal 8–10 Mnt — Cara Cepat Anti-Salah!):</strong><br>
+              <strong>Step 1:</strong> <strong>URUTKAN</strong> semua antrean dari kecil $\to$ besar, lalu selipkan posisi <code>[head]</code> &amp; catat ujung (<code>0..max</code>) serta arah awal (<strong>naik/turun</strong>).<br>
+              <strong>Step 2:</strong> Hitung total gerak head sesuai algoritma:<br>
+              • <strong>FCFS:</strong> ikuti urutan asli antrean, jumlahkan $|a_{i+1}-a_i|$ satu-satu.<br>
+              • <strong>SSTF:</strong> dari posisi sekarang, cek tetangga <strong>kiri vs kanan</strong> di daftar urut, lompat ke yg jaraknya terkecil, lalu coret.<br>
+              • <strong>SCAN (wajib mentok ujung! — pakai rumus pintas):</strong><br>
+                – Naik ($\to\max$): $(\max - \text{head}) + (\max - \text{req}_{\min})$.<br>
+                – Turun ($\to 0$): $(\text{head} - 0) + (\text{req}_{\max} - 0)$.<br>
+              • <strong>LOOK (balik di req terjauh — TIDAK ke ujung!):</strong><br>
+                – Naik: $(\text{req}_{\max} - \text{head}) + (\text{req}_{\max} - \text{req}_{\min})$.<br>
+                – Turun: $(\text{head} - \text{req}_{\min}) + (\text{req}_{\max} - \text{req}_{\min})$.<br>
+              • <strong>C-SCAN (naik $\to\max$, lompat ke $0$, lanjut ke req terbesar yg $&lt;\text{head}$):</strong> $(\max-\text{head}) + (\max-0) + (\text{req}_{&lt;\text{head,max}}-0)$.<br>
+              <strong>Step 3:</strong> Cek khusus: jika <strong>tidak ada</strong> antrean di sisi balik, tidak perlu berbalik!</li>
             <li><strong>Storage:</strong> <strong>NAS</strong> (akses level <strong>file</strong> via LAN/NFS/SMB); <strong>SAN</strong> (akses level <strong>blok</strong> kecepatan tinggi via Fibre Channel/iSCSI). <strong>Swap space:</strong> ruang disk buat virtual memory.</li>
           </ul>
           <div class="qa">
-            <div class="q">Q: Antrian <code>98, 183, 37, 122, 14</code>, head di <strong>53</strong>, silinder 0..199, arah naik ($\to 199$). Hitung total gerak head SCAN vs LOOK!</div>
-            <div class="a">Urutkan: <code>14, 37, [53], 98, 122, 183</code>.<br>
-            • <strong>SCAN (ke ujung 199!):</strong> $53\to 199$ ($146$) lalu $199\to 14$ ($185$) $\Rightarrow 146+185 = \mathbf{331}$.<br>
-            • <strong>LOOK (balik di 183!):</strong> $53\to 183$ ($130$) lalu $183\to 14$ ($169$) $\Rightarrow 130+169 = \mathbf{299}$.<br>
-            • <strong>SSTF:</strong> $53\to 37(16)\to 14(23)\to 98(84)\to 122(24)\to 183(61) = \mathbf{208}$.</div>
+            <div class="q">Q: Silinder <code>0..199</code>, head di <strong>53</strong>, antrean <code>98, 183, 37, 122, 14, 124, 65, 67</code>.</div>
+            <div class="a"><strong>Step 1 (Urutkan):</strong> <code>14, 37, [53], 65, 67, 98, 122, 124, 183</code>.<br>
+            • <strong>SCAN naik ($\to 199$):</strong> $(199-53)+(199-14) = 146+185 = \mathbf{331}$.<br>
+            • <strong>SCAN turun ($\to 0$):</strong> $(53-0)+(183-0) = 53+183 = \mathbf{236}$.<br>
+            • <strong>LOOK naik (balik 183):</strong> $(183-53)+(183-14) = 130+169 = \mathbf{299}$.<br>
+            • <strong>LOOK turun (balik 14):</strong> $(53-14)+(183-14) = 39+169 = \mathbf{208}$.<br>
+            • <strong>C-SCAN naik:</strong> $(199-53)+199+37 = \mathbf{382}$ · <strong>FCFS:</strong> $\mathbf{640}$ · <strong>SSTF:</strong> $\mathbf{236}$.</div>
           </div>
           <table class="t">
             <thead><tr><th>RAID</th><th>Cara</th><th>Min Disk</th><th>Tahan Rusak</th><th>Cocok Untuk</th></tr></thead>
@@ -301,8 +317,10 @@
             </tbody>
           </table>
           <div class="qa">
-            <div class="q">Q: Owner baca+tulis+eksekusi, Group baca+eksekusi, Others tidak boleh akses. Mode oktal?</div>
-            <div class="a">User $4+2+1=7$, Group $4+1=5$, Others $0 \Rightarrow \mathbf{750}$ (<code>rwxr-x---</code>).</div>
+            <div class="q">Cara Cepat Mode Oktal UNIX (Step-by-Step):</div>
+            <div class="a"><strong>Step 1:</strong> Abaikan 1 huruf paling depan (<code>-</code> file / <code>d</code> folder), pecah 9 huruf jadi 3 grup: <strong>User · Group · Others</strong>.<br>
+            <strong>Step 2:</strong> Jumlahkan tiap grup pakai <strong><code>r=4, w=2, x=1, -=0</code></strong>.<br>
+            <em>Contoh:</em> <code>-rwxr-x--x</code> $\to$ <code>rwx</code>($4+2+1=7$), <code>r-x</code>($4+0+1=5$), <code>--x</code>($0+0+1=1$) $\Rightarrow \mathbf{751}$.</div>
           </div>
         </article>
 
@@ -318,13 +336,12 @@
             <li><strong>Journaling:</strong> catat rencana transaksi ke log dulu sebelum ubah metadata $\to$ aman &amp; cepat pulih saat mati lampu. <strong>TRIM:</strong> beri tahu SSD blok mana sudah dihapus. <strong>Unified Buffer Cache:</strong> 1 cache bersama buat page &amp; file (anti <em>double caching</em>).</li>
           </ul>
           <div class="qa">
-            <div class="q">Q1 (FAT): File mulai blok 2. Tabel FAT: <code>2→5, 5→9, 9→EOF</code>. Urutan blok file?</div>
-            <div class="a">Ikuti panah sampai EOF: <strong><code>2, 5, 9</code></strong> (3 blok).</div>
-          </div>
-          <div class="qa">
-            <div class="q">Q2 (Bit Vector): Disk 1 TB ($2^{40}$B), blok 4 KB ($2^{12}$B). Ukuran bit vector? Dan blok kosong pertama dari <code>00001100</code> (indeks dari 0)?</div>
-            <div class="a">• Jumlah blok $= 2^{40}/2^{12} = 2^{28}$ bit $= 2^{28}/8 = 2^{25}\text{ B} = \mathbf{32\text{ MB}}$.<br>
-            • Bit <code>1</code> = kosong! Di <code>00001100</code>, bit <code>1</code> pertama ada di indeks <strong>4</strong>.</div>
+            <div class="q">Cara Cepat FAT &amp; Bit Vector (Anti-Ketukar!):</div>
+            <div class="a"><strong>FAT:</strong> Mulai dari blok awal di direktori, baca nilai <code>FAT[blok]</code>, lompat terus sampai ketemu <strong><code>EOF</code></strong>.<br>
+            <em>Contoh:</em> mulai blok <code>2</code>; <code>FAT[2]=5, FAT[5]=9, FAT[9]=EOF</code> $\Rightarrow$ urutan blok: <strong><code>2, 5, 9</code></strong> (3 blok).<br>
+            <strong>Bit Vector (INGAT: <code>1</code>=KOSONG, <code>0</code>=TERISI!):</strong><br>
+            • <strong>Cari blok kosong ke-$k$:</strong> hitung indeks dari kiri <strong>mulai 0</strong>, cari angka <strong><code>1</code></strong>! Misal <code>00001100</code> $\to$ indeks 0..3 isi (<code>0</code>), indeks <strong>4</strong> = <code>1</code> (kosong pertama!).<br>
+            • <strong>Ukuran Bit Vector:</strong> <strong>Step 1</strong> hitung jumlah blok $= \frac{\text{kapasitas disk}}{\text{ukuran blok}}$ (= jumlah bit); <strong>Step 2</strong> bagi $8$ agar jadi byte. <em>Contoh:</em> $1\text{ TB}/4\text{ KB} = 2^{40}/2^{12} = 2^{28}\text{ bit} \div 8 = 2^{25}\text{ B} = \mathbf{32\text{ MB}}$.</div>
           </div>
         </article>
       </div>
