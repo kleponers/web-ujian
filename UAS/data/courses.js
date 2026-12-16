@@ -23,7 +23,7 @@ window.UAS_COURSES = [
     accent: '#8b5cf6',
     accentSoft: 'rgba(139, 92, 246, 0.14)',
     status: 'ready',
-    examInfo: '50 soal campur (2 paket) · Pembahasan per-opsi · Cheat Sheet A4 Siap',
+    examInfo: '85 soal campur (3 paket · +Simulasi Kisi-Kisi 35 Soal 100 mnt) · Pembahasan per-opsi · Cheat Sheet A4 Siap',
     repoUrl: 'https://class.ipb.ac.id/course/view.php?id=794',
     repoLabel: 'LMS CLASS-IPB',
     a4CheatsheetUrl: 'cheatsheet-a4/citsit-a4-so-uas.html',
