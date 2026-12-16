@@ -13,8 +13,8 @@
     :root {
       --scale-p1: 1.00;
       --scale-p2: 1.00;
-      --base-p1: 10.6px;
-      --base-p2: 10.6px;
+      --base-p1: 10.4px;
+      --base-p2: 10.4px;
       --ink: #111827;
       --muted: #4b5563;
       --rule: #d1d5db;
@@ -62,8 +62,8 @@
       position: relative; overflow: hidden;
       display: flex; flex-direction: column;
     }
-    #page-1 { font-size: calc(var(--base-p1) * var(--scale-p1)); line-height: 1.21; }
-    #page-2 { font-size: calc(var(--base-p2) * var(--scale-p2)); line-height: 1.21; }
+    #page-1 { font-size: calc(var(--base-p1) * var(--scale-p1)); line-height: 1.19; }
+    #page-2 { font-size: calc(var(--base-p2) * var(--scale-p2)); line-height: 1.19; }
 
     @media print {
       body { background: #fff; }
@@ -182,7 +182,7 @@
         <article class="card" data-card-id="2">
           <div class="card-title">1. P8 — Main Memory: Base/Limit, Hole &amp; Paging</div>
           <ul class="pts">
-            <li><strong>Base &amp; Limit:</strong> alamat valid jika $\text{base} \le \text{addr} < \text{base}+\text{limit}$ (MMU translasi logis $\to$ fisik saat <em>execution time</em>).</li>
+            <li><strong>Base &amp; Limit:</strong> valid jika $0 \le \text{LA} < \text{limit}$, lalu <strong>$\text{PA} = \text{base} + \text{LA}$</strong> (kalau rentang inklusif <em>awal..akhir</em>: $\text{limit} = \text{akhir} - \text{awal} + 1$, $\text{LA}_{\max} = \text{limit}-1$).</li>
             <li><strong>Address Binding:</strong> Compile (kode absolut), Load (relocatable), Execution (butuh MMU). <strong>Dynamic Loading:</strong> muat fungsi pas dipanggil. <strong>Dynamic Linking:</strong> tautkan library (<code>.dll/.so</code>) saat runtime.</li>
             <li><strong>Pilih Hole (Contiguous):</strong> <strong>First-Fit</strong> (lubang pertama yg muat), <strong>Best-Fit</strong> (lubang terkecil yg muat), <strong>Worst-Fit</strong> (lubang terbesar). Contiguous kena <strong>fragmentasi eksternal</strong> (diatasi <em>compaction</em>); Paging kena <strong>fragmentasi internal</strong> (sisa di page terakhir).</li>
             <li><strong>Translasi Alamat Paging (Step-by-Step, ukuran page $= P$):</strong><br>
@@ -190,7 +190,11 @@
               <strong>Step 2:</strong> Lihat tabel halaman di baris $p$. Jika bit = <strong><code>i</code> (invalid)</strong> $\to$ STOP, jawab <strong>tidak ada di memori / page fault</strong>!<br>
               <strong>Step 3:</strong> Jika bit = <strong><code>v</code> (valid)</strong>, ambil nomor frame $f$, lalu hitung <strong>alamat fisik $= f \times P + d$</strong>.</li>
             <li><strong>Swapping &amp; Shared Pages:</strong> <em>Swapping</em> = pindahkan proses sementara ke disk (<em>backing store</em>) saat RAM penuh. <em>Shared pages</em> = banyak proses berbagi 1 salinan kode <em>read-only</em> (<em>reentrant code</em>) di frame fisik yg sama, data pribadi tetap terpisah.</li>
-            <li><strong>Page Size:</strong> page besar $\to$ page table kecil tapi fragmentasi internal besar. <strong>Page Table:</strong> Hierarchical (bertingkat, hemat ruang), Hashed ($>32$-bit), Inverted (1 entri per frame fisik, hemat RAM tapi cari lambat &amp; susah shared memory).</li>
+            <li><strong>Struktur Bit, Frag Internal &amp; Ukuran Page Table:</strong><br>
+              • <strong>Bit alamat</strong> (LA $m$ bit, RAM $R$, page $S$): $d=\log_2 S$, $p=m-d$ (page $=2^p$), $a=\log_2 R$, $f=a-d$ (frame $=2^f$).<br>
+              • <strong>Frag internal</strong> (proses $P$): jumlah page $N=\lceil P/S\rceil$, alokasi $=NS$, <strong>frag $= NS - P$</strong>.<br>
+              • <strong>Ukuran PT</strong> (entri $E$ B): <strong>Single</strong> $= 2^p\cdot E$; <strong>Two-level</strong>: $N_{\text{in}}=S/E$, $p_2=\log_2 N_{\text{in}}$, $p_1=m-p_2-d$; <strong>Inverted</strong> $= (R/S)\cdot E$ (1 entri/frame, hemat RAM tapi cari lambat &amp; susah shared memory).<br>
+              • <strong>Reverse TLB:</strong> $\alpha = 2 - \frac{\text{EAT}}{t}$ (cari hit ratio minimal).</li>
           </ul>
           <div class="qa">
             <div class="q">Q: Page size 1024B, Page 2 di Frame 5 (valid), Page 3 invalid. Translasi logis 2500 &amp; 3200!</div>
@@ -282,13 +286,13 @@
             • <strong>C-SCAN naik:</strong> $(199-53)+199+37 = \mathbf{382}$ · <strong>FCFS:</strong> $\mathbf{640}$ · <strong>SSTF:</strong> $\mathbf{236}$.</div>
           </div>
           <table class="t">
-            <thead><tr><th>RAID</th><th>Cara</th><th>Min Disk</th><th>Tahan Rusak</th><th>Cocok Untuk</th></tr></thead>
+            <thead><tr><th>RAID</th><th>Cara</th><th>Min</th><th>Usable ($N$ disk@$S$)</th><th>Tahan Rusak</th></tr></thead>
             <tbody>
-              <tr><td><strong>0</strong></td><td>Striping</td><td>2</td><td>0 disk</td><td>Cepat, tanpa backup</td></tr>
-              <tr><td><strong>1</strong></td><td>Mirroring</td><td>2</td><td>1 disk</td><td>Aman, baca cepat, boros 50%</td></tr>
-              <tr><td><strong>5</strong></td><td>Striping+1 Parity</td><td>3</td><td>1 disk</td><td>Seimbang kapasitas &amp; aman</td></tr>
-              <tr><td><strong>6</strong></td><td>Striping+2 Parity</td><td>4</td><td>2 disk</td><td>Sangat aman (server kritis)</td></tr>
-              <tr><td><strong>10</strong></td><td>Mirror+Stripe</td><td>4</td><td>1/grup</td><td>Database cepat + aman</td></tr>
+              <tr><td><strong>0</strong></td><td>Striping</td><td>2</td><td>$N\cdot S$ (100%)</td><td>0 disk</td></tr>
+              <tr><td><strong>1</strong></td><td>Mirroring</td><td>2</td><td>$S$ (boros)</td><td>$N-1$ (2d: 1)</td></tr>
+              <tr><td><strong>5</strong></td><td>Stripe+1P</td><td>3</td><td>$(N-1)\cdot S$</td><td>1 disk</td></tr>
+              <tr><td><strong>6</strong></td><td>Stripe+2P</td><td>4</td><td>$(N-2)\cdot S$</td><td>2 disk</td></tr>
+              <tr><td><strong>10</strong></td><td>Mirror+Stripe</td><td>4</td><td>$(N/2)\cdot S$ (50%)</td><td>1/grup mirror</td></tr>
             </tbody>
           </table>
         </article>
@@ -322,7 +326,8 @@
             <div class="q">Cara Cepat Mode Oktal UNIX (Step-by-Step):</div>
             <div class="a"><strong>Step 1:</strong> Abaikan 1 huruf paling depan (<code>-</code> file / <code>d</code> folder), pecah 9 huruf jadi 3 grup: <strong>User · Group · Others</strong>.<br>
             <strong>Step 2:</strong> Jumlahkan tiap grup pakai <strong><code>r=4, w=2, x=1, -=0</code></strong>.<br>
-            <em>Contoh:</em> <code>-rwxr-x--x</code> $\to$ <code>rwx</code>($4+2+1=7$), <code>r-x</code>($4+0+1=5$), <code>--x</code>($0+0+1=1$) $\Rightarrow \mathbf{751}$.</div>
+            <em>Contoh:</em> <code>-rwxr-x--x</code> $\to$ <code>rwx</code>($4+2+1=7$), <code>r-x</code>($4+0+1=5$), <code>--x</code>($0+0+1=1$) $\Rightarrow \mathbf{751}$.<br>
+            <strong>Simbol <code>chmod</code>:</strong> <code>u</code>=user, <code>g</code>=group, <code>o</code>=others, <code>a</code>=all; <code>+</code> tambah, <code>-</code> hapus, <code>=</code> ganti persis.</div>
           </div>
         </article>
 
@@ -331,10 +336,10 @@
           <ul class="pts">
             <li><strong>Implementasi Direktori:</strong> <strong>Linear List</strong> (sederhana tapi cari lambat $O(n)$) vs <strong>Hash Table</strong> (cari cepat $O(1)$, rawan collision).</li>
             <li><strong>Alokasi File:</strong><br>
-              • <strong>Contiguous / Extent:</strong> blok berurutan, direct cepat, kena <em>frag eksternal</em> (<strong>Extent</strong> = gabung potongan contiguous agar file bisa membesar).<br>
+              • <strong>Contiguous / Extent:</strong> blok berurutan, direct cepat, kena <em>frag eksternal</em> (<strong>Extent</strong> = gabung potongan contiguous). Rumus ($N=\lceil S/B\rceil$): blok akhir $=\text{start}+N-1$; $\text{phys\_blk}=\text{start}+\lfloor\text{LA}/B\rfloor$.<br>
               • <strong>Linked:</strong> tiap blok punya pointer ke lanjutannya; tanpa frag eksternal, random lambat, <strong>1 pointer rusak = sisa file hilang</strong>!<br>
               • <strong>FAT:</strong> semua pointer di 1 tabel (cepat, cached di RAM).<br>
-              • <strong>Indexed:</strong> semua nomor blok file ditaruh di 1 <em>index block</em> (baca isi file = baca daftar nomor blok di <em>index block</em> urut dari atas ke bawah; direct cepat, tanpa frag eksternal).</li>
+              • <strong>Indexed:</strong> semua nomor blok file di 1 <em>index block</em> (isi file = baca daftar blok di <em>index block</em> urut; direct cepat, tanpa frag eksternal). Rumus: pointer/blok $P = B/p_{\text{ptr}}$, ukuran maks $S_{\max}=P\cdot B$, total blok $= N+1$.</li>
             <li><strong>Free-Space Management:</strong> <strong>Bit Vector</strong> (1 bit/blok; <strong><code>1</code>=kosong, <code>0</code>=terisi</strong>), Linked List, Grouping, Counting.</li>
             <li><strong>Journaling:</strong> catat transaksi metadata ke log dulu $\to$ cepat pulih saat crash. <strong>TRIM:</strong> beri tahu SSD blok sudah dihapus. <strong>Unified Buffer Cache:</strong> 1 cache bersama (anti <em>double caching</em>). <strong>Pooled Storage:</strong> gabung beberapa disk jadi 1 pool fleksibel (ZFS/Btrfs).</li>
           </ul>
