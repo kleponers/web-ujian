@@ -189,7 +189,8 @@
               <strong>Step 1:</strong> Bagi alamat logis dgn $P$ di kalkulator $\to$ angka bulat di depan koma = <strong>nomor page ($p$)</strong>; lalu hitung sisa <strong>offset $d = \text{logis} - (p \times P)$</strong>.<br>
               <strong>Step 2:</strong> Lihat tabel halaman di baris $p$. Jika bit = <strong><code>i</code> (invalid)</strong> $\to$ STOP, jawab <strong>tidak ada di memori / page fault</strong>!<br>
               <strong>Step 3:</strong> Jika bit = <strong><code>v</code> (valid)</strong>, ambil nomor frame $f$, lalu hitung <strong>alamat fisik $= f \times P + d$</strong>.</li>
-            <li><strong>Page Size:</strong> page besar $\to$ page table kecil tapi fragmentasi internal besar. <strong>Page Table:</strong> Hierarchical (bertingkat, hemat ruang), Hashed ($>32$-bit), Inverted (1 entri per frame fisik, hemat RAM tapi cari lambat).</li>
+            <li><strong>Swapping &amp; Shared Pages:</strong> <em>Swapping</em> = pindahkan proses sementara ke disk (<em>backing store</em>) saat RAM penuh. <em>Shared pages</em> = banyak proses berbagi 1 salinan kode <em>read-only</em> (<em>reentrant code</em>) di frame fisik yg sama, data pribadi tetap terpisah.</li>
+            <li><strong>Page Size:</strong> page besar $\to$ page table kecil tapi fragmentasi internal besar. <strong>Page Table:</strong> Hierarchical (bertingkat, hemat ruang), Hashed ($>32$-bit), Inverted (1 entri per frame fisik, hemat RAM tapi cari lambat &amp; susah shared memory).</li>
           </ul>
           <div class="qa">
             <div class="q">Q: Page size 1024B, Page 2 di Frame 5 (valid), Page 3 invalid. Translasi logis 2500 &amp; 3200!</div>
@@ -215,7 +216,7 @@
               • <strong>FIFO:</strong> buang yg <strong>paling duluan masuk</strong> (HIT tidak mereset umur! Rawan <em>Belady's Anomaly</em>: frame nambah, fault malah naik).<br>
               • <strong>LRU:</strong> tengok ke <strong>KIRI</strong> (ke belakang) dari posisi sekarang; angka di frame yg <strong>paling jauh di kiri</strong> dibuang! <em>(HIT menggeser ke terbaru; bebas Belady)</em>.<br>
               • <strong>OPT:</strong> tengok ke <strong>KANAN</strong> (ke depan); angka di frame yg <strong>tak muncul lagi</strong> / <strong>paling jauh di kanan</strong> dibuang! <em>(terbaik, bebas Belady)</em>.<br>
-              • <strong>Second-Chance (Clock):</strong> FIFO + bit <code>R</code>; jika korban <code>R=1</code> ubah jadi <code>0</code> &amp; lewati, buang yg <code>R=0</code>.<br>
+              • <strong>Second-Chance (Clock):</strong> FIFO + bit <code>R</code>; jika korban <code>R=1</code> ubah jadi <code>0</code> &amp; lewati, buang yg <code>R=0</code>. <strong>Enhanced Clock <code>(R,M)</code>:</strong> prioritas buang <code>(0,0) → (0,1) → (1,0) → (1,1)</code>. <strong>COW (Copy-on-Write):</strong> <code>fork()</code> berbagi page dulu, baru salin saat ada yg menulis.<br>
               <strong>Step 4:</strong> Hitung total tanda <strong>F</strong> dari kolom pertama sampai terakhir!</li>
             <li><strong>EAT Demand Paging &amp; Batas $p$ (Step-by-Step):</strong><br>
               <strong>Step 1:</strong> Samakan satuan dulu ($1\text{ ms} = 10^6\text{ ns}$).<br>
@@ -255,7 +256,7 @@
         <article class="card" data-card-id="5">
           <div class="card-title">4. P10 — Mass Storage, Disk Scheduling &amp; RAID</div>
           <ul class="pts">
-            <li><strong>HDD vs NVM (SSD/NAND Flash):</strong> HDD punya piringan &amp; head mekanis (waktu terbesar = <strong>seek time</strong> + rotational latency). NVM tidak ada mekanik (seek=0), tulis per <em>page</em> tapi <strong>hapus per <em>block</em></strong> (pakai FTL, wear leveling, garbage collection). Penjadwalan NVM cukup <strong>FCFS / NOOP</strong> (nggak perlu SCAN!).</li>
+            <li><strong>HDD vs NVM (SSD/NAND Flash):</strong> HDD punya piringan &amp; head mekanis (<strong>Positioning Time = Seek Time + Rotational Latency</strong>). NVM tanpa mekanik (seek=0), tulis per <em>page</em> tapi <strong>hapus per <em>block</em></strong> (pakai FTL, wear leveling, garbage collection). Penjadwalan NVM cukup <strong>FCFS / NOOP</strong> (nggak perlu SCAN!).</li>
             <li><strong>Penjadwalan Disk (Soal 8–10 Mnt — Cara Cepat Anti-Salah!):</strong><br>
               <strong>Step 1:</strong> <strong>URUTKAN</strong> semua antrean dari kecil $\to$ besar, lalu selipkan posisi <code>[head]</code> &amp; catat ujung (<code>0..max</code>) serta arah awal (<strong>naik/turun</strong>).<br>
               <strong>Step 2:</strong> Hitung total gerak head sesuai algoritma:<br>
@@ -269,7 +270,7 @@
                 – Turun: $(\text{head} - \text{req}_{\min}) + (\text{req}_{\max} - \text{req}_{\min})$.<br>
               • <strong>C-SCAN (naik $\to\max$, lompat ke $0$, lanjut ke req terbesar yg $&lt;\text{head}$):</strong> $(\max-\text{head}) + (\max-0) + (\text{req}_{&lt;\text{head,max}}-0)$.<br>
               <strong>Step 3:</strong> Cek khusus: jika <strong>tidak ada</strong> antrean di sisi balik, tidak perlu berbalik!</li>
-            <li><strong>Storage:</strong> <strong>NAS</strong> (akses level <strong>file</strong> via LAN/NFS/SMB); <strong>SAN</strong> (akses level <strong>blok</strong> kecepatan tinggi via Fibre Channel/iSCSI). <strong>Swap space:</strong> ruang disk buat virtual memory.</li>
+            <li><strong>Storage &amp; Format:</strong> <strong>NAS</strong> (level <strong>file</strong> via LAN/NFS/SMB); <strong>SAN</strong> (level <strong>blok</strong> cepat via Fibre Channel/iSCSI). <strong>Logical Formatting:</strong> bikin struktur file system awal (superblock/root dir) di partisi. <strong>Swap space:</strong> ruang disk buat virtual memory.</li>
           </ul>
           <div class="qa">
             <div class="q">Q: Silinder <code>0..199</code>, head di <strong>53</strong>, antrean <code>98, 183, 37, 122, 14, 124, 65, 67</code>.</div>
@@ -307,6 +308,7 @@
             <li><strong>Struktur Direktori:</strong> Single-level (nama tak boleh sama), Two-level (per user), Tree (folder bersarang), Acyclic-Graph (boleh share file pakai <strong>hard link / symlink</strong> tanpa loop), General Graph (bisa loop, perlu garbage collection).</li>
             <li><strong>Hard Link vs Symlink:</strong> Hard link tunjuk <strong>inode yg sama</strong> (file baru terhapus jika link count = 0; tak bisa lintas partisi); Symlink simpan path (bisa lintas partisi, bisa <em>dangling</em> jika asli dihapus).</li>
             <li><strong>Open-File Table:</strong> <em>Per-process</em> (posisi pointer baca tiap proses) vs <em>System-wide</em> (lokasi FCB/disk &amp; open count). <strong>Mounting:</strong> tempel partisi ke <em>mount point</em>.</li>
+            <li><strong>File Locking:</strong> <em>Shared</em> (read lock, boleh banyak pembaca) vs <em>Exclusive</em> (write lock, cuma 1 proses). <strong>Advisory</strong> (UNIX default: program harus cek lock sendiri) vs <strong>Mandatory</strong> (Windows: OS paksa blokir).</li>
             <li><strong>Consistency Semantics:</strong> UNIX (tulis langsung kelihatan ke proses lain yg buka file sama); Session/AFS (baru kelihatan setelah <code>close()</code>).</li>
           </ul>
           <table class="t">
@@ -327,13 +329,14 @@
         <article class="card" data-card-id="2">
           <div class="card-title">6. P12 — File Implementation, FAT, Index &amp; Bit Vector</div>
           <ul class="pts">
+            <li><strong>Implementasi Direktori:</strong> <strong>Linear List</strong> (sederhana tapi cari lambat $O(n)$) vs <strong>Hash Table</strong> (cari cepat $O(1)$, rawan collision).</li>
             <li><strong>Alokasi File:</strong><br>
-              • <strong>Contiguous:</strong> blok berurutan, akses direct cepat, kena <em>fragmentasi eksternal</em> &amp; susah membesar.<br>
-              • <strong>Linked:</strong> tiap blok punya pointer ke blok lanjutannya; tak ada frag eksternal, akses random lambat, 1 pointer rusak = sisanya hilang!<br>
-              • <strong>FAT:</strong> semua pointer dikumpulkan di 1 tabel (cepat cari, cached di RAM).<br>
-              • <strong>Indexed:</strong> semua nomor blok file ditaruh di 1 <em>index block</em> (mendukung direct access, tanpa frag eksternal).</li>
-            <li><strong>Free-Space Management:</strong> <strong>Bit Vector</strong> (1 bit per blok; <strong>konvensi: <code>1</code>=kosong, <code>0</code>=terisi</strong>), Linked List, Grouping, Counting.</li>
-            <li><strong>Journaling:</strong> catat rencana transaksi ke log dulu sebelum ubah metadata $\to$ aman &amp; cepat pulih saat mati lampu. <strong>TRIM:</strong> beri tahu SSD blok mana sudah dihapus. <strong>Unified Buffer Cache:</strong> 1 cache bersama buat page &amp; file (anti <em>double caching</em>).</li>
+              • <strong>Contiguous / Extent:</strong> blok berurutan, direct cepat, kena <em>frag eksternal</em> (<strong>Extent</strong> = gabung potongan contiguous agar file bisa membesar).<br>
+              • <strong>Linked:</strong> tiap blok punya pointer ke lanjutannya; tanpa frag eksternal, random lambat, <strong>1 pointer rusak = sisa file hilang</strong>!<br>
+              • <strong>FAT:</strong> semua pointer di 1 tabel (cepat, cached di RAM).<br>
+              • <strong>Indexed:</strong> semua nomor blok file ditaruh di 1 <em>index block</em> (baca isi file = baca daftar nomor blok di <em>index block</em> urut dari atas ke bawah; direct cepat, tanpa frag eksternal).</li>
+            <li><strong>Free-Space Management:</strong> <strong>Bit Vector</strong> (1 bit/blok; <strong><code>1</code>=kosong, <code>0</code>=terisi</strong>), Linked List, Grouping, Counting.</li>
+            <li><strong>Journaling:</strong> catat transaksi metadata ke log dulu $\to$ cepat pulih saat crash. <strong>TRIM:</strong> beri tahu SSD blok sudah dihapus. <strong>Unified Buffer Cache:</strong> 1 cache bersama (anti <em>double caching</em>). <strong>Pooled Storage:</strong> gabung beberapa disk jadi 1 pool fleksibel (ZFS/Btrfs).</li>
           </ul>
           <div class="qa">
             <div class="q">Cara Cepat FAT &amp; Bit Vector (Anti-Ketukar!):</div>
@@ -350,7 +353,7 @@
         <article class="card" data-card-id="3">
           <div class="card-title">7. P13 — Security, Kriptografi &amp; Serangan</div>
           <ul class="pts">
-            <li><strong>4 Lapis Keamanan:</strong> Physical, Human (<em>social engineering/phishing</em>), Operating System, Network.</li>
+            <li><strong>Pelanggaran Keamanan &amp; 4 Lapis:</strong> Pelanggaran = <em>Confidentiality</em> (bocor), <em>Integrity</em> (diubah), <em>Availability</em> (DoS), <em>Theft of service</em>. 4 Lapis: Physical, Human (<em>social engineering/phishing</em>), OS, Network.</li>
             <li><strong>Ancaman Program:</strong> <strong>Trojan Horse</strong> (program menyamar jadi aman), <strong>Buffer Overflow</strong> (tulis data lewat batas array timpa <em>return address</em> di stack!), <strong>Code Injection</strong> (SQL/command injection), <strong>Ransomware</strong> (enkripsi file minta tebusan).</li>
             <li><strong>Serangan Jaringan:</strong> DoS/DDoS, Port Scanning (cari port terbuka), <strong>MITM</strong> (sadap di tengah — dicegah sertifikat CA/TLS).</li>
             <li><strong>Kriptografi &amp; Kunci (Wajib!):</strong><br>
